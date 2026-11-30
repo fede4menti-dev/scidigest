@@ -47,6 +47,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          # Secrets pasted with a stray space or line break break the API header; tokens never contain whitespace.
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
           npx wrangler whoami || echo "::warning::The token couldn't be verified. Check CLOUDFLARE_API_TOKEN."
           echo "Account ID secret has ${#CLOUDFLARE_ACCOUNT_ID} characters (a Cloudflare account ID has 32)."
 
@@ -57,6 +60,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          # Secrets pasted with a stray space or line break break the API header; tokens never contain whitespace.
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
           find_id() {
             npx wrangler kv namespace list 2>/tmp/kv-list-errors.txt | node -e '
               let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
@@ -117,8 +123,11 @@ jobs:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
         run: |
+          # Secrets pasted with a stray space or line break break the API header; tokens never contain whitespace.
+          export CLOUDFLARE_API_TOKEN="$(printf %s "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
           for name in ANTHROPIC_API_KEY OPENALEX_API_KEY APP_TOKEN STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET; do
-            value="${!name}"
+            value="$(printf %s "${!name}" | tr -d '[:space:]')"
             if [ -n "$value" ]; then
               printf '%s' "$value" | npx wrangler secret put "$name"
             else

@@ -313,6 +313,12 @@ def run():
         sys.exit("\nERROR: Anthropic rejected the API key (401). Check the ANTHROPIC_API_KEY secret: it should "
                  "be one line starting with sk-ant-api03-, with no quotes or spaces. Create a new key at "
                  "console.anthropic.com if unsure.")
+    except ai.anthropic.BadRequestError as exc:
+        if "credit balance" in str(exc).lower():
+            sys.exit("\nERROR: your Anthropic API credit has run out, so today's digest couldn't be written.\n"
+                     "Add credit at https://console.anthropic.com/settings/billing, then run this workflow again "
+                     "(Actions > Daily digest > Run workflow).")
+        raise
     except ai.anthropic.PermissionDeniedError:
         sys.exit("\nERROR: the API key is valid but not allowed to use this model (403). Check the key's "
                  "workspace/service-account permissions in console.anthropic.com.")

@@ -85,6 +85,24 @@ Either:
 
 Then open **Idea Check**, type a question, and tap **Check my idea**. A report takes about 30 to 60 seconds.
 
+## 8. Sell extra idea checks (optional, Stripe)
+
+Signed-in readers get 2 free AI reports a day. To let them buy more:
+
+1. Create a Stripe account at stripe.com. Stay in **Test mode** (toggle top right) until everything works.
+2. **Developers → API keys**: copy the **Secret key** (`sk_test_...`). Add it as GitHub secret `STRIPE_SECRET_KEY`.
+3. **Developers → Webhooks → Add endpoint**:
+   - URL: `https://scidigest-idea-checker.<your-subdomain>.workers.dev/billing/webhook` (same address as `IDEA_CHECKER_URL`, plus `/billing/webhook`)
+   - Event: `checkout.session.completed`
+   - After saving, reveal the **Signing secret** (`whsec_...`). Add it as GitHub secret `STRIPE_WEBHOOK_SECRET`.
+4. Run **Deploy idea checker** again.
+5. Test: use your 2 free checks, press **Buy**, pay with card `4242 4242 4242 4242` (any future date, any CVC). Your checks appear within a few seconds.
+6. Going live: switch Stripe to Live mode, repeat steps 2 and 3 with the live key and a live webhook, update both secrets, redeploy.
+
+Price: variables `CHECK_PACK_SIZE` (default 10), `CHECK_PACK_PRICE_CENTS` (default 199) and `CHECK_PACK_CURRENCY` (default usd).
+Before selling, set `SCIDIGEST_OPERATOR` and `SCIDIGEST_CONTACT_EMAIL` (see COMPLIANCE.md) and check your tax obligations.
+The iPhone app doesn't sell checks: Apple requires its own in-app purchase system for that.
+
 ## Troubleshooting
 
 | Problem | Fix |

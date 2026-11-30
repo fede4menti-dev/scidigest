@@ -16,7 +16,7 @@ Readers never trigger AI costs by browsing: topics, sorting, saving, searching a
 | Where | How cost behaves | Built-in savings and limits |
 |---|---|---|
 | **Daily run** | Fixed per day, the same for 1 reader or 100,000 | Ranking, summaries and reviews go through the **Batches API at half price** (falls back to normal requests for anything refused, failed or unfinished). Full text is sent results-and-conclusions first and capped at 30,000 characters. Reviews only rank the strongest papers. Repeats reuse earlier summaries. Hard cap per run (`SCIDIGEST_MAX_RUN_USD`, default $4): editor's picks first, extra topic picks dropped when reached. Same-day re-runs skipped. The log ends with tokens used and the estimated cost. |
-| **Idea Check** | Grows with how many *new* questions people ask | Identical questions answered from a 30-day cache for free; 10 per person per hour; site-wide daily limit (`IDEA_CHECKS_PER_DAY`, default 150); smaller requests (22 papers, short abstracts). Optional: `REQUIRE_ACCOUNT_FOR_CHECKS=1` gives full AI reports only to signed-in readers, with `CHECKS_PER_ACCOUNT_PER_DAY` (default 5) each; signed-out readers still get the free search-only results. |
+| **Idea Check** | Grows with how many *new* questions people ask | Identical questions answered from a 30-day cache for free; 10 per person per hour; site-wide daily limit (`IDEA_CHECKS_PER_DAY`, default 150); smaller requests (22 papers, short abstracts). Full AI reports need an account (`REQUIRE_ACCOUNT_FOR_CHECKS`, default 1): `CHECKS_PER_ACCOUNT_PER_DAY` free a day (default 2), then readers can buy packs (`CHECK_PACK_SIZE` default 10, `CHECK_PACK_PRICE_CENTS` default 199, `CHECK_PACK_CURRENCY` default usd) through Stripe once `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are set. Bought checks skip the site-wide cap. Signed-out readers still get the free search-only results. |
 
 **Always also set a monthly spend limit on your key:** console.anthropic.com → Billing → Limits.
 
@@ -26,11 +26,11 @@ Set these as repository variables only if you want to spend less and accept some
 
 | Variable | Default | Cheaper option | Effect |
 |---|---|---|---|
-| `SCIDIGEST_MODEL` | `claude-opus-5-5` | `claude-sonnet-5-5` | About half the price per token for the daily run; summaries and picks may be a little less sharp |
+| `SCIDIGEST_MODEL` | `claude-sonnet-5-5` | `claude-opus-5-5` | Opus costs about twice as much per token for slightly sharper picks and summaries |
 | `SCIDIGEST_SUMMARY_EFFORT` | `medium` | `low` | Less "thinking" per summary, so fewer output tokens; usually fine for plain-language summaries |
 | `SCIDIGEST_RANK_EFFORT` | `high` | `medium` | Cheaper daily ranking; for this kind of judgement medium often matches high |
 | `SCIDIGEST_PER_TOPIC` | `2` | `1` or `0` | Fewer papers summarised per day (fewer topic picks) |
-| `IDEA_CHECK_MODEL` | `claude-opus-5-5` | `claude-sonnet-5-5` | About half the price per idea check |
+| `IDEA_CHECK_MODEL` | `claude-sonnet-5-5` | `claude-opus-5-5` | Opus costs about twice as much per idea check |
 
 ## Accounts
 
@@ -133,7 +133,7 @@ Each paper in the report shows whether it was **summarised from full text or abs
 
 ## Cost
 
-Uses Claude Opus 5.5. A typical day (1 ranking call over ~100 abstracts + 8 summaries) is roughly 60-80K input tokens and 15-25K output tokens, around $0.60-$0.80 per report with abstracts only. Full text adds roughly 10-20K input tokens per paper that has one, so expect about $0.80-$1.50 per report. Use `--no-fulltext` or a lower `--max-fulltext-chars` to keep it cheaper.
+Uses Claude Sonnet 5.5 by default (set `SCIDIGEST_MODEL=claude-opus-5-5` for Opus, about twice the cost). With Opus, a typical day (1 ranking call over ~100 abstracts + 8 summaries) is roughly 60-80K input tokens and 15-25K output tokens, around $0.60-$0.80 per report with abstracts only. Full text adds roughly 10-20K input tokens per paper that has one, so expect about $0.80-$1.50 per report. Use `--no-fulltext` or a lower `--max-fulltext-chars` to keep it cheaper.
 
 ## Good to know
 

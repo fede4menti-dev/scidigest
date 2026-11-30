@@ -15,9 +15,11 @@
 // Vars: DAILY_CHECK_LIMIT (default 150 idea checks per day for the whole site).
 import Anthropic from "@anthropic-ai/sdk";
 import { checkIdea, IdeaError } from "./checker.js";
-import { AccountError, deleteAccount, getMe, login, putData, readToken, resetPassword, signup } from "./accounts.js";
+import { AccountError, deleteAccount, getMe, login, putData, readToken, resetPassword, saveAccount, signup,
+         userFromToken } from "./accounts.js";
+import { billingConfig, createCheckout, handleWebhook, priceLabel, publicBillingInfo } from "./billing.js";
 
-// IDEA_CHECK_MODEL (variable): "claude-opus-5-5" (default) or "claude-sonnet-5-5" (about half the price).
+// IDEA_CHECK_MODEL (variable): "claude-sonnet-5-5" (default) or "claude-opus-5-5".
 const MODELS = ["claude-opus-5-5", "claude-sonnet-5-5"];
 const PER_IP_PER_HOUR = 10;          // idea checks per person per hour
 const AUTH_PER_IP_PER_10MIN = 20;    // sign-in attempts, to slow password guessing
@@ -47,8 +49,8 @@ function limiter(max, windowMs) {
 const ideaLimited = limiter(PER_IP_PER_HOUR, 3_600_000);
 const authLimited = limiter(AUTH_PER_IP_PER_10MIN, 600_000);
 
-export function makeClaude(client, model = "claude-opus-5-5") {
-  if (!MODELS.includes(model)) model = "claude-opus-5-5";
+export function makeClaude(client, model = "claude-sonnet-5-5") {
+  if (!MODELS.includes(model)) model = "claude-sonnet-5-5";
   return async function claude(system, prompt, schema, effort) {
     const resp = await client.beta.messages.create({
       model,
@@ -90,18 +92,30 @@ async function handleCheck(request, env, deps) {
     if (cached) return json({ ...cached, cached: true });   // free: no AI call
   }
 
-  // Optional: full AI reports only for signed-in readers, with a daily allowance each
-  // (REQUIRE_ACCOUNT_FOR_CHECKS = "1", CHECKS_PER_ACCOUNT_PER_DAY = 5 by default).
-  let userQuotaKey = null;
+  // Full AI reports for signed-in readers: CHECKS_PER_ACCOUNT_PER_DAY free checks a day (default 2),
+  // then checks they bought (see billing.js). REQUIRE_ACCOUNT_FOR_CHECKS = "1" turns this on.
+  let quotaKey = null, perUser = 0, usePaid = false, userId = null, token = "";
   if (env.REQUIRE_ACCOUNT_FOR_CHECKS === "1") {
-    const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!kv || !token) return json({ error: "Sign in (Settings → Account) to get the full AI report. Without an account you can still see related papers.", needs_account: true }, 401);
     let claims;
     try { claims = await readToken(kv, token); } catch { return json({ error: "Please sign in again to use Idea Check.", needs_account: true }, 401); }
-    const perUser = Number(env.CHECKS_PER_ACCOUNT_PER_DAY || 5);
-    userQuotaKey = `uq:${claims.sub}:${today()}`;
-    if (Number((await kv.get(userQuotaKey)) || 0) >= perUser) {
-      return json({ error: `You've used today's ${perUser} idea checks. They reset tomorrow.` }, 429);
+    userId = claims.sub;
+    perUser = Number(env.CHECKS_PER_ACCOUNT_PER_DAY || 2);
+    quotaKey = `uq:${claims.sub}:${today()}`;
+    if (Number((await kv.get(quotaKey)) || 0) >= perUser) {
+      const user = await userFromToken(kv, token);
+      if ((user.credits || 0) > 0) {
+        usePaid = true;
+      } else {
+        const bill = billingConfig(env);
+        return json({
+          error: bill.enabled
+            ? `You've used today's ${perUser} free idea checks. Buy ${bill.size} more for ${priceLabel(bill)}, or come back tomorrow.`
+            : `You've used today's ${perUser} free idea checks. They reset tomorrow.`,
+          needs_purchase: bill.enabled, billing: publicBillingInfo(env),
+        }, bill.enabled ? 402 : 429);
+      }
     }
   }
 
@@ -109,9 +123,10 @@ async function handleCheck(request, env, deps) {
   if ((deps.rateLimited || ideaLimited)(ip)) {
     return json({ error: `Limit reached: ${PER_IP_PER_HOUR} checks per hour. Please try again later.` }, 429);
   }
+  // The site-wide daily cap protects against free use; paid checks are already covered by the buyer.
   const dailyLimit = Number(env.DAILY_CHECK_LIMIT || 150);
   const counterKey = `count:${today()}`;
-  if (kv) {
+  if (kv && !usePaid) {
     const used = Number((await kv.get(counterKey)) || 0);
     if (used >= dailyLimit) {
       return json({ error: "Idea Check has reached today's limit for the whole site. Please try again tomorrow." }, 429);
@@ -119,20 +134,30 @@ async function handleCheck(request, env, deps) {
   }
 
   const report = await checkIdea(body.question, {
-    claude: deps.claude || makeClaude(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), env.IDEA_CHECK_MODEL),
+    claude: deps.claude || makeClaude(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), env.IDEA_CHECK_MODEL || "claude-sonnet-5-5"),
     fetch: deps.fetch || fetch,
     openAlexKey: env.OPENALEX_API_KEY,
   });
+  let quota = null;
   if (kv) {
-    const used = Number((await kv.get(counterKey)) || 0);
-    await kv.put(counterKey, String(used + 1), { expirationTtl: 3 * 86_400 });
     await kv.put(cacheKey, JSON.stringify(report), { expirationTtl: CACHE_DAYS * 86_400 });
-    if (userQuotaKey) {
-      const mine = Number((await kv.get(userQuotaKey)) || 0);
-      await kv.put(userQuotaKey, String(mine + 1), { expirationTtl: 2 * 86_400 });
+    if (usePaid) {
+      const user = await userFromToken(kv, token);        // charge only after a successful report
+      user.credits = Math.max(0, (user.credits || 0) - 1);
+      await saveAccount(kv, user);
+      quota = { free_left: 0, credits: user.credits };
+    } else {
+      const used = Number((await kv.get(counterKey)) || 0);
+      await kv.put(counterKey, String(used + 1), { expirationTtl: 3 * 86_400 });
+      if (quotaKey) {
+        const mine = Number((await kv.get(quotaKey)) || 0) + 1;
+        await kv.put(quotaKey, String(mine), { expirationTtl: 2 * 86_400 });
+        const user = await userFromToken(kv, token);
+        quota = { free_left: Math.max(0, perUser - mine), credits: user.credits || 0 };
+      }
     }
   }
-  return json(report);
+  return json(quota ? { ...report, quota } : report);
 }
 
 async function handleAccount(request, env, url, deps) {
@@ -149,7 +174,24 @@ async function handleAccount(request, env, url, deps) {
     if (path === "/auth/login" && request.method === "POST") return json(await login(kv, body));
     if (path === "/auth/reset" && request.method === "POST") return json(await resetPassword(kv, body));
   }
-  if (path === "/me" && request.method === "GET") return json(await getMe(kv, token));
+  if (path === "/me" && request.method === "GET") {
+    const me = await getMe(kv, token);
+    if (env.REQUIRE_ACCOUNT_FOR_CHECKS === "1") {
+      const claims = await readToken(kv, token);
+      const perUser = Number(env.CHECKS_PER_ACCOUNT_PER_DAY || 2);
+      const used = Number((await kv.get(`uq:${claims.sub}:${today()}`)) || 0);
+      me.checks = { free_per_day: perUser, free_left: Math.max(0, perUser - used), credits: me.credits };
+    }
+    return json(me);
+  }
+  if (path === "/billing/checkout" && request.method === "POST") {
+    const user = await userFromToken(kv, token);
+    try {
+      return json(await createCheckout(env, user, deps.fetch || fetch));
+    } catch (e) {
+      return json({ error: e.message }, e.status || 502);
+    }
+  }
   if (path === "/me/data" && request.method === "PUT") return json(await putData(kv, token, body.data));
   if (path === "/me/delete" && request.method === "POST") return json(await deleteAccount(kv, token, body.password));
   return json({ error: "Not found" }, 404);
@@ -158,13 +200,20 @@ async function handleAccount(request, env, url, deps) {
 export async function handle(request, env, deps = {}) {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
+  if (url.pathname === "/billing/info") return json(publicBillingInfo(env));
+  if (url.pathname === "/billing/webhook" && request.method === "POST") {
+    if (!env.DATA || !env.STRIPE_WEBHOOK_SECRET) return json({ error: "Billing isn't set up." }, 503);
+    const raw = await request.text();
+    const r = await handleWebhook(env, raw, request.headers.get("Stripe-Signature"), deps.nowSeconds);
+    return json(r.body, r.status);
+  }
   if (url.pathname === "/health") {
     return json({ ok: true, ai: Boolean(env.ANTHROPIC_API_KEY), openalex_key: Boolean(env.OPENALEX_API_KEY),
-                  accounts: Boolean(env.DATA) });
+                  accounts: Boolean(env.DATA), payments: billingConfig(env).enabled });
   }
   try {
     if (url.pathname === "/check" && request.method === "POST") return await handleCheck(request, env, deps);
-    if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/me")) {
+    if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/me") || url.pathname === "/billing/checkout") {
       return await handleAccount(request, env, url, deps);
     }
     return json({ error: "Not found" }, 404);

@@ -186,6 +186,20 @@
       t.appendChild(el("div", "st", account.lastSync ? "Synced " + new Date(account.lastSync).toLocaleString() : "Signed in"));
       who.appendChild(av); who.appendChild(t); wrap.appendChild(who);
       wrap.appendChild(el("p", "help", "Your topics, settings, saved papers, reading history and idea checks are saved to your account and sync to every device where you sign in."));
+      var checks = el("div", "who"); checks.style.display = "none"; wrap.appendChild(checks);
+      api("/me").then(function (me) {
+        if (!me.checks) return;
+        checks.style.display = "";
+        var t = el("div"); t.appendChild(el("div", "em", "Idea Check"));
+        t.appendChild(el("div", "st", me.checks.free_left + " of " + me.checks.free_per_day + " free checks left today · " + me.checks.credits + " bought check" + (me.checks.credits === 1 ? "" : "s") + " left"));
+        checks.appendChild(t);
+        api("/billing/info").then(function (b) {
+          if (!b.enabled) return;
+          var buy = el("button", "listbtn", "Buy " + b.pack_size + " more checks for " + b.price); buy.type = "button";
+          buy.onclick = function () { buyChecks(buy); };
+          checks.parentNode.insertBefore(buy, checks.nextSibling);
+        });
+      }, function () {});
       var row = el("div", "btnlist");
       var syncBtn = el("button", "listbtn", "Sync now"); syncBtn.type = "button";
       syncBtn.onclick = function () { syncBtn.disabled = true; pushNow().then(function () { syncBtn.disabled = false; toast("Synced"); }); };
@@ -275,6 +289,14 @@
     });
     wrap.appendChild(input); wrap.appendChild(span);
     return { wrap: wrap, input: input };
+  }
+
+  // Paid idea-check packs (Stripe Checkout). Card details are entered on Stripe's page, never here.
+  function buyChecks(btn) {
+    if (!account) { toast("Sign in first (Settings → Account)."); return; }
+    if (btn) btn.disabled = true;
+    api("/billing/checkout", "POST", {}).then(function (r) { location.href = r.url; },
+      function (e) { if (btn) btn.disabled = false; toast(e.message); });
   }
 
   function showCode(wrap, result, message) {
@@ -495,6 +517,9 @@
   window.SciDigestApp = {
     state: S, commit: commit, server: server, token: function () { return S.ideaToken; },
     authToken: function () { return account && account.token; },
+    signedIn: function () { return !!account; },
+    api: api,
+    buyChecks: buyChecks,
     openSettings: function () { var b = $("[data-open-settings]"); if (b) b.click(); },
     toast: toast, copy: copy, el: el, ask: ask, tell: tell,
     addIdea: function (entry) {

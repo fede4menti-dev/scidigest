@@ -140,5 +140,5 @@ test("optional: full reports only for signed-in readers, with a daily allowance 
   assert.equal((await ask("Does sleep help memory in students?", s.token)).status, 200, "cached answers don't use the allowance");
   const over = await ask("Can soil microbes break down plastic?", s.token);
   assert.equal(over.status, 429);
-  assert.match((await over.json()).error, /today's 2 idea checks/);
+  assert.match((await over.json()).error, /today's 2 free idea checks/);
 });

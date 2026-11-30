@@ -87,15 +87,24 @@ jobs:
           DAILY_LIMIT: ${{ vars.IDEA_CHECKS_PER_DAY || '150' }}
           # Optional cost controls (repository variables): require sign-in for full AI reports,
           # a daily allowance per account, and the model used for Idea Check.
-          REQUIRE_ACCOUNT: ${{ vars.REQUIRE_ACCOUNT_FOR_CHECKS || '0' }}
-          PER_ACCOUNT: ${{ vars.CHECKS_PER_ACCOUNT_PER_DAY || '5' }}
-          CHECK_MODEL: ${{ vars.IDEA_CHECK_MODEL || 'claude-opus-5-5' }}
+          REQUIRE_ACCOUNT: ${{ vars.REQUIRE_ACCOUNT_FOR_CHECKS || '1' }}
+          PER_ACCOUNT: ${{ vars.CHECKS_PER_ACCOUNT_PER_DAY || '2' }}
+          CHECK_MODEL: ${{ vars.IDEA_CHECK_MODEL || 'claude-sonnet-5-5' }}
+          # Paid idea-check packs (Stripe). Price in cents, e.g. 199 = $1.99.
+          PACK_SIZE: ${{ vars.CHECK_PACK_SIZE || '10' }}
+          PACK_PRICE: ${{ vars.CHECK_PACK_PRICE_CENTS || '199' }}
+          PACK_CURRENCY: ${{ vars.CHECK_PACK_CURRENCY || 'usd' }}
+          SITE_URL: ${{ vars.SCIDIGEST_SITE_URL || 'https://fede4menti-dev.github.io/scidigest' }}
         run: >-
           npx wrangler deploy
           --var "DAILY_CHECK_LIMIT:$DAILY_LIMIT"
           --var "REQUIRE_ACCOUNT_FOR_CHECKS:$REQUIRE_ACCOUNT"
           --var "CHECKS_PER_ACCOUNT_PER_DAY:$PER_ACCOUNT"
           --var "IDEA_CHECK_MODEL:$CHECK_MODEL"
+          --var "CHECK_PACK_SIZE:$PACK_SIZE"
+          --var "CHECK_PACK_PRICE_CENTS:$PACK_PRICE"
+          --var "CHECK_PACK_CURRENCY:$PACK_CURRENCY"
+          --var "SITE_URL:$SITE_URL"
 
       - name: Upload secrets to the worker (only those that are set)
         if: steps.check.outputs.ready == 'true'
@@ -105,8 +114,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           APP_TOKEN: ${{ secrets.IDEA_CHECKER_APP_TOKEN }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
         run: |
-          for name in ANTHROPIC_API_KEY OPENALEX_API_KEY APP_TOKEN; do
+          for name in ANTHROPIC_API_KEY OPENALEX_API_KEY APP_TOKEN STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET; do
             value="${!name}"
             if [ -n "$value" ]; then
               printf '%s' "$value" | npx wrangler secret put "$name"

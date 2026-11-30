@@ -76,8 +76,9 @@ def test_summaries_go_through_one_batch_and_failures_are_redone(fake):
     assert all(o["headline"] == "h" for o in out)
     assert len(standard) == 1 and standard[0]["fallbacks"] == "default"       # only the failed one, normally
     assert ai._usage["batch_calls"] == 2 and ai._usage["calls"] == 1
-    # 2 batch calls at half price + 1 normal call, each 10k in / 2k out on Opus 5.5
-    assert abs(ai.spent_usd() - (2 * 0.5 + 1) * (10_000 * 4 + 2_000 * 20) / 1e6) < 1e-9
+    # 2 batch calls at half price + 1 normal call, each 10k in / 2k out
+    pin, pout = ai._prices()
+    assert abs(ai.spent_usd() - (2 * 0.5 + 1) * (10_000 * pin + 2_000 * pout) / 1e6) < 1e-9
 
 
 def test_slow_batch_is_cancelled_and_finished_normally(fake, monkeypatch):

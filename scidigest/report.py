@@ -17,8 +17,8 @@ from .citations import apa
 TEMPLATES = Path(__file__).parent / "templates"
 
 # Bump when the privacy policy or terms change; sign-ups record the version accepted.
-LEGAL_VERSION = "2026-11-22"
-LEGAL_UPDATED = "November 22, 2026"
+LEGAL_VERSION = "2026-11-30"
+LEGAL_UPDATED = "November 30, 2026"
 
 
 def build_entries(picks, summaries, free=None, featured=None):

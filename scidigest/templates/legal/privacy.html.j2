@@ -14,6 +14,7 @@
 <tr><th>Situation</th><th>Data</th><th>Where it's stored</th><th>Why</th></tr>
 <tr><td>Using the site or app without an account</td><td>Nothing personal. Your settings, saved papers, reading history and idea checks stay on your device.</td><td>Your browser (local storage) or the iPhone app</td><td>So the app remembers your choices</td></tr>
 <tr><td>Creating an account (optional)</td><td>Email address; password and recovery code as one-way PBKDF2 hashes (never the actual password); the record that you accepted these terms and confirmed you're 16 or older; the data you sync (topics, appearance and reading settings, saved papers, which papers you opened, recent idea checks)</td><td>Cloudflare Workers KV</td><td>To provide your account and sync it between your devices (performing our agreement with you)</td></tr>
+<tr><td>Buying idea checks (optional)</td><td>Stripe collects your card details and billing information directly; we never see them. We store a record of each purchase (Stripe session ID, number of checks, amount, currency, date) and your remaining checks in your account</td><td>Stripe; Cloudflare Workers KV</td><td>To deliver what you paid for and handle refunds (performing our agreement with you; legal obligations such as bookkeeping)</td></tr>
 <tr><td>Idea Check</td><td>The question you type, and the report written for it</td><td>Cached on Cloudflare for up to 30 days, not linked to you or your account</td><td>To answer identical questions instantly and keep costs down</td></tr>
 <tr><td>Abuse prevention</td><td>Your IP address is counted in memory for up to 1 hour to enforce rate limits, then discarded; a daily total of checks (a number, no personal data) is kept for 3 days</td><td>Cloudflare (memory)</td><td>Legitimate interest in keeping the service available</td></tr>
 </table>
@@ -23,6 +24,7 @@
 <ul>
 <li><strong>GitHub Pages</strong> hosts this website. Like any web host it may keep standard server logs (such as IP addresses). See GitHub's privacy statement.</li>
 <li><strong>Cloudflare</strong> runs the SciDigest server and stores account data (Workers and Workers KV).</li>
+<li><strong>Stripe</strong> processes payments for idea-check packs on its own secure checkout page, under its own privacy policy.</li>
 <li><strong>Anthropic</strong> (Claude): Idea Check questions are sent to Anthropic's API to write the report. Under Anthropic's commercial terms, API data isn't used to train its models. Please don't put personal or confidential information in a question.</li>
 <li><strong>OpenAlex</strong> and <strong>Europe PMC</strong> are searched for related papers using the words of your question (without any personal data). In search-only mode your browser contacts Europe PMC directly.</li>
 <li><strong>Wikimedia Commons</strong> and <strong>Europe PMC</strong> serve the images on paper cards, so your browser requests images from them (they see your IP address, as with any image on the web). Turn on <em>Settings → Reading → Data saver</em> to stop loading images.</li>
@@ -32,7 +34,7 @@
 
 <h2>How long we keep data</h2>
 <ul>
-<li>Account data: until you delete your account (deletion is immediate).</li>
+<li>Account data: until you delete your account (deletion is immediate). Purchase records may be kept longer where the law requires it for bookkeeping.</li>
 <li>Cached idea-check reports: up to 30 days. Rate-limit counts: up to 1 hour in memory; daily totals: 3 days.</li>
 <li>Data on your device: until you clear it (<em>Settings → Data and privacy</em>) or clear your browser data.</li>
 </ul>

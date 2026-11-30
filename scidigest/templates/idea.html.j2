@@ -65,7 +65,8 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
     <button type="button">Could machine learning predict solar flares from magnetogram images?</button>
   </div>
   <div class="mode" id="mode"><i></i><span></span></div>
-  <p class="small" style="margin:10px 0 0">Your question is sent to the SciDigest server, to the OpenAlex and Europe PMC paper databases, and to Anthropic's Claude to write the report. Don't include personal or confidential information. <a href="privacy.html">Privacy</a></p>
+  <p class="small hidden" id="quota" style="margin:8px 0 0"></p>
+  <p class="small" style="margin:10px 0 0">Signed-in readers get 2 free AI reports a day, and can buy more. Your question is sent to the SciDigest server, to the OpenAlex and Europe PMC paper databases, and to Anthropic's Claude to write the report. Don't include personal or confidential information. <a href="privacy.html">Privacy</a></p>
 </form>
 
 <div class="status hidden" id="status" role="status"><div class="spinner"></div><span id="status-text"></span></div>
@@ -166,6 +167,12 @@ document.addEventListener("DOMContentLoaded",function(){
           how_it_relates:r.m.sentence?"From the abstract: “"+r.m.sentence+"”":"",match:"Matches your question on: "+r.m.hits.join(", ")},p)});
       out.appendChild(el("p","small","Search-only mode: papers are matched on your keywords and shown with the abstract sentence that fits your question best. This is automatic, not checked by AI, so papers that use different words can be missed. For AI-checked relevance, an explanation for every paper and a review of your question, connect the idea checker in Settings."))})}
 
+  var quotaEl=document.getElementById("quota");
+  function showQuota(q){if(!q)return;quotaEl.textContent=q.free_left+" free check"+(q.free_left===1?"":"s")+" left today"+(q.credits?" · "+q.credits+" bought":"");quotaEl.classList.remove("hidden")}
+  if(app.signedIn()&&server()){app.api("/me").then(function(me){if(me.checks)showQuota(me.checks)},function(){})}
+  var params=new URLSearchParams(location.search);
+  if(params.get("purchase")==="success"){app.toast("Thank you! Your checks will appear in a moment.");setTimeout(function(){app.api("/me").then(function(me){if(me.checks)showQuota(me.checks)},function(){})},3000)}
+  else if(params.get("purchase")==="cancelled"){app.toast("Payment cancelled. You haven't been charged.")}
   var hist=document.getElementById("history");
   function renderHistory(){hist.innerHTML="";var ideas=(app.state.ideas||[]);if(!ideas.length){hist.classList.add("hidden");return}
     hist.classList.remove("hidden");hist.appendChild(el("h2",null,"Your recent checks"));
@@ -180,8 +187,8 @@ document.addEventListener("DOMContentLoaded",function(){
     if(!url){busy(true,["Searching Europe PMC…"]);searchOnly(question).catch(function(e){fail("Couldn't reach Europe PMC. Check your connection and try again.")}).then(function(){busy(false)});return}
     busy(true,steps);var headers={"Content-Type":"application/json"},tok=app.token();if(tok)headers["X-App-Token"]=tok;var at=app.authToken();if(at)headers.Authorization="Bearer "+at;
     fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify({question:question})})
-      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){if(d.needs_account){return searchOnly(question).then(function(){fail(d.error);var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Sign in or create an account";b.style.marginTop="10px";b.onclick=app.openSettings;errEl.appendChild(document.createElement("br"));errEl.appendChild(b);return null})}throw new Error(d.error||("The idea checker answered with an error ("+r.status+")."))}return d})})
-      .then(function(r){if(!r)return;renderReport(r);app.addIdea({q:question,verdict:r.verdict,novelty:r.novelty_score,overall:r.overall_score,improved:r.improved_question,at:Date.now()});renderHistory()}).catch(function(e){fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check the address in Settings.":e.message)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){if(d.needs_purchase){fail(d.error);var bb=document.createElement("button");bb.className="primary";bb.type="button";bb.textContent="Buy "+d.billing.pack_size+" more checks for "+d.billing.price;bb.style.marginTop="10px";bb.onclick=function(){app.buyChecks(bb)};errEl.appendChild(document.createElement("br"));errEl.appendChild(bb);return null}if(d.needs_account){return searchOnly(question).then(function(){fail(d.error);var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Sign in or create an account";b.style.marginTop="10px";b.onclick=app.openSettings;errEl.appendChild(document.createElement("br"));errEl.appendChild(b);return null})}throw new Error(d.error||("The idea checker answered with an error ("+r.status+")."))}return d})})
+      .then(function(r){if(!r)return;renderReport(r);showQuota(r.quota);app.addIdea({q:question,verdict:r.verdict,novelty:r.novelty_score,overall:r.overall_score,improved:r.improved_question,at:Date.now()});renderHistory()}).catch(function(e){fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check the address in Settings.":e.message)})
       .then(function(){busy(false);out.scrollIntoView&&out.firstChild&&out.scrollIntoView({behavior:"smooth",block:"start"})})});
 });
 </script>

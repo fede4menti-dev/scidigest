@@ -15,9 +15,9 @@ from .taxonomy import TOPIC_IDS, TOPICS, prompt_list
 
 # Model and effort are tradeoffs (cheaper can mean weaker); change them only on purpose, via the
 # SCIDIGEST_MODEL / SCIDIGEST_SUMMARY_EFFORT / SCIDIGEST_RANK_EFFORT repository variables.
-MODEL = os.environ.get("SCIDIGEST_MODEL", "claude-opus-5-5").strip() or "claude-opus-5-5"
+MODEL = os.environ.get("SCIDIGEST_MODEL", "claude-sonnet-5-5").strip() or "claude-sonnet-5-5"
 if MODEL not in ("claude-opus-5-5", "claude-sonnet-5-5"):
-    MODEL = "claude-opus-5-5"
+    MODEL = "claude-sonnet-5-5"
 _EFFORTS = ("low", "medium", "high", "xhigh", "max")
 SUMMARY_EFFORT = os.environ.get("SCIDIGEST_SUMMARY_EFFORT", "medium").strip() or "medium"
 RANK_EFFORT = os.environ.get("SCIDIGEST_RANK_EFFORT", "high").strip() or "high"

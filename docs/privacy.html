@@ -226,7 +226,7 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
 <main id="main" class="glass doc">
 
 <h1>Privacy Policy</h1>
-<p class="upd">Last updated November 22, 2026 · Version 2026-11-22</p>
+<p class="upd">Last updated November 30, 2026 · Version 2026-11-30</p>
 <p class="box"><strong>In short:</strong> SciDigest works without an account and collects nothing about you. There are no ads, no analytics, no tracking cookies, and we never sell or share personal data. If you create an optional account, we store only your email, a secure hash of your password, and the settings you choose to sync. You can export or delete it any time.</p>
 
 <h2>Who runs SciDigest</h2>
@@ -237,6 +237,7 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
 <tr><th>Situation</th><th>Data</th><th>Where it's stored</th><th>Why</th></tr>
 <tr><td>Using the site or app without an account</td><td>Nothing personal. Your settings, saved papers, reading history and idea checks stay on your device.</td><td>Your browser (local storage) or the iPhone app</td><td>So the app remembers your choices</td></tr>
 <tr><td>Creating an account (optional)</td><td>Email address; password and recovery code as one-way PBKDF2 hashes (never the actual password); the record that you accepted these terms and confirmed you're 16 or older; the data you sync (topics, appearance and reading settings, saved papers, which papers you opened, recent idea checks)</td><td>Cloudflare Workers KV</td><td>To provide your account and sync it between your devices (performing our agreement with you)</td></tr>
+<tr><td>Buying idea checks (optional)</td><td>Stripe collects your card details and billing information directly; we never see them. We store a record of each purchase (Stripe session ID, number of checks, amount, currency, date) and your remaining checks in your account</td><td>Stripe; Cloudflare Workers KV</td><td>To deliver what you paid for and handle refunds (performing our agreement with you; legal obligations such as bookkeeping)</td></tr>
 <tr><td>Idea Check</td><td>The question you type, and the report written for it</td><td>Cached on Cloudflare for up to 30 days, not linked to you or your account</td><td>To answer identical questions instantly and keep costs down</td></tr>
 <tr><td>Abuse prevention</td><td>Your IP address is counted in memory for up to 1 hour to enforce rate limits, then discarded; a daily total of checks (a number, no personal data) is kept for 3 days</td><td>Cloudflare (memory)</td><td>Legitimate interest in keeping the service available</td></tr>
 </table>
@@ -246,6 +247,7 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
 <ul>
 <li><strong>GitHub Pages</strong> hosts this website. Like any web host it may keep standard server logs (such as IP addresses). See GitHub's privacy statement.</li>
 <li><strong>Cloudflare</strong> runs the SciDigest server and stores account data (Workers and Workers KV).</li>
+<li><strong>Stripe</strong> processes payments for idea-check packs on its own secure checkout page, under its own privacy policy.</li>
 <li><strong>Anthropic</strong> (Claude): Idea Check questions are sent to Anthropic's API to write the report. Under Anthropic's commercial terms, API data isn't used to train its models. Please don't put personal or confidential information in a question.</li>
 <li><strong>OpenAlex</strong> and <strong>Europe PMC</strong> are searched for related papers using the words of your question (without any personal data). In search-only mode your browser contacts Europe PMC directly.</li>
 <li><strong>Wikimedia Commons</strong> and <strong>Europe PMC</strong> serve the images on paper cards, so your browser requests images from them (they see your IP address, as with any image on the web). Turn on <em>Settings → Reading → Data saver</em> to stop loading images.</li>
@@ -255,7 +257,7 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
 
 <h2>How long we keep data</h2>
 <ul>
-<li>Account data: until you delete your account (deletion is immediate).</li>
+<li>Account data: until you delete your account (deletion is immediate). Purchase records may be kept longer where the law requires it for bookkeeping.</li>
 <li>Cached idea-check reports: up to 30 days. Rate-limit counts: up to 1 hour in memory; daily totals: 3 days.</li>
 <li>Data on your device: until you clear it (<em>Settings → Data and privacy</em>) or clear your browser data.</li>
 </ul>
@@ -286,7 +288,7 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
     <a href="credits.html">Credits &amp; licenses</a>
     <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact</a>
   </nav>
-  <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
+  <p>Reading SciDigest is free, with no ads or tracking; extra Idea Check reports can be bought. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
 </footer>
 </div>
 
@@ -411,6 +413,6 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-22", "page": "legal", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "legal", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="app.js" defer></script>
 </body></html>

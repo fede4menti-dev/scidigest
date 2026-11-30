@@ -102,7 +102,8 @@ async function saveUser(kv, user) {
   await kv.put(userKey(user.email), JSON.stringify(user));
 }
 
-const publicView = (u) => ({ email: u.email, created: u.created, updated: u.updated, data: u.data || {} });
+const publicView = (u) => ({ email: u.email, created: u.created, updated: u.updated, data: u.data || {},
+                             credits: u.credits || 0 });
 
 export async function signup(kv, { email, password, data, consent }) {
   email = normEmail(email);
@@ -155,7 +156,7 @@ export async function resetPassword(kv, { email, recovery_code, new_password }) 
   return { token: await makeToken(kv, user), recovery_code: code, account: publicView(user) };
 }
 
-async function userFromToken(kv, token) {
+export async function userFromToken(kv, token) {
   const claims = await readToken(kv, token);
   const user = await loadUser(kv, claims.email);
   if (!user || user.id !== claims.sub) throw new AccountError("This account no longer exists.", 401);
@@ -188,4 +189,9 @@ export async function deleteAccount(kv, token, password) {
   if (!sameString(hash, user.hash)) throw new AccountError("Wrong password.", 401);
   await kv.delete(userKey(user.email));
   return { deleted: true };
+}
+
+export async function saveAccount(kv, user) {
+  user.updated = new Date().toISOString();
+  await kv.put(`user:${user.email}`, JSON.stringify(user));
 }

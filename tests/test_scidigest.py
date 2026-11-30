@@ -45,7 +45,7 @@ def _fake_response(payload):
 def fake_create(**kw):
     PROMPTS.append(kw["messages"][0]["content"])
     schema_keys = kw["output_config"]["format"]["schema"]["properties"].keys()
-    assert kw["model"] == "claude-opus-5-5" and kw["fallbacks"] == "default"
+    assert kw["model"] == ai.MODEL and kw["fallbacks"] == "default"
     if "selections" in schema_keys:
         return _fake_response({"selections": [
             {"index": 1, "topic": "astronomy", "editors_pick": True, "score": 8, "field": "Astronomy", "reason": "early galaxy"},
@@ -346,6 +346,7 @@ def test_spending_cap_keeps_editors_picks_and_drops_topic_picks(tmp_path, monkey
         return r
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     monkeypatch.setenv("SCIDIGEST_MAX_RUN_USD", "1.0")
+    monkeypatch.setattr(ai, "MODEL", "claude-opus-5-5")
     monkeypatch.setattr(ai, "_usage", {"input": 0, "output": 0, "calls": 0,
                                        "batch_input": 0, "batch_output": 0, "batch_calls": 0})
     fake = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create)))

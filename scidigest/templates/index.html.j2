@@ -23,6 +23,34 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:30px 0 12px}
 .go{display:inline-flex;margin-top:10px;color:var(--accent);font-weight:600;font-size:.88rem}
 .go::after{content:" ›"}
 .cta{display:flex;align-items:center;gap:14px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 11px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:.8rem;font-weight:700}
+.eyebrow svg{width:15px;height:15px}
+.hero h1{font-size:clamp(2.3rem,6vw,3.4rem)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.big{flex:1 1 170px;max-width:260px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;font-size:1rem;text-decoration:none;border-radius:16px}
+.big svg{width:18px;height:18px}
+.big[hidden]{display:none}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.seeall{font-weight:600;font-size:.9rem;text-decoration:none}
+.picks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.pick{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
+.pick:hover{transform:translateY(-3px)}
+.pimg{display:block;aspect-ratio:16/10;margin:7px 7px 0;border-radius:16px;overflow:hidden;--g:#0d7a70;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--g) 28%,transparent),color-mix(in srgb,var(--g) 8%,transparent))}
+.pimg[data-group=physical]{--g:#6366f1}.pimg[data-group=engineering]{--g:#ea580c}.pimg[data-group=life]{--g:#16a34a}
+.pimg[data-group=health]{--g:#db2777}.pimg[data-group=earth]{--g:#0891b2}.pimg[data-group=society]{--g:#9333ea}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;color:transparent}
+html[data-saver] .pimg img{display:none}
+.pbody{display:flex;flex-direction:column;gap:5px;padding:12px 15px 15px}
+.ptopic{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.ptitle{font-weight:700;font-size:1.02rem;line-height:1.3;letter-spacing:-.01em}
+.pintro{color:var(--soft);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{color:var(--muted);font-size:.78rem;margin-top:2px}
+.features{display:grid;gap:12px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.feat{border-radius:20px;padding:16px 18px}
+.feat svg{width:26px;height:26px;color:var(--accent)}
+.feat h3{margin:8px 0 4px;font-size:1rem}
+.feat p{margin:0;color:var(--soft);font-size:.9rem}
 .cta .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent)}
 .cta .ic svg{width:24px;height:24px}
 .two{display:grid;gap:12px}@media (min-width:760px){.two{grid-template-columns:1.4fr 1fr}}
@@ -34,19 +62,41 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 {% include "_topbar.html.j2" %}
 <main id="main">
 <section class="hero">
-<h1>Science, explained daily</h1>
-<p class="lead">A daily selection of important new research from leading journals, chosen and explained in plain language by AI for science students. Daily picks, a weekly review every Sunday and a monthly review on the 1st.</p>
+  <p class="eyebrow">{{ icon("spark") }} Updated every morning</p>
+  <h1>Science, explained daily</h1>
+  <p class="lead">The most important new research from Nature, Science, Cell, NEJM and 40 more journals, picked each morning and explained in plain language for students. Free, no ads, no tracking.</p>
+  <div class="ctas">
+    {% if days %}<a class="primary big" href="reports/{{ days[0].id }}.html">Read today's papers</a>{% endif %}
+    <button type="button" class="secondary big" data-install hidden>{{ icon("download") }} Get the app</button>
+  </div>
 </section>
+
+{% if top %}
+<section aria-labelledby="today-h">
+  <div class="sechead"><h2 id="today-h">Today's top picks</h2>{% if days %}<a class="seeall" href="reports/{{ days[0].id }}.html">See all {{ days[0].count }} ›</a>{% endif %}</div>
+  <div class="picks">
+  {% for t in top %}
+    <a class="pick glass" href="{{ t.href }}">
+      <span class="pimg" data-group="{{ t.group }}">{% if t.image %}<img src="{{ t.image }}" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)">{% endif %}</span>
+      <span class="pbody">
+        <span class="ptopic">{{ t.topic }}</span>
+        <span class="ptitle">{{ t.headline }}</span>
+        <span class="pintro">{{ t.intro }}</span>
+        <span class="pmeta">{{ t.journal }}{% if t.date %} · {{ t.date }}{% endif %}</span>
+      </span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% include "_mytopics.html.j2" %}
 
-{% if days %}<h2>Latest</h2>
-<div class="two">{% set d = days[0] %}
-  <a class="row latest" href="reports/{{ d.id }}.html"><span class="tag">Today's digest</span>
-    <div class="top"><span class="d">{{ d.label }}</span><span class="n">{{ d.count }} papers</span></div>
-    <ul>{% for h in d.headlines %}<li>{{ h }}</li>{% endfor %}</ul><span class="go">Read today's papers</span></a>
-  <a class="row cta" href="idea.html"><span class="ic">{{ icon("idea") }}</span>
-    <span><span class="tag">Idea Check</span><br><span class="d">Has your research question been studied?</span><br><span class="go">Check an idea</span></span></a>
-</div>{% endif %}
+<section class="features" aria-label="What SciDigest does">
+  <div class="feat glass">{{ icon("journal") }}<h3>40+ journals, one list</h3><p>Every morning the most significant new papers are chosen from leading journals and preprint servers.</p></div>
+  <div class="feat glass">{{ icon("spark") }}<h3>Plain language</h3><p>Each paper is explained for students, with key terms, caveats and a link to the original.</p></div>
+  <div class="feat glass">{{ icon("idea") }}<h3>Check your idea</h3><p><a href="idea.html">Idea Check</a> shows whether your research question has been studied, and how to sharpen it.</p></div>
+</section>
 
 {% for title, items in sections if items %}
 <h2>{{ title }}</h2>

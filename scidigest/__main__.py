@@ -15,8 +15,8 @@ from .fetch import fetch_all, parse_feed
 from .fulltext import europe_pmc_abstract, find_free_copy
 from concurrent.futures import ThreadPoolExecutor
 from .fulltext import FreeCopy
-from .images import figure_image, wikimedia_image
-from .backfill import audit_images, backfill_images, backfill_topics
+from .images import figure_image, image_key, wikimedia_image
+from .backfill import audit_images, backfill_images, backfill_topics, dedupe_images, used_images
 from .publish import day_json, featured_history, paper_key, publish, rebuild_site
 from .report import build_entries, render
 from .reviews import build_review, due_reviews
@@ -76,14 +76,14 @@ def summary_from_paper(p: dict) -> dict:
             "based_on": p.get("based_on", "abstract"), "image": p.get("image")}
 
 
-def pick_image(article, summary: dict, copy) -> dict | None:
+def pick_image(article, summary: dict, copy, exclude: set | None = None) -> dict | None:
     """The chosen open-access figure if allowed, else a free-licensed Wikimedia photo."""
     i = summary.get("figure_index", -1)
     figs = copy.figures if copy else []
     if isinstance(i, int) and 0 <= i < len(figs):
         return figure_image(figs[i], article.journal, copy.license, copy.url, summary.get("figure_caption", ""))
     field = (summary.get("field") or getattr(article, "field", "") or "")
-    return wikimedia_image(summary.get("image_query", ""), fallback=field)
+    return wikimedia_image(summary.get("image_query", ""), fallback=field, exclude=exclude)
 
 
 def main(argv=None):
@@ -143,6 +143,7 @@ def main(argv=None):
             print(f"Today's digest ({today}) already exists; skipping to avoid paying twice. Use --force to rebuild it.")
             if not args.no_images and not args.feed_file:
                 audit_images(args.site)      # no AI: drop photos that break the content rules
+                dedupe_images(args.site)     # no AI: one photo per paper within two weeks
                 backfill_images(args.site)   # no AI: fix image links, fill missing photos
             rebuild_site(args.site)   # still refresh the pages (new settings, idea checker address); no AI used
             print("Pages refreshed.")
@@ -257,8 +258,12 @@ def main(argv=None):
             repeats = {keep.index(i) for i in repeats if i in keep}
         if not args.no_images:
             print("Finding images (open-access figures, else free-licensed photos)...")
+            in_use = used_images(args.site) if args.site else set()     # never repeat a recent photo
+            for i in repeats:
+                in_use.add(image_key(summaries[i].get("image")))
             for i in new:
-                summaries[i]["image"] = pick_image(picks[i][0], summaries[i], free[i])
+                summaries[i]["image"] = pick_image(picks[i][0], summaries[i], free[i], exclude=in_use)
+                in_use.add(image_key(summaries[i]["image"]))
                 time.sleep(0.5)  # be polite to Wikimedia's API
             print(f"  images for {sum(1 for i in new if summaries[i].get('image'))} of {len(new)} papers")
     elif new:
@@ -279,6 +284,7 @@ def main(argv=None):
         changed = backfill_topics(args.site, use_ai)
         if not args.no_images and not args.feed_file:     # feed files = offline test runs
             changed = audit_images(args.site) or changed
+            changed = dedupe_images(args.site) or changed
             changed = backfill_images(args.site) or changed
         if changed:
             rebuild_site(args.site)

@@ -189,8 +189,19 @@ def rebuild_site(site: Path) -> None:
         return {"id": ident, "label": label, "count": len(d["papers"]),
                 "headlines": [p["headline"] for p in d["papers"][:3]]}
 
+    top = []
+    if days:
+        from .report import entries_from_json
+        latest = days[0]
+        ident = latest.get("id") or latest["date"]
+        picks = [e for e in entries_from_json(latest) if e["editors_pick"]][:6]
+        for e in picks:
+            top.append({"href": f"reports/{ident}.html#p{e['n']}", "headline": e["s"]["headline"], "intro": e["intro"],
+                        "topic": e["topic_name"], "group": e.get("group", ""), "journal": e["article"].journal,
+                        "date": e["published_label"].replace("Published ", "").replace("Publication date not listed", ""),
+                        "image": e["image"].url if e.get("image") else ""})
     page = _env().get_template("index.html.j2").render(
-        **site_context(root="", active="home"),
+        **site_context(root="", active="home"), top=top,
         days=[item(d) for d in days],
         sections=[("Monthly reviews", [item(d) for d in monthly]),
                   ("Weekly reviews", [item(d) for d in weekly]),
@@ -203,6 +214,16 @@ def rebuild_site(site: Path) -> None:
     _dump(data / "search.json", {"format": FORMAT_VERSION, "papers": search_index(days)})
     for f in STATIC.iterdir():      # app icon + manifest so the site can be added to a home screen
         shutil.copyfile(f, site / f.name)
+
+    # Help search engines find every page
+    base = site_context(root="")["site_url"]
+    pages = ["", "idea.html", "search.html", "privacy.html", "terms.html", "cookies.html", "credits.html"]
+    pages += [f"reports/{d.get('id') or d['date']}.html" for d in list(days) + list(weekly) + list(monthly)]
+    urls = "\n".join(f"  <url><loc>{escape(base + u)}</loc></url>" for u in pages)
+    (site / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding="utf-8")
+    (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
     for name in ("privacy", "terms", "cookies", "credits"):
         (site / f"{name}.html").write_text(
             _env().get_template(f"legal/{name}.html.j2").render(**site_context(root="", active="legal")),

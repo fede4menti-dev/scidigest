@@ -2,6 +2,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar" role="banner">
   <a class="brand" href="{{ root }}index.html"><img src="{{ root }}apple-touch-icon.png" alt="">SciDigest</a>
+  <button type="button" class="getapp" data-install hidden>{{ icon("download") }}<span>Get the app</span></button>
   <nav class="navpill" aria-label="Main">
     {% for key, label, href in [("home", "Home", "index.html"), ("search", "Search", "search.html"), ("saved", "Saved", "saved.html"), ("idea", "Idea Check", "idea.html")] %}
     <a href="{{ root }}{{ href }}"{% if active == key or (key == "home" and active == "report") %} aria-current="page"{% endif %}>{{ icon(key) }}{{ label }}</a>{% endfor %}

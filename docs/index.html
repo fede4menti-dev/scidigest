@@ -67,6 +67,11 @@ a{color:var(--accent)}
 .tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
+.getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
+  background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.getapp svg{width:16px;height:16px}
+.getapp[hidden]{display:none}
+@media (max-width:759px){.getapp{margin-right:0}}
 .iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
 .iconbtn svg{width:16px;height:16px}
 @media (min-width:760px){.topbar .iconbtn{display:none}}
@@ -154,6 +159,21 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
+<meta name="description" content="The most important new research from Nature, Science, Cell, NEJM and 40 more journals, explained in plain language every day. Free, no ads, no tracking.">
+<link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SciDigest">
+<meta property="og:title" content="SciDigest: science, explained daily">
+<meta property="og:description" content="The most important new research from Nature, Science, Cell, NEJM and 40 more journals, explained in plain language every day. Free, no ads, no tracking.">
+<meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/">
+<meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SciDigest: science, explained daily">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SciDigest: science, explained daily">
+<meta name="twitter:description" content="The most important new research from Nature, Science, Cell, NEJM and 40 more journals, explained in plain language every day. Free, no ads, no tracking.">
+<meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -183,6 +203,34 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:30px 0 12px}
 .go{display:inline-flex;margin-top:10px;color:var(--accent);font-weight:600;font-size:.88rem}
 .go::after{content:" ›"}
 .cta{display:flex;align-items:center;gap:14px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 11px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:.8rem;font-weight:700}
+.eyebrow svg{width:15px;height:15px}
+.hero h1{font-size:clamp(2.3rem,6vw,3.4rem)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.big{flex:1 1 170px;max-width:260px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;font-size:1rem;text-decoration:none;border-radius:16px}
+.big svg{width:18px;height:18px}
+.big[hidden]{display:none}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.seeall{font-weight:600;font-size:.9rem;text-decoration:none}
+.picks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.pick{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
+.pick:hover{transform:translateY(-3px)}
+.pimg{display:block;aspect-ratio:16/10;margin:7px 7px 0;border-radius:16px;overflow:hidden;--g:#0d7a70;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--g) 28%,transparent),color-mix(in srgb,var(--g) 8%,transparent))}
+.pimg[data-group=physical]{--g:#6366f1}.pimg[data-group=engineering]{--g:#ea580c}.pimg[data-group=life]{--g:#16a34a}
+.pimg[data-group=health]{--g:#db2777}.pimg[data-group=earth]{--g:#0891b2}.pimg[data-group=society]{--g:#9333ea}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;color:transparent}
+html[data-saver] .pimg img{display:none}
+.pbody{display:flex;flex-direction:column;gap:5px;padding:12px 15px 15px}
+.ptopic{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.ptitle{font-weight:700;font-size:1.02rem;line-height:1.3;letter-spacing:-.01em}
+.pintro{color:var(--soft);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{color:var(--muted);font-size:.78rem;margin-top:2px}
+.features{display:grid;gap:12px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.feat{border-radius:20px;padding:16px 18px}
+.feat svg{width:26px;height:26px;color:var(--accent)}
+.feat h3{margin:8px 0 4px;font-size:1rem}
+.feat p{margin:0;color:var(--soft);font-size:.9rem}
 .cta .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent)}
 .cta .ic svg{width:24px;height:24px}
 .two{display:grid;gap:12px}@media (min-width:760px){.two{grid-template-columns:1.4fr 1fr}}
@@ -195,6 +243,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar" role="banner">
   <a class="brand" href="index.html"><img src="apple-touch-icon.png" alt="">SciDigest</a>
+  <button type="button" class="getapp" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Get the app</span></button>
   <nav class="navpill" aria-label="Main">
     
     <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
@@ -215,9 +264,84 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 
 <main id="main">
 <section class="hero">
-<h1>Science, explained daily</h1>
-<p class="lead">A daily selection of important new research from leading journals, chosen and explained in plain language by AI for science students. Daily picks, a weekly review every Sunday and a monthly review on the 1st.</p>
+  <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg> Updated every morning</p>
+  <h1>Science, explained daily</h1>
+  <p class="lead">The most important new research from Nature, Science, Cell, NEJM and 40 more journals, picked each morning and explained in plain language for students. Free, no ads, no tracking.</p>
+  <div class="ctas">
+    <a class="primary big" href="reports/2026-11-30.html">Read today's papers</a>
+    <button type="button" class="secondary big" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Get the app</button>
+  </div>
 </section>
+
+
+<section aria-labelledby="today-h">
+  <div class="sechead"><h2 id="today-h">Today's top picks</h2><a class="seeall" href="reports/2026-11-30.html">See all 44 ›</a></div>
+  <div class="picks">
+  
+    <a class="pick glass" href="reports/2026-11-30.html#p1">
+      <span class="pimg" data-group="physical"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Crystal_structure_%2812723900083%29.jpg/960px-Crystal_structure_%2812723900083%29.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
+      <span class="pbody">
+        <span class="ptopic">Computer Science &amp; IT</span>
+        <span class="ptitle">AI tool designs new enzymes by placing atoms precisely</span>
+        <span class="pintro">Proteins and RNA do chemistry because particular atoms sit in exactly the right spots in 3D. The question here is whether a generative AI model can build whole new biomolecules around such precise atomic requirements.</span>
+        <span class="pmeta">Science · Nov 26, 2026</span>
+      </span>
+    </a>
+  
+    <a class="pick glass" href="reports/2026-11-30.html#p2">
+      <span class="pimg" data-group="health"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Oscillometric_Blood_Pressure_Waveform.jpg/960px-Oscillometric_Blood_Pressure_Waveform.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
+      <span class="pbody">
+        <span class="ptopic">Clinical &amp; Disease Research</span>
+        <span class="ptitle">Lowering blood pressure cuts heart and stroke risk even in lower-risk people</span>
+        <span class="pintro">Blood-pressure medicines are known to protect people at high risk of heart attacks, strokes and heart failure, but it has been unclear whether people at low risk benefit too.</span>
+        <span class="pmeta">The New England Journal of Medicine · Nov 25, 2026</span>
+      </span>
+    </a>
+  
+    <a class="pick glass" href="reports/2026-11-30.html#p3">
+      <span class="pimg" data-group="earth"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/202608_Dried-up_riverbed_at_the_mouth_of_Mugua_River.jpg/960px-202608_Dried-up_riverbed_at_the_mouth_of_Mugua_River.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
+      <span class="pbody">
+        <span class="ptopic">Earth &amp; Water</span>
+        <span class="ptitle">Rivers and lakes worldwide shrank sharply during the record-hot years of 2023–2024</span>
+        <span class="pintro">Scientists expect a warmer planet to speed up the water cycle, but it is unclear whether that means more or less water on land.</span>
+        <span class="pmeta">Science · Nov 26, 2026</span>
+      </span>
+    </a>
+  
+    <a class="pick glass" href="reports/2026-11-30.html#p4">
+      <span class="pimg" data-group="life"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Brinster_Mouse_Egg_Culture_1963_slides.png/960px-Brinster_Mouse_Egg_Culture_1963_slides.png" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
+      <span class="pbody">
+        <span class="ptopic">Cellular &amp; Molecular</span>
+        <span class="ptitle">An artificial chromosome &#39;glue&#39; cuts errors in eggs from older mice</span>
+        <span class="pintro">Female fertility falls sharply from about age 35, mainly because more eggs end up with the wrong number of chromosomes (called aneuploidy).</span>
+        <span class="pmeta">Science · Nov 26, 2026</span>
+      </span>
+    </a>
+  
+    <a class="pick glass" href="reports/2026-11-30.html#p5">
+      <span class="pimg" data-group="life"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg/960px-CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
+      <span class="pbody">
+        <span class="ptopic">Organismal &amp; Systems</span>
+        <span class="ptitle">Bogong moths also steer by sensing the tilt of Earth&#39;s magnetic field</span>
+        <span class="pintro">Bogong moths are Australian insects that fly long distances during their yearly migration. Earlier work showed they can use the stars to keep their heading.</span>
+        <span class="pmeta">Nature · Nov 25, 2026</span>
+      </span>
+    </a>
+  
+    <a class="pick glass" href="reports/2026-11-30.html#p6">
+      <span class="pimg" data-group="engineering"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Stretchable_Microelectrode_Array_%28sMEA%29_with_PDMS_glue.jpg/960px-Stretchable_Microelectrode_Array_%28sMEA%29_with_PDMS_glue.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
+      <span class="pbody">
+        <span class="ptopic">Applied &amp; Emerging Tech</span>
+        <span class="ptitle">Brain implants for paralysis kept working for years, a 20-year review finds</span>
+        <span class="pintro">Brain–computer interfaces (BCIs) let people with paralysis move a cursor or type by reading signals from neurons.</span>
+        <span class="pmeta">Nature Medicine · Nov 26, 2026</span>
+      </span>
+    </a>
+  
+  </div>
+</section>
+
+
 
 <button type="button" class="mytopics" data-open-settings>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
@@ -225,14 +349,11 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
   <span class="act">Choose topics</span>
 </button>
 
-<h2>Latest</h2>
-<div class="two">
-  <a class="row latest" href="reports/2026-11-30.html"><span class="tag">Today's digest</span>
-    <div class="top"><span class="d">Monday, November 30, 2026</span><span class="n">44 papers</span></div>
-    <ul><li>AI tool designs new enzymes by placing atoms precisely</li><li>Lowering blood pressure cuts heart and stroke risk even in lower-risk people</li><li>Rivers and lakes worldwide shrank sharply during the record-hot years of 2023–2024</li></ul><span class="go">Read today's papers</span></a>
-  <a class="row cta" href="idea.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span>
-    <span><span class="tag">Idea Check</span><br><span class="d">Has your research question been studied?</span><br><span class="go">Check an idea</span></span></a>
-</div>
+<section class="features" aria-label="What SciDigest does">
+  <div class="feat glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg><h3>40+ journals, one list</h3><p>Every morning the most significant new papers are chosen from leading journals and preprint servers.</p></div>
+  <div class="feat glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><h3>Plain language</h3><p>Each paper is explained for students, with key terms, caveats and a link to the original.</p></div>
+  <div class="feat glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><h3>Check your idea</h3><p><a href="idea.html">Idea Check</a> shows whether your research question has been studied, and how to sharpen it.</p></div>
+</section>
 
 
 <h2>Earlier daily digests</h2>
@@ -377,13 +498,13 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <p class="help">Version 1.4 · Updated Nov 30, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
-          <button type="button" class="listbtn" id="install-help">Add SciDigest to your home screen</button>
+          <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
         </div>
       </section>
     </div>
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-22", "page": "home", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-22", "page": "home", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="app.js" defer></script>
 </body></html>

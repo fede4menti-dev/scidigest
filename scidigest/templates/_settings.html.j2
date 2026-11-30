@@ -69,12 +69,12 @@
         <p class="help">Version 1.4 · Updated {{ build }}</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="{{ contact_url }}" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
-          <button type="button" class="listbtn" id="install-help">Add SciDigest to your home screen</button>
+          <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
         </div>
       </section>
     </div>
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={{ {"root": root, "ideaUrl": idea_url, "topics": topic_names, "page": active, "build": build, "legalVersion": legal_version}|tojson }};</script>
+<script>window.SCIDIGEST={{ {"root": root, "ideaUrl": idea_url, "topics": topic_names, "page": active, "build": build, "legalVersion": legal_version, "appstoreUrl": appstore_url}|tojson }};</script>
 <script src="{{ root }}app.js" defer></script>

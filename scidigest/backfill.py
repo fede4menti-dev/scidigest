@@ -101,6 +101,7 @@ def backfill_images(site: Path, days: int = 7, max_lookups: int = 20, log=print,
         return 0
     files = sorted(data.glob("????-??-??.json"))[-days:]
     changed, lookups = 0, 0
+    in_use = used_images(site)
     for f in reversed(files):                       # newest first
         d = json.loads(f.read_text(encoding="utf-8"))
         dirty = False
@@ -113,9 +114,10 @@ def backfill_images(site: Path, days: int = 7, max_lookups: int = 20, log=print,
             elif not img and lookups < max_lookups:
                 lookups += 1
                 query = p.get("image_query") or p.get("field") or ""
-                found = wikimedia_image(query, log=log, fallback=p.get("field", ""))
+                found = wikimedia_image(query, log=log, fallback=p.get("field", ""), exclude=in_use)
                 if found:
                     p["image"] = found
+                    in_use.add(found.get("source_url", ""))
                     dirty = True
                     changed += 1
                 if pause:
@@ -175,4 +177,52 @@ def audit_images(site: Path, days: int = 60, log=print) -> int:
                 removed += 1
         if dirty:
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return removed
+
+
+def _paper_id(p: dict) -> str:
+    return (p.get("doi") or p.get("url") or p.get("original_title") or p.get("headline") or "").lower()
+
+
+def used_images(site, days: int = 14) -> set:
+    """Source pages of every image published in the last `days` daily digests."""
+    from .images import image_key
+    data = site / "data" if site else None
+    if not data or not data.exists():
+        return set()
+    out = set()
+    for f in sorted(data.glob("????-??-??.json"))[-days:]:
+        for p in json.loads(f.read_text(encoding="utf-8"))["papers"]:
+            k = image_key(p.get("image"))
+            if k:
+                out.add(k)
+    return out
+
+
+def dedupe_images(site: Path, days: int = 14, log=print) -> int:
+    """No AI, no network. Within the last `days` daily digests, a photo stays with the first paper that
+    used it (by date, then rank); later, different papers using the same photo lose it, so
+    backfill_images can give them a fresh one. The same paper featured again keeps its photo."""
+    from .images import image_key
+    data = site / "data"
+    if not data.exists():
+        return 0
+    owner: dict = {}
+    removed = 0
+    for f in sorted(data.glob("????-??-??.json"))[-days:]:          # oldest first
+        d = json.loads(f.read_text(encoding="utf-8"))
+        dirty = False
+        for p in sorted(d["papers"], key=lambda p: p.get("rank", 0)):
+            k = image_key(p.get("image"))
+            if not k:
+                continue
+            first = owner.setdefault(k, _paper_id(p))
+            if first != _paper_id(p):
+                p["image"] = None
+                dirty = True
+                removed += 1
+        if dirty:
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    if removed:
+        log(f"  removed {removed} duplicate photo(s); fresh ones will be found")
     return removed

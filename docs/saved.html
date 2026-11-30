@@ -67,6 +67,11 @@ a{color:var(--accent)}
 .tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
+.getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
+  background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.getapp svg{width:16px;height:16px}
+.getapp[hidden]{display:none}
+@media (max-width:759px){.getapp{margin-right:0}}
 .iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
 .iconbtn svg{width:16px;height:16px}
 @media (min-width:760px){.topbar .iconbtn{display:none}}
@@ -154,6 +159,21 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
+<meta name="description" content="Your saved papers on SciDigest.">
+<link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/saved.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SciDigest">
+<meta property="og:title" content="Saved · SciDigest">
+<meta property="og:description" content="Your saved papers on SciDigest.">
+<meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/saved.html">
+<meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SciDigest: science, explained daily">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saved · SciDigest">
+<meta name="twitter:description" content="Your saved papers on SciDigest.">
+<meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -196,6 +216,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar" role="banner">
   <a class="brand" href="index.html"><img src="apple-touch-icon.png" alt="">SciDigest</a>
+  <button type="button" class="getapp" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Get the app</span></button>
   <nav class="navpill" aria-label="Main">
     
     <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
@@ -345,14 +366,14 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
         <p class="help">Version 1.4 · Updated Nov 30, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
-          <button type="button" class="listbtn" id="install-help">Add SciDigest to your home screen</button>
+          <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
         </div>
       </section>
     </div>
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-22", "page": "saved", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-22", "page": "saved", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="app.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {

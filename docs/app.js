@@ -387,7 +387,8 @@
           location.reload();
         });
     });
-    $("#install-help").addEventListener("click", function () {
+    var ih = $("[data-install-help]"); if (ih) ih.addEventListener("click", function () {
+      var b = $("[data-install]"); if (b && installPrompt) { b.click(); return; }
       tell("Add to your home screen", "iPhone or iPad: open this site in Safari, tap the Share button, then \u201cAdd to Home Screen\u201d.\n\nAndroid: open the browser menu (\u22ee), then \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.\n\nComputer (Chrome or Edge): click the install icon at the right of the address bar.");
     });
 
@@ -502,6 +503,37 @@
     },
   };
   document.dispatchEvent(new Event("scidigest:ready"));
+
+  // ------------------------------------------------------------- "Get the app" (install)
+  // Android and desktop Chrome/Edge: the browser's own install prompt. iPhone/iPad: Apple doesn't allow
+  // a one-tap install, so show the 3 steps (or open the App Store app if one is published).
+  var installPrompt = null;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function showInstall(on) { $$("[data-install]").forEach(function (b) { b.hidden = !on; }); }
+  if (!standalone) {
+    if (isIOS || C.appstoreUrl) showInstall(true);
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installPrompt = e; showInstall(true); });
+    window.addEventListener("appinstalled", function () { showInstall(false); toast("SciDigest is installed. Find it on your home screen."); });
+  }
+  $$("[data-install]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (installPrompt) {
+        installPrompt.prompt();
+        installPrompt.userChoice.then(function () { installPrompt = null; });
+      } else if (isIOS && C.appstoreUrl) {
+        location.href = C.appstoreUrl;
+      } else if (isIOS) {
+        tell("Add SciDigest to your Home Screen",
+             "1. Tap the Share button (the square with an arrow) in Safari's toolbar.\n" +
+             "2. Scroll down and tap \u201cAdd to Home Screen\u201d.\n" +
+             "3. Tap \u201cAdd\u201d. SciDigest opens full screen, like an app.");
+      } else {
+        tell("Install SciDigest", "Open your browser menu (\u22ee or \u2026) and choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.");
+      }
+    });
+  });
 
   // ------------------------------------------------------------- storage notice (first visit)
   var NOTICE_KEY = "scidigest-notice";

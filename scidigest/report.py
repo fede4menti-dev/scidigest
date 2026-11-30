@@ -160,7 +160,14 @@ def site_context(root: str, active: str = "home") -> dict:
                 build=datetime.now(timezone.utc).strftime("%b %d, %Y"),
                 operator=os.environ.get("SCIDIGEST_OPERATOR", "").strip() or "the SciDigest maintainer",
                 contact_url=contact_url, contact_label=email or "open an issue on GitHub",
-                legal_updated=LEGAL_UPDATED, legal_version=LEGAL_VERSION)
+                legal_updated=LEGAL_UPDATED, legal_version=LEGAL_VERSION,
+                site_url=(os.environ.get("SCIDIGEST_SITE_URL", "").strip()
+                          or "https://fede4menti-dev.github.io/scidigest/").rstrip("/") + "/",
+                appstore_url=os.environ.get("SCIDIGEST_APPSTORE_URL", "").strip(),
+                meta_title="SciDigest: science, explained daily",
+                meta_desc=("The most important new research from Nature, Science, Cell, NEJM and 40 more "
+                           "journals, explained in plain language every day. Free, no ads, no tracking."),
+                meta_path="")
 
 
 def _context(digest: dict) -> dict:
@@ -181,7 +188,13 @@ def _context(digest: dict) -> dict:
 
 
 def html_from_json(digest: dict) -> str:
-    return _env().get_template("report.html.j2").render(**_context(digest))
+    ctx = _context(digest)
+    first = ctx["entries"][0]["s"]["headline"] if ctx["entries"] else ""
+    when = long_date(date.fromisoformat(digest["date"])) if digest.get("kind", "daily") == "daily" else ""
+    ctx.update(meta_title=f"{ctx['title']}{', ' + when if when else ''} · SciDigest",
+               meta_desc=(f"{ctx['subtitle']}. Top pick: {first}" if first else ctx["subtitle"])[:300],
+               meta_path=f"reports/{ctx['report_id']}.html")
+    return _env().get_template("report.html.j2").render(**ctx)
 
 
 def markdown_from_json(digest: dict) -> str:

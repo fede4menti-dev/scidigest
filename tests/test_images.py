@@ -50,7 +50,7 @@ def test_wikimedia_failure_is_soft(monkeypatch):
 
 
 def test_pick_image_prefers_open_access_figure(monkeypatch):
-    monkeypatch.setattr("scidigest.__main__.wikimedia_image", lambda q, fallback="": {"kind": "illustration", "q": q})
+    monkeypatch.setattr("scidigest.__main__.wikimedia_image", lambda q, fallback="", exclude=None: {"kind": "illustration", "q": q})
     art = SimpleNamespace(journal="PLOS Biology")
     copy = FreeCopy(url="https://europepmc.org/article/PMC/PMC1", version="Published version", host="Europe PMC",
                     license="cc by", figures=[{"label": "Fig 1", "caption": "orig", "url": "https://e/f1.jpg"},
@@ -94,7 +94,7 @@ def test_backfill_images_fixes_originals_and_fills_missing(tmp_path, monkeypatch
          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Ant.jpg"}},
         {"field": "Astronomy", "image_query": "radio telescope", "image": None}]}
     (site / "data" / "2026-11-21.json").write_text(json.dumps(d))
-    monkeypatch.setattr(images, "wikimedia_image", lambda q, log=None, fallback="": {"kind": "illustration", "url": "https://x/" + q})
+    monkeypatch.setattr(images, "wikimedia_image", lambda q, log=None, fallback="", exclude=None: {"kind": "illustration", "url": "https://x/" + q, "source_url": "https://x/" + q})
     assert backfill.backfill_images(site, pause=0, log=lambda *_: None, prewarm_newest=False) == 2
     out = json.loads((site / "data" / "2026-11-21.json").read_text())["papers"]
     assert out[0]["image"]["url"] == "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Ant.jpg/500px-Ant.jpg"
@@ -153,3 +153,32 @@ def test_people_photos_are_blocked_by_name_or_category():
                         ("File:Virology session 2008.jpg", "Virology|Laminar flow cabinets|Males in masks"),
                         ("File:Sampling lava with hammer and bucket.jpg", "Geologists from the United States|Pahoehoe lava")]:
         assert not images.allowed_photo(title, {"Categories": {"value": cats}}, "blood sample"), title
+
+
+def test_photos_already_in_use_are_skipped(monkeypatch):
+    pages = {"a": page(1, "CC BY 4.0", title="File:Lab mouse one.jpg", cats="Laboratory mice"),
+             "b": page(2, "CC BY 4.0", title="File:Lab mouse two.jpg", cats="Laboratory mice")}
+    monkeypatch.setattr(images.requests, "get", lambda *a, **k: Resp({"query": {"pages": pages}}))
+    first = images.wikimedia_image("lab mouse")
+    second = images.wikimedia_image("lab mouse", exclude={first["source_url"]})
+    assert first["source_url"] != second["source_url"]
+    assert images.wikimedia_image("lab mouse", exclude={first["source_url"], second["source_url"]}) is None
+
+
+def test_dedupe_keeps_first_use_and_same_paper_repeats(tmp_path):
+    from scidigest import backfill
+    site = tmp_path / "site"; (site / "data").mkdir(parents=True)
+    mouse = {"kind": "illustration", "source_url": "https://commons.wikimedia.org/wiki/File:Lab_mouse.jpg"}
+    day1 = {"date": "2026-11-23", "papers": [
+        {"rank": 1, "doi": "10.1/a", "image": dict(mouse)},
+        {"rank": 2, "doi": "10.1/b", "image": dict(mouse)}]}                 # same day, different paper
+    day2 = {"date": "2026-11-24", "papers": [
+        {"rank": 1, "doi": "10.1/a", "image": dict(mouse)},                  # same paper featured again: keeps it
+        {"rank": 2, "doi": "10.1/c", "image": dict(mouse)}]}                 # different paper: loses it
+    (site / "data" / "2026-11-23.json").write_text(json.dumps(day1))
+    (site / "data" / "2026-11-24.json").write_text(json.dumps(day2))
+    assert backfill.dedupe_images(site, log=lambda *_: None) == 2
+    d1 = json.loads((site / "data" / "2026-11-23.json").read_text())["papers"]
+    d2 = json.loads((site / "data" / "2026-11-24.json").read_text())["papers"]
+    assert d1[0]["image"] and d1[1]["image"] is None and d2[0]["image"] and d2[1]["image"] is None
+    assert backfill.used_images(site) == {mouse["source_url"]}

@@ -147,9 +147,19 @@ def allowed_photo(title: str, meta: dict, query: str = "") -> bool:
     return True
 
 
-def _first_usable(pages: list, query: str) -> dict | None:
+def image_key(img: dict | None) -> str:
+    """Identity of an image: its source page (Wikimedia file / paper), else its URL."""
+    if not img:
+        return ""
+    return (img.get("source_url") or img.get("url") or "").strip()
+
+
+def _first_usable(pages: list, query: str, exclude: set | None = None) -> dict | None:
+    exclude = exclude or set()
     for p in pages:
         info = (p.get("imageinfo") or [{}])[0]
+        if info.get("descriptionurl", "") in exclude:
+            continue                      # already used by another paper recently
         meta = info.get("extmetadata", {})
         lic = meta.get("LicenseShortName", {}).get("value", "")
         if info.get("mime") not in ("image/jpeg", "image/png") or not reusable(lic):
@@ -174,7 +184,7 @@ def _first_usable(pages: list, query: str) -> dict | None:
     return None
 
 
-def wikimedia_image(query: str, log=print, fallback: str = "") -> dict | None:
+def wikimedia_image(query: str, log=print, fallback: str = "", exclude: set | None = None) -> dict | None:
     """Best freely licensed photo for a short visual query, or None. If nothing fits, retries with
     the first two words of the query, then with `fallback` (e.g. the paper's field)."""
     tries = []
@@ -189,7 +199,7 @@ def wikimedia_image(query: str, log=print, fallback: str = "") -> dict | None:
             log(f"  ! Wikimedia image search failed for '{q}': {exc}")
             return None   # usually rate limiting: stop for now, a later run fills it in
         pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-        found = _first_usable(pages, q)
+        found = _first_usable(pages, q, exclude)
         if found:
             return found
     return None

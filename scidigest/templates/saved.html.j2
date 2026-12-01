@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var S = app.state, el = app.el, keys = Object.keys(S.saved).sort(function (a, b) { return (S.saved[b].at || 0) - (S.saved[a].at || 0); });
     list.innerHTML = "";
     if (!keys.length) {
-      var e = el("div", "glass empty"); e.appendChild(el("strong", null, "Nothing saved yet"));
+      var e = el("div", "flat empty"); e.appendChild(el("strong", null, "Nothing saved yet"));
       e.appendChild(document.createTextNode("Open a paper in any digest and tap Save."));
       list.appendChild(e); return;
     }

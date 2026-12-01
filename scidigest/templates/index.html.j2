@@ -13,7 +13,7 @@ h1{font-size:2.3rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 h2{font-size:1.2rem;letter-spacing:-.015em;margin:30px 0 12px}
 .list{display:grid;gap:12px}.list>*{min-width:0}
 .row{display:block;overflow:hidden;border-radius:22px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-.row:hover{transform:translateY(-2px)}
+.row .n{display:inline-flex;align-items:center;gap:10px}
 .row .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .row .d{font-weight:650;font-size:1.02rem}.row .n{color:var(--muted);font-size:.82rem;white-space:nowrap}
 .row ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:.9rem;min-width:0}
@@ -34,21 +34,21 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:30px 0 12px}
 .seeall{font-weight:600;font-size:.9rem;text-decoration:none}
 .picks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .pick{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-.pick:hover{transform:translateY(-3px)}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
 .pimg{display:block;aspect-ratio:16/10;margin:7px 7px 0;border-radius:16px;overflow:hidden;--g:#0d7a70;
   background:linear-gradient(135deg,color-mix(in srgb,var(--g) 28%,transparent),color-mix(in srgb,var(--g) 8%,transparent))}
 .pimg[data-group=physical]{--g:#6366f1}.pimg[data-group=engineering]{--g:#ea580c}.pimg[data-group=life]{--g:#16a34a}
 .pimg[data-group=health]{--g:#db2777}.pimg[data-group=earth]{--g:#0891b2}.pimg[data-group=society]{--g:#9333ea}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block;color:transparent}
 html[data-saver] .pimg img{display:none}
-.pbody{display:flex;flex-direction:column;gap:5px;padding:12px 15px 15px}
+.pbody{flex:1;display:flex;flex-direction:column;gap:5px;padding:12px 15px 15px}
 .ptopic{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 .ptitle{font-weight:700;font-size:1.02rem;line-height:1.3;letter-spacing:-.01em}
 .pintro{color:var(--soft);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pmeta{color:var(--muted);font-size:.78rem;margin-top:2px}
+.pmeta{color:var(--muted);font-size:.78rem}
 .features{display:grid;gap:12px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .feat{border-radius:20px;padding:16px 18px}
-.feat svg{width:26px;height:26px;color:var(--accent)}
+.feat svg{width:22px;height:22px;color:var(--muted)}
 .feat h3{margin:8px 0 4px;font-size:1rem}
 .feat p{margin:0;color:var(--soft);font-size:.9rem}
 .cta .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent)}
@@ -76,13 +76,13 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
   <div class="sechead"><h2 id="today-h">Today's top picks</h2>{% if days %}<a class="seeall" href="reports/{{ days[0].id }}.html">See all {{ days[0].count }} ›</a>{% endif %}</div>
   <div class="picks">
   {% for t in top %}
-    <a class="pick glass" href="{{ t.href }}">
+    <a class="pick glass tap" href="{{ t.href }}">
       <span class="pimg" data-group="{{ t.group }}">{% if t.image %}<img src="{{ t.image }}" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)">{% endif %}</span>
       <span class="pbody">
         <span class="ptopic">{{ t.topic }}</span>
         <span class="ptitle">{{ t.headline }}</span>
         <span class="pintro">{{ t.intro }}</span>
-        <span class="pmeta">{{ t.journal }}{% if t.date %} · {{ t.date }}{% endif %}</span>
+        <span class="pfoot"><span class="pmeta">{{ t.journal }}{% if t.date %} · {{ t.date }}{% endif %}</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   {% endfor %}
@@ -93,15 +93,15 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 {% include "_mytopics.html.j2" %}
 
 <section class="features" aria-label="What SciDigest does">
-  <div class="feat glass">{{ icon("journal") }}<h3>40+ journals, one list</h3><p>Every morning the most significant new papers are chosen from leading journals and preprint servers.</p></div>
-  <div class="feat glass">{{ icon("spark") }}<h3>Plain language</h3><p>Each paper is explained for students, with key terms, caveats and a link to the original.</p></div>
-  <div class="feat glass">{{ icon("idea") }}<h3>Check your idea</h3><p><a href="idea.html">Idea Check</a> shows whether your research question has been studied, and how to sharpen it.</p></div>
+  <div class="feat flat">{{ icon("journal") }}<h3>40+ journals, one list</h3><p>Every morning the most significant new papers are chosen from leading journals and preprint servers.</p></div>
+  <div class="feat flat">{{ icon("spark") }}<h3>Plain language</h3><p>Each paper is explained for students, with key terms, caveats and a link to the original.</p></div>
+  <div class="feat flat">{{ icon("idea") }}<h3>Check your idea</h3><p><a href="idea.html">Idea Check</a> shows whether your research question has been studied, and how to sharpen it.</p></div>
 </section>
 
 {% for title, items in sections if items %}
 <h2>{{ title }}</h2>
-<div class="list">{% for d in items %}<a class="row" href="reports/{{ d.id }}.html">
-  <div class="top"><span class="d">{{ d.label }}</span><span class="n">{{ d.count }} papers</span></div>
+<div class="list">{% for d in items %}<a class="row tap" href="reports/{{ d.id }}.html">
+  <div class="top"><span class="d">{{ d.label }}</span><span class="n">{{ d.count }} papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul>{% for h in d.headlines %}<li>{{ h }}</li>{% endfor %}</ul></a>{% endfor %}</div>
 {% endfor %}
 </main>

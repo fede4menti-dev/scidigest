@@ -81,6 +81,19 @@ a{color:var(--accent)}
 .mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
 .mytopics .t{display:block;font-weight:600;font-size:.92rem}.mytopics .s{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mytopics .grow{flex:1;min-width:0}.mytopics .act{flex:none;color:var(--accent);font-weight:600;font-size:.88rem}
+
+/* Surface language. Raised glass + arrow + lift = you can tap it. Flat, tinted, no shadow = information only. */
+.tap{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s}
+@media (hover:hover){.tap:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));
+  box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 18px 40px rgba(30,41,59,.15)}}
+.tap:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chev{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-bg);color:var(--accent);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s}
+.chev svg{width:15px;height:15px}
+.tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
+.flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
 /* settings panel */
 dialog.settings{border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
 dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -113,9 +126,10 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .btnlist{display:grid;gap:8px}
 .listbtn{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:14px;font:inherit;font-size:.93rem;font-weight:500;text-decoration:none;cursor:pointer}
 .listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
-.listbtn:hover{border-color:var(--muted)}.listbtn.danger{color:#dc2626}
+.listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
+.listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
 .acct{display:grid;gap:10px}
-.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px}
+.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
 .acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
 .acct .em{font-weight:600;overflow-wrap:anywhere}.acct .st{color:var(--muted);font-size:.8rem}
 .acct .tabs{display:flex;gap:6px}.acct .tabs button{flex:1}
@@ -127,7 +141,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s}
-.opt:hover{border-color:var(--muted)}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
@@ -193,7 +207,7 @@ h1{font-size:2.3rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 h2{font-size:1.2rem;letter-spacing:-.015em;margin:30px 0 12px}
 .list{display:grid;gap:12px}.list>*{min-width:0}
 .row{display:block;overflow:hidden;border-radius:22px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-.row:hover{transform:translateY(-2px)}
+.row .n{display:inline-flex;align-items:center;gap:10px}
 .row .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .row .d{font-weight:650;font-size:1.02rem}.row .n{color:var(--muted);font-size:.82rem;white-space:nowrap}
 .row ul{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:.9rem;min-width:0}
@@ -214,21 +228,21 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:30px 0 12px}
 .seeall{font-weight:600;font-size:.9rem;text-decoration:none}
 .picks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .pick{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-.pick:hover{transform:translateY(-3px)}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
 .pimg{display:block;aspect-ratio:16/10;margin:7px 7px 0;border-radius:16px;overflow:hidden;--g:#0d7a70;
   background:linear-gradient(135deg,color-mix(in srgb,var(--g) 28%,transparent),color-mix(in srgb,var(--g) 8%,transparent))}
 .pimg[data-group=physical]{--g:#6366f1}.pimg[data-group=engineering]{--g:#ea580c}.pimg[data-group=life]{--g:#16a34a}
 .pimg[data-group=health]{--g:#db2777}.pimg[data-group=earth]{--g:#0891b2}.pimg[data-group=society]{--g:#9333ea}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block;color:transparent}
 html[data-saver] .pimg img{display:none}
-.pbody{display:flex;flex-direction:column;gap:5px;padding:12px 15px 15px}
+.pbody{flex:1;display:flex;flex-direction:column;gap:5px;padding:12px 15px 15px}
 .ptopic{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 .ptitle{font-weight:700;font-size:1.02rem;line-height:1.3;letter-spacing:-.01em}
 .pintro{color:var(--soft);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pmeta{color:var(--muted);font-size:.78rem;margin-top:2px}
+.pmeta{color:var(--muted);font-size:.78rem}
 .features{display:grid;gap:12px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .feat{border-radius:20px;padding:16px 18px}
-.feat svg{width:26px;height:26px;color:var(--accent)}
+.feat svg{width:22px;height:22px;color:var(--muted)}
 .feat h3{margin:8px 0 4px;font-size:1rem}
 .feat p{margin:0;color:var(--soft);font-size:.9rem}
 .cta .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent)}
@@ -278,63 +292,63 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
   <div class="sechead"><h2 id="today-h">Today's top picks</h2><a class="seeall" href="reports/2026-11-30.html">See all 44 ›</a></div>
   <div class="picks">
   
-    <a class="pick glass" href="reports/2026-11-30.html#p1">
+    <a class="pick glass tap" href="reports/2026-11-30.html#p1">
       <span class="pimg" data-group="physical"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Crystal_structure_%2812723900083%29.jpg/960px-Crystal_structure_%2812723900083%29.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
       <span class="pbody">
         <span class="ptopic">Computer Science &amp; IT</span>
         <span class="ptitle">AI tool designs new enzymes by placing atoms precisely</span>
         <span class="pintro">Proteins and RNA do chemistry because particular atoms sit in exactly the right spots in 3D. The question here is whether a generative AI model can build whole new biomolecules around such precise atomic requirements.</span>
-        <span class="pmeta">Science · Nov 26, 2026</span>
+        <span class="pfoot"><span class="pmeta">Science · Nov 26, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
-    <a class="pick glass" href="reports/2026-11-30.html#p2">
+    <a class="pick glass tap" href="reports/2026-11-30.html#p2">
       <span class="pimg" data-group="health"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Oscillometric_Blood_Pressure_Waveform.jpg/960px-Oscillometric_Blood_Pressure_Waveform.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
       <span class="pbody">
         <span class="ptopic">Clinical &amp; Disease Research</span>
         <span class="ptitle">Lowering blood pressure cuts heart and stroke risk even in lower-risk people</span>
         <span class="pintro">Blood-pressure medicines are known to protect people at high risk of heart attacks, strokes and heart failure, but it has been unclear whether people at low risk benefit too.</span>
-        <span class="pmeta">The New England Journal of Medicine · Nov 25, 2026</span>
+        <span class="pfoot"><span class="pmeta">The New England Journal of Medicine · Nov 25, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
-    <a class="pick glass" href="reports/2026-11-30.html#p3">
+    <a class="pick glass tap" href="reports/2026-11-30.html#p3">
       <span class="pimg" data-group="earth"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/202608_Dried-up_riverbed_at_the_mouth_of_Mugua_River.jpg/960px-202608_Dried-up_riverbed_at_the_mouth_of_Mugua_River.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
       <span class="pbody">
         <span class="ptopic">Earth &amp; Water</span>
         <span class="ptitle">Rivers and lakes worldwide shrank sharply during the record-hot years of 2023–2024</span>
         <span class="pintro">Scientists expect a warmer planet to speed up the water cycle, but it is unclear whether that means more or less water on land.</span>
-        <span class="pmeta">Science · Nov 26, 2026</span>
+        <span class="pfoot"><span class="pmeta">Science · Nov 26, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
-    <a class="pick glass" href="reports/2026-11-30.html#p4">
+    <a class="pick glass tap" href="reports/2026-11-30.html#p4">
       <span class="pimg" data-group="life"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Brinster_Mouse_Egg_Culture_1963_slides.png/960px-Brinster_Mouse_Egg_Culture_1963_slides.png" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
       <span class="pbody">
         <span class="ptopic">Cellular &amp; Molecular</span>
         <span class="ptitle">An artificial chromosome &#39;glue&#39; cuts errors in eggs from older mice</span>
         <span class="pintro">Female fertility falls sharply from about age 35, mainly because more eggs end up with the wrong number of chromosomes (called aneuploidy).</span>
-        <span class="pmeta">Science · Nov 26, 2026</span>
+        <span class="pfoot"><span class="pmeta">Science · Nov 26, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
-    <a class="pick glass" href="reports/2026-11-30.html#p5">
+    <a class="pick glass tap" href="reports/2026-11-30.html#p5">
       <span class="pimg" data-group="life"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg/960px-CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
       <span class="pbody">
         <span class="ptopic">Organismal &amp; Systems</span>
         <span class="ptitle">Bogong moths also steer by sensing the tilt of Earth&#39;s magnetic field</span>
         <span class="pintro">Bogong moths are Australian insects that fly long distances during their yearly migration. Earlier work showed they can use the stars to keep their heading.</span>
-        <span class="pmeta">Nature · Nov 25, 2026</span>
+        <span class="pfoot"><span class="pmeta">Nature · Nov 25, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
-    <a class="pick glass" href="reports/2026-11-30.html#p6">
+    <a class="pick glass tap" href="reports/2026-11-30.html#p6">
       <span class="pimg" data-group="engineering"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Stretchable_Microelectrode_Array_%28sMEA%29_with_PDMS_glue.jpg/960px-Stretchable_Microelectrode_Array_%28sMEA%29_with_PDMS_glue.jpg" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)"></span>
       <span class="pbody">
         <span class="ptopic">Applied &amp; Emerging Tech</span>
         <span class="ptitle">Brain implants for paralysis kept working for years, a 20-year review finds</span>
         <span class="pintro">Brain–computer interfaces (BCIs) let people with paralysis move a cursor or type by reading signals from neurons.</span>
-        <span class="pmeta">Nature Medicine · Nov 26, 2026</span>
+        <span class="pfoot"><span class="pmeta">Nature Medicine · Nov 26, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -343,32 +357,32 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 
 
 
-<button type="button" class="mytopics" data-open-settings>
+<button type="button" class="mytopics tap" data-open-settings>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
   <span class="grow"><span class="t">Showing all topics</span><span class="s">All topics</span></span>
-  <span class="act">Choose topics</span>
+  <span class="act">Choose topics</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
 </button>
 
 <section class="features" aria-label="What SciDigest does">
-  <div class="feat glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg><h3>40+ journals, one list</h3><p>Every morning the most significant new papers are chosen from leading journals and preprint servers.</p></div>
-  <div class="feat glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><h3>Plain language</h3><p>Each paper is explained for students, with key terms, caveats and a link to the original.</p></div>
-  <div class="feat glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><h3>Check your idea</h3><p><a href="idea.html">Idea Check</a> shows whether your research question has been studied, and how to sharpen it.</p></div>
+  <div class="feat flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg><h3>40+ journals, one list</h3><p>Every morning the most significant new papers are chosen from leading journals and preprint servers.</p></div>
+  <div class="feat flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><h3>Plain language</h3><p>Each paper is explained for students, with key terms, caveats and a link to the original.</p></div>
+  <div class="feat flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><h3>Check your idea</h3><p><a href="idea.html">Idea Check</a> shows whether your research question has been studied, and how to sharpen it.</p></div>
 </section>
 
 
 <h2>Earlier daily digests</h2>
-<div class="list"><a class="row" href="reports/2026-11-25.html">
-  <div class="top"><span class="d">Wednesday, November 25, 2026</span><span class="n">37 papers</span></div>
-  <ul><li>People born more recently enter old age with sharper memory that fades more slowly</li><li>Lupus autoantibodies come from constantly renewed short-lived cells, mouse study finds</li><li>A cleaner way to build peptides, in the same direction as cells</li></ul></a><a class="row" href="reports/2026-11-24.html">
-  <div class="top"><span class="d">Tuesday, November 24, 2026</span><span class="n">28 papers</span></div>
-  <ul><li>Paper wasps have brain cells tuned to their nestmates&#39; faces</li><li>Brains of speakers of 21 languages appear to share a common meaning signal</li><li>Bumpy &#39;egg-box&#39; surface helps solid-state batteries discharge faster without failing</li></ul></a><a class="row" href="reports/2026-11-23.html">
-  <div class="top"><span class="d">Monday, November 23, 2026</span><span class="n">40 papers</span></div>
-  <ul><li>Engineered light-powered enzyme steers a tricky ring-forming reaction</li><li>Farming intensification in Sumatra changes which species live where, not just how many</li><li>El Niño years made famines more likely and longer in Europe, 1500–1800</li></ul></a><a class="row" href="reports/2026-11-21.html">
-  <div class="top"><span class="d">Saturday, November 21, 2026</span><span class="n">39 papers</span></div>
-  <ul><li>Two new four-drug tuberculosis combinations pass an early screening trial</li><li>Weekly semaglutide injections lowered BMI in children aged 6 to 11 with obesity</li><li>Google quantum chip wins cooperation games beyond any classical strategy</li></ul></a><a class="row" href="reports/2026-11-20.html">
-  <div class="top"><span class="d">Friday, November 20, 2026</span><span class="n">8 papers</span></div>
-  <ul><li>Vaccinating whole communities against malaria each season cut infection rates</li><li>Newly found gut viruses are poxviruses&#39; closest known relatives</li><li>Astronomers watch a star spiral inside its giant partner&#39;s outer layers</li></ul></a><a class="row" href="reports/2026-11-19.html">
-  <div class="top"><span class="d">Thursday, November 19, 2026</span><span class="n">8 papers</span></div>
+<div class="list"><a class="row tap" href="reports/2026-11-25.html">
+  <div class="top"><span class="d">Wednesday, November 25, 2026</span><span class="n">37 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <ul><li>People born more recently enter old age with sharper memory that fades more slowly</li><li>Lupus autoantibodies come from constantly renewed short-lived cells, mouse study finds</li><li>A cleaner way to build peptides, in the same direction as cells</li></ul></a><a class="row tap" href="reports/2026-11-24.html">
+  <div class="top"><span class="d">Tuesday, November 24, 2026</span><span class="n">28 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <ul><li>Paper wasps have brain cells tuned to their nestmates&#39; faces</li><li>Brains of speakers of 21 languages appear to share a common meaning signal</li><li>Bumpy &#39;egg-box&#39; surface helps solid-state batteries discharge faster without failing</li></ul></a><a class="row tap" href="reports/2026-11-23.html">
+  <div class="top"><span class="d">Monday, November 23, 2026</span><span class="n">40 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <ul><li>Engineered light-powered enzyme steers a tricky ring-forming reaction</li><li>Farming intensification in Sumatra changes which species live where, not just how many</li><li>El Niño years made famines more likely and longer in Europe, 1500–1800</li></ul></a><a class="row tap" href="reports/2026-11-21.html">
+  <div class="top"><span class="d">Saturday, November 21, 2026</span><span class="n">39 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <ul><li>Two new four-drug tuberculosis combinations pass an early screening trial</li><li>Weekly semaglutide injections lowered BMI in children aged 6 to 11 with obesity</li><li>Google quantum chip wins cooperation games beyond any classical strategy</li></ul></a><a class="row tap" href="reports/2026-11-20.html">
+  <div class="top"><span class="d">Friday, November 20, 2026</span><span class="n">8 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <ul><li>Vaccinating whole communities against malaria each season cut infection rates</li><li>Newly found gut viruses are poxviruses&#39; closest known relatives</li><li>Astronomers watch a star spiral inside its giant partner&#39;s outer layers</li></ul></a><a class="row tap" href="reports/2026-11-19.html">
+  <div class="top"><span class="d">Thursday, November 19, 2026</span><span class="n">8 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Molecular recorder traces family tree of over a million mouse embryo cells</li><li>A small patch of the brain&#39;s &#39;listening&#39; area helps plan spoken words</li><li>Organic nitrogen falling from the air feeds the oceans more than thought</li></ul></a></div>
 
 </main>
@@ -495,7 +509,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated Nov 30, 2026</p>
+        <p class="help">Version 1.4 · Updated Dec 01, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -505,6 +519,6 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "home", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 01, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "home", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="app.js" defer></script>
 </body></html>

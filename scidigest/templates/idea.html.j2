@@ -34,7 +34,7 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .q .c{color:var(--soft);font-size:.88rem}
 .paper{padding:12px 0;border-top:1px solid var(--line)}.paper:first-of-type{border-top:0;padding-top:0}
 .paper .mt{color:var(--accent);font-size:.75rem;font-weight:600;margin-top:4px}
-.paper a{font-weight:600;color:var(--ink);text-decoration:none}.paper a:hover{color:var(--accent)}
+.paper a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px;text-decoration-thickness:1.5px}.paper a::after{content:" ↗";color:var(--accent);font-size:.85em}.paper a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .paper .m{color:var(--muted);font-size:.8rem;margin-top:2px}.paper .h{font-size:.9rem;margin-top:4px;color:var(--soft)}
 .rel{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:2px}
 ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
@@ -42,7 +42,7 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
 .small{color:var(--muted);font-size:.8rem}
 .mode{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);margin-top:10px}
 .mode i{width:8px;height:8px;border-radius:50%;background:var(--muted)}.mode.on i{background:var(--ok)}
-.hist{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:10px 0;font:inherit;cursor:pointer}
+.hist{display:block;width:100%;text-align:left;border:1px solid var(--glass-border);background:var(--glass);box-shadow:var(--glass-shadow);color:var(--ink);padding:10px 14px;margin-top:8px;border-radius:14px;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}.hist:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));transform:translateX(3px)}.hist:active{transform:scale(.985)}
 .hist:first-of-type{border-top:0}.hist .hq{display:block;font-weight:600;font-size:.93rem}.hist .hm{display:block;color:var(--muted);font-size:.78rem;text-transform:none}
 </style>
 </head>
@@ -72,7 +72,7 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
 <div class="status hidden" id="status" role="status"><div class="spinner"></div><span id="status-text"></span></div>
 <div class="error hidden" id="error" role="alert"></div>
 <div class="result" id="result"></div>
-<section class="panel hidden" id="history" style="margin-top:20px"></section>
+<section class="panel flat hidden" id="history" style="margin-top:20px"></section>
 
 </main>
 {% include "_footer.html.j2" %}
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded",function(){
   [].forEach.call(document.querySelectorAll(".examples button"),function(b){b.addEventListener("click",function(){q.value=b.textContent;q.dispatchEvent(new Event("input"));q.focus()})});
 
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-  function panel(title){var p=el("section","panel");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
+  function panel(title){var p=el("section","panel flat");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
   function link(href,text){var a=el("a",null,text);a.href=href;a.target="_blank";a.rel="noopener";return a}
 
   var steps=["Planning searches…","Searching OpenAlex and Europe PMC…","Reading the most relevant papers…","Reviewing your question…","Writing your report…"],timer;

@@ -82,6 +82,19 @@ a{color:var(--accent)}
 .mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
 .mytopics .t{display:block;font-weight:600;font-size:.92rem}.mytopics .s{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mytopics .grow{flex:1;min-width:0}.mytopics .act{flex:none;color:var(--accent);font-weight:600;font-size:.88rem}
+
+/* Surface language. Raised glass + arrow + lift = you can tap it. Flat, tinted, no shadow = information only. */
+.tap{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s}
+@media (hover:hover){.tap:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));
+  box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 18px 40px rgba(30,41,59,.15)}}
+.tap:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chev{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-bg);color:var(--accent);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s}
+.chev svg{width:15px;height:15px}
+.tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
+.flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
 /* settings panel */
 dialog.settings{border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
 dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -114,9 +127,10 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .btnlist{display:grid;gap:8px}
 .listbtn{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:14px;font:inherit;font-size:.93rem;font-weight:500;text-decoration:none;cursor:pointer}
 .listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
-.listbtn:hover{border-color:var(--muted)}.listbtn.danger{color:#dc2626}
+.listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
+.listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
 .acct{display:grid;gap:10px}
-.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px}
+.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
 .acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
 .acct .em{font-weight:600;overflow-wrap:anywhere}.acct .st{color:var(--muted);font-size:.8rem}
 .acct .tabs{display:flex;gap:6px}.acct .tabs button{flex:1}
@@ -128,7 +142,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s}
-.opt:hover{border-color:var(--muted)}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
@@ -214,7 +228,7 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .q .c{color:var(--soft);font-size:.88rem}
 .paper{padding:12px 0;border-top:1px solid var(--line)}.paper:first-of-type{border-top:0;padding-top:0}
 .paper .mt{color:var(--accent);font-size:.75rem;font-weight:600;margin-top:4px}
-.paper a{font-weight:600;color:var(--ink);text-decoration:none}.paper a:hover{color:var(--accent)}
+.paper a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px;text-decoration-thickness:1.5px}.paper a::after{content:" ↗";color:var(--accent);font-size:.85em}.paper a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .paper .m{color:var(--muted);font-size:.8rem;margin-top:2px}.paper .h{font-size:.9rem;margin-top:4px;color:var(--soft)}
 .rel{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:2px}
 ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
@@ -222,7 +236,7 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
 .small{color:var(--muted);font-size:.8rem}
 .mode{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);margin-top:10px}
 .mode i{width:8px;height:8px;border-radius:50%;background:var(--muted)}.mode.on i{background:var(--ok)}
-.hist{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:10px 0;font:inherit;cursor:pointer}
+.hist{display:block;width:100%;text-align:left;border:1px solid var(--glass-border);background:var(--glass);box-shadow:var(--glass-shadow);color:var(--ink);padding:10px 14px;margin-top:8px;border-radius:14px;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}.hist:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));transform:translateX(3px)}.hist:active{transform:scale(.985)}
 .hist:first-of-type{border-top:0}.hist .hq{display:block;font-weight:600;font-size:.93rem}.hist .hm{display:block;color:var(--muted);font-size:.78rem;text-transform:none}
 </style>
 </head>
@@ -274,7 +288,7 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
 <div class="status hidden" id="status" role="status"><div class="spinner"></div><span id="status-text"></span></div>
 <div class="error hidden" id="error" role="alert"></div>
 <div class="result" id="result"></div>
-<section class="panel hidden" id="history" style="margin-top:20px"></section>
+<section class="panel flat hidden" id="history" style="margin-top:20px"></section>
 
 </main>
 <footer class="sitefoot" role="contentinfo">
@@ -400,7 +414,7 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated Nov 30, 2026</p>
+        <p class="help">Version 1.4 · Updated Dec 01, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -410,7 +424,7 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "idea", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 01, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "idea", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="app.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
@@ -428,7 +442,7 @@ document.addEventListener("DOMContentLoaded",function(){
   [].forEach.call(document.querySelectorAll(".examples button"),function(b){b.addEventListener("click",function(){q.value=b.textContent;q.dispatchEvent(new Event("input"));q.focus()})});
 
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-  function panel(title){var p=el("section","panel");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
+  function panel(title){var p=el("section","panel flat");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
   function link(href,text){var a=el("a",null,text);a.href=href;a.target="_blank";a.rel="noopener";return a}
 
   var steps=["Planning searches…","Searching OpenAlex and Europe PMC…","Reading the most relevant papers…","Reviewing your question…","Writing your report…"],timer;

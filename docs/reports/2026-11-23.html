@@ -81,6 +81,19 @@ a{color:var(--accent)}
 .mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
 .mytopics .t{display:block;font-weight:600;font-size:.92rem}.mytopics .s{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mytopics .grow{flex:1;min-width:0}.mytopics .act{flex:none;color:var(--accent);font-weight:600;font-size:.88rem}
+
+/* Surface language. Raised glass + arrow + lift = you can tap it. Flat, tinted, no shadow = information only. */
+.tap{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s}
+@media (hover:hover){.tap:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));
+  box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 18px 40px rgba(30,41,59,.15)}}
+.tap:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chev{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-bg);color:var(--accent);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s}
+.chev svg{width:15px;height:15px}
+.tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
+.flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
 /* settings panel */
 dialog.settings{border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
 dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -113,9 +126,10 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .btnlist{display:grid;gap:8px}
 .listbtn{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:14px;font:inherit;font-size:.93rem;font-weight:500;text-decoration:none;cursor:pointer}
 .listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
-.listbtn:hover{border-color:var(--muted)}.listbtn.danger{color:#dc2626}
+.listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
+.listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
 .acct{display:grid;gap:10px}
-.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px}
+.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
 .acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
 .acct .em{font-weight:600;overflow-wrap:anywhere}.acct .st{color:var(--muted);font-size:.8rem}
 .acct .tabs{display:flex;gap:6px}.acct .tabs button{flex:1}
@@ -127,7 +141,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s}
-.opt:hover{border-color:var(--muted)}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
@@ -198,8 +212,7 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .topic-section>h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;align-items:start}
 .card{border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 16px 40px rgba(30,41,59,.14)}
-.card.open{grid-column:1/-1;background:var(--glass-strong);transform:none}
+.card.open,.card.open:hover,.card.open:active{grid-column:1/-1;background:var(--glass-strong);transform:none;cursor:auto}
 .card summary{list-style:none;cursor:pointer;display:block}
 .card summary::-webkit-details-marker{display:none}
 .thumb{aspect-ratio:16/9;background:var(--ph);overflow:hidden;position:relative;margin:8px 8px 0;border-radius:18px}
@@ -222,16 +235,17 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
-.more{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;font-size:.85rem;margin-top:12px}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
+.card:not(.open):hover .more{gap:10px;background:var(--accent);color:var(--accent-ink)}
 .card.open .more,.card.open .lede{display:none}
-.full{padding:0 18px 20px;max-width:780px}
-.full p{margin:0 0 12px}
-.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
-.full dl{margin:0;font-size:.93rem}.full dt{font-weight:600;display:inline}.full dd{display:inline;margin:0}.full dd::after{content:"";display:block;margin-bottom:6px}
+div.full{padding:0 18px 20px;max-width:780px}
+div.full p{margin:0 0 12px}
+div.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
+div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
 .credit{color:var(--muted);font-size:.75rem;padding:8px 18px 0}
-.src{background:var(--ph);border-radius:14px;padding:12px 14px;font-size:.85rem;margin-top:16px;overflow-wrap:anywhere}
+.src{background:color-mix(in srgb,var(--ink) 3.5%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.85rem;margin-top:16px;overflow-wrap:anywhere}
 sup a{text-decoration:none;font-size:.7rem}
 .refs-wrap{border-radius:22px;padding:6px 18px 10px;margin-top:8px}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
@@ -287,10 +301,10 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </header>
 
 
-<button type="button" class="mytopics" data-open-settings>
+<button type="button" class="mytopics tap" data-open-settings>
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
   <span class="grow"><span class="t">Showing all topics</span><span class="s">All topics</span></span>
-  <span class="act">Choose topics</span>
+  <span class="act">Choose topics</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
 </button>
 
 <nav class="chips" aria-label="Filter by topic">
@@ -305,7 +319,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <div id="report-body">
   <h2 class="editors">Editor&#39;s picks</h2>
   <div class="grid editors-grid">
-<article class="card" id="p1" data-topic="chemistry" data-editors="1" data-rank="1" data-score="8"
+<article class="card tap" id="p1" data-topic="chemistry" data-editors="1" data-rank="1" data-score="8"
   data-key="https://doi.org/10.1038/s41557-026-02297-1" data-headline="Engineered light-powered enzyme steers a tricky ring-forming reaction" data-url="https://doi.org/10.1038/s41557-026-02297-1" data-cite="Trimble, J. S., Berreur, J., Kohn, A. R., Crawshaw, R., Johannissen, L. O., Ortmayer, M., Levy, C. W., Heyes, D. J., Hay, S., &amp; Green, A. P. (2026). An artificial photoenzyme constrains substrates for selective antarafacial electrocyclizations. Nature Chemistry. https://doi.org/10.1038/s41557-026-02297-1"
   data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/SHOC2_protein_crystal_structure.png/500px-SHOC2_protein_crystal_structure.png">
@@ -343,7 +357,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p2" data-topic="ecology" data-editors="1" data-rank="2" data-score="8"
+<article class="card tap" id="p2" data-topic="ecology" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1038/d41586-026-03602-1" data-headline="Farming intensification in Sumatra changes which species live where, not just how many" data-url="https://doi.org/10.1038/d41586-026-03602-1" data-cite="Tropical land-use intensification reshapes biodiversity in expected and unexpected ways. (2026). Nature. https://doi.org/10.1038/d41586-026-03602-1"
   data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Oil_Palm_plantation_in_Rupit%2C_North_Musi_Rawas%2C_South_Sumatra.jpg/960px-Oil_Palm_plantation_in_Rupit%2C_North_Musi_Rawas%2C_South_Sumatra.jpg">
@@ -381,7 +395,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p3" data-topic="climate" data-editors="1" data-rank="3" data-score="7"
+<article class="card tap" id="p3" data-topic="climate" data-editors="1" data-rank="3" data-score="7"
   data-key="https://doi.org/10.1038/s43016-026-01460-8" data-headline="El Niño years made famines more likely and longer in Europe, 1500–1800" data-url="https://doi.org/10.1038/s43016-026-01460-8" data-cite="Esmaili, E., Puma, M. J., Ludlow, F., Jobbová, E., Kumar, J., Holm, P., Ljungqvist, F. C., Matthews, J. A., Dahl, J. R., &amp; Seim, A. (2026). El Niño amplified food insecurity in early modern Europe from 1500 to 1800. Nature Food. https://doi.org/10.1038/s43016-026-01460-8"
   data-topicname="Climate &amp; Environment" data-journal="Nature Food" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Hammond_Slides_Pereslavl_Yaroslavl_10.jpg/960px-Hammond_Slides_Pereslavl_Yaroslavl_10.jpg">
@@ -419,7 +433,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p4" data-topic="cell_molecular" data-editors="1" data-rank="4" data-score="7"
+<article class="card tap" id="p4" data-topic="cell_molecular" data-editors="1" data-rank="4" data-score="7"
   data-key="https://doi.org/10.1038/s41467-026-78288-0" data-headline="Faulty RNA editing in blood rises with age and partly runs in families" data-url="https://doi.org/10.1038/s41467-026-78288-0" data-cite="Wang, D., Raza, Y. N., Roberts, A. L., Bowyer, R. C. E., Ramisch, A., Tomlinson, M., Shore, C. J., Yan, X., Dermitzakis, E. T., Steves, C. J., Bell, J. T., Menni, C., Moustafa, J. S. E., &amp; Small, K. S. (2026). Longitudinal changes in mis-splicing in a cohort of female twins are widespread and highlight mechanisms of ageing. Nature Communications. https://doi.org/10.1038/s41467-026-78288-0"
   data-topicname="Cellular &amp; Molecular" data-journal="Nature Communications" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Complete_blood_count_and_differential.jpg/960px-Complete_blood_count_and_differential.jpg">
@@ -457,7 +471,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p5" data-topic="clinical" data-editors="1" data-rank="5" data-score="7"
+<article class="card tap" id="p5" data-topic="clinical" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1038/s41591-026-04759-y" data-headline="People born later reach old age with sharper memories that fade more slowly" data-url="https://doi.org/10.1038/s41591-026-04759-y" data-cite="Fjell, A. M., Grødem, E. O. S., Lunansky, G., Vidal-Piñeiro, D., Rogeberg, O., &amp; Walhovd, K. B. (2026). Generational gains in cognitive capacity and dementia incidence rates in Western countries. Nature Medicine. https://doi.org/10.1038/s41591-026-04759-y"
   data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Giuseppe_Angeli%2C_An_Elderly_Bishop%2C_c._1750%2C_NGA_99279.jpg/960px-Giuseppe_Angeli%2C_An_Elderly_Bishop%2C_c._1750%2C_NGA_99279.jpg">
@@ -495,7 +509,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p6" data-topic="resources" data-editors="1" data-rank="6" data-score="7"
+<article class="card tap" id="p6" data-topic="resources" data-editors="1" data-rank="6" data-score="7"
   data-key="https://doi.org/10.1038/s43016-026-01465-3" data-headline="In richer countries, food&#39;s toll on wildlife stops rising with wealth" data-url="https://doi.org/10.1038/s43016-026-01465-3" data-cite="Zheng, H., Kuipers, K. J. J., Hoeks, S., Sim, S., &amp; Huijbregts, M. A. J. (2026). Biodiversity footprints of food consumption decouple from economic growth at high income levels. Nature Food. https://doi.org/10.1038/s43016-026-01465-3"
   data-topicname="Resource &amp; Applied Fields" data-journal="Nature Food" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Cattle_grazing%2C_Fillmore_County%2C_Minnesota.jpg/960px-Cattle_grazing%2C_Fillmore_County%2C_Minnesota.jpg">
@@ -533,7 +547,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p7" data-topic="chemistry" data-editors="1" data-rank="7" data-score="7"
+<article class="card tap" id="p7" data-topic="chemistry" data-editors="1" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1038/s41557-026-02310-7" data-headline="Chemists finally bottle oxoboranes, long-sought molecules with a boron–oxygen triple bond" data-url="https://doi.org/10.1038/s41557-026-02310-7" data-cite="Hudnall, T. W. (2026). Isolable crystalline oxoboranes. Nature Chemistry. https://doi.org/10.1038/s41557-026-02310-7"
   data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Nov 20, 2026"
   data-report="reports/2026-11-23.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Hexagonal_Boron_Nitride.jpg/960px-Hexagonal_Boron_Nitride.jpg">
@@ -571,7 +585,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p8" data-topic="clinical" data-editors="1" data-rank="8" data-score="6"
+<article class="card tap" id="p8" data-topic="clinical" data-editors="1" data-rank="8" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-79380-1" data-headline="Inherited ALK mutation stalls nerve-cell development, setting stage for neuroblastoma" data-url="https://doi.org/10.1038/s41467-026-79380-1" data-cite="Liu, M., Polychronopoulos, P. A., Xia, Y., Oppelt, A., Navarro, A. M., Chuang, T., Zubillaga, V., Cheng, H., Lin, Q., Boutin, L., Baulenas-Farrés, M., Ryu, J., Zhou, L., Metzger, H., Enge, M., Bexell, D., Johnsen, J. I., Bedoya-Reina, O. C., Palmer, R., ... Wilhelm, M. (2026). ALK R1275Q expands Schwann cell precursor-like cells during sympathoadrenal commitment, creating a permissive state for neuroblastoma initiation. Nature Communications, 17(1), 11914. https://doi.org/10.1038/s41467-026-79380-1"
   data-topicname="Clinical &amp; Disease Research" data-journal="Nature Communications" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Human_induced_pluripotent_stem_cell_colony_%2851816035910%29.jpg/500px-Human_induced_pluripotent_stem_cell_colony_%2851816035910%29.jpg">
@@ -611,7 +625,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </div>
   <h2 class="by-topic">More by topic</h2>
   <section class="topic-section"><h3>Physics</h3><div class="grid">
-<article class="card" id="p9" data-topic="physics" data-editors="0" data-rank="9" data-score="7"
+<article class="card tap" id="p9" data-topic="physics" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1038/s41567-026-03493-z" data-headline="Self-correcting quantum memory outlasts the best uncorrected qubit in its own device" data-url="https://doi.org/10.1038/s41567-026-03493-z" data-cite="Ni, Z., Hu, L., Cai, Y., Zhang, L., Mai, J., Deng, X., Zheng, P., Liu, S., Zheng, S., Xu, Y., &amp; Yu, D. (2026). Extending qubit lifetime beyond break-even and enhancing quantum sensing by autonomous quantum error correction. Nature Physics. https://doi.org/10.1038/s41567-026-03493-z"
   data-topicname="Physics" data-journal="Nature Physics" data-date="Nov 16, 2026"
   data-report="reports/2026-11-23.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Two_AES_5-cells_cavities.jpg/500px-Two_AES_5-cells_cavities.jpg">
@@ -649,7 +663,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p14" data-topic="physics" data-editors="0" data-rank="14" data-score="6"
+<article class="card tap" id="p14" data-topic="physics" data-editors="0" data-rank="14" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-79534-1" data-headline="Controlling light&#39;s phase on chips by tuning losses instead of refractive index" data-url="https://doi.org/10.1038/s41467-026-79534-1" data-cite="Zelaya, K., Friedman, J., Rivera, H. A. R., Preble, S., &amp; Miri, M. (2026). Non Hermitian synthetic phase shifter with topologically protected phase control via tunable losses. Nature Communications. https://doi.org/10.1038/s41467-026-79534-1"
   data-topicname="Physics" data-journal="Nature Communications" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/U.S._Department_of_Energy_-_Science_-_408_003_008_%2810314800126%29.jpg/960px-U.S._Department_of_Energy_-_Science_-_408_003_008_%2810314800126%29.jpg">
@@ -687,7 +701,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Chemistry</h3><div class="grid">
-<article class="card" id="p15" data-topic="chemistry" data-editors="0" data-rank="15" data-score="6"
+<article class="card tap" id="p15" data-topic="chemistry" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1126/science.aee2641" data-headline="A helper protein lets microbes make a toxic cancer drug without poisoning themselves" data-url="https://doi.org/10.1126/science.aee2641" data-cite="Boesger, H. A., Fang, E., Wang, R., Harte, R. J., Koroleva, A., Tunckanat, T., Momin, A. N., Elliott, S. J., Metsä-Ketelä, M., Newmister, S. A., &amp; Sherman, D. H. (2026). Balancing redox-mediated cytotoxicity and catalysis in natural product biosynthesis. Science, 394(6826), 859-863. https://doi.org/10.1126/science.aee2641"
   data-topicname="Chemistry" data-journal="Science" data-date="Nov 19, 2026"
   data-report="reports/2026-11-23.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/AFM-IR_of_Streptomyces_bacteria.png/960px-AFM-IR_of_Streptomyces_bacteria.png">
@@ -725,7 +739,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p16" data-topic="chemistry" data-editors="0" data-rank="16" data-score="6"
+<article class="card tap" id="p16" data-topic="chemistry" data-editors="0" data-rank="16" data-score="6"
   data-key="https://doi.org/10.1038/s41557-026-02306-3" data-headline="Nickel catalysts steer reactions to build four kinds of alkene from similar ingredients" data-url="https://doi.org/10.1038/s41557-026-02306-3" data-cite="Mao, S., Junge, K., &amp; Beller, M. (2026). Sorting reaction pathways to program alkene skeletons. Nature Chemistry. https://doi.org/10.1038/s41557-026-02306-3"
   data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Nov 20, 2026"
   data-report="reports/2026-11-23.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Trippy-nickel-catalyst.png/500px-Trippy-nickel-catalyst.png">
@@ -763,7 +777,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Mathematics &amp; Statistics</h3><div class="grid">
-<article class="card" id="p10" data-topic="math_stats" data-editors="0" data-rank="10" data-score="7"
+<article class="card tap" id="p10" data-topic="math_stats" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.48550/arXiv.2611.26729" data-headline="Regular polygons have the highest &#39;free-edge&#39; vibration tone for their size" data-url="https://doi.org/10.48550/arXiv.2611.26729" data-cite="Luo, S., &amp; Xie, B. (2026). The regular $N$-gon maximizes first positive Neumann eigenvalue among simple polygons with at most $N$ sides and fixed area. arXiv (Mathematics). https://doi.org/10.48550/arXiv.2611.26729"
   data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Decagon_concave_hexagon_tiling.png/960px-Decagon_concave_hexagon_tiling.png">
@@ -801,7 +815,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p11" data-topic="math_stats" data-editors="0" data-rank="11" data-score="7"
+<article class="card tap" id="p11" data-topic="math_stats" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.48550/arXiv.2611.26768" data-headline="Any three-letter choices at each position can build an endless square-free word" data-url="https://doi.org/10.48550/arXiv.2611.26768" data-cite="Rosenfeld, M. (2026). Avoiding squares over words with lists of size three. arXiv (Mathematics). https://doi.org/10.48550/arXiv.2611.26768"
   data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Ave_Maria%2C_Kloster_Zinna%2C_Germany.jpg/960px-Ave_Maria%2C_Kloster_Zinna%2C_Germany.jpg">
@@ -839,7 +853,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Computer Science &amp; IT</h3><div class="grid">
-<article class="card" id="p17" data-topic="computing" data-editors="0" data-rank="17" data-score="6"
+<article class="card tap" id="p17" data-topic="computing" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.48550/arXiv.2611.26756" data-headline="Reinforcement learning can repair AI math reasoning taught with flawed examples" data-url="https://doi.org/10.48550/arXiv.2611.26756" data-cite="Misra, A., Vinod, S., &amp; Dai, H. (2026). Reinforcement Learning Unlearns Corrupted SFT Reasoning. arXiv (Computer Science). https://doi.org/10.48550/arXiv.2611.26756"
   data-topicname="Computer Science &amp; IT" data-journal="arXiv (Computer Science)" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Canadian_homework_example.jpg/960px-Canadian_homework_example.jpg">
@@ -877,7 +891,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p18" data-topic="computing" data-editors="0" data-rank="18" data-score="6"
+<article class="card tap" id="p18" data-topic="computing" data-editors="0" data-rank="18" data-score="6"
   data-key="https://doi.org/10.48550/arXiv.2611.26711" data-headline="AI interpretability test can be fooled by &#39;parasite features&#39;" data-url="https://doi.org/10.48550/arXiv.2611.26711" data-cite="Sutter, D., Yao, Q., Boguraev, S., Minder, J., Maio, A. D., Hofmann, T., Mahowald, K., &amp; Pimentel, T. (2026). Parasite Features: Causal Abstraction Through Spurious Pathways. arXiv (Computer Science). https://doi.org/10.48550/arXiv.2611.26711"
   data-topicname="Computer Science &amp; IT" data-journal="arXiv (Computer Science)" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/CCR_919_Structure.jpg/500px-CCR_919_Structure.jpg">
@@ -915,7 +929,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Astronomy &amp; Planetary Science</h3><div class="grid">
-<article class="card" id="p19" data-topic="astronomy" data-editors="0" data-rank="19" data-score="6"
+<article class="card tap" id="p19" data-topic="astronomy" data-editors="0" data-rank="19" data-score="6"
   data-key="https://doi.org/10.1038/s41550-026-03025-y" data-headline="Two quasars sit inside an unexpectedly hot gas bubble in the early universe" data-url="https://doi.org/10.1038/s41550-026-03025-y" data-cite="Hall, K. R., Zakamska, N. L., Bennett, J. S., Chen, Y., &amp; Fan, X. (2026). Excess intergalactic heating around a dual quasar system 2.8 Gyr after the Big Bang. Nature Astronomy. https://doi.org/10.1038/s41550-026-03025-y"
   data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/The_Atacama_Large_Millimeter_Array_%28ALMA%29_by_night%2C_under_the_Magellanic_Clouds.jpg/960px-The_Atacama_Large_Millimeter_Array_%28ALMA%29_by_night%2C_under_the_Magellanic_Clouds.jpg">
@@ -953,7 +967,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Materials &amp; Nanoscience</h3><div class="grid">
-<article class="card" id="p12" data-topic="materials" data-editors="0" data-rank="12" data-score="7"
+<article class="card tap" id="p12" data-topic="materials" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1038/s41586-026-11427-1" data-headline="Better-connected surface layer pushes perovskite solar cells near 28% efficiency" data-url="https://doi.org/10.1038/s41586-026-11427-1" data-cite="Dong, B., Cui, M., Chen, C., Zhao, R., Ju, H., Xue, J., Yang, Y., Zheng, L., Zeng, L., Ran, Y., Li, T., Zhang, Z., Chen, G., Lan, J., Fan, Q., Jiang, L., Feng, S., Li, J., Su, W., ... Liu, Y. (2026). Band-Edge-Extended Heterointerfaces for Perovskite Solar Cells and Tandems. Nature. https://doi.org/10.1038/s41586-026-11427-1"
   data-topicname="Materials &amp; Nanoscience" data-journal="Nature" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Perovskite_solar_cell_architectures.jpg/500px-Perovskite_solar_cell_architectures.jpg">
@@ -991,7 +1005,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p20" data-topic="materials" data-editors="0" data-rank="20" data-score="6"
+<article class="card tap" id="p20" data-topic="materials" data-editors="0" data-rank="20" data-score="6"
   data-key="https://doi.org/10.1038/s41563-026-02801-5" data-headline="Machine learning helps design a 3D-printed titanium alloy that is both strong and stretchy" data-url="https://doi.org/10.1038/s41563-026-02801-5" data-cite="Liu, J., &amp; Huang, A. (2026). Nanostructures strengthen titanium alloys. Nature Materials. https://doi.org/10.1038/s41563-026-02801-5"
   data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="Nov 20, 2026"
   data-report="reports/2026-11-23.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/JPL_3D-Printed_Part_Springs_Forward_%28PIA26706_figA%29.jpg/960px-JPL_3D-Printed_Part_Springs_Forward_%28PIA26706_figA%29.jpg">
@@ -1029,7 +1043,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Core Engineering</h3><div class="grid">
-<article class="card" id="p21" data-topic="core_engineering" data-editors="0" data-rank="21" data-score="6"
+<article class="card tap" id="p21" data-topic="core_engineering" data-editors="0" data-rank="21" data-score="6"
   data-key="https://doi.org/10.1038/s41928-026-01737-7" data-headline="Combining 2D and 1D materials to build complementary computer-chip circuits" data-url="https://doi.org/10.1038/s41928-026-01737-7" data-cite="Sun, Y., Zhang, L., Wang, H., Yin, R., Xia, X., Li, Z., He, K., Jin, C., Li, T., Li, W., Yu, Z., Qiu, H., Zhu, M., &amp; Wang, X. (2026). Mixed-dimensional complementary metal–oxide–semiconductor technology for high-performance integrated circuits. Nature Electronics. https://doi.org/10.1038/s41928-026-01737-7"
   data-topicname="Core Engineering" data-journal="Nature Electronics" data-date="Nov 16, 2026"
   data-report="reports/2026-11-23.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Transistor_CNFET.jpg/500px-Transistor_CNFET.jpg">
@@ -1067,7 +1081,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p22" data-topic="core_engineering" data-editors="0" data-rank="22" data-score="6"
+<article class="card tap" id="p22" data-topic="core_engineering" data-editors="0" data-rank="22" data-score="6"
   data-key="https://doi.org/10.1038/s41565-026-02327-6" data-headline="3D X-ray movies show which hidden structures make battery electrode grains work harder" data-url="https://doi.org/10.1038/s41565-026-02327-6" data-cite="Vanpeene, V., Stamati, O., Cadiou, F., Jacquet, Q., Villanova, J., &amp; Lyonnard, S. (2026). Four-dimensional X-ray nano-holotomography reveals multiscale chemomechanics in composite graphite–silicon battery electrodes. Nature Nanotechnology. https://doi.org/10.1038/s41565-026-02327-6"
   data-topicname="Core Engineering" data-journal="Nature Nanotechnology" data-date="Nov 20, 2026"
   data-report="reports/2026-11-23.html#p22" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Bogala_Graphite_Lanka_signs%28CSE-BOGA.N0000%29_with_CeyAnodes_%28pvt%29_-_Chairman_of_CeyAnodes_Cherantha_De_Silva_Ltd.jpg/960px-Bogala_Graphite_Lanka_signs%28CSE-BOGA.N0000%29_with_CeyAnodes_%28pvt%29_-_Chairman_of_CeyAnodes_Cherantha_De_Silva_Ltd.jpg">
@@ -1105,7 +1119,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Applied &amp; Emerging Tech</h3><div class="grid">
-<article class="card" id="p13" data-topic="applied_tech" data-editors="0" data-rank="13" data-score="7"
+<article class="card tap" id="p13" data-topic="applied_tech" data-editors="0" data-rank="13" data-score="7"
   data-key="https://doi.org/10.1126/scirobotics.aeg6618" data-headline="A 1.29-gram flapping-wing robot flies using only its own sensors and computer" data-url="https://doi.org/10.1126/scirobotics.aeg6618" data-cite="Hsiao, Y., Kieu, Q. P., Guan, Z., Kim, S., Cai, J., Matteson, O., How, J. P., Helbling, E. F., &amp; Chen, Y. (2026). Controlled flight of an insect-scale flapping-wing robot via integrated onboard sensing and computation. Science Robotics, 11(120), eaeg6618. https://doi.org/10.1126/scirobotics.aeg6618"
   data-topicname="Applied &amp; Emerging Tech" data-journal="Science Robotics" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Overview_and_performance_of_flapping-wing_actuator_of_the_insectoid_robot.png/960px-Overview_and_performance_of_flapping-wing_actuator_of_the_insectoid_robot.png">
@@ -1143,7 +1157,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p23" data-topic="applied_tech" data-editors="0" data-rank="23" data-score="6"
+<article class="card tap" id="p23" data-topic="applied_tech" data-editors="0" data-rank="23" data-score="6"
   data-key="https://doi.org/10.1126/scirobotics.aee1549" data-headline="AI that reads scenes and signs helps a four-legged robot hike kilometres" data-url="https://doi.org/10.1126/scirobotics.aee1549" data-cite="Miki, T., Schmid, R., Patel, M., Tuna, T., Richter, J., Nubert, J., Lee, J., Müller, M., &amp; Hutter, M. (2026). Bridging vision-language reasoning and learned control for legged navigation in the wild. Science Robotics, 11(120), eaee1549. https://doi.org/10.1126/scirobotics.aee1549"
   data-topicname="Applied &amp; Emerging Tech" data-journal="Science Robotics" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p23" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Shadow_Hand_Bulb_large.jpg/960px-Shadow_Hand_Bulb_large.jpg">
@@ -1181,7 +1195,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Cellular &amp; Molecular</h3><div class="grid">
-<article class="card" id="p24" data-topic="cell_molecular" data-editors="0" data-rank="24" data-score="6"
+<article class="card tap" id="p24" data-topic="cell_molecular" data-editors="0" data-rank="24" data-score="6"
   data-key="https://doi.org/10.1038/s41588-026-02843-0" data-headline="Lab-grown brain immune cells from 261 people link genes to dementia risk" data-url="https://doi.org/10.1038/s41588-026-02843-0" data-cite="Perez-Alcantara, M., Washer, S. J., Chen, Y., Steer, J., Gonzalez-Padilla, D., McWilliam, J., Willé, D., Panousis, N., Kolberg, P., Navarro-Guerrero, E., Alasoo, K., Hall-Roberts, H., Williams, J., Cowley, S. A., Trynka, G., &amp; Bassett, A. R. (2026). Integrated QTL mapping and CRISPR screening in pooled iPSC-derived microglia reveals genetic drivers of neurodegenerative risk. Nature Genetics. https://doi.org/10.1038/s41588-026-02843-0"
   data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p24" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Veac102f2-GEVE-genomc%2Bfunctional-char.jpg/960px-Veac102f2-GEVE-genomc%2Bfunctional-char.jpg">
@@ -1219,7 +1233,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p35" data-topic="cell_molecular" data-editors="0" data-rank="35" data-score="5"
+<article class="card tap" id="p35" data-topic="cell_molecular" data-editors="0" data-rank="35" data-score="5"
   data-key="https://doi.org/10.1038/s41556-026-02119-z" data-headline="Damaged lysosomes form internal protein clumps that slow leakage of their contents" data-url="https://doi.org/10.1038/s41556-026-02119-z" data-cite="Li, X., Zhang, Y., Zhao, K., Chen, G., Cui, D., Nikan, M., Young, S. G., Li, X., Bennett, C. F., Seth, P. P., Ni, T., Gutierrez, M. G., &amp; Jiang, H. (2026). Endolysosomal damage promotes intraluminal protein condensate formation that limits cytosolic leakage. Nature Cell Biology. https://doi.org/10.1038/s41556-026-02119-z"
   data-topicname="Cellular &amp; Molecular" data-journal="Nature Cell Biology" data-date="Nov 20, 2026"
   data-report="reports/2026-11-23.html#p35" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Transmission_electron_microscopy_images_of_MSH-producing_cells_in_Delphinus_delphis.png/960px-Transmission_electron_microscopy_images_of_MSH-producing_cells_in_Delphinus_delphis.png">
@@ -1257,7 +1271,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Organismal &amp; Systems</h3><div class="grid">
-<article class="card" id="p25" data-topic="organismal" data-editors="0" data-rank="25" data-score="6"
+<article class="card tap" id="p25" data-topic="organismal" data-editors="0" data-rank="25" data-score="6"
   data-key="https://doi.org/10.1038/s41593-026-02505-8" data-headline="Brain immune cells may help mice forget motor skills by eating myelin" data-url="https://doi.org/10.1038/s41593-026-02505-8" data-cite="Hu, Z., Luo, Y., Zhou, T., Wu, X., Ma, J., Wang, C., Wang, L., Wang, X., Shen, Y., Gu, Y., &amp; Wang, L. (2026). Microglia mediate motor memory decay through activity-dependent phagocytosis of myelin sheaths. Nature Neuroscience. https://doi.org/10.1038/s41593-026-02505-8"
   data-topicname="Organismal &amp; Systems" data-journal="Nature Neuroscience" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p25" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Rat_Arc_protein.png/960px-Rat_Arc_protein.png">
@@ -1295,7 +1309,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p26" data-topic="organismal" data-editors="0" data-rank="26" data-score="6"
+<article class="card tap" id="p26" data-topic="organismal" data-editors="0" data-rank="26" data-score="6"
   data-key="https://doi.org/10.1016/j.cell.2026.10.038" data-headline="Lungfish reuse a toxin to rebuild their skin for life on land" data-url="https://doi.org/10.1016/j.cell.2026.10.038" data-cite="Siciliani, D., Benedicenti, O., Posavi, M., Omotade, T., Amortegui, S. X., Garcia, B. J., Heimroth, R. D., Santos, Y. S. d., Stefani, C., Gulisija, D., Chen, J., Vámosi, B., Enyedi, B., Johnston, C. A., &amp; Salinas, I. (2026). Evolutionary repurposing of a pore-forming toxin drives epithelial remodeling during terrestrial adaptation. Cell. https://doi.org/10.1016/j.cell.2026.10.038"
   data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p26" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/African_Lungfish_CAS_1.JPG/960px-African_Lungfish_CAS_1.JPG">
@@ -1333,7 +1347,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Ecology &amp; Biodiversity</h3><div class="grid">
-<article class="card" id="p27" data-topic="ecology" data-editors="0" data-rank="27" data-score="6"
+<article class="card tap" id="p27" data-topic="ecology" data-editors="0" data-rank="27" data-score="6"
   data-key="https://doi.org/10.1038/d41586-026-03606-x" data-headline="Bacteria detect virus-infected algae and help speed up bloom collapse" data-url="https://doi.org/10.1038/d41586-026-03606-x" data-cite="Bacteria and viruses team up to hasten the demise of algal blooms. (2026). Nature. https://doi.org/10.1038/d41586-026-03606-x"
   data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="Nov 19, 2026"
   data-report="reports/2026-11-23.html#p27" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Atlanic_ocean_Portugal-Fuerteventura_-_algal_bloom_02_ies.jpg/960px-Atlanic_ocean_Portugal-Fuerteventura_-_algal_bloom_02_ies.jpg">
@@ -1371,7 +1385,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p36" data-topic="ecology" data-editors="0" data-rank="36" data-score="5"
+<article class="card tap" id="p36" data-topic="ecology" data-editors="0" data-rank="36" data-score="5"
   data-key="https://doi.org/10.1038/s41467-026-79802-0" data-headline="An aging-related plant protein helps a heat-response protein survive in warm weather" data-url="https://doi.org/10.1038/s41467-026-79802-0" data-cite="Park, S., Moo, T. L., &amp; Chua, N. (2026). ORE1 stabilizes PIF4 protein through a UBP12/UBP13-dependent regulatory module in thermomorphogenesis. Nature Communications. https://doi.org/10.1038/s41467-026-79802-0"
   data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Communications" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p36" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Arabidopsis_thaliana_kz06.jpg/960px-Arabidopsis_thaliana_kz06.jpg">
@@ -1409,7 +1423,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Clinical &amp; Disease Research</h3><div class="grid">
-<article class="card" id="p28" data-topic="clinical" data-editors="0" data-rank="28" data-score="6"
+<article class="card tap" id="p28" data-topic="clinical" data-editors="0" data-rank="28" data-score="6"
   data-key="https://doi.org/10.1001/jama.2026.17078" data-headline="Defibrillators did not cut combined sudden death and dangerous arrhythmia in scarred, mildly weak hearts" data-url="https://doi.org/10.1001/jama.2026.17078" data-cite="Selvanayagam, J. B., Cleland, J. G. F., Hillis, G. S., Pasupathy, S., Billot, L., George, K. E., Atherton, J. J., Berry, C., Tonchev, I., Gianacas, C., Jung, W., Prasad, S. K., Pasquale, C. G. D., Brachmann, J., Ganesan, A., Investigators, C. M. R. M. o. M. t. M. L. V. S. D. T., Ananthakrishna, R., Arstall, M., Campbell, N., ... Zvereva, V. (2026). CMR to Guide Defibrillator Implantation for LVEF. JAMA, 336(19), 1734. https://doi.org/10.1001/jama.2026.17078"
   data-topicname="Clinical &amp; Disease Research" data-journal="JAMA" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p28" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Implantable_cardioverter-defibrillator.jpg/500px-Implantable_cardioverter-defibrillator.jpg">
@@ -1447,7 +1461,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p29" data-topic="clinical" data-editors="0" data-rank="29" data-score="6"
+<article class="card tap" id="p29" data-topic="clinical" data-editors="0" data-rank="29" data-score="6"
   data-key="https://doi.org/10.1001/jama.2026.18491" data-headline="Fatty liver disease in lean people carries similar risks to obese cases" data-url="https://doi.org/10.1001/jama.2026.18491" data-cite="Avila, L. d., AlNaamani, K. M., Papatheodoridi, M., Petta, S., Hagström, H., Kim, S. U., Nakajima, A., Crespo, J., Castera, L., Alkhouri, N., Zheng, M., Treeprasertsuk, S., Shalimar, Tsochatzis, E., Trivikrama, S. K., Fan, J., Roberts, S. K., Alswat, K., Wong, V. W., ... Racila, A. (2026). Histologic Features and Clinical Outcomes of Lean Metabolic Dysfunction–Associated Steatotic Liver Disease. JAMA, 336(19), 1745. https://doi.org/10.1001/jama.2026.18491"
   data-topicname="Clinical &amp; Disease Research" data-journal="JAMA" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p29" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Liver_biopsy_of_glycogen_storage_disorder%2C_PAS_after_Diastase_treatment.jpg/500px-Liver_biopsy_of_glycogen_storage_disorder%2C_PAS_after_Diastase_treatment.jpg">
@@ -1485,7 +1499,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Therapeutics &amp; Care</h3><div class="grid">
-<article class="card" id="p30" data-topic="therapeutics" data-editors="0" data-rank="30" data-score="6"
+<article class="card tap" id="p30" data-topic="therapeutics" data-editors="0" data-rank="30" data-score="6"
   data-key="https://doi.org/10.1016/S0140-6736(26)01806-4" data-headline="Dual-target CAR T cells for hard-to-treat myeloma pass first safety test" data-url="https://doi.org/10.1016/S0140-6736(26)01806-4" data-cite="Puliafito, B. R., Graham, C. E., Raje, N. S., Yee, A. J., Cirstea, D. D., Branagan, A. R., Horick, N. K., Parker, A. L., King, M., Ogier, M. G., Leick, M. B., Nikiforow, S., Gallagher, K. M. E., Frigault, M. J., Maus, M. V., Alexander, S. G., Armant, M., Barselau, A., Berger, T. R., ... Wiggin, H. (2026). Natural ligand-based CAR T-cell therapy targeting BCMA and TACI for relapsed or refractory multiple myeloma (TriPRIL): a non-randomised, phase 1, first-in-human trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)01806-4"
   data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p30" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Prinzip_einer_CAR_T-Zell_Therapie.jpg/960px-Prinzip_einer_CAR_T-Zell_Therapie.jpg">
@@ -1523,7 +1537,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p31" data-topic="therapeutics" data-editors="0" data-rank="31" data-score="6"
+<article class="card tap" id="p31" data-topic="therapeutics" data-editors="0" data-rank="31" data-score="6"
   data-key="https://doi.org/10.1126/scitranslmed.aej2067" data-headline="Silencing a liver enzyme protects mice from a toxic metabolic disease" data-url="https://doi.org/10.1126/scitranslmed.aej2067" data-cite="Ma, Y., Fujiwara, M., Murugan, N., Zhang, H., Belozerova, S., Beasley, J., Peck, C. K., Wood, T. C., Stiles, A. R., Young, S., El-Gharbawy, A., Barzi, M., Bissig-Choisat, B., Noetzli, L., &amp; Bissig, K. (2026). Rescue of glutaric aciduria type I by GalNAc-conjugated siRNA against aminoadipate semialdehyde synthase. Science Translational Medicine, 18(876), eaej2067. https://doi.org/10.1126/scitranslmed.aej2067"
   data-topicname="Therapeutics &amp; Care" data-journal="Science Translational Medicine" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p31" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Lab_mouse_mg_3263.jpg/960px-Lab_mouse_mg_3263.jpg">
@@ -1561,7 +1575,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Behavioral &amp; Mental Health</h3><div class="grid">
-<article class="card" id="p32" data-topic="behavioral" data-editors="0" data-rank="32" data-score="6"
+<article class="card tap" id="p32" data-topic="behavioral" data-editors="0" data-rank="32" data-score="6"
   data-key="https://doi.org/10.1126/scitranslmed.adz9823" data-headline="Gentle brain stimulation at alpha rhythm boosts reward learning and eases low mood" data-url="https://doi.org/10.1126/scitranslmed.adz9823" data-cite="Wang, F., Jiang, M., Tang, Y., Chen, J., Jiang, L., Zhang, H., Li, L., Li, A., Chan, R. C. K., Li, X., Peng, W., &amp; Tu, Y. (2026). Temporal interference stimulation targeting the ventromedial prefrontal cortex enhances reward learning and improves depression scores. Science Translational Medicine, 18(876), eadz9823. https://doi.org/10.1126/scitranslmed.adz9823"
   data-topicname="Behavioral &amp; Mental Health" data-journal="Science Translational Medicine" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p32" data-image="">
@@ -1599,7 +1613,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p37" data-topic="behavioral" data-editors="0" data-rank="37" data-score="5"
+<article class="card tap" id="p37" data-topic="behavioral" data-editors="0" data-rank="37" data-score="5"
   data-key="https://doi.org/10.1038/s41467-026-79003-9" data-headline="Brain scans with millisecond timing show how we come to feel a limb is ours" data-url="https://doi.org/10.1038/s41467-026-79003-9" data-cite="Hauser, M. F. A., Coppi, S., Lundqvist, D., &amp; Ehrsson, H. H. (2026). Spatiotemporal brain dynamics of limb ownership perception. Nature Communications, 17(1), 11642. https://doi.org/10.1038/s41467-026-79003-9"
   data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Communications" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p37" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/NIMH_MEG.jpg/960px-NIMH_MEG.jpg">
@@ -1637,7 +1651,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Earth &amp; Water</h3><div class="grid">
-<article class="card" id="p33" data-topic="earth_water" data-editors="0" data-rank="33" data-score="6"
+<article class="card tap" id="p33" data-topic="earth_water" data-editors="0" data-rank="33" data-score="6"
   data-key="https://doi.org/10.1038/s41561-026-02139-2" data-headline="Atlantic Gulf Stream changes can warm the North Pacific through the Arctic air" data-url="https://doi.org/10.1038/s41561-026-02139-2" data-cite="Yamagami, Y., Tatebe, H., Kohyama, T., Kido, S., Okajima, S., &amp; Komuro, Y. (2026). Kuroshio Extension warming shaped by Gulf Stream variability via the Arctic atmosphere. Nature Geoscience. https://doi.org/10.1038/s41561-026-02139-2"
   data-topicname="Earth &amp; Water" data-journal="Nature Geoscience" data-date="Nov 17, 2026"
   data-report="reports/2026-11-23.html#p33" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/An_early_infra-red_image_attempting_to_map_the_Gulf_Stream_off_the_eastern_United_States_%282282-28%29.jpg/960px-An_early_infra-red_image_attempting_to_map_the_Gulf_Stream_off_the_eastern_United_States_%282282-28%29.jpg">
@@ -1675,7 +1689,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Climate &amp; Environment</h3><div class="grid">
-<article class="card" id="p38" data-topic="climate" data-editors="0" data-rank="38" data-score="5"
+<article class="card tap" id="p38" data-topic="climate" data-editors="0" data-rank="38" data-score="5"
   data-key="https://doi.org/10.1038/s41467-026-79437-1" data-headline="How Baltic Sea plankton and weather shape gases swapped with the air" data-url="https://doi.org/10.1038/s41467-026-79437-1" data-cite="Foroughan, M., Holst, T., Kraft, K., Honkanen, M., Laakso, L., Hellén, H., Seppälä, J., Stenbäck, K., Marandino, C., &amp; Rinnan, R. (2026). Marine volatile organic compounds air-sea exchange dynamics across a summer-to-autumn ecosystem transition. Nature Communications, 17(1), 11712. https://doi.org/10.1038/s41467-026-79437-1"
   data-topicname="Climate &amp; Environment" data-journal="Nature Communications" data-date="Nov 23, 2026"
   data-report="reports/2026-11-23.html#p38" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/R%C3%BCgen%2C_Beach_at_Sellin_--_2009_--_1173.jpg/960px-R%C3%BCgen%2C_Beach_at_Sellin_--_2009_--_1173.jpg">
@@ -1713,7 +1727,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Social &amp; Economic Sciences</h3><div class="grid">
-<article class="card" id="p34" data-topic="social_economic" data-editors="0" data-rank="34" data-score="6"
+<article class="card tap" id="p34" data-topic="social_economic" data-editors="0" data-rank="34" data-score="6"
   data-key="https://doi.org/10.1038/s41560-026-02164-w" data-headline="Pairing home energy upgrades with solar could help poorer households save more" data-url="https://doi.org/10.1038/s41560-026-02164-w" data-cite="Min, Y., &amp; Wu, G. C. (2026). Targeted technology coadoption for reconciling energy savings and equity gains in the residential energy transition. Nature Energy. https://doi.org/10.1038/s41560-026-02164-w"
   data-topicname="Social &amp; Economic Sciences" data-journal="Nature Energy" data-date="Nov 18, 2026"
   data-report="reports/2026-11-23.html#p34" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Rooftop_solar_panels_in_Caldicot_-_geograph.org.uk_-_6388281.jpg/960px-Rooftop_solar_panels_in_Caldicot_-_geograph.org.uk_-_6388281.jpg">
@@ -1751,7 +1765,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 
-<article class="card" id="p39" data-topic="social_economic" data-editors="0" data-rank="39" data-score="5"
+<article class="card tap" id="p39" data-topic="social_economic" data-editors="0" data-rank="39" data-score="5"
   data-key="https://doi.org/10.1038/s41562-026-02625-y" data-headline="Words people use often are more likely to exist across many languages" data-url="https://doi.org/10.1038/s41562-026-02625-y" data-cite="Khishigsuren, T., Mollica, F., Vylomova, E., &amp; Kemp, C. (2026). Usage frequency predicts lexicalization across languages. Nature Human Behaviour. https://doi.org/10.1038/s41562-026-02625-y"
   data-topicname="Social &amp; Economic Sciences" data-journal="Nature Human Behaviour" data-date="Nov 16, 2026"
   data-report="reports/2026-11-23.html#p39" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/CLOOC_D338_the_standard_webster_pocket_dictionary.jpg/960px-CLOOC_D338_the_standard_webster_pocket_dictionary.jpg">
@@ -1789,7 +1803,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </details>
 </article>
 </div></section><section class="topic-section"><h3>Resource &amp; Applied Fields</h3><div class="grid">
-<article class="card" id="p40" data-topic="resources" data-editors="0" data-rank="40" data-score="5"
+<article class="card tap" id="p40" data-topic="resources" data-editors="0" data-rank="40" data-score="5"
   data-key="https://doi.org/10.1038/s41588-026-02829-y" data-headline="Complete pig genomes reveal moving centromeres and genes behind high-altitude adaptation" data-url="https://doi.org/10.1038/s41588-026-02829-y" data-cite="Feng, Y., Du, H., Zhang, J., Ma, Y., Lu, S., Ni, R., Liu, Z., Ma, S., An, Z., Jin, W., Tong, S., Gao, Z., Lu, J., Wu, J., Zhang, H., Yin, Z., Bao, W., Wang, H., Zheng, X., ... Liu, J. (2026). High-quality pig pan-genome resources illuminate centromere evolution and enhance genotype–phenotype mapping. Nature Genetics. https://doi.org/10.1038/s41588-026-02829-y"
   data-topicname="Resource &amp; Applied Fields" data-journal="Nature Genetics" data-date="Nov 16, 2026"
   data-report="reports/2026-11-23.html#p40" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Porcs_tibetains.jpg/960px-Porcs_tibetains.jpg">
@@ -1831,7 +1845,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 </div>
 <section>
   <h2>References</h2>
-  <div class="glass refs-wrap">
+  <div class="flat refs-wrap">
   <ol class="refs"><li id="ref1" value="1">Trimble, J. S., Berreur, J., Kohn, A. R., Crawshaw, R., Johannissen, L. O., Ortmayer, M., Levy, C. W., Heyes, D. J., Hay, S., &amp; Green, A. P. (2026). An artificial photoenzyme constrains substrates for selective antarafacial electrocyclizations. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02297-1</li><li id="ref2" value="2">Tropical land-use intensification reshapes biodiversity in expected and unexpected ways. (2026). <em>Nature</em>. https://doi.org/10.1038/d41586-026-03602-1</li><li id="ref3" value="3">Esmaili, E., Puma, M. J., Ludlow, F., Jobbová, E., Kumar, J., Holm, P., Ljungqvist, F. C., Matthews, J. A., Dahl, J. R., &amp; Seim, A. (2026). El Niño amplified food insecurity in early modern Europe from 1500 to 1800. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01460-8</li><li id="ref4" value="4">Wang, D., Raza, Y. N., Roberts, A. L., Bowyer, R. C. E., Ramisch, A., Tomlinson, M., Shore, C. J., Yan, X., Dermitzakis, E. T., Steves, C. J., Bell, J. T., Menni, C., Moustafa, J. S. E., &amp; Small, K. S. (2026). Longitudinal changes in mis-splicing in a cohort of female twins are widespread and highlight mechanisms of ageing. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-78288-0</li><li id="ref5" value="5">Fjell, A. M., Grødem, E. O. S., Lunansky, G., Vidal-Piñeiro, D., Rogeberg, O., &amp; Walhovd, K. B. (2026). Generational gains in cognitive capacity and dementia incidence rates in Western countries. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04759-y</li><li id="ref6" value="6">Zheng, H., Kuipers, K. J. J., Hoeks, S., Sim, S., &amp; Huijbregts, M. A. J. (2026). Biodiversity footprints of food consumption decouple from economic growth at high income levels. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01465-3</li><li id="ref7" value="7">Hudnall, T. W. (2026). Isolable crystalline oxoboranes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02310-7</li><li id="ref8" value="8">Liu, M., Polychronopoulos, P. A., Xia, Y., Oppelt, A., Navarro, A. M., Chuang, T., Zubillaga, V., Cheng, H., Lin, Q., Boutin, L., Baulenas-Farrés, M., Ryu, J., Zhou, L., Metzger, H., Enge, M., Bexell, D., Johnsen, J. I., Bedoya-Reina, O. C., Palmer, R., ... Wilhelm, M. (2026). ALK R1275Q expands Schwann cell precursor-like cells during sympathoadrenal commitment, creating a permissive state for neuroblastoma initiation. <em>Nature Communications</em>, 17(1), 11914. https://doi.org/10.1038/s41467-026-79380-1</li><li id="ref9" value="9">Ni, Z., Hu, L., Cai, Y., Zhang, L., Mai, J., Deng, X., Zheng, P., Liu, S., Zheng, S., Xu, Y., &amp; Yu, D. (2026). Extending qubit lifetime beyond break-even and enhancing quantum sensing by autonomous quantum error correction. <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03493-z</li><li id="ref10" value="10">Luo, S., &amp; Xie, B. (2026). The regular $N$-gon maximizes first positive Neumann eigenvalue among simple polygons with at most $N$ sides and fixed area. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2611.26729</li><li id="ref11" value="11">Rosenfeld, M. (2026). Avoiding squares over words with lists of size three. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2611.26768</li><li id="ref12" value="12">Dong, B., Cui, M., Chen, C., Zhao, R., Ju, H., Xue, J., Yang, Y., Zheng, L., Zeng, L., Ran, Y., Li, T., Zhang, Z., Chen, G., Lan, J., Fan, Q., Jiang, L., Feng, S., Li, J., Su, W., ... Liu, Y. (2026). Band-Edge-Extended Heterointerfaces for Perovskite Solar Cells and Tandems. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11427-1</li><li id="ref13" value="13">Hsiao, Y., Kieu, Q. P., Guan, Z., Kim, S., Cai, J., Matteson, O., How, J. P., Helbling, E. F., &amp; Chen, Y. (2026). Controlled flight of an insect-scale flapping-wing robot via integrated onboard sensing and computation. <em>Science Robotics</em>, 11(120), eaeg6618. https://doi.org/10.1126/scirobotics.aeg6618</li><li id="ref14" value="14">Zelaya, K., Friedman, J., Rivera, H. A. R., Preble, S., &amp; Miri, M. (2026). Non Hermitian synthetic phase shifter with topologically protected phase control via tunable losses. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79534-1</li><li id="ref15" value="15">Boesger, H. A., Fang, E., Wang, R., Harte, R. J., Koroleva, A., Tunckanat, T., Momin, A. N., Elliott, S. J., Metsä-Ketelä, M., Newmister, S. A., &amp; Sherman, D. H. (2026). Balancing redox-mediated cytotoxicity and catalysis in natural product biosynthesis. <em>Science</em>, 394(6826), 859-863. https://doi.org/10.1126/science.aee2641</li><li id="ref16" value="16">Mao, S., Junge, K., &amp; Beller, M. (2026). Sorting reaction pathways to program alkene skeletons. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02306-3</li><li id="ref17" value="17">Misra, A., Vinod, S., &amp; Dai, H. (2026). Reinforcement Learning Unlearns Corrupted SFT Reasoning. <em>arXiv (Computer Science)</em>. https://doi.org/10.48550/arXiv.2611.26756</li><li id="ref18" value="18">Sutter, D., Yao, Q., Boguraev, S., Minder, J., Maio, A. D., Hofmann, T., Mahowald, K., &amp; Pimentel, T. (2026). Parasite Features: Causal Abstraction Through Spurious Pathways. <em>arXiv (Computer Science)</em>. https://doi.org/10.48550/arXiv.2611.26711</li><li id="ref19" value="19">Hall, K. R., Zakamska, N. L., Bennett, J. S., Chen, Y., &amp; Fan, X. (2026). Excess intergalactic heating around a dual quasar system 2.8 Gyr after the Big Bang. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03025-y</li><li id="ref20" value="20">Liu, J., &amp; Huang, A. (2026). Nanostructures strengthen titanium alloys. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02801-5</li><li id="ref21" value="21">Sun, Y., Zhang, L., Wang, H., Yin, R., Xia, X., Li, Z., He, K., Jin, C., Li, T., Li, W., Yu, Z., Qiu, H., Zhu, M., &amp; Wang, X. (2026). Mixed-dimensional complementary metal–oxide–semiconductor technology for high-performance integrated circuits. <em>Nature Electronics</em>. https://doi.org/10.1038/s41928-026-01737-7</li><li id="ref22" value="22">Vanpeene, V., Stamati, O., Cadiou, F., Jacquet, Q., Villanova, J., &amp; Lyonnard, S. (2026). Four-dimensional X-ray nano-holotomography reveals multiscale chemomechanics in composite graphite–silicon battery electrodes. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02327-6</li><li id="ref23" value="23">Miki, T., Schmid, R., Patel, M., Tuna, T., Richter, J., Nubert, J., Lee, J., Müller, M., &amp; Hutter, M. (2026). Bridging vision-language reasoning and learned control for legged navigation in the wild. <em>Science Robotics</em>, 11(120), eaee1549. https://doi.org/10.1126/scirobotics.aee1549</li><li id="ref24" value="24">Perez-Alcantara, M., Washer, S. J., Chen, Y., Steer, J., Gonzalez-Padilla, D., McWilliam, J., Willé, D., Panousis, N., Kolberg, P., Navarro-Guerrero, E., Alasoo, K., Hall-Roberts, H., Williams, J., Cowley, S. A., Trynka, G., &amp; Bassett, A. R. (2026). Integrated QTL mapping and CRISPR screening in pooled iPSC-derived microglia reveals genetic drivers of neurodegenerative risk. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02843-0</li><li id="ref25" value="25">Hu, Z., Luo, Y., Zhou, T., Wu, X., Ma, J., Wang, C., Wang, L., Wang, X., Shen, Y., Gu, Y., &amp; Wang, L. (2026). Microglia mediate motor memory decay through activity-dependent phagocytosis of myelin sheaths. <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02505-8</li><li id="ref26" value="26">Siciliani, D., Benedicenti, O., Posavi, M., Omotade, T., Amortegui, S. X., Garcia, B. J., Heimroth, R. D., Santos, Y. S. d., Stefani, C., Gulisija, D., Chen, J., Vámosi, B., Enyedi, B., Johnston, C. A., &amp; Salinas, I. (2026). Evolutionary repurposing of a pore-forming toxin drives epithelial remodeling during terrestrial adaptation. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.10.038</li><li id="ref27" value="27">Bacteria and viruses team up to hasten the demise of algal blooms. (2026). <em>Nature</em>. https://doi.org/10.1038/d41586-026-03606-x</li><li id="ref28" value="28">Selvanayagam, J. B., Cleland, J. G. F., Hillis, G. S., Pasupathy, S., Billot, L., George, K. E., Atherton, J. J., Berry, C., Tonchev, I., Gianacas, C., Jung, W., Prasad, S. K., Pasquale, C. G. D., Brachmann, J., Ganesan, A., Investigators, C. M. R. M. o. M. t. M. L. V. S. D. T., Ananthakrishna, R., Arstall, M., Campbell, N., ... Zvereva, V. (2026). CMR to Guide Defibrillator Implantation for LVEF. <em>JAMA</em>, 336(19), 1734. https://doi.org/10.1001/jama.2026.17078</li><li id="ref29" value="29">Avila, L. d., AlNaamani, K. M., Papatheodoridi, M., Petta, S., Hagström, H., Kim, S. U., Nakajima, A., Crespo, J., Castera, L., Alkhouri, N., Zheng, M., Treeprasertsuk, S., Shalimar, Tsochatzis, E., Trivikrama, S. K., Fan, J., Roberts, S. K., Alswat, K., Wong, V. W., ... Racila, A. (2026). Histologic Features and Clinical Outcomes of Lean Metabolic Dysfunction–Associated Steatotic Liver Disease. <em>JAMA</em>, 336(19), 1745. https://doi.org/10.1001/jama.2026.18491</li><li id="ref30" value="30">Puliafito, B. R., Graham, C. E., Raje, N. S., Yee, A. J., Cirstea, D. D., Branagan, A. R., Horick, N. K., Parker, A. L., King, M., Ogier, M. G., Leick, M. B., Nikiforow, S., Gallagher, K. M. E., Frigault, M. J., Maus, M. V., Alexander, S. G., Armant, M., Barselau, A., Berger, T. R., ... Wiggin, H. (2026). Natural ligand-based CAR T-cell therapy targeting BCMA and TACI for relapsed or refractory multiple myeloma (TriPRIL): a non-randomised, phase 1, first-in-human trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01806-4</li><li id="ref31" value="31">Ma, Y., Fujiwara, M., Murugan, N., Zhang, H., Belozerova, S., Beasley, J., Peck, C. K., Wood, T. C., Stiles, A. R., Young, S., El-Gharbawy, A., Barzi, M., Bissig-Choisat, B., Noetzli, L., &amp; Bissig, K. (2026). Rescue of glutaric aciduria type I by GalNAc-conjugated siRNA against aminoadipate semialdehyde synthase. <em>Science Translational Medicine</em>, 18(876), eaej2067. https://doi.org/10.1126/scitranslmed.aej2067</li><li id="ref32" value="32">Wang, F., Jiang, M., Tang, Y., Chen, J., Jiang, L., Zhang, H., Li, L., Li, A., Chan, R. C. K., Li, X., Peng, W., &amp; Tu, Y. (2026). Temporal interference stimulation targeting the ventromedial prefrontal cortex enhances reward learning and improves depression scores. <em>Science Translational Medicine</em>, 18(876), eadz9823. https://doi.org/10.1126/scitranslmed.adz9823</li><li id="ref33" value="33">Yamagami, Y., Tatebe, H., Kohyama, T., Kido, S., Okajima, S., &amp; Komuro, Y. (2026). Kuroshio Extension warming shaped by Gulf Stream variability via the Arctic atmosphere. <em>Nature Geoscience</em>. https://doi.org/10.1038/s41561-026-02139-2</li><li id="ref34" value="34">Min, Y., &amp; Wu, G. C. (2026). Targeted technology coadoption for reconciling energy savings and equity gains in the residential energy transition. <em>Nature Energy</em>. https://doi.org/10.1038/s41560-026-02164-w</li><li id="ref35" value="35">Li, X., Zhang, Y., Zhao, K., Chen, G., Cui, D., Nikan, M., Young, S. G., Li, X., Bennett, C. F., Seth, P. P., Ni, T., Gutierrez, M. G., &amp; Jiang, H. (2026). Endolysosomal damage promotes intraluminal protein condensate formation that limits cytosolic leakage. <em>Nature Cell Biology</em>. https://doi.org/10.1038/s41556-026-02119-z</li><li id="ref36" value="36">Park, S., Moo, T. L., &amp; Chua, N. (2026). ORE1 stabilizes PIF4 protein through a UBP12/UBP13-dependent regulatory module in thermomorphogenesis. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79802-0</li><li id="ref37" value="37">Hauser, M. F. A., Coppi, S., Lundqvist, D., &amp; Ehrsson, H. H. (2026). Spatiotemporal brain dynamics of limb ownership perception. <em>Nature Communications</em>, 17(1), 11642. https://doi.org/10.1038/s41467-026-79003-9</li><li id="ref38" value="38">Foroughan, M., Holst, T., Kraft, K., Honkanen, M., Laakso, L., Hellén, H., Seppälä, J., Stenbäck, K., Marandino, C., &amp; Rinnan, R. (2026). Marine volatile organic compounds air-sea exchange dynamics across a summer-to-autumn ecosystem transition. <em>Nature Communications</em>, 17(1), 11712. https://doi.org/10.1038/s41467-026-79437-1</li><li id="ref39" value="39">Khishigsuren, T., Mollica, F., Vylomova, E., &amp; Kemp, C. (2026). Usage frequency predicts lexicalization across languages. <em>Nature Human Behaviour</em>. https://doi.org/10.1038/s41562-026-02625-y</li><li id="ref40" value="40">Feng, Y., Du, H., Zhang, J., Ma, Y., Lu, S., Ni, R., Liu, Z., Ma, S., An, Z., Jin, W., Tong, S., Gao, Z., Lu, J., Wu, J., Zhang, H., Yin, Z., Bao, W., Wang, H., Zheng, X., ... Liu, J. (2026). High-quality pig pan-genome resources illuminate centromere evolution and enhance genotype–phenotype mapping. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02829-y</li></ol>
   </div>
 </section>
@@ -1960,7 +1974,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated Nov 30, 2026</p>
+        <p class="help">Version 1.4 · Updated Dec 01, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1970,7 +1984,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Nov 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 01, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../app.js" defer></script>
 <script>
 document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});

@@ -29,7 +29,9 @@ Set these as repository variables only if you want to spend less and accept some
 | `SCIDIGEST_MODEL` | `claude-sonnet-5-5` | `claude-opus-5-5` | Opus costs about twice as much per token for slightly sharper picks and summaries |
 | `SCIDIGEST_SUMMARY_EFFORT` | `medium` | `low` | Less "thinking" per summary, so fewer output tokens; usually fine for plain-language summaries |
 | `SCIDIGEST_RANK_EFFORT` | `high` | `medium` | Cheaper daily ranking; for this kind of judgement medium often matches high |
-| `SCIDIGEST_PER_TOPIC` | `2` | `1` or `0` | Fewer papers summarised per day (fewer topic picks) |
+| `SCIDIGEST_PER_TOPIC` | `1` | `0` or `2` | Topic picks per topic each day (0 = editor's picks only) |
+| `SCIDIGEST_TOP` | `6` | any | Editor's picks per day |
+| `SCIDIGEST_MIN_SCORE` | `6` | `1`-`10` | Topic picks below this AI-estimated significance are dropped |
 | `IDEA_CHECK_MODEL` | `claude-sonnet-5-5` | `claude-opus-5-5` | Opus costs about twice as much per idea check |
 
 ## Accounts
@@ -40,7 +42,7 @@ Readers can create an account in **Settings → Account** (email and password, p
 
 Every selected paper is assigned to one of 18 topics in 6 groups (Physical Sciences, Math & Computing; Engineering & Technology; Biological & Life Sciences; Health & Medical Sciences; Earth & Environmental Sciences; Society, Policy & Interdisciplinary Studies; full list in `scidigest/taxonomy.py`).
 
-Each day publishes **8 editor's picks** plus **up to 2 of the best papers in every topic** (`--per-topic`, or the `SCIDIGEST_PER_TOPIC` repository variable for the GitHub run). Readers choose their topics in the app and see "For you" papers on every day and review; the website has topic filter chips.
+Each day publishes **6 editor's picks** plus **at most 1 strong paper per topic** (significance 6/10 or more; `SCIDIGEST_TOP`, `SCIDIGEST_PER_TOPIC`, `SCIDIGEST_MIN_SCORE`). Readers see the **6 best** by default and can choose 12, 20 or all in Settings → Reading → Papers per report. Readers choose their topics in the app and see "For you" papers on every day and review; the website has topic filter chips.
 
 Sources now include about 40 journals (Nature and Science families, Cell, PNAS, NEJM, The Lancet, JAMA, The BMJ, PRL, PLOS, eLife) plus capped arXiv feeds for mathematics, computer science, statistics, economics and robotics. arXiv papers are labelled **Preprint** (not peer reviewed).
 

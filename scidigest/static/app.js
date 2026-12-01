@@ -15,8 +15,10 @@
   function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
   function forget(key) { try { localStorage.removeItem(key); } catch (e) {} }
 
+  function paperLimit() { var n = +(S && S.count); return n === 0 ? 0 : (n > 0 ? n : 6); }
+
   function defaults() {
-    return { topics: [], theme: "", size: "m", saver: false, motion: false, dimread: true,
+    return { topics: [], theme: "", size: "m", count: 6, saver: false, motion: false, dimread: true,
              ideaUrl: "", ideaToken: "", saved: {}, read: {}, ideas: [], updated: 0 };
   }
 
@@ -117,7 +119,7 @@
 
   // ------------------------------------------------------------- sync
   function syncable() {
-    return { topics: S.topics, theme: S.theme, size: S.size, saver: S.saver, motion: S.motion, dimread: S.dimread,
+    return { topics: S.topics, theme: S.theme, size: S.size, count: S.count, saver: S.saver, motion: S.motion, dimread: S.dimread,
              saved: S.saved, read: S.read, ideas: S.ideas, updated: S.updated };
   }
 
@@ -140,7 +142,7 @@
   function merge(remote) {
     remote = remote || {};
     var newer = (remote.updated || 0) > (S.updated || 0);
-    if (newer) ["topics", "theme", "size", "saver", "motion", "dimread"].forEach(function (k) { if (k in remote) S[k] = remote[k]; });
+    if (newer) ["topics", "theme", "size", "count", "saver", "motion", "dimread"].forEach(function (k) { if (k in remote) S[k] = remote[k]; });
     S.saved = Object.assign({}, remote.saved || {}, S.saved);
     S.read = Object.assign({}, remote.read || {}, S.read);
     var seen = {}, ideas = [];
@@ -346,6 +348,7 @@
       boxes.forEach(function (b) { b.checked = S.topics.indexOf(b.value) >= 0; });
       $$("input[name=theme]", dlg).forEach(function (r) { r.checked = r.value === (S.theme || ""); });
       $$("input[name=size]", dlg).forEach(function (r) { r.checked = r.value === (S.size || "m"); });
+      $$("input[name=count]", dlg).forEach(function (r) { r.checked = +r.value === paperLimit(); });
       $("#opt-saver").checked = !!S.saver; $("#opt-motion").checked = !!S.motion; $("#opt-dimread").checked = !!S.dimread;
       $("#idea-url").value = S.ideaUrl || ""; $("#idea-token").value = S.ideaToken || "";
       syncAll(); acctMode = "signin"; renderAccount();
@@ -370,6 +373,7 @@
     function readLook() {
       var th = $("input[name=theme]:checked", dlg), sz = $("input[name=size]:checked", dlg);
       S.theme = th ? th.value : ""; S.size = sz ? sz.value : "m";
+      var ct = $("input[name=count]:checked", dlg); S.count = ct ? +ct.value : 6;
       S.saver = $("#opt-saver").checked; S.motion = $("#opt-motion").checked; S.dimread = $("#opt-dimread").checked;
     }
     $$("[data-close]", dlg).forEach(function (b) { b.addEventListener("click", function () { dlg.close(); applyLook(); }); });
@@ -449,6 +453,32 @@
     $$(".topic-section", main).forEach(function (s) { if (!$("article.card", s)) s.classList.add("hidden"); });
     var bt = $("h2.by-topic", main); if (bt && !$(".topic-section:not(.hidden)", main)) bt.classList.add("hidden");
     var chips = $(".chips"); if (chips) chips.classList.add("hidden");
+  }
+
+  // Papers per report: show the N best (your topics first, then editor's picks, then by significance);
+  // the rest stay one tap away. Picking a topic chip shows every paper in that topic.
+  if (main) {
+    var limit = paperLimit(), allCards = $$("article.card", main);
+    if (limit && allCards.length > limit) {
+      var isMine = function (c) { return S.topics.indexOf(c.dataset.topic) >= 0; };
+      var order = allCards.slice().sort(function (a, b) {
+        var ma = isMine(a), mb = isMine(b);
+        if (ma !== mb) return ma ? -1 : 1;
+        var ea = a.dataset.editors === "1", eb = b.dataset.editors === "1";
+        if (ea !== eb) return ea ? -1 : 1;
+        return ea ? (+a.dataset.rank - +b.dataset.rank) : (+b.dataset.score - +a.dataset.score);
+      });
+      order.slice(limit).forEach(function (c) { c.classList.add("over"); });
+      $$(".grid, .topic-section", main).forEach(function (g) { if (!$("article.card:not(.over)", g)) g.classList.add("over"); });
+      var eh2 = $("h2.editors", main), bt2 = $("h2.by-topic", main);
+      if (eh2 && eh2.nextElementSibling && eh2.nextElementSibling.classList.contains("over")) eh2.classList.add("over");
+      if (bt2 && !$(".topic-section:not(.over)", main)) bt2.classList.add("over");
+      var hiddenCount = allCards.length - limit, box = el("div", "morebox");
+      box.appendChild(el("p", "small", "Showing the " + limit + " best of " + allCards.length + " papers. You can change this in Settings."));
+      var more = el("button", "listbtn", "Show " + hiddenCount + " more paper" + (hiddenCount === 1 ? "" : "s")); more.type = "button";
+      more.onclick = function () { main.classList.add("showall"); box.hidden = true; };
+      box.appendChild(more); main.appendChild(box);
+    }
   }
 
   // Cards: <article class="card" data-...> holding a <details> (the expandable summary) and a

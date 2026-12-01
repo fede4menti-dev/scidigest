@@ -88,8 +88,9 @@ def pick_image(article, summary: dict, copy, exclude: set | None = None) -> dict
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="scidigest", description="Daily digest of significant new research.")
-    p.add_argument("--top", type=int, default=8, help="number of editor's picks per report (default 8)")
-    p.add_argument("--per-topic", type=int, default=int(os.environ.get("SCIDIGEST_PER_TOPIC", "2")),
+    p.add_argument("--top", type=int, default=int(os.environ.get("SCIDIGEST_TOP", "6")),
+                   help="number of editor's picks per report (default 6)")
+    p.add_argument("--per-topic", type=int, default=int(os.environ.get("SCIDIGEST_PER_TOPIC", "1")),
                    help="extra best papers per topic for readers who filter by topic (default 2; 0 = off). "
                         "Each one adds a summary, so this is the main cost lever.")
     p.add_argument("--hours", type=int, default=336,

@@ -268,11 +268,19 @@ Make two kinds of selection in one list:
 - Editor's picks (editors_pick = true): exactly {top} papers, the most significant overall today, any topic,
   best first.
 - Topic picks (editors_pick = false): for EACH topic, up to {per_topic} of the best remaining papers in that
-  topic, so readers who only follow that topic still get good papers. Skip a topic if nothing in it is
-  worth reading; never pad with weak papers. A paper appears at most once in the list.
+  topic, so readers who only follow that topic still get good papers. Quality over quantity: a topic pick
+  must be a genuinely notable, well-supported result (score {min_score} or more out of 10). Skip a topic if
+  nothing in it reaches that bar; never pad with weak papers. A paper appears at most once in the list.
 
 Preprints (marked "preprint, not peer reviewed") are the main venue for mathematics, computer science,
 statistics and economics, so they are welcome as topic picks there; be stricter with them as editor's picks."""
+
+
+# Topic picks below this AI-estimated significance (1-10) are dropped; editor's picks are always kept.
+try:
+    MIN_SCORE = max(1, min(10, int(os.environ.get("SCIDIGEST_MIN_SCORE", "6"))))
+except ValueError:
+    MIN_SCORE = 6
 
 
 def _age(a: Article, today) -> str:
@@ -296,7 +304,7 @@ def rank(articles: list[Article], top: int, today=None, featured: dict | None = 
         note = f" | already featured on {', '.join(featured[i])}" if featured.get(i) else ""
         kind = " | preprint, not peer reviewed" if getattr(a, "preprint", False) else ""
         lines.append(f"[{i}] {a.journal}: {a.title}\n({_age(a, today)}{kind}{note})\n{a.abstract[:snippet]}")
-    system = RANK_SYSTEM + "\n\n" + TOPIC_RULES.format(topics=prompt_list(), top=top, per_topic=per_topic)
+    system = RANK_SYSTEM + "\n\n" + TOPIC_RULES.format(topics=prompt_list(), top=top, per_topic=per_topic, min_score=MIN_SCORE)
     data = ask_json_cheap(
         system,
         f"Today is {today:%A, %B %d, %Y}. Here are {len(articles)} recent papers. Make today's selections.\n\n"
@@ -316,6 +324,8 @@ def rank(articles: list[Article], top: int, today=None, featured: dict | None = 
     # Keep at most per_topic topic picks per topic.
     kept, count = [], {}
     for a, p in sorted(others, key=lambda x: -x[1].get("score", 0)):
+        if p.get("score", 0) < MIN_SCORE:
+            continue
         if count.get(p["topic"], 0) < per_topic:
             count[p["topic"]] = count.get(p["topic"], 0) + 1
             kept.append((a, p))
@@ -385,6 +395,8 @@ def rank_review(papers: list[dict], top: int, span: str, label: str,
     kept, count = [], {}
     for paper, p in sorted(others, key=lambda x: -x[1].get("score", 0)):
         t = paper.get("category") or "_"
+        if p.get("score", 0) < MIN_SCORE:
+            continue
         if count.get(t, 0) < per_topic:
             count[t] = count.get(t, 0) + 1
             kept.append((paper, p))

@@ -17,6 +17,8 @@ h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
 h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .topic-section>h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;align-items:start}
+#report-body:not(.showall):not(.filtering) .over{display:none}
+.morebox{margin-top:22px;max-width:420px}.morebox .small{color:var(--muted);font-size:.85rem;margin:0 0 8px}
 .card{border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .card.open,.card.open:hover,.card.open:active{grid-column:1/-1;background:var(--glass-strong);transform:none;cursor:auto}
 .card summary{list-style:none;cursor:pointer;display:block}
@@ -155,6 +157,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});
 (function(){var KEY="scidigest-topic",btns=[].slice.call(document.querySelectorAll(".chips button"));if(!btns.length)return;
 function apply(t){btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.topic===t))});
+var rb=document.getElementById("report-body");if(rb)rb.classList.toggle("filtering",!!t);var mb=document.querySelector(".morebox");if(mb)mb.classList.toggle("hidden",!!t);
 document.querySelectorAll("article.card").forEach(function(c){c.classList.toggle("hidden",!!t&&c.dataset.topic!==t)});
 document.querySelectorAll(".topic-section").forEach(function(s){s.classList.toggle("hidden",!s.querySelector("article.card:not(.hidden)"))});
 document.querySelectorAll("h2.by-topic").forEach(function(h){h.classList.toggle("hidden",!document.querySelector(".topic-section:not(.hidden)"))});

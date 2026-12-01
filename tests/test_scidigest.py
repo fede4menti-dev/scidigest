@@ -260,7 +260,8 @@ def test_topic_picks_and_quota(monkeypatch):
         {"index": 1, "topic": "physics", "editors_pick": True, "score": 8, "field": "f", "reason": ""},   # over top=1
         {"index": 2, "topic": "physics", "editors_pick": False, "score": 7, "field": "f", "reason": ""},
         {"index": 3, "topic": "physics", "editors_pick": False, "score": 6, "field": "f", "reason": ""},   # over quota
-        {"index": 4, "topic": "climate", "editors_pick": False, "score": 5, "field": "f", "reason": ""},
+        {"index": 4, "topic": "climate", "editors_pick": False, "score": 6, "field": "f", "reason": ""},
+        {"index": 5, "topic": "climate", "editors_pick": False, "score": 5, "field": "f", "reason": ""},   # below quality bar
         {"index": 4, "topic": "climate", "editors_pick": False, "score": 5, "field": "f", "reason": ""},   # duplicate
         {"index": 9, "topic": "climate", "editors_pick": False, "score": 5, "field": "f", "reason": ""},   # bad index
     ]

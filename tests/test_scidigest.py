@@ -280,7 +280,7 @@ def test_arxiv_preprint_flag_and_card_page(tmp_path):
     assert excerpt("short") == "short"
     site = _run(tmp_path, "2026-11-18")
     html = (site / "reports" / "2026-11-18.html").read_text()
-    assert 'class="card"' in html and "<summary>" in html and "Read more" in html
+    assert 'class="card tap"' in html and "<summary>" in html and "Read more" in html
     assert "References" in html and 'id="ref1"' in html
     topics = json.loads((site / "data" / "topics.json").read_text())
     assert len(topics["groups"]) == 6 and sum(len(g["topics"]) for g in topics["groups"]) == 18

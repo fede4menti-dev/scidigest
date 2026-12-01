@@ -153,9 +153,10 @@ def site_context(root: str, active: str = "home") -> dict:
     import os
     from .taxonomy import TOPICS, as_json
     from datetime import datetime, timezone
+    payments = os.environ.get("SCIDIGEST_PAYMENTS", "").strip() == "1"
     email = os.environ.get("SCIDIGEST_CONTACT_EMAIL", "").strip()
     contact_url = f"mailto:{email}" if email else "https://github.com/fede4menti-dev/scidigest/issues/new"
-    return dict(taxonomy=as_json(), topic_names={t: v["name"] for t, v in TOPICS.items()}, root=root,
+    return dict(payments=payments, taxonomy=as_json(), topic_names={t: v["name"] for t, v in TOPICS.items()}, root=root,
                 active=active, idea_url=os.environ.get("SCIDIGEST_IDEA_URL", "").strip(),
                 build=datetime.now(timezone.utc).strftime("%b %d, %Y"),
                 operator=os.environ.get("SCIDIGEST_OPERATOR", "").strip() or "the SciDigest maintainer",

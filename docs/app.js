@@ -367,7 +367,10 @@
     $$("input[name=theme], input[name=size], #opt-saver, #opt-motion, #opt-dimread", dlg).forEach(function (i) {
       i.addEventListener("change", function () {
         var prev = { theme: S.theme, size: S.size, saver: S.saver, motion: S.motion, dimread: S.dimread };
+        // Keep the control you just tapped in the same place, even when the text size changes the layout.
+        var box = $(".content", dlg), anchor = i.closest(".setrow, .seg") || i, top = anchor.getBoundingClientRect().top;
         readLook(); applyLook(); Object.assign(S, prev);   // preview only; Save keeps it
+        if (box) box.scrollTop += anchor.getBoundingClientRect().top - top;
       });
     });
     function readLook() {

@@ -44,7 +44,7 @@ def test_models_match_published_json(tmp_path):
     check(idx, "DigestIndex", nullable={"weekly", "monthly"})
     check(idx["days"][0], "DayEntry")
     check(idx["weekly"][0], "ReviewEntry")
-    added_later = {"kind", "id", "title", "period_start", "period_end", "intro"}
+    added_later = {"headlines_v", "kind", "id", "title", "period_start", "period_end", "intro"}
     check(day, "Digest", nullable=added_later)
     check(review, "Digest", nullable=added_later)
     check(day["papers"][0], "Paper", nullable={"published", "doi", "free_copy", "featured_on", "image", "image_query",

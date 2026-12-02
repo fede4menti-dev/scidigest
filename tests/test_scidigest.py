@@ -104,7 +104,7 @@ def test_site_publish_json_contract(tmp_path):
     d = json.loads((site / "data" / f"{day['date']}.json").read_text())
     assert d == json.loads((site / "data" / "latest.json").read_text())
     assert set(d) == {"format", "kind", "id", "title", "date", "period_start", "period_end", "generated_at",
-                      "scanned", "journals", "ai_summaries", "intro", "papers"}
+                      "scanned", "journals", "ai_summaries", "headlines_v", "intro", "papers"}
     assert d["kind"] == "daily" and d["id"] == d["date"]
     p = d["papers"][0]
     assert set(p) == {"rank", "headline", "original_title", "journal", "field", "significance", "reason",

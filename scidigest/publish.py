@@ -88,6 +88,7 @@ def day_json(entries, day: date, scanned: int, journals: list[str], ai: bool) ->
         "scanned": scanned,
         "journals": journals,
         "ai_summaries": ai,
+        "headlines_v": 2 if ai else 0,   # 2 = written with the plain, engaging headline rules
         "intro": "",
         "papers": [paper_json(e) for e in entries],
     }

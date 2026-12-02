@@ -48,6 +48,7 @@ struct Digest: Codable, Identifiable, Hashable {
     let scanned: Int
     let journals: [String]
     let aiSummaries: Bool
+    let headlinesV: Int?        // 2 = headlines in the plain, engaging style
     let intro: String?
     let papers: [Paper]
 

@@ -418,12 +418,27 @@ Rules:
 - Explain jargon the first time it appears, briefly and in plain words (or move it to key_terms).
 - Be clear about certainty: say whether this is a first result, a model/simulation, an animal or
   cell study, a small or large human study, etc., when the abstract makes that clear.
-- No hype words ("revolutionary", "breakthrough", "game-changer")."""
+- No hype words ("revolutionary", "breakthrough", "game-changer").
+
+Headline: someone scrolling past should get the finding in one quick read.
+- Say what was found as you would tell a friend: a clear subject, an active verb, the result.
+  Prefer "X does Y" over a pile of nouns. One idea only, at most 12 words.
+- Everyday words. No jargon or abbreviations except ones everybody knows (DNA, AI, MRI, virus).
+  No stacked or hyphenated labels like "AI-selected women" or "mesoscale-resolved dynamics".
+- Make it interesting through what is concrete or surprising in the result (who, what changed,
+  how much) and not through hype, questions or teasers.
+- Keep it true. Never claim more than the paper shows: keep "in mice", "in a small trial",
+  "may", "linked to" (not "causes") when they apply, and don't turn a correlation, a model or
+  an early result into a fact or a cure.
+  Hard to read: "AI-selected women benefit from extra MRI after normal mammograms, trial finds"
+  Better: "AI picks who needs MRI after a clear mammogram, catching cancers earlier"
+  Hard to read: "Mesoscale eddy-resolving simulations reveal enhanced Southern Ocean heat uptake"
+  Better: "Small ocean swirls help the Southern Ocean soak up more heat, models suggest"""
 
 SUMMARY_SCHEMA = {
     "type": "object",
     "properties": {
-        "headline": {"type": "string", "description": "plain-language headline, max ~12 words"},
+        "headline": {"type": "string", "description": "the finding in everyday words, active voice, max 12 words, no jargon, no overclaiming"},
         "summary": {"type": "string", "description": "2 short paragraphs: the question, what they did, what they found"},
         "why_it_matters": {"type": "string", "description": "2-3 sentences"},
         "key_terms": {

@@ -226,3 +226,89 @@ def dedupe_images(site: Path, days: int = 14, log=print) -> int:
     if removed:
         log(f"  removed {removed} duplicate photo(s); fresh ones will be found")
     return removed
+
+
+# ------------------------------------------------------------------ clearer headlines
+
+HEADLINE_SYSTEM = """You rewrite headlines of science news cards so a student scrolling past gets the
+finding in one quick read. For each paper you get its current headline and a plain-language summary.
+
+Rules for each new headline:
+- Say what was found as you would tell a friend: a clear subject, an active verb, the result.
+  Prefer "X does Y" over a pile of nouns. One idea only, at most 12 words.
+- Everyday words. No jargon or abbreviations except ones everybody knows (DNA, AI, MRI, virus).
+  No stacked or hyphenated labels like "AI-selected women".
+- Interesting through what is concrete or surprising in the result, never through hype words,
+  questions or teasers.
+- Keep it true: use only what the summary says. Keep "in mice", "in a small trial", "may",
+  "linked to" when they apply; never turn a correlation, a model or an early result into a fact.
+- If the current headline already follows these rules, return it unchanged.
+Example: "AI-selected women benefit from extra MRI after normal mammograms, trial finds"
+becomes "AI picks who needs MRI after a clear mammogram, catching cancers earlier"."""
+
+
+def _ai_headlines(papers: list[dict]) -> list[str]:
+    from . import ai
+    schema = {
+        "type": "object",
+        "properties": {"headlines": {"type": "array", "items": {"type": "string"}}},
+        "required": ["headlines"],
+        "additionalProperties": False,
+    }
+    listing = "\n\n".join(
+        f"[{i}] Current: {p['headline']}\nSummary: {p.get('summary', '')[:900]}\n"
+        f"Limitations: {p.get('limitations', '')[:300]}" for i, p in enumerate(papers))
+    data = ai.ask_json_cheap(HEADLINE_SYSTEM,
+                             f"Return exactly {len(papers)} headlines, in order.\n\n{listing}",
+                             schema, effort="low", max_tokens=4000)
+    return data.get("headlines", [])
+
+
+def retitle_recent(site: Path, days: int = 10, log=print) -> int:
+    """One-time: give recent AI-written digests the clearer headline style (one cheap call per day).
+    Reviews and repeat appearances pick up the new headline for the same paper. Returns papers changed."""
+    from datetime import date, timedelta
+    data = site / "data"
+    if not data.exists():
+        return 0
+    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    files = {}
+    for f in sorted(data.glob("*.json")):
+        if f.stem in ("index", "latest", "topics", "search"):
+            continue
+        files[f] = json.loads(f.read_text(encoding="utf-8"))
+    new_titles, changed_files = {}, set()
+    for f, d in files.items():
+        if d.get("kind", "daily") != "daily" or not d.get("ai_summaries") or d.get("headlines_v", 0) >= 2:
+            continue
+        if str(d.get("date", "")) < cutoff:
+            continue
+        papers = [p for p in d["papers"] if p.get("url") not in new_titles]
+        try:
+            heads = _ai_headlines(papers) if papers else []
+        except Exception as exc:
+            log(f"  ! headline rewrite for {f.stem} failed ({exc}); keeping the old ones")
+            continue
+        for p, h in zip(papers, heads):
+            h = " ".join(str(h).split()).strip().strip('"')
+            if 3 <= len(h.split()) <= 16:
+                new_titles[p.get("url")] = h
+        d["headlines_v"] = 2
+        changed_files.add(f)
+    if not new_titles:
+        for f in changed_files:
+            f.write_text(json.dumps(files[f], ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0
+    count = 0
+    for f, d in files.items():               # dailies, repeats on other days, and reviews
+        for p in d["papers"]:
+            h = new_titles.get(p.get("url"))
+            if h and p.get("headline") != h:
+                p.setdefault("previous_headline", p["headline"])
+                p["headline"] = h
+                count += 1
+                changed_files.add(f)
+    for f in changed_files:
+        f.write_text(json.dumps(files[f], ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"  rewrote {len(new_titles)} headline(s) in a clearer style")
+    return count

@@ -103,6 +103,7 @@ def build_review(site, kind: str, today: date, top: int, use_ai: bool, log=print
         "scanned": len(papers),
         "journals": sorted(journals),
         "ai_summaries": ai_written,   # are the summaries AI paraphrases (they come from the dailies)
+        "headlines_v": 2,             # reviews reuse the dailies' (already rewritten) headlines
         "intro": intro,
         "papers": chosen,
     }

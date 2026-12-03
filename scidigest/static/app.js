@@ -484,6 +484,50 @@
     }
   }
 
+  // Editions: each day's digest is published the afternoon before (UTC) and revealed at 8am in
+  // the reader's own time zone. Runs on load, when the app comes back to the screen, and every minute.
+  function releasedAt(iso) { var p = String(iso || "").split("-"); return new Date(+p[0], +p[1] - 1, +p[2], 8, 0, 0); }
+  function released(iso) { return !iso || Date.now() >= releasedAt(iso).getTime(); }
+  var shownEdition = null;
+  function revealEditions() {
+    var eds = $$("section.edition[data-release]");
+    var current = null;
+    eds.forEach(function (s) { if (!current && released(s.dataset.release)) current = s; });
+    if (!current && eds.length) current = eds[eds.length - 1];
+    eds.forEach(function (s) { s.hidden = s !== current; });
+    var link = $("[data-today-link]");
+    if (link && current) link.setAttribute("href", current.dataset.report);
+    $$("a.row[data-release]").forEach(function (r) {
+      // The edition featured above isn't repeated in "Earlier daily digests".
+      var isCurrent = !!current && r.hasAttribute("data-daily") && r.getAttribute("href") === current.dataset.report;
+      r.hidden = !released(r.dataset.release) || isCurrent;
+    });
+    var now = current ? current.dataset.release : null;
+    if (shownEdition && now && now !== shownEdition) toast("Today's digest is out.");
+    shownEdition = now;
+  }
+  revealEditions();
+  // A brand-new edition may have been published since this page loaded: check now and then.
+  function checkForNew() {
+    if (!navigator.onLine) return;
+    fetch((window.SCIDIGEST && window.SCIDIGEST.root || "") + "data/index.json", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (idx) {
+        var newest = (idx.days || []).map(function (d) { return d.date; }).filter(released)[0];
+        if (!newest || document.querySelector('[data-release="' + newest + '"]')) return;
+        if ($(".newbar")) return;
+        var bar = el("div", "notice newbar"); bar.setAttribute("role", "status");
+        bar.appendChild(el("span", null, "Today's digest is out."));
+        var go = el("button", null, "Show it"); go.type = "button"; go.onclick = function () { location.reload(); };
+        bar.appendChild(go); document.body.appendChild(bar);
+      }, function () {});
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { revealEditions(); checkForNew(); } });
+  setInterval(revealEditions, 60000);
+  setInterval(checkForNew, 30 * 60000);
+  setTimeout(checkForNew, 1500);
+  window.SciDigestReleased = released;
+
   // Cards: <article class="card" data-...> holding a <details> (the expandable summary) and a
   // quick Save button that works without opening the card.
   function cardInfo(c) {

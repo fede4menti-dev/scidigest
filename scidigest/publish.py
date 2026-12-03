@@ -187,26 +187,29 @@ def rebuild_site(site: Path) -> None:
     def item(d):
         ident = d.get("id") or d["date"]
         label = headings(d)[0] if d.get("kind", "daily") != "daily" else long_date(date.fromisoformat(d["date"]))
-        return {"id": ident, "label": label, "count": len(d["papers"]),
+        return {"id": ident, "label": label, "count": len(d["papers"]), "date": d["date"],
                 "headlines": [p["headline"] for p in d["papers"][:3]]}
 
-    top = []
-    if days:
-        from .report import entries_from_json
-        latest = days[0]
+    # Top picks for the two newest editions: the page shows the newest one that is already past
+    # 8am in the reader's time zone (tomorrow's edition is published the afternoon before).
+    from .report import entries_from_json
+    editions = []
+    for latest in days[:2]:
         ident = latest.get("id") or latest["date"]
-        picks = [e for e in entries_from_json(latest) if e["editors_pick"]][:6]
-        for e in picks:
+        top = []
+        for e in [e for e in entries_from_json(latest) if e["editors_pick"]][:6]:
             top.append({"href": f"reports/{ident}.html#p{e['n']}", "headline": e["s"]["headline"], "intro": e["intro"],
                         "topic": e["topic_name"], "group": e.get("group", ""), "journal": e["article"].journal,
                         "date": e["published_label"].replace("Published ", "").replace("Publication date not listed", ""),
                         "image": e["image"].url if e.get("image") else ""})
+        editions.append({"id": ident, "date": latest["date"], "count": len(latest["papers"]), "top": top})
+    top = editions[0]["top"] if editions else []
     page = _env().get_template("index.html.j2").render(
-        **site_context(root="", active="home"), top=top,
+        **site_context(root="", active="home"), top=top, editions=editions,
         days=[item(d) for d in days],
         sections=[("Monthly reviews", [item(d) for d in monthly]),
                   ("Weekly reviews", [item(d) for d in weekly]),
-                  ("Earlier daily digests", [item(d) for d in days[1:]])],
+                  ("Earlier daily digests", [item(d) for d in days])],
     )
     (site / "index.html").write_text(page, encoding="utf-8")
     for name in ("idea", "search", "saved"):

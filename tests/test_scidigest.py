@@ -424,3 +424,14 @@ def test_website_share_previews_sitemap_and_install(tmp_path):
     sm = (site / "sitemap.xml").read_text()
     assert "reports/2026-11-18.html" in sm and "idea.html" in sm
     assert "Sitemap:" in (site / "robots.txt").read_text() and (site / "og-image.png").exists()
+
+
+def test_edition_date_next(monkeypatch):
+    """Scheduled runs (SCIDIGEST_EDITION=next) build tomorrow's edition; manual runs build today's."""
+    from datetime import datetime, timedelta, timezone
+    from scidigest.__main__ import edition_date
+    today = datetime.now(timezone.utc).date()
+    monkeypatch.setenv("SCIDIGEST_EDITION", "next")
+    assert edition_date() == today + timedelta(days=1)
+    monkeypatch.setenv("SCIDIGEST_EDITION", "today")
+    assert edition_date() == today

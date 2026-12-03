@@ -53,7 +53,9 @@ document.addEventListener("DOMContentLoaded", function () {
       ch.style.alignSelf = "center"; a.appendChild(im); a.appendChild(tx); a.appendChild(ch); list.appendChild(a);
     });
   }
-  fetch(root + "data/search.json").then(function (r) { return r.json(); }).then(function (d) { papers = d.papers || []; render(); })
+  fetch(root + "data/search.json").then(function (r) { return r.json(); }).then(function (d) { var rel = window.SciDigestReleased || function () { return true; };
+    // Leave out an edition that isn't out yet in this time zone (it's revealed at 8am local).
+    papers = (d.papers || []).filter(function (p) { var m = /(\d{4}-\d{2}-\d{2})/.exec(p.r || ""); return !m || rel(m[1]); }); render(); })
     .catch(function () { count.textContent = "Search isn't available offline yet. Open it once while connected."; });
   q.addEventListener("input", render); topic.addEventListener("change", render);
   var params = new URLSearchParams(location.search); if (params.get("q")) q.value = params.get("q");

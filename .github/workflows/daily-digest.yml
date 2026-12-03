@@ -2,9 +2,19 @@ name: Daily digest
 
 on:
   schedule:
-    - cron: "17 10 * * *"   # every day at 10:17 UTC; change to suit your time zone
+    # Tomorrow's edition is built in the late afternoon UTC, so it is ready before 8am in every time
+    # zone (New Zealand's 8am is about 19:00 UTC). The site and app reveal it at 8am local time.
+    # The second time is a backup in case GitHub skips or delays the first; it costs nothing if
+    # the edition already exists.
+    - cron: "47 15 * * *"
+    - cron: "23 17 * * *"
   workflow_dispatch:         # adds a "Run workflow" button for manual runs
     inputs:
+      edition:
+        description: "Which day's edition to build"
+        type: choice
+        options: [today, tomorrow]
+        default: today
       force:
         description: "Rebuild today's digest even if it already exists (costs another run)"
         type: boolean
@@ -52,9 +62,10 @@ jobs:
           SCIDIGEST_MAX_RUN_USD: ${{ vars.SCIDIGEST_MAX_RUN_USD || '4' }}
           # Tradeoff switches (leave unset for full quality): model, and AI "thinking effort".
           SCIDIGEST_MODEL: ${{ vars.SCIDIGEST_MODEL || 'claude-sonnet-5-5' }}
+          SCIDIGEST_EDITION: ${{ (github.event_name == 'schedule' || inputs.edition == 'tomorrow') && 'next' || 'today' }}
           SCIDIGEST_SUMMARY_EFFORT: ${{ vars.SCIDIGEST_SUMMARY_EFFORT || 'medium' }}
           SCIDIGEST_RANK_EFFORT: ${{ vars.SCIDIGEST_RANK_EFFORT || 'high' }}
-        run: python -m scidigest --top 8 --out reports --site docs ${{ inputs.force && '--force' || '' }}
+        run: python -m scidigest --out reports --site docs ${{ inputs.force && '--force' || '' }}
 
       - name: Publish to GitHub Pages
         run: |
@@ -62,5 +73,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
           git diff --cached --quiet && exit 0
-          git commit -m "Digest for $(date -u +%F)"
-          git push
+          git commit -m "Daily digest update ($(date -u +'%F %H:%M') UTC)"
+          # Someone may have pushed while the digest was being made: rebase onto it and retry.
+          for i in 1 2 3 4; do
+            git pull --rebase --strategy-option=theirs origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::Couldn't save the digest after 4 tries."; exit 1

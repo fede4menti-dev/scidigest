@@ -62,20 +62,20 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 {% include "_topbar.html.j2" %}
 <main id="main">
 <section class="hero">
-  <p class="eyebrow">{{ icon("spark") }} Updated every morning</p>
+  <p class="eyebrow">{{ icon("spark") }} New every morning at 8am</p>
   <h1>Science, explained daily</h1>
   <p class="lead">The most important new research from Nature, Science, Cell, NEJM and 40 more journals, picked each morning and explained in plain language for students. Free, no ads, no tracking.</p>
   <div class="ctas">
-    {% if days %}<a class="primary big" href="reports/{{ days[0].id }}.html">Read today's papers</a>{% endif %}
+    {% if days %}<a class="primary big" data-today-link href="reports/{{ days[0].id }}.html">Read today's papers</a>{% endif %}
     <button type="button" class="secondary big" data-install hidden>{{ icon("download") }} Get the app</button>
   </div>
 </section>
 
-{% if top %}
-<section aria-labelledby="today-h">
-  <div class="sechead"><h2 id="today-h">Today's top picks</h2>{% if days %}<a class="seeall" href="reports/{{ days[0].id }}.html">See all {{ days[0].count }} ›</a>{% endif %}</div>
+{% for ed in editions if ed.top %}
+<section class="edition" data-release="{{ ed.date }}" data-report="reports/{{ ed.id }}.html"{% if not loop.first %} hidden{% endif %} aria-labelledby="today-h{{ loop.index }}">
+  <div class="sechead"><h2 id="today-h{{ loop.index }}">Today's top picks</h2><a class="seeall" href="reports/{{ ed.id }}.html">See all {{ ed.count }} ›</a></div>
   <div class="picks">
-  {% for t in top %}
+  {% for t in ed.top %}
     <a class="pick glass tap" href="{{ t.href }}">
       <span class="pimg" data-group="{{ t.group }}">{% if t.image %}<img src="{{ t.image }}" alt="" loading="lazy" decoding="async" onerror="sdImgErr(this)">{% endif %}</span>
       <span class="pbody">
@@ -88,7 +88,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
   {% endfor %}
   </div>
 </section>
-{% endif %}
+{% endfor %}
 
 {% include "_mytopics.html.j2" %}
 
@@ -100,7 +100,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 
 {% for title, items in sections if items %}
 <h2>{{ title }}</h2>
-<div class="list">{% for d in items %}<a class="row tap" href="reports/{{ d.id }}.html">
+<div class="list">{% for d in items %}<a class="row tap" data-release="{{ d.date }}" href="reports/{{ d.id }}.html"{% if title == "Earlier daily digests" %} data-daily{% if loop.first %} hidden{% endif %}{% endif %}>
   <div class="top"><span class="d">{{ d.label }}</span><span class="n">{{ d.count }} papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul>{% for h in d.headlines %}<li>{{ h }}</li>{% endfor %}</ul></a>{% endfor %}</div>
 {% endfor %}

@@ -86,6 +86,15 @@ def pick_image(article, summary: dict, copy, exclude: set | None = None) -> dict
     return wikimedia_image(summary.get("image_query", ""), fallback=field, exclude=exclude)
 
 
+def edition_date() -> date:
+    """The date the digest is published for. The scheduled run happens in the late afternoon UTC
+    (SCIDIGEST_EDITION=next) and makes TOMORROW's edition, so it is ready before 8am everywhere;
+    the website and app then reveal it at 8am in each reader's own time zone."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc).date()
+    return now + timedelta(days=1) if os.environ.get("SCIDIGEST_EDITION", "").strip() == "next" else now
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="scidigest", description="Daily digest of significant new research.")
     p.add_argument("--top", type=int, default=int(os.environ.get("SCIDIGEST_TOP", "6")),
@@ -120,7 +129,7 @@ def main(argv=None):
                    help="cap on papers sent to the AI ranker (freshest and best journals first)")
     args = p.parse_args(argv)
 
-    today = args.today or date.today()
+    today = args.today or edition_date()
     if args.no_batch:
         os.environ["SCIDIGEST_BATCH"] = "0"
     use_ai = not args.no_ai

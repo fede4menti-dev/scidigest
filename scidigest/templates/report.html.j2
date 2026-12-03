@@ -48,6 +48,11 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .card:not(.open):hover .more{gap:10px;background:var(--accent);color:var(--accent-ink)}
 .card.open .more,.card.open .lede{display:none}
 div.full{padding:0 18px 20px;max-width:780px}
+/* Wide screens: the summary on the left, why it matters / caveats / key terms on the right. */
+@media (min-width:980px){.card.open div.full{max-width:none}
+  .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start}
+  .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
+  .cols .side h5:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
 div.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
@@ -124,11 +129,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
     </div>
     <p class="orig">Original title: “{{ e.article.title }}”<br>{{ e.published_label }}{% if e.featured_label %} · {{ e.featured_label }}{% endif %}</p>
+    <div class="cols"><div class="main">
     {% for para in e.s.summary.split("\n") if para.strip() %}<p>{{ para }}{% if loop.last %}<sup><a href="#ref{{ e.n }}">[{{ e.n }}]</a></sup>{% endif %}</p>{% endfor %}
+    </div><aside class="side">
     <h5>Why it matters</h5><p>{{ e.s.why_it_matters }}</p>
     {% if e.s.limitations %}<h5>Caveats</h5><p>{{ e.s.limitations }}</p>{% endif %}
     {% if e.s.key_terms %}<h5>Key terms</h5><dl>{% for t in e.s.key_terms %}<dt>{{ t.term }}:</dt> <dd>{{ t.meaning }}</dd>{% endfor %}</dl>{% endif %}
     {% if e.pick.reason %}<h5>Why it was picked</h5><p>{{ e.pick.reason }}</p>{% endif %}
+    </aside></div>
     <div class="src">{{ e.citation|md_italics }}<br><a href="{{ e.url }}" target="_blank" rel="noopener">Read the original</a>{% if e.free %} · <a href="{{ e.free.url }}" target="_blank" rel="noopener">Free to read: {{ e.free.version }}</a>{% endif %}</div>
   </div>
 </details>
@@ -139,7 +147,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   {% if editors %}<h2 class="editors">{{ "Top papers" if is_review else "Editor's picks" }}</h2>
   <div class="grid editors-grid">{% for e in editors %}{{ card(e) }}{% endfor %}</div>{% endif %}
   {% if by_topic %}<h2 class="by-topic">More by topic</h2>
-  {% for name, items in by_topic %}<section class="topic-section"><h3>{{ name }}</h3><div class="grid">{% for e in items %}{{ card(e) }}{% endfor %}</div></section>{% endfor %}{% endif %}
+  <section class="topic-section"><div class="grid">{% for name, items in by_topic %}{% for e in items %}{{ card(e) }}{% endfor %}{% endfor %}</div></section>{% endif %}
 
 </div>
 <section>

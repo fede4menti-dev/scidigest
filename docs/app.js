@@ -509,7 +509,7 @@
   revealEditions();
   // A brand-new edition may have been published since this page loaded: check now and then.
   function checkForNew() {
-    if (!navigator.onLine) return;
+    if (!navigator.onLine || !$("section.edition")) return;   // home page only
     fetch((window.SCIDIGEST && window.SCIDIGEST.root || "") + "data/index.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (idx) {

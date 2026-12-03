@@ -516,10 +516,19 @@
         var newest = (idx.days || []).map(function (d) { return d.date; }).filter(released)[0];
         if (!newest || document.querySelector('[data-release="' + newest + '"]')) return;
         if ($(".newbar")) return;
+        var seenKey = "scidigest-newbar";
+        try { if (localStorage.getItem(seenKey) === newest) return; } catch (e) {}   // already handled once
+        var done = function () { try { localStorage.setItem(seenKey, newest); } catch (e) {} bar.hidden = true; };
         var bar = el("div", "notice newbar"); bar.setAttribute("role", "status");
         bar.appendChild(el("span", null, "Today's digest is out."));
-        var go = el("button", null, "Show it"); go.type = "button"; go.onclick = function () { location.reload(); };
-        bar.appendChild(go); document.body.appendChild(bar);
+        var go = el("button", null, "Show it"); go.type = "button";
+        go.onclick = function () {
+          done();
+          // Fetch the page past every cache first, so the reload really shows the new edition.
+          fetch(location.pathname, { cache: "reload" }).catch(function () {}).then(function () { location.reload(); });
+        };
+        var x = el("button", "linkbtn", "Dismiss"); x.type = "button"; x.onclick = done;
+        bar.appendChild(go); bar.appendChild(x); document.body.appendChild(bar);
       }, function () {});
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { revealEditions(); checkForNew(); } });

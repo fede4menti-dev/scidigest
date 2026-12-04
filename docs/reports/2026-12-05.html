@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Science Digest</title>
+<style>
+:root{
+  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
+  --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
+  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
+  --blur:saturate(180%) blur(22px);
+  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --shadow:0 20px 60px rgba(15,23,42,.22);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
+  --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
+  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
+  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --shadow:0 20px 60px rgba(0,0,0,.6);}}
+:root[data-theme="dark"]{
+  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
+  --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
+  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
+  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --shadow:0 20px 60px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--bg);font-size:16px}
+html[data-size="s"]{font-size:14.5px}html[data-size="l"]{font-size:17.5px}html[data-size="xl"]{font-size:19px}
+html:has(dialog[open]){overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html[data-motion="reduce"] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html[data-saver] .thumb img,html[data-saver] .pic img{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);background:transparent;font:1rem/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;background:
+  radial-gradient(38vmax 34vmax at 12% 8%,var(--glow1),transparent 70%),
+  radial-gradient(34vmax 30vmax at 92% 14%,var(--glow2),transparent 70%),
+  radial-gradient(40vmax 32vmax at 78% 96%,var(--glow3),transparent 70%),
+  radial-gradient(34vmax 30vmax at 4% 88%,var(--glow4),transparent 70%)}
+a{color:var(--accent)}
+.glass,.card,.mytopics,.row,.panel,.navpill,.tabbar,.iconbtn,.notice{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.card,.mytopics,.row,.panel,.navpill,.tabbar,.iconbtn{background:var(--glass-strong)}}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 110px}
+@media (min-width:760px){.wrap{padding-bottom:64px}}
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+@media (min-width:760px){.topbar{position:sticky;top:10px;z-index:5;padding:6px 6px 6px 14px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.topbar .navpill{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;font-size:1.02rem}
+.brand img{width:28px;height:28px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.navpill{display:none;gap:4px;padding:4px;border-radius:999px}
+.navpill a,.navpill button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:0;background:none;color:var(--soft);font:inherit;font-size:.9rem;font-weight:500;text-decoration:none;cursor:pointer}
+.navpill a:hover,.navpill button:hover{color:var(--ink)}
+.navpill [aria-current=page]{background:var(--glass-strong);color:var(--ink);font-weight:600;box-shadow:0 1px 6px rgba(15,23,42,.10)}
+.navpill svg,.tabbar svg{width:18px;height:18px;flex:none}
+@media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
+/* mobile tab bar */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar svg{width:22px;height:22px}
+.tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
+.getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
+  background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.getapp svg{width:16px;height:16px}
+.getapp[hidden]{display:none}
+@media (max-width:759px){.getapp{margin-right:0}}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
+.iconbtn svg{width:16px;height:16px}
+@media (min-width:760px){.topbar .iconbtn{display:none}}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 10px}
+.back:hover{color:var(--ink)}
+/* "your topics" bar */
+.mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.mytopics .t{display:block;font-weight:600;font-size:.92rem}.mytopics .s{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mytopics .grow{flex:1;min-width:0}.mytopics .act{flex:none;color:var(--accent);font-weight:600;font-size:.88rem}
+
+/* Surface language. Raised glass + arrow + lift = you can tap it. Flat, tinted, no shadow = information only. */
+.tap{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s}
+@media (hover:hover){.tap:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));
+  box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 18px 40px rgba(30,41,59,.15)}}
+.tap:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chev{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-bg);color:var(--accent);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s}
+.chev svg{width:15px;height:15px}
+.tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
+.flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
+/* settings panel */
+dialog.settings{overflow:hidden;border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
+dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:600px){dialog.settings{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);border-radius:22px 22px 0 0;margin:0;border:0;overflow:hidden}
+  dialog.settings[open]{animation:sheetup .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet header{position:relative;padding-top:22px}
+  .sheet header::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38px;height:5px;border-radius:3px;background:var(--line)}}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+dialog.mini{border:1px solid var(--glass-border);padding:0;border-radius:22px;width:min(400px,calc(100vw - 32px));background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
+dialog.mini::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.mini .mb{padding:20px 20px 8px}dialog.mini h2{margin:0 0 6px;font-size:1.1rem}dialog.mini p{margin:0;color:var(--soft);font-size:.93rem;white-space:pre-line}
+dialog.mini .mf{display:flex;gap:10px;padding:14px 20px 18px}dialog.mini .mf button{flex:1}
+dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
+.sheet .content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet{display:flex;flex-direction:column;max-height:inherit;height:100%}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheet header h2{margin:0;font-size:1.15rem}
+.sheet .close{border:0;background:var(--ph);color:var(--soft);width:32px;height:32px;border-radius:50%;font-size:1.2rem;line-height:1;cursor:pointer}
+.sheet .content{overflow:auto;padding:4px 20px 20px;flex:1}
+.sheet section{padding-bottom:6px}
+.sheet h4.grp{font-size:.82rem;color:var(--soft);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px}
+.setrow .n{font-weight:600;font-size:.93rem}.setrow .c{color:var(--muted);font-size:.8rem}
+.seg.small{flex:none;width:190px}.seg.small label{padding:5px}
+.switch{cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0;border:1px solid var(--line)}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked{background:var(--accent)}.switch input:checked::after{transform:translateX(20px)}
+.btnlist{display:grid;gap:8px}
+.listbtn{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:14px;font:inherit;font-size:.93rem;font-weight:500;text-decoration:none;cursor:pointer}
+.listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
+.listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
+.acct{display:grid;gap:10px}
+.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
+.acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.acct .em{font-weight:600;overflow-wrap:anywhere}.acct .st{color:var(--muted);font-size:.8rem}
+.acct .tabs{display:flex;gap:6px}.acct .tabs button{flex:1}
+.acct .msg{font-size:.86rem;border-radius:12px;padding:10px 12px}
+.acct .msg.err{background:var(--warn-bg);color:var(--warn)}.acct .msg.ok{background:var(--ok-bg);color:var(--ok)}
+.acct .code{font:600 1.15rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:12px;border-radius:12px;background:var(--ph)}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left}
+.sheet h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:24px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
+.sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
+.opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
+.field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:flex;background:var(--ph);border-radius:12px;padding:3px;gap:3px}
+.seg label{position:relative;flex:1;text-align:center;padding:8px;border-radius:10px;font-size:.88rem;cursor:pointer;color:var(--soft)}
+/* The real radio sits inside its own label (not the dialog), so focusing it never scrolls the panel. */
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.seg label:has(input:checked){background:var(--glass-strong);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.sheet footer{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px}
+.primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.primary:disabled{opacity:.55;cursor:default}
+.secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+@media (min-width:760px){.toast{bottom:28px}}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+.sitefoot{margin-top:40px;color:var(--muted);font-size:.82rem}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.sitefoot a{color:var(--soft);text-decoration:none}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot p{margin:0;max-width:720px}
+.notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice p{margin:0;flex:1}.notice a{font-weight:600}
+.notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
+@media (min-width:760px){.notice{bottom:24px}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+</style>
+<meta name="description" content="Saturday, December 5, 2026 · 21 papers chosen from 622 recent research articles in 43 journals. Top pick: Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs">
+<link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-05.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SciDigest">
+<meta property="og:title" content="Daily Science Digest, Saturday, December 5, 2026 · SciDigest">
+<meta property="og:description" content="Saturday, December 5, 2026 · 21 papers chosen from 622 recent research articles in 43 journals. Top pick: Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs">
+<meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-05.html">
+<meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SciDigest: science, explained daily">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily Science Digest, Saturday, December 5, 2026 · SciDigest">
+<meta name="twitter:description" content="Saturday, December 5, 2026 · 21 papers chosen from 622 recent research articles in 43 journals. Top pick: Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs">
+<meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SciDigest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f766e">
+<script>
+/* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
+function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+</script>
+<style>
+h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
+.sub{color:var(--soft);font-size:.95rem}
+.intro{max-width:760px;font-size:1.05rem;margin:14px 0 0}
+.note{display:inline-block;margin-top:12px;background:var(--warn-bg);color:var(--warn);padding:6px 10px;border-radius:10px;font-size:.85rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--glass-border);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--soft);padding:8px 14px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
+.topic-section>h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;align-items:start}
+#report-body:not(.showall):not(.filtering) .over{display:none}
+.morebox{margin-top:22px;max-width:420px}.morebox .small{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+.card{border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card.open,.card.open:hover,.card.open:active{grid-column:1/-1;background:var(--glass-strong);transform:none;cursor:auto}
+.card summary{list-style:none;cursor:pointer;display:block}
+.card summary::-webkit-details-marker{display:none}
+.thumb{aspect-ratio:16/9;background:var(--ph);overflow:hidden;position:relative;margin:8px 8px 0;border-radius:18px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;color:transparent;font-size:0}
+.thumb{--g:#0d7a70}.thumb[data-group=physical]{--g:#6366f1}.thumb[data-group=engineering]{--g:#ea580c}.thumb[data-group=life]{--g:#16a34a}
+.thumb[data-group=health]{--g:#db2777}.thumb[data-group=earth]{--g:#0891b2}.thumb[data-group=society]{--g:#9333ea}
+.thumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--g);
+  background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--g) 30%,transparent),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--g) 16%,transparent),color-mix(in srgb,var(--g) 6%,transparent))}
+.thumb .ph svg{width:46px;height:46px;opacity:.85}
+.thumb .ph span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.card.open .thumb{aspect-ratio:auto;max-height:460px}
+.card.open .thumb img{object-fit:contain;max-height:460px}
+.body{padding:14px 18px 18px}
+.kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;font-weight:700;margin-bottom:7px}
+.topic{color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.pill{padding:2px 8px;border-radius:999px;font-weight:600}
+.pill.pre{background:var(--warn-bg);color:var(--warn)}.pill.full{background:var(--ok-bg);color:var(--ok)}.pill.rep{background:var(--accent-bg);color:var(--accent)}
+.card .ct{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0 0 6px;letter-spacing:-.015em;text-transform:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.open .ct{display:block;font-size:1.35rem}
+.lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
+.more::after{content:"›";font-size:1.1rem;line-height:1}
+.card:not(.open):hover .more{gap:10px;background:var(--accent);color:var(--accent-ink)}
+.card.open .more,.card.open .lede{display:none}
+div.full{padding:0 18px 20px;max-width:780px}
+/* Wide screens: the summary on the left, why it matters / caveats / key terms on the right. */
+@media (min-width:980px){.card.open div.full{max-width:none}
+  .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start}
+  .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
+  .cols .side h5:first-child{margin-top:0}}
+div.full p{margin:0 0 12px}
+div.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
+div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
+.orig{color:var(--muted);font-size:.85rem;font-style:italic}
+.credit{color:var(--muted);font-size:.75rem;padding:8px 18px 0}
+.src{background:color-mix(in srgb,var(--ink) 3.5%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.85rem;margin-top:16px;overflow-wrap:anywhere}
+sup a{text-decoration:none;font-size:.7rem}
+.refs-wrap{border-radius:22px;padding:6px 18px 10px;margin-top:8px}
+.refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
+.ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--glass-border);background:var(--glass);color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer}
+.act svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{position:relative}
+.qsave{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--glass-border);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);transition:transform .15s}
+.qsave:hover{transform:scale(1.06)}.qsave:active{transform:scale(.94)}
+.qsave svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.card.is-saved .qsave{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.card.is-saved .qsave svg{fill:currentColor}
+.card.is-saved .act[data-act=save]{background:var(--accent-bg);color:var(--accent);border-color:transparent}
+.card.is-saved .act[data-act=save] svg{fill:currentColor}
+.card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
+html[data-dimread] .card.is-read:not(.open){opacity:.62}
+html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+</style>
+</head>
+<body><div class="wrap">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <a class="brand" href="../index.html"><img src="../apple-touch-icon.png" alt="">SciDigest</a>
+  <button type="button" class="getapp" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Get the app</span></button>
+  <nav class="navpill" aria-label="Main">
+    
+    <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
+    <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
+    <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+  </nav>
+</header>
+<nav class="tabbar" aria-label="Main">
+  
+    <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
+    <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
+    <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+  <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+</nav>
+<nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
+<main id="main">
+<header class="page-head">
+  <h1>Daily Science Digest</h1>
+  <div class="sub">Saturday, December 5, 2026 · 21 papers chosen from 622 recent research articles in 43 journals</div>
+  
+  
+</header>
+
+
+<button type="button" class="mytopics tap" data-open-settings>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+  <span class="grow"><span class="t">Showing all topics</span><span class="s">All topics</span></span>
+  <span class="act">Choose topics</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+</button>
+
+<nav class="chips" aria-label="Filter by topic">
+  <button type="button" data-topic="" aria-pressed="true">All topics</button>
+  <button type="button" data-topic="physics" aria-pressed="false">Physics</button><button type="button" data-topic="chemistry" aria-pressed="false">Chemistry</button><button type="button" data-topic="math_stats" aria-pressed="false">Mathematics &amp; Statistics</button><button type="button" data-topic="computing" aria-pressed="false">Computer Science &amp; IT</button><button type="button" data-topic="astronomy" aria-pressed="false">Astronomy &amp; Planetary Science</button><button type="button" data-topic="materials" aria-pressed="false">Materials &amp; Nanoscience</button><button type="button" data-topic="core_engineering" aria-pressed="false">Core Engineering</button><button type="button" data-topic="applied_tech" aria-pressed="false">Applied &amp; Emerging Tech</button><button type="button" data-topic="cell_molecular" aria-pressed="false">Cellular &amp; Molecular</button><button type="button" data-topic="organismal" aria-pressed="false">Organismal &amp; Systems</button><button type="button" data-topic="ecology" aria-pressed="false">Ecology &amp; Biodiversity</button><button type="button" data-topic="clinical" aria-pressed="false">Clinical &amp; Disease Research</button><button type="button" data-topic="therapeutics" aria-pressed="false">Therapeutics &amp; Care</button><button type="button" data-topic="behavioral" aria-pressed="false">Behavioral &amp; Mental Health</button><button type="button" data-topic="earth_water" aria-pressed="false">Earth &amp; Water</button><button type="button" data-topic="climate" aria-pressed="false">Climate &amp; Environment</button><button type="button" data-topic="social_economic" aria-pressed="false">Social &amp; Economic Sciences</button><button type="button" data-topic="resources" aria-pressed="false">Resource &amp; Applied Fields</button>
+</nav>
+
+
+
+
+
+<div id="report-body">
+  <h2 class="editors">Editor&#39;s picks</h2>
+  <div class="grid editors-grid">
+<article class="card tap" id="p1" data-topic="physics" data-editors="1" data-rank="1" data-score="9"
+  data-key="https://doi.org/10.1126/science.aek2102" data-headline="Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs" data-url="https://doi.org/10.1126/science.aek2102" data-cite="Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. Science, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102"
+  data-topicname="Physics" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p1" data-image="">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Physics</span></div></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Physics</span>
+        
+        <span class="pill full">Full text</span>
+        </div>
+      <h3 class="ct">Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs</h3>
+      <p class="lede">Quantum computers are fragile, so information is spread across many physical qubits to form a protected &#39;logical qubit&#39;. Earlier experiments showed that such protected qubits can store information.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Surface-code logical operations on a superconducting quantum processor”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Quantum computers are fragile, so information is spread across many physical qubits to form a protected &#39;logical qubit&#39;. Earlier experiments showed that such protected qubits can store information. The harder step is to compute with them while the protection stays on. The team used a 107-qubit superconducting chip to build small protected qubits called surface-code patches, and then to move, join, split, resize and twist them in ways that act as logic operations.</p><p>Using these building blocks, they moved an encoded state across the chip, and performed three logic gates: CNOT, Hadamard and phase. Together these generate the full set of so-called Clifford gates. They used the smallest code size (distance three), repeated error checks, and a neural-network decoder, and they kept all runs rather than discarding bad ones. Average gate fidelities were about 0.64 for CNOT, 0.85 for Hadamard and 0.85 for phase. Moved states had fidelities of roughly 0.84 to 0.91, and the CNOT&#39;s output states passed a test showing entanglement.<sup><a href="#ref1">[1]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>A useful quantum computer needs to run logic on protected qubits, not just store them. This work shows the main pieces of that kind of processing working together on real hardware. It is a step toward larger machines, though many steps remain.</p>
+    <h5>Caveats</h5><p>This is a preprint that has not been peer reviewed, so numbers in the final published paper may differ. The code is the smallest size, gate fidelities are well below 1 (CNOT about 0.64), and the extra &#39;magic states&#39; needed for full universal computing were not demonstrated.</p>
+    <h5>Key terms</h5><dl><dt>Logical qubit:</dt> <dd>A qubit whose information is spread over many physical qubits so that errors can be detected and corrected.</dd><dt>Surface code:</dt> <dd>An error-correcting scheme that arranges qubits in a flat grid and repeatedly checks neighbouring qubits for errors.</dd><dt>Lattice surgery:</dt> <dd>Joining and separating neighbouring code patches to measure shared properties and so carry out logic operations.</dd><dt>Clifford gates:</dt> <dd>A family of quantum operations (including CNOT, Hadamard and phase) that is useful but not enough alone for any quantum computation.</dd><dt>Post-selection:</dt> <dd>Throwing away runs where errors were detected; avoiding it makes a test more demanding and realistic.</dd><dt>Fidelity:</dt> <dd>A score from 0 to 1 for how closely the result matches the ideal one.</dd></dl>
+    <h5>Why it was picked</h5><p>Demonstrates surface-code logical operations such as lattice surgery and code deformation on a 107-qubit superconducting processor, a key step toward fault-tolerant quantum computing.</p>
+    </aside></div>
+    <div class="src">Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. <em>Science</em>, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102<br><a href="https://doi.org/10.1126/science.aek2102" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2607.01473" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="8"
+  data-key="https://doi.org/10.1126/science.aee8374" data-headline="Squid and octopus grow new brain cells in tissue outside the brain" data-url="https://doi.org/10.1126/science.aee8374" data-cite="Stock, J., Hally, A. M., Sriworarat, C., Palaganas, R., Lucey, J., Dolen, G., Stein-O’Brien, G., Albertin, C. B., &amp; Goff, L. A. (2026). Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system. Science, 394(6828), eaee8374. https://doi.org/10.1126/science.aee8374"
+  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Giant_Pacific_Octopus_hatchlings.png/500px-Giant_Pacific_Octopus_hatchlings.png">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Organismal &amp; Systems</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Giant_Pacific_Octopus_hatchlings.png/500px-Giant_Pacific_Octopus_hatchlings.png" alt="Giant Pacific Octopus hatchlings" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Organismal &amp; Systems</span>
+        
+        
+        </div>
+      <h3 class="ct">Squid and octopus grow new brain cells in tissue outside the brain</h3>
+      <p class="lede">Young squid and octopus brains can grow more than a thousandfold within weeks after hatching. The researchers asked where all the new nerve cells come from.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Giant Pacific Octopus hatchlings · NOAA, via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Young squid and octopus brains can grow more than a thousandfold within weeks after hatching. The researchers asked where all the new nerve cells come from. They looked for neural progenitors, which are cells that can turn into neurons, and found them in specialized tissues outside the brain. The most prominent of these sit next to the eyes.</p><p>Using a method that reads which genes are active in specific tissue regions (spatial transcriptomics), they found a mixed population of neural stem cells and progenitors in these tissues. They traced routes along which young neurons (neuroblasts) travel into brain lobes next to the neuropil, the dense mesh of nerve fibers. This produces layers of cell bodies with the oldest cells farthest out. When they manipulated these tissues, they found them both required and sufficient for normal neuron production after hatching.<sup><a href="#ref2">[2]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Most animals make new brain cells inside the nervous system itself, so building neurons in separate outside tissue is an unusual strategy. It helps explain how cephalopods, which have the largest nervous systems among invertebrates, build such a big brain so fast. It also offers a new model for studying how newborn neurons fit into a complex, already working brain.</p>
+    <h5>Caveats</h5><p>The abstract does not say how many species were studied or detail the experiments, so how widely this applies across cephalopods is unclear. How the arriving neurons wire into existing circuits remains an open question.</p>
+    <h5>Key terms</h5><dl><dt>Neurogenesis:</dt> <dd>The creation of new neurons from precursor cells.</dd><dt>Neural progenitors:</dt> <dd>Immature cells that can divide and develop into neurons.</dd><dt>Spatial transcriptomics:</dt> <dd>A technique that maps which genes are active in different locations within a tissue.</dd><dt>Neuroblasts:</dt> <dd>Young, developing nerve cells that are on their way to becoming mature neurons.</dd><dt>Neuropil:</dt> <dd>The dense network of nerve fibers and connections in the brain, with few cell bodies.</dd></dl>
+    <h5>Why it was picked</h5><p>Finds that cephalopod brains grow through neurogenic organs outside the CNS, a surprising mechanism that answers how their brains expand more than a thousandfold.</p>
+    </aside></div>
+    <div class="src">Stock, J., Hally, A. M., Sriworarat, C., Palaganas, R., Lucey, J., Dolen, G., Stein-O’Brien, G., Albertin, C. B., &amp; Goff, L. A. (2026). Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system. <em>Science</em>, 394(6828), eaee8374. https://doi.org/10.1126/science.aee8374<br><a href="https://doi.org/10.1126/science.aee8374" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p3" data-topic="clinical" data-editors="1" data-rank="3" data-score="8"
+  data-key="https://doi.org/10.1126/science.adz8341" data-headline="A gene from green iguanas cuts dengue virus growth about 10,000-fold in human cells" data-url="https://doi.org/10.1126/science.adz8341" data-cite="Boys, I. N., Quinlan, M. R., &amp; Elde, N. C. (2026). A trove of antiviral TRIM family E3 ligases in reptiles. Science, 394(6828), 1090-1095. https://doi.org/10.1126/science.adz8341"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Iguana_V.jpg/960px-Iguana_V.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Clinical &amp; Disease Research</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Iguana_V.jpg/960px-Iguana_V.jpg" alt="Green Iguana" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Clinical &amp; Disease Research</span>
+        
+        
+        </div>
+      <h3 class="ct">A gene from green iguanas cuts dengue virus growth about 10,000-fold in human cells</h3>
+      <p class="lede">Some reptiles regularly meet viruses related to dengue, and some resist them well. The researchers wanted to find the genes behind that defense.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Green Iguana · Rjcastillo, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “A trove of antiviral TRIM family E3 ligases in reptiles”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Some reptiles regularly meet viruses related to dengue, and some resist them well. The researchers wanted to find the genes behind that defense. They took a library of gene copies from the green iguana and tested them in human cells to see which ones could block dengue virus. One gene, a member of the TRIM family of proteins that tag other proteins with a molecular label (an E3 ubiquitin ligase), stood out. They named it harbingerTRIM, and it lowered dengue replication about 10,000-fold.</p><p>The team then let the virus evolve in the presence of this protein to see how it escapes. The changes pointed to the capsid, the protein shell around the virus&#39;s genetic material, as the main target. Other TRIM proteins also target capsids in other viruses. In reptile genomes, the gene sits next to a leftover piece of a transposon (a jumping DNA element) called Harbinger, and the number of copies varies between species. Variants from several reptiles had different antiviral properties.<sup><a href="#ref3">[3]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Most antiviral research focuses on mammals, so animals like reptiles may hold many unexplored immune tools. Finding how these proteins recognize viral capsids could eventually inspire new ways to fight dengue and related viruses.</p>
+    <h5>Caveats</h5><p>The antiviral effect was shown in human cells grown in the lab, so it is not yet clear how the protein works in the reptiles themselves or whether it could help treat disease in people.</p>
+    <h5>Key terms</h5><dl><dt>TRIM E3 ubiquitin ligase:</dt> <dd>A protein that attaches a small tag called ubiquitin to other proteins, which can mark them for destruction or change what they do.</dd><dt>Orthoflavivirus:</dt> <dd>A group of viruses that includes dengue, Zika and yellow fever viruses.</dd><dt>Capsid:</dt> <dd>The protein shell that packages a virus&#39;s genetic material.</dd><dt>Transposon:</dt> <dd>A stretch of DNA that can copy or move itself within a genome; many are now inactive leftovers.</dd><dt>Squamates:</dt> <dd>The scaled reptile group that includes lizards and snakes.</dd></dl>
+    <h5>Why it was picked</h5><p>A reptile TRIM ligase cuts dengue replication about 10,000-fold in human cells and reveals capsid targeting as an antiviral strategy.</p>
+    </aside></div>
+    <div class="src">Boys, I. N., Quinlan, M. R., &amp; Elde, N. C. (2026). A trove of antiviral TRIM family E3 ligases in reptiles. <em>Science</em>, 394(6828), 1090-1095. https://doi.org/10.1126/science.adz8341<br><a href="https://doi.org/10.1126/science.adz8341" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/science.adz8341" target="_blank" rel="noopener">Free to read: Published version</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p4" data-topic="cell_molecular" data-editors="1" data-rank="4" data-score="8"
+  data-key="https://doi.org/10.1126/science.aei0263" data-headline="Fruit flies use an enzyme called Hotaru to destroy sperm mitochondrial DNA" data-url="https://doi.org/10.1126/science.aei0263" data-cite="Shimomura, M., Yun, H. Y., Zuzarte, P. C., Simpson, J. T., Wyatt, H. D. M., &amp; Hurd, T. R. (2026). A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance. Science, 394(6828), 1140-1145. https://doi.org/10.1126/science.aei0263"
+  data-topicname="Cellular &amp; Molecular" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Drosophila_melanogaster_-_side_%28aka%29.jpg/500px-Drosophila_melanogaster_-_side_%28aka%29.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Cellular &amp; Molecular</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Drosophila_melanogaster_-_side_%28aka%29.jpg/500px-Drosophila_melanogaster_-_side_%28aka%29.jpg" alt="This image shows a 0.1 x 0.03 inch (2.5 x 0.8 mm) small male Drosophila melanogaster fly." loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Cellular &amp; Molecular</span>
+        
+        
+        </div>
+      <h3 class="ct">Fruit flies use an enzyme called Hotaru to destroy sperm mitochondrial DNA</h3>
+      <p class="lede">Mitochondria, the cell&#39;s energy-making parts, carry their own small DNA (mtDNA). In nearly all complex organisms it is passed down only from the mother.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. This image shows a 0.1 x 0.03 inch (2.5 x 0.8 mm) small male Drosophila melanogaster fly. · André Karwath aka Aka, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank" rel="noopener">CC BY-SA 2.5</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Mitochondria, the cell&#39;s energy-making parts, carry their own small DNA (mtDNA). In nearly all complex organisms it is passed down only from the mother. In fruit flies and humans, sperm get rid of their mtDNA as they mature, but how this happens was unclear. The researchers set out to find the molecular machinery responsible.</p><p>They identified a previously unstudied enzyme in fruit flies, which they named Hotaru. It is made in late-stage developing sperm and sits inside the mitochondria. In flies lacking a working hotaru gene, mature sperm kept their mtDNA and passed paternal mtDNA on to embryos. Hotaru cuts DNA at cross-shaped folded structures (cruciforms) in the mtDNA&#39;s control region. Because it recognizes shape rather than a specific DNA sequence, it should still work even when mtDNA sequences change often.<sup><a href="#ref4">[4]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>This work gives a concrete molecular explanation for why mtDNA is inherited from only one parent, a long-standing puzzle in biology. Strictly maternal inheritance may help keep mtDNA from mixing and accumulating harmful changes. Recognizing DNA shape rather than sequence also explains how the system keeps working despite mtDNA&#39;s high mutation rate.</p>
+    <h5>Caveats</h5><p>The abstract describes the direct genetic evidence in fruit flies; it does not show that the same enzyme does this job in humans, though both species remove sperm mtDNA.</p>
+    <h5>Key terms</h5><dl><dt>Mitochondrial DNA (mtDNA):</dt> <dd>A small circle of DNA inside mitochondria, separate from the DNA in the cell&#39;s nucleus.</dd><dt>Endonuclease:</dt> <dd>An enzyme that cuts DNA strands somewhere within the molecule.</dd><dt>Cruciform:</dt> <dd>A cross-shaped structure formed when a stretch of DNA folds back and pairs with itself.</dd><dt>Spermatid:</dt> <dd>An immature sperm cell that is still developing into a mature sperm.</dd><dt>Control region:</dt> <dd>A section of mtDNA that helps regulate how the molecule is copied and read.</dd></dl>
+    <h5>Why it was picked</h5><p>Identifies the endonuclease Hotaru that eliminates paternal mtDNA, answering a long-standing question about maternal inheritance.</p>
+    </aside></div>
+    <div class="src">Shimomura, M., Yun, H. Y., Zuzarte, P. C., Simpson, J. T., Wyatt, H. D. M., &amp; Hurd, T. R. (2026). A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance. <em>Science</em>, 394(6828), 1140-1145. https://doi.org/10.1126/science.aei0263<br><a href="https://doi.org/10.1126/science.aei0263" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2026.03.19.713005" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p5" data-topic="social_economic" data-editors="1" data-rank="5" data-score="8"
+  data-key="https://doi.org/10.1126/science.aeh5214" data-headline="Wallaby bones suggest early humans carried animals across open sea 42,000 years ago" data-url="https://doi.org/10.1126/science.aeh5214" data-cite="Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. Science, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214"
+  data-topicname="Social &amp; Economic Sciences" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Wallaby_001.jpg/960px-Wallaby_001.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="society"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M15 14.4c2.6-.4 4.8 1.1 5.5 4.6"/></svg><span>Social &amp; Economic Sciences</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Wallaby_001.jpg/960px-Wallaby_001.jpg" alt="Wallaby" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Social &amp; Economic Sciences</span>
+        
+        
+        </div>
+      <h3 class="ct">Wallaby bones suggest early humans carried animals across open sea 42,000 years ago</h3>
+      <p class="lede">Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Wallaby · DestinationFearFan, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Deliberate translocation of two wallaby species to Wallacea 42,000 years ago”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce. They studied a rock-shelter called Elivavan on Fordata Island, in the Tanimbar group, and looked at the animal remains found there.</p><p>They found many bones from two wallaby species (small kangaroo relatives), dated to about 42,000 years ago, the same time as the first signs of people living on the island. These wallabies come from the Australia-New Guinea landmass (Sahul) and are poor at crossing water, so they are unlikely to have arrived on their own. The authors conclude that people probably carried several wallabies across more than 100 kilometers of open sea on purpose.<sup><a href="#ref5">[5]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>If correct, this shows that early Homo sapiens did more than just reach new islands. They planned ahead and moved animals to shape the ecology of places they settled, possibly to secure food. It adds to our picture of how humans spread through Island Southeast Asia.</p>
+    <h5>Caveats</h5><p>The conclusion is an inference: the bones show the wallabies were there, but not directly how they got there, so deliberate transport is the most likely explanation rather than something directly observed.</p>
+    <h5>Key terms</h5><dl><dt>Wallacea:</dt> <dd>A region of islands between mainland Asia and Australia-New Guinea, separated by deep water that animals and people could only cross by sea.</dd><dt>Sahul:</dt> <dd>The ancient landmass joining Australia and New Guinea, home to wallabies and their relatives.</dd><dt>Translocation:</dt> <dd>Moving animals from one place to another, here done by people rather than by natural spread.</dd><dt>Endemic:</dt> <dd>Naturally found only in a particular region.</dd></dl>
+    <h5>Why it was picked</h5><p>Shows wallabies were deliberately translocated to Wallacea 42,000 years ago, which is striking evidence of early human seafaring and animal management.</p>
+    </aside></div>
+    <div class="src">Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. <em>Science</em>, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214<br><a href="https://doi.org/10.1126/science.aeh5214" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p6" data-topic="materials" data-editors="1" data-rank="6" data-score="8"
+  data-key="https://doi.org/10.1126/science.aei8355" data-headline="A layered, crystal-based solid electrolyte lets lithium batteries run thousands of cycles" data-url="https://doi.org/10.1126/science.aei8355" data-cite="Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. Science, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/KTS_CR1220_Lithium_coin_cell_battery-9622.jpg/960px-KTS_CR1220_Lithium_coin_cell_battery-9622.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Materials &amp; Nanoscience</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/KTS_CR1220_Lithium_coin_cell_battery-9622.jpg/960px-KTS_CR1220_Lithium_coin_cell_battery-9622.jpg" alt="KTS CR1220 Lithium coin cell battery" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Materials &amp; Nanoscience</span>
+        
+        
+        </div>
+      <h3 class="ct">A layered, crystal-based solid electrolyte lets lithium batteries run thousands of cycles</h3>
+      <p class="lede">Solid-state batteries replace the flowing liquid inside a battery with a solid material, but it has been hard to find a solid that carries lithium ions quickly, stays stable at high voltage, is soft enough to press against…</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. KTS CR1220 Lithium coin cell battery · Raimond Spekking, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Solid-state batteries replace the flowing liquid inside a battery with a solid material, but it has been hard to find a solid that carries lithium ions quickly, stays stable at high voltage, is soft enough to press against electrodes, and is cheap. The researchers made a layered crystal built from a metal–organic framework (a crystal of metal atoms linked by carbon-based molecules), held together by links involving lithium. They went beyond the very high salt concentrations usually used for this kind of material.</p><p>The perfectly ordered crystal let ions move poorly. Guided by computer calculations of atomic behavior, the team added local disorder to the structure, which made ions move quickly. The disordered material worked across 0 to 5.1 volts, allowed lithium metal to be deposited and removed smoothly for over 3000 hours, and could be melted and soaked into electrodes for close contact. Lithium–LiCoO2 cells using it kept about 80% of their capacity after 5900 cycles at 4.6 volts under 0.8 megapascals of pressure.<sup><a href="#ref6">[6]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Solid electrolytes that conduct well, last long, and are easy to make could lead to safer, longer-lasting batteries. Being able to melt the material into electrodes avoids a common manufacturing problem of poor contact between solid layers.</p>
+    <h5>Caveats</h5><p>The abstract describes lab test cells, so performance at larger scale, other electrode types, and in real-world conditions is not yet shown. Cost claims are not backed with numbers in the abstract.</p>
+    <h5>Key terms</h5><dl><dt>Solid electrolyte:</dt> <dd>A solid material that carries ions between a battery&#39;s two electrodes in place of a liquid.</dd><dt>Metal–organic framework:</dt> <dd>A crystal made of metal atoms joined by carbon-based molecules into a repeating, often porous, structure.</dd><dt>Lithium plating and stripping:</dt> <dd>Depositing lithium metal onto an electrode when charging and removing it when discharging.</dd><dt>Electrochemical window:</dt> <dd>The range of voltages over which a material stays stable without breaking down.</dd><dt>Melt infiltration:</dt> <dd>Melting a material so it flows into the gaps of an electrode and makes close contact.</dd></dl>
+    <h5>Why it was picked</h5><p>A crystalline lithium–organic-framework solid electrolyte that addresses several barriers to all-solid-state batteries at once.</p>
+    </aside></div>
+    <div class="src">Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. <em>Science</em>, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355<br><a href="https://doi.org/10.1126/science.aei8355" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+</div>
+  <h2 class="by-topic">More by topic</h2>
+  <section class="topic-section"><div class="grid">
+<article class="card tap" id="p7" data-topic="chemistry" data-editors="0" data-rank="7" data-score="8"
+  data-key="https://doi.org/10.1126/science.aei2385" data-headline="Chemists make the fungal anticancer compound chetomin in 11 steps, at gram scale" data-url="https://doi.org/10.1126/science.aei2385" data-cite="Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. Science, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385"
+  data-topicname="Chemistry" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Chimie_Organique.jpg/500px-Chimie_Organique.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Chemistry</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Chimie_Organique.jpg/500px-Chimie_Organique.jpg" alt="cours Chimie Organique" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Chemistry</span>
+        
+        
+        </div>
+      <h3 class="ct">Chemists make the fungal anticancer compound chetomin in 11 steps, at gram scale</h3>
+      <p class="lede">Chetomin is a complex molecule made by fungi that has been studied as a possible cancer drug. It belongs to a family of sulfur-containing compounds called ETPs, and the chetomin type is among the most intricate of them.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. cours Chimie Organique · Mohamed Nahli, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Practical synthesis of chetomin-type alkaloids”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Chetomin is a complex molecule made by fungi that has been studied as a possible cancer drug. It belongs to a family of sulfur-containing compounds called ETPs, and the chetomin type is among the most intricate of them. Chemists had long been unable to build these molecules in the lab, so it was hard to make modified versions to test.</p><p>The authors report a way to make (+)-chetomin in 11 steps, with 19% of the starting material ending up as product, at a scale of grams. The key step adds all the needed sulfur atoms in one operation by attaching sulfur to carbon-hydrogen bonds in a precursor ring structure. This step gets around a built-in tendency of the molecule&#39;s shape to favor the wrong 3D arrangement. The route also gave access to chetomin analogs with altered skeletons and enhanced potency, and to three related natural products, chaetocochins A to C.<sup><a href="#ref7">[7]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Until now, researchers depended on the fungus or on very long lab routes, which made it hard to design and test improved versions of these molecules. A practical synthesis lets chemists change the structure in a systematic way and see how each change affects activity. That could help in developing better drug candidates or drug conjugates, though this paper is about making the molecules, not about treating patients.</p>
+    <h5>Caveats</h5><p>The abstract only says the analogs have enhanced potency and gives no details on how they were tested or how much better they are. Whether any analog would work as a medicine is not addressed.</p>
+    <h5>Key terms</h5><dl><dt>ETP (epidithiodiketopiperazine):</dt> <dd>A class of natural products built around a ring containing a sulfur-sulfur bridge, often biologically active.</dd><dt>Total synthesis:</dt> <dd>Building a complex natural molecule in the lab from simple starting chemicals.</dd><dt>Overall yield:</dt> <dd>The share of starting material that ends up as final product after all steps; here 19%.</dd><dt>Analog:</dt> <dd>A modified version of a molecule, made to test how structure affects activity.</dd><dt>Stereochemical bias:</dt> <dd>A built-in preference of a molecule to form one 3D arrangement of atoms over another.</dd></dl>
+    <h5>Why it was picked</h5><p>A gram-scale, 11-step synthesis of chetomin, a class of complex alkaloids that long resisted synthesis.</p>
+    </aside></div>
+    <div class="src">Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. <em>Science</em>, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385<br><a href="https://doi.org/10.1126/science.aei2385" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.15005235/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p17" data-topic="math_stats" data-editors="0" data-rank="17" data-score="7"
+  data-key="https://doi.org/10.48550/arXiv.2612.04436" data-headline="Mathematicians prove a 2001 conjecture about pairing numbers in finite groups so all sums differ" data-url="https://doi.org/10.48550/arXiv.2612.04436" data-cite="Hao, Y., &amp; Ning, B. (2026). A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture. arXiv (Mathematics). https://doi.org/10.48550/arXiv.2612.04436"
+  data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Math01.jpg/960px-Math01.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Mathematics &amp; Statistics</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Math01.jpg/960px-Math01.jpg" alt="Mathematics Blackboard in Tel Aviv University , Israel , showing lecture in algebraic topology ." loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Mathematics &amp; Statistics</span>
+        <span class="pill pre">Preprint</span>
+        
+        </div>
+      <h3 class="ct">Mathematicians prove a 2001 conjecture about pairing numbers in finite groups so all sums differ</h3>
+      <p class="lede">The question is about finite abelian groups, which are sets of elements that can be added in any order, like the integers modulo n.</p>
+      <div class="meta"><span>arXiv (Mathematics) · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Mathematics Blackboard in Tel Aviv University , Israel , showing lecture in algebraic topology . · M ath K night ✡ ( Talk ) No machine-readable author provided. MathKnight assumed (based on copyright claims)., via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The question is about finite abelian groups, which are sets of elements that can be added in any order, like the integers modulo n. Take k different elements a1 to ak, and any list of k elements b1 to bk, where repeats are allowed. Can the b&#39;s always be reordered so that every sum a plus b comes out different? In 2001, Dasgupta, Károlyi, Serra and Szegedy conjectured yes, as long as k is smaller than the smallest prime dividing the size of the group.</p><p>The authors say they prove this conjecture. The abstract gives no details of the method. Earlier work covered related cases: Alon&#39;s 2000 theorem, and Snevily&#39;s 1999 conjecture, which this result strengthens in the range k below that prime. This is a preprint, so it has not yet been peer reviewed.<sup><a href="#ref17">[17]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Questions about rearranging elements so the sums stay distinct are classic problems in combinatorics and additive number theory. Settling a conjecture that has stood for over twenty years completes a line of results that began with Alon&#39;s theorem and Snevily&#39;s conjecture. It also gives a clear, general guarantee that other mathematicians can use.</p>
+    <h5>Caveats</h5><p>This is a preprint that has not been peer reviewed, so the proof still needs checking by other experts. The result holds only when k is smaller than the group&#39;s least prime divisor.</p>
+    <h5>Key terms</h5><dl><dt>finite abelian group:</dt> <dd>A finite set with an addition operation where the order of adding does not matter, such as the integers modulo 12.</dd><dt>permutation:</dt> <dd>A rearrangement of a list of items into a different order.</dd><dt>least prime divisor:</dt> <dd>The smallest prime number that divides the size of the group evenly.</dd><dt>conjecture:</dt> <dd>A mathematical statement believed to be true but not yet proven.</dd></dl>
+    <h5>Why it was picked</h5><p>Preprint proving the Dasgupta–Károlyi–Serra–Szegedy conjecture from 2001, which strengthens Alon&#39;s theorem and Snevily&#39;s conjecture.</p>
+    </aside></div>
+    <div class="src">Hao, Y., &amp; Ning, B. (2026). A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.04436<br><a href="https://doi.org/10.48550/arXiv.2612.04436" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p14" data-topic="computing" data-editors="0" data-rank="14" data-score="7"
+  data-key="https://doi.org/10.1126/science.aec3435" data-headline="A memristor chip solves hard Max-Cut puzzles using its own circuit physics, no digital loop" data-url="https://doi.org/10.1126/science.aec3435" data-cite="Jiang, M., Shan, K., Du, Z., Yang, B., Qiu, R., Tong, Y., He, C., Li, Z., Xiao, Y., Mao, R., He, P., Lin, P., &amp; Li, C. (2026). Compute-in-physics with a memristor dynamic system for combinatorial optimization. Science, 394(6828), 1101-1109. https://doi.org/10.1126/science.aec3435"
+  data-topicname="Computer Science &amp; IT" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p14" data-image="">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Computer Science &amp; IT</span></div></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Computer Science &amp; IT</span>
+        
+        
+        </div>
+      <h3 class="ct">A memristor chip solves hard Max-Cut puzzles using its own circuit physics, no digital loop</h3>
+      <p class="lede">Many real-world planning problems, called NP-hard optimization problems, get exponentially harder as they grow, which strains ordinary digital computers.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Compute-in-physics with a memristor dynamic system for combinatorial optimization”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Many real-world planning problems, called NP-hard optimization problems, get exponentially harder as they grow, which strains ordinary digital computers. Ising machines, devices whose physical behavior settles toward a good answer, are one alternative. But existing ones often need extreme cold, work in discrete steps, or mix digital and analog parts. The authors asked whether a compact chip could do the whole job in analog hardware.</p><p>They built a circuit from memristors (electronic components whose resistance changes with the current that has passed through them) that can be added on top of standard chip wiring. The problem is encoded in the circuit&#39;s continuous physical dynamics, so no repeated digital updates or data conversion are needed. A fully integrated 96-spin chip with all-to-all connections solved Max-Cut problems on its own. A quantum-inspired annealing protocol (a gradual tuning procedure that helps the system escape poor answers) improved solution quality. A layered, multilevel scheme let the system handle problems larger than the physical chip could hold.<sup><a href="#ref14">[14]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Hard optimization problems appear in logistics, chip design and scheduling, and digital computers use a lot of time and energy on them. A small, room-temperature analog chip that makes the computation part of its own physics could make this faster and more energy-efficient, especially on small devices at the edge of a network.</p>
+    <h5>Caveats</h5><p>The chip demonstrated here has only 96 spins, so larger problems depend on the multilevel workaround. The abstract does not say how close the answers come to the best possible ones, or how speed and energy use compare with other approaches.</p>
+    <h5>Key terms</h5><dl><dt>Max-Cut:</dt> <dd>A problem of splitting the points of a network into two groups so that as many connections as possible run between the groups.</dd><dt>NP-hard:</dt> <dd>A class of problems for which the effort to find the best answer is believed to grow explosively as the problem gets bigger.</dd><dt>Ising machine:</dt> <dd>A device whose physical state settles toward a low-energy configuration that represents a solution to an optimization problem.</dd><dt>Memristor:</dt> <dd>A tiny electronic element whose resistance depends on its past electrical history.</dd><dt>Annealing:</dt> <dd>Gradually adjusting a system so it avoids getting stuck in mediocre solutions and settles into a better one.</dd></dl>
+    <h5>Why it was picked</h5><p>A BEOL-compatible memristor analog system that solves NP-hard optimization problems entirely in hardware.</p>
+    </aside></div>
+    <div class="src">Jiang, M., Shan, K., Du, Z., Yang, B., Qiu, R., Tong, Y., He, C., Li, Z., Xiao, Y., Mao, R., He, P., Lin, P., &amp; Li, C. (2026). Compute-in-physics with a memristor dynamic system for combinatorial optimization. <em>Science</em>, 394(6828), 1101-1109. https://doi.org/10.1126/science.aec3435<br><a href="https://doi.org/10.1126/science.aec3435" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p11" data-topic="astronomy" data-editors="0" data-rank="11" data-score="7"
+  data-key="https://doi.org/10.1038/s41550-026-02978-4" data-headline="A double neutron star with a very stretched orbit needs no exotic physics" data-url="https://doi.org/10.1038/s41550-026-02978-4" data-cite="Tauris, T. M. (2026). Extreme eccentricity in double neutron stars without exotic physics. Nature Astronomy. https://doi.org/10.1038/s41550-026-02978-4"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Astronomy &amp; Planetary Science</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg" alt="Crab Nebula" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Astronomy &amp; Planetary Science</span>
+        
+        
+        </div>
+      <h3 class="ct">A double neutron star with a very stretched orbit needs no exotic physics</h3>
+      <p class="lede">Some pairs of neutron stars (the dense leftover cores of exploded stars) circle each other. One such pair has an extremely elongated, non-circular orbit, which made researchers wonder whether it formed in an unusual way.</p>
+      <div class="meta"><span>Nature Astronomy · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Crab Nebula · NASA , ESA , J. Hester and A. Loll (Arizona State University), via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Extreme eccentricity in double neutron stars without exotic physics”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Some pairs of neutron stars (the dense leftover cores of exploded stars) circle each other. One such pair has an extremely elongated, non-circular orbit, which made researchers wonder whether it formed in an unusual way.</p><p>The publisher&#39;s summary says this orbit can be explained by ordinary supernova physics, without exotic formation scenarios. It also says future measurements of the pair&#39;s motion should reveal the kick the supernova gave it. The abstract gives no further details on methods or numbers.<sup><a href="#ref11">[11]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Knowing how double neutron stars form helps astronomers understand how massive stars die and how these pairs end up in the Universe. If standard supernova physics is enough, there is less need for unusual explanations. Measuring the kick would test the explanation directly.</p>
+    <h5>Caveats</h5><p>The abstract only says the kick will be revealed by future measurements, so the explanation is not yet confirmed by them. It gives no details on how the conclusion was reached.</p>
+    <h5>Key terms</h5><dl><dt>Double neutron star:</dt> <dd>Two neutron stars, the ultra-dense remnants of massive stars, orbiting each other.</dd><dt>Eccentricity:</dt> <dd>How stretched an orbit is: 0 is a perfect circle, and values near 1 are very elongated.</dd><dt>Supernova kick:</dt> <dd>A sudden push a newborn neutron star receives from the asymmetric explosion that creates it.</dd></dl>
+    <h5>Why it was picked</h5><p>Explains an extremely eccentric double neutron star with standard supernova physics, avoiding exotic formation scenarios.</p>
+    </aside></div>
+    <div class="src">Tauris, T. M. (2026). Extreme eccentricity in double neutron stars without exotic physics. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-02978-4<br><a href="https://doi.org/10.1038/s41550-026-02978-4" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p18" data-topic="core_engineering" data-editors="0" data-rank="18" data-score="6"
+  data-key="https://doi.org/10.1038/s41586-026-11343-4" data-headline="Ester bonds in tiny polymer loops break down faster than identical bonds elsewhere" data-url="https://doi.org/10.1038/s41586-026-11343-4" data-cite="Davis, A. G., Cintron-Cruz, J. A., Fitz, S., Kim, M., Ko, K., Bobylev, E. O., Worthington, S., Cruz, M. O. d. l., Craig, S. L., &amp; Johnson, J. A. (2026). Topologically selective deconstruction of polymers. Nature. https://doi.org/10.1038/s41586-026-11343-4"
+  data-topicname="Core Engineering" data-journal="Nature" data-date="Dec 2, 2026"
+  data-report="reports/2026-12-05.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Superabsorber_Hydrogel_KSG_2917_pK.jpg/960px-Superabsorber_Hydrogel_KSG_2917_pK.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Core Engineering</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Superabsorber_Hydrogel_KSG_2917_pK.jpg/960px-Superabsorber_Hydrogel_KSG_2917_pK.jpg" alt="Superabsorber Hydrogel" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Core Engineering</span>
+        
+        
+        </div>
+      <h3 class="ct">Ester bonds in tiny polymer loops break down faster than identical bonds elsewhere</h3>
+      <p class="lede">Plastics and gels are made of long chains linked into networks. Chemists knew little about whether the shape of the connections, called topology, changes how fast the chemical bonds break.</p>
+      <div class="meta"><span>Nature · Dec 2, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Superabsorber Hydrogel · Petra Klawikowski, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Topologically selective deconstruction of polymers”<br>Published Dec 2, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Plastics and gels are made of long chains linked into networks. Chemists knew little about whether the shape of the connections, called topology, changes how fast the chemical bonds break. The authors asked whether ester bonds (a common link in polyesters) break at different speeds depending on whether they sit in a primary loop, where a chain loops back and bonds to itself, or in other parts of the network.</p><p>They tested linear polyesters, water-rich gels (hydrogels) and hard water-repelling thermosets, and used small model compounds and computer simulations with simplified, coarse-grained polymer models. Esters in primary loops were cleaved much faster than chemically identical esters elsewhere, whether the cutting agent was an enzyme, methoxide or hydroxide. The simulations and model studies suggest that primary-loop junctions are less crowded, so the cutting agent reaches them more easily. How strong the effect was depended on the mesh size of the network, the size of the cutting agent, whether the material broke down from the surface or throughout, and the material&#39;s composition. In hydrogels, enzyme attack on loops let the gels keep more of their stiffness early on than random base-driven breakdown did.<sup><a href="#ref18">[18]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The work shows that the arrangement of bonds, not just their chemistry, can control which ones break first. This could help in designing materials that degrade in a planned way, such as gels in the body that are remodelled while staying strong. It may also help in designing polyesters that are easier to recycle.</p>
+    <h5>Caveats</h5><p>The abstract describes lab experiments and simplified simulations, so how well the effect carries over to real recycling or living tissue is not yet clear.</p>
+    <h5>Key terms</h5><dl><dt>Topology:</dt> <dd>How the parts of a polymer network are connected to each other, such as chains, loops and branches.</dd><dt>Primary loop:</dt> <dd>A loop where a polymer chain connects back to itself through a single link point, instead of joining other chains.</dd><dt>Ester hydrolysis:</dt> <dd>A reaction where water, helped by a base or an enzyme, breaks an ester bond.</dd><dt>Hydrogel:</dt> <dd>A soft network of polymer chains that holds a lot of water.</dd><dt>Mesh size:</dt> <dd>The typical size of the gaps between the connected chains in a network.</dd></dl>
+    <h5>Why it was picked</h5><p>Shows topologically selective ester hydrolysis in loops, a general principle for designing degradable polymers.</p>
+    </aside></div>
+    <div class="src">Davis, A. G., Cintron-Cruz, J. A., Fitz, S., Kim, M., Ko, K., Bobylev, E. O., Worthington, S., Cruz, M. O. d. l., Craig, S. L., &amp; Johnson, J. A. (2026). Topologically selective deconstruction of polymers. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11343-4<br><a href="https://doi.org/10.1038/s41586-026-11343-4" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.10001693/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p16" data-topic="applied_tech" data-editors="0" data-rank="16" data-score="7"
+  data-key="https://doi.org/10.1038/s41563-026-02809-x" data-headline="Near-infrared light prints biodegradable electronics inside the body without surgery" data-url="https://doi.org/10.1038/s41563-026-02809-x" data-cite="Ge, Z., Tsang, C. Y., Lv, S., Liang, Q., Jin, Y., Wu, Z., Fan, S., Wang, Z., Li, Z., Pan, S., Wu, J., Zhang, C., Liu, Y., Zhao, J., Gao, B., Zhang, Y., Yu, H., Liu, L., Wang, Z., &amp; Lim, C. T. (2026). Photopolymerization-based in vivo printing of organic bioelectronics. Nature Materials. https://doi.org/10.1038/s41563-026-02809-x"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Materials" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Table_Mountain_Facility_Sends_DSOC_Laser_Beacon_to_NASA%E2%80%99s_Psyche_%28Infrared_Image%29_%28PIA26661%29.jpg/960px-Table_Mountain_Facility_Sends_DSOC_Laser_Beacon_to_NASA%E2%80%99s_Psyche_%28Infrared_Image%29_%28PIA26661%29.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Applied &amp; Emerging Tech</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Table_Mountain_Facility_Sends_DSOC_Laser_Beacon_to_NASA%E2%80%99s_Psyche_%28Infrared_Image%29_%28PIA26661%29.jpg/960px-Table_Mountain_Facility_Sends_DSOC_Laser_Beacon_to_NASA%E2%80%99s_Psyche_%28Infrared_Image%29_%28PIA26661%29.jpg" alt="Table Mountain Facility Sends DSOC Laser Beacon to NASA’s Psyche (Infrared Image) (PIA26661)" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Applied &amp; Emerging Tech</span>
+        
+        
+        </div>
+      <h3 class="ct">Near-infrared light prints biodegradable electronics inside the body without surgery</h3>
+      <p class="lede">The question is whether electronic sensors can be made right inside the body instead of being built outside and surgically implanted.</p>
+      <div class="meta"><span>Nature Materials · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Table Mountain Facility Sends DSOC Laser Beacon to NASA’s Psyche (Infrared Image) (PIA26661) · JPL, via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Photopolymerization-based in vivo printing of organic bioelectronics”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The question is whether electronic sensors can be made right inside the body instead of being built outside and surgically implanted. The researchers report a method that uses near-infrared light, which can pass through tissue, to trigger photopolymerization. That is a process where light causes small molecules to link into a solid material. In this way they printed organic (carbon-based) electronic devices in place.</p><p>According to the short description available, the printed devices are biodegradable and can sense and monitor physiological signals in real time directly in the body. The description does not give details such as which animals or tissues were used, how well the devices perform, or how long they last, so those points are not covered here.<sup><a href="#ref16">[16]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Implanted electronics usually need surgery, which carries risks and can be hard on patients. Printing a sensor in place with light could one day make monitoring less invasive, and biodegradable devices would not need to be removed later. This is an early-stage materials report, so clinical use is still far off.</p>
+    <h5>Caveats</h5><p>The description gives no details on the test subjects, device performance or safety, so it is unclear how well this works beyond the reported demonstration.</p>
+    <h5>Key terms</h5><dl><dt>Photopolymerization:</dt> <dd>A reaction in which light makes small molecules join into a larger solid network, as in some 3D printing and dental fillings.</dd><dt>Bioelectronics:</dt> <dd>Electronic devices that interact with living tissue, for example to sense signals such as electrical activity.</dd><dt>Biodegradable:</dt> <dd>Able to break down safely in the body over time, so the device does not have to be surgically removed.</dd><dt>Near-infrared light:</dt> <dd>Light just beyond visible red, which penetrates body tissue better than visible light.</dd></dl>
+    <h5>Why it was picked</h5><p>Near-infrared in vivo printing of biodegradable bioelectronics enables sensing without surgical implantation.</p>
+    </aside></div>
+    <div class="src">Ge, Z., Tsang, C. Y., Lv, S., Liang, Q., Jin, Y., Wu, Z., Fan, S., Wang, Z., Li, Z., Pan, S., Wu, J., Zhang, C., Liu, Y., Zhao, J., Gao, B., Zhang, Y., Yu, H., Liu, L., Wang, Z., &amp; Lim, C. T. (2026). Photopolymerization-based in vivo printing of organic bioelectronics. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02809-x<br><a href="https://doi.org/10.1038/s41563-026-02809-x" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p8" data-topic="cell_molecular" data-editors="0" data-rank="8" data-score="7"
+  data-key="https://doi.org/10.1016/j.cell.2026.11.013" data-headline="A gene called PSTK helps cells resist two kinds of oxidative death, and blocking it may hurt cancer" data-url="https://doi.org/10.1016/j.cell.2026.11.013" data-cite="Mishima, E., Chen, D., Zheng, J., Wu, Z., Zhang, W., Poschmann, G., Ito, J., Nakamura, T., Henkelmann, B., Aldrovandi, M., Trümbach, D., Özşahan, Z., Sixt, C., Becker, J., Chatterjee, S., Taguchi, H., Toyama, T., Ono, K., Yamada, G., ... Conrad, M. (2026). PSTK governs redox-sensitive forms of cell death. Cell. https://doi.org/10.1016/j.cell.2026.11.013"
+  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Clear_cell_renal_cell_carcinoma_--_high_mag.jpg/960px-Clear_cell_renal_cell_carcinoma_--_high_mag.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Cellular &amp; Molecular</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Clear_cell_renal_cell_carcinoma_--_high_mag.jpg/960px-Clear_cell_renal_cell_carcinoma_--_high_mag.jpg" alt="Clear cell renal cell carcinoma -- high mag" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Cellular &amp; Molecular</span>
+        
+        
+        </div>
+      <h3 class="ct">A gene called PSTK helps cells resist two kinds of oxidative death, and blocking it may hurt cancer</h3>
+      <p class="lede">Some proteins need a rare amino acid, selenocysteine, to work. The enzyme PSTK helps build it into proteins.</p>
+      <div class="meta"><span>Cell · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Clear cell renal cell carcinoma -- high mag · Nephron, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “PSTK governs redox-sensitive forms of cell death”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Some proteins need a rare amino acid, selenocysteine, to work. The enzyme PSTK helps build it into proteins. The researchers asked how this process affects cell death that is driven by oxidative stress, meaning damage from reactive oxygen-related chemistry inside cells.</p><p>They report that selenocysteine use, supported by PSTK, links two separate death routes. One is ferroptosis, an iron-related form of death controlled by the protein GPX4. The other appears when the cell&#39;s main antioxidant, glutathione (GSH), runs low: a different protein, TXNRD1, is tied to a form of oxidative death in which many proteins get an extra cysteine molecule attached. Combining PSTK targeting with GSH depletion exposed a weakness in cancer cells that goes beyond ferroptosis.<sup><a href="#ref8">[8]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Many cancer treatments aim to push tumour cells toward ferroptosis, but cells can sometimes escape. Finding a second, linked death route suggests a way to attack cancer from two angles at once. It also shows that one gene controls more than one safety system in the cell.</p>
+    <h5>Caveats</h5><p>The abstract does not say which cell types or models were tested, so it is unclear how well the result applies to tumours in patients. The anticancer vulnerability is a proposed weakness, not a tested treatment.</p>
+    <h5>Key terms</h5><dl><dt>Selenocysteine:</dt> <dd>A rare amino acid containing selenium, needed by certain antioxidant proteins to work.</dd><dt>PSTK:</dt> <dd>An enzyme that helps make selenocysteine so it can be placed into proteins.</dd><dt>Ferroptosis:</dt> <dd>A form of cell death driven by iron-dependent damage to fats in cell membranes.</dd><dt>GPX4:</dt> <dd>A selenocysteine-containing protein that protects membranes and holds ferroptosis in check.</dd><dt>GSH (glutathione):</dt> <dd>A small molecule that is one of the cell&#39;s main defenses against oxidative damage.</dd><dt>TXNRD1:</dt> <dd>A selenocysteine-containing enzyme in the thioredoxin antioxidant system.</dd><dt>S-cysteinylation:</dt> <dd>A chemical change in which a cysteine molecule is attached to a protein&#39;s cysteine part.</dd></dl>
+    <h5>Why it was picked</h5><p>Shows PSTK coordinates two redox-sensitive cell-death pathways and exposes an anticancer vulnerability beyond ferroptosis.</p>
+    </aside></div>
+    <div class="src">Mishima, E., Chen, D., Zheng, J., Wu, Z., Zhang, W., Poschmann, G., Ito, J., Nakamura, T., Henkelmann, B., Aldrovandi, M., Trümbach, D., Özşahan, Z., Sixt, C., Becker, J., Chatterjee, S., Taguchi, H., Toyama, T., Ono, K., Yamada, G., ... Conrad, M. (2026). PSTK governs redox-sensitive forms of cell death. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.013<br><a href="https://doi.org/10.1016/j.cell.2026.11.013" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p15" data-topic="ecology" data-editors="0" data-rank="15" data-score="7"
+  data-key="https://doi.org/10.1038/s41477-026-02468-5" data-headline="Barley plants edited to make unreduced eggs and egg cells that grow without fertilization" data-url="https://doi.org/10.1038/s41477-026-02468-5" data-cite="Mahlandt, A., Singh, D. K., Kalde, A., Khanday, I., Acosta, I. F., López, H., &amp; Mercier, R. (2026). Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley. Nature Plants. https://doi.org/10.1038/s41477-026-02468-5"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Plants" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Barley_in_Slovenia.jpg/960px-Barley_in_Slovenia.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Ecology &amp; Biodiversity</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Barley_in_Slovenia.jpg/960px-Barley_in_Slovenia.jpg" alt="Four-row barley" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Ecology &amp; Biodiversity</span>
+        
+        
+        </div>
+      <h3 class="ct">Barley plants edited to make unreduced eggs and egg cells that grow without fertilization</h3>
+      <p class="lede">Apomixis is a way for plants to make seeds that are exact genetic copies of the parent. It could help farmers keep the benefits of hybrid crops, which normally get lost in the next generation.</p>
+      <div class="meta"><span>Nature Plants · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Four-row barley · Lucash, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Apomixis is a way for plants to make seeds that are exact genetic copies of the parent. It could help farmers keep the benefits of hybrid crops, which normally get lost in the next generation. In rice, researchers made it work by combining two steps. First, they mutated three genes so that meiosis, the cell division that makes eggs and pollen, behaves like ordinary cell division (a setup called MiMe). Second, they switched on a gene called BBM1 in the egg cell so it develops into an embryo without fertilization. This had not been done in the wheat and barley group of grasses.</p><p>The authors tested five candidate genes in barley: SPO11-1, REC8, OSD1, TDM1 and TAM. They showed that mutating SPO11-1, REC8 and TAM together produces the MiMe effect in barley. Separately, they found that expressing BBM1 in the egg cell can trigger parthenogenesis (an egg developing without sperm), giving haploid offspring that carry one set of chromosomes. So both main parts of the toolkit now work in barley.<sup><a href="#ref15">[15]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Hybrid crops often yield more, but farmers must buy new hybrid seed each season because the hybrid traits break up in later generations. Clonal seeds could let growers save seed and keep those traits. Showing the building blocks work in barley is a step toward doing the same in related cereals such as wheat.</p>
+    <h5>Caveats</h5><p>The two parts were shown separately, and it is not yet known whether combining them gives clonal seeds. That still has to be tested in F1 hybrid barley.</p>
+    <h5>Key terms</h5><dl><dt>Apomixis:</dt> <dd>A form of reproduction in which a plant makes seeds that are genetic clones of the mother plant.</dd><dt>MiMe (Mitosis instead of Meiosis):</dt> <dd>A set of gene mutations that makes the cell division producing eggs and pollen act like ordinary cell division, so the cells keep the full set of chromosomes.</dd><dt>Parthenogenesis:</dt> <dd>Development of an embryo from an egg cell without it being fertilized by sperm.</dd><dt>Haploid:</dt> <dd>Having only one set of chromosomes, instead of the usual two.</dd><dt>F1 hybrid:</dt> <dd>The first-generation offspring from crossing two different parent lines.</dd></dl>
+    <h5>Why it was picked</h5><p>Engineers key components of synthetic apomixis in barley, a crop where it was missing and which could transform hybrid breeding.</p>
+    </aside></div>
+    <div class="src">Mahlandt, A., Singh, D. K., Kalde, A., Khanday, I., Acosta, I. F., López, H., &amp; Mercier, R. (2026). Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02468-5<br><a href="https://doi.org/10.1038/s41477-026-02468-5" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p13" data-topic="clinical" data-editors="0" data-rank="13" data-score="7"
+  data-key="https://doi.org/10.1038/s41593-026-02516-5" data-headline="Mice with a broken TDP-43 link to protein-making machinery develop ALS-like disease" data-url="https://doi.org/10.1038/s41593-026-02516-5" data-cite="Gao, J., Qin, S., Tang, F., Ding, M., Xu, J., Wang, E. J., Li, H., Shukla, D., Vicuna, L., Guerrero, E., Deng, L., Miyagi, M., Liang, J., Li, P. P., &amp; Wang, X. (2026). Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD. Nature Neuroscience. https://doi.org/10.1038/s41593-026-02516-5"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Neuroscience" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Particulates_exposure_and_increased_risk_of_neurodegeneration.jpg/500px-Particulates_exposure_and_increased_risk_of_neurodegeneration.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Clinical &amp; Disease Research</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Particulates_exposure_and_increased_risk_of_neurodegeneration.jpg/500px-Particulates_exposure_and_increased_risk_of_neurodegeneration.jpg" alt="Particulates exposure and increased risk of neurodegeneration" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Clinical &amp; Disease Research</span>
+        
+        
+        </div>
+      <h3 class="ct">Mice with a broken TDP-43 link to protein-making machinery develop ALS-like disease</h3>
+      <p class="lede">In ALS and frontotemporal dementia (FTD), a protein called TDP-43 leaves the cell nucleus and clumps up in the main body of nerve cells.</p>
+      <div class="meta"><span>Nature Neuroscience · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Particulates exposure and increased risk of neurodegeneration · Ran You, Yuen-Shan Ho, and Raymond Chuen-Chung Chang, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>In ALS and frontotemporal dementia (FTD), a protein called TDP-43 leaves the cell nucleus and clumps up in the main body of nerve cells. TDP-43 is known to bind proteins that help cells build other proteins (translation), but it was unclear whether this contact matters for disease. The researchers first checked human spinal cord tissue from people with ALS and FTD, and cells carrying disease-linked TDP-43 mutations. They found this contact was weaker in both.</p><p>Then they engineered mice whose TDP-43 lacks the short stretch that binds the translation machinery. Mice with one altered copy gradually developed memory and movement problems, lost neurons, and showed inflammation in the brain and spinal cord. Before these signs appeared, TDP-43 was already in the wrong place, chemically over-modified and clumped, in neurons and support cells. Gene activity and protein patterns in the mice, and in human stem-cell-derived neurons, resembled those seen in human TDP-43 diseases. The authors conclude that losing this interaction is enough to drive progressive TDP-43 disease.<sup><a href="#ref13">[13]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The work points to a specific molecular step, TDP-43&#39;s contact with protein-making machinery, as a possible root cause of ALS and FTD rather than only a side effect. It also gives researchers a new mouse model that develops the disease gradually, which could be useful for testing treatments.</p>
+    <h5>Caveats</h5><p>The findings come mainly from mice and cultured cells, so it remains to be shown how well they apply to people. The mice carry an engineered change, and it is unclear how closely it matches how the disease starts in patients.</p>
+    <h5>Key terms</h5><dl><dt>TDP-43 proteinopathy:</dt> <dd>A disease in which the TDP-43 protein builds up abnormally in clumps inside cells.</dd><dt>Translation:</dt> <dd>The process by which cells read genetic instructions to build proteins.</dd><dt>Cytoplasmic mislocalization:</dt> <dd>A protein ending up in the cell&#39;s main body when it normally works in the nucleus.</dd><dt>Hyperphosphorylation:</dt> <dd>Excess chemical tagging of a protein with phosphate groups, often seen on clumped proteins.</dd><dt>iPSC-derived neurons:</dt> <dd>Nerve cells grown from adult cells that were reprogrammed into stem cells.</dd></dl>
+    <h5>Why it was picked</h5><p>Disrupting the TDP-43–translation machinery interaction causes progressive ALS/FTD-like proteinopathy in mice and is supported by patient tissue data.</p>
+    </aside></div>
+    <div class="src">Gao, J., Qin, S., Tang, F., Ding, M., Xu, J., Wang, E. J., Li, H., Shukla, D., Vicuna, L., Guerrero, E., Deng, L., Miyagi, M., Liang, J., Li, P. P., &amp; Wang, X. (2026). Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD. <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02516-5<br><a href="https://doi.org/10.1038/s41593-026-02516-5" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p19" data-topic="therapeutics" data-editors="0" data-rank="19" data-score="6"
+  data-key="https://doi.org/10.1126/scitranslmed.aeg0420" data-headline="Engineered protein that switches on one VEGF receptor eases preeclampsia signs in pregnant rats" data-url="https://doi.org/10.1126/scitranslmed.aeg0420" data-cite="Yoshida, Y., Iriyama, T., Shibuya, M., Ariyoshi, Y., Ida, Y., Yano, E., Suzuki, K., Ichinose, M., Sayama, S., Sone, K., Hiraike, O., Kumasawa, K., Sasagawa, T., Seike, N., Kojima, R., Suzuki, T., Ueta, T., Gonçalves, I. M., Hori, T., ... Hirota, Y. (2026). Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models. Science Translational Medicine, 18(878), eaeg0420. https://doi.org/10.1126/scitranslmed.aeg0420"
+  data-topicname="Therapeutics &amp; Care" data-journal="Science Translational Medicine" data-date="Dec 2, 2026"
+  data-report="reports/2026-12-05.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rat_examination_at_the_laboratory_Wellcome_L0069609.jpg/960px-Rat_examination_at_the_laboratory_Wellcome_L0069609.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Therapeutics &amp; Care</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rat_examination_at_the_laboratory_Wellcome_L0069609.jpg/960px-Rat_examination_at_the_laboratory_Wellcome_L0069609.jpg" alt="Rat examination at the laboratory Wellcome L0069609" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Therapeutics &amp; Care</span>
+        
+        
+        </div>
+      <h3 class="ct">Engineered protein that switches on one VEGF receptor eases preeclampsia signs in pregnant rats</h3>
+      <p class="lede">Preeclampsia is a pregnancy disorder with high blood pressure and damage to blood vessels. A key driver is weakened VEGF signaling, the body&#39;s signal for growing and maintaining blood vessels. VEGF acts through two receptors.</p>
+      <div class="meta"><span>Science Translational Medicine · Dec 2, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Rat examination at the laboratory Wellcome L0069609 · Unknown author, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models”<br>Published Dec 2, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Preeclampsia is a pregnancy disorder with high blood pressure and damage to blood vessels. A key driver is weakened VEGF signaling, the body&#39;s signal for growing and maintaining blood vessels. VEGF acts through two receptors. Switching on receptor 2 builds vessels, but switching on receptor 1 as well can cause inflammation and leaky vessels. So the researchers wanted a drug that triggers only receptor 2.</p><p>They engineered a hybrid protein, called VEC, from two natural growth factors so that it activates only receptor 2. In human cells, it activated the receptor even when a blocking molecule that is high in preeclampsia (sFlt-1) was present, and it restored the function of placental cells. In two rat models of preeclampsia, one driven by sFlt-1 and one by inflammation, very low doses reduced key features of the disease. A drug that blocks receptor 2 cancelled the blood-pressure benefit, which shows the effect works through that receptor. VEC was not detected crossing the placenta, either in rats or in a human placental barrier model, and no obvious harm was seen in mothers or offspring.<sup><a href="#ref19">[19]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Preeclampsia is dangerous for mothers and babies, and there are few treatments besides delivering the baby. A drug that restores vessel-supporting signals without crossing to the fetus could, if it holds up, offer a more targeted option.</p>
+    <h5>Caveats</h5><p>The work was done in human cells, a lab placenta model and rats, so it is not yet known whether VEC is safe or effective in pregnant women. Human trials would be needed.</p>
+    <h5>Key terms</h5><dl><dt>VEGF receptor 2 (VEGFR-2):</dt> <dd>A docking site on blood vessel cells that, when activated, drives new vessel growth and repair.</dd><dt>sFlt-1:</dt> <dd>A free-floating protein that soaks up VEGF; it is elevated in preeclampsia and weakens VEGF signaling.</dd><dt>Chimeric protein:</dt> <dd>A protein built by combining parts of different natural proteins, here VEGF-E and placental growth factor.</dd><dt>Trophoblast:</dt> <dd>A placental cell type that helps the placenta form and attach to the uterus.</dd></dl>
+    <h5>Why it was picked</h5><p>A selective VEGFR-2 agonist chimeric protein ameliorates preeclampsia in rat models, a novel therapeutic strategy.</p>
+    </aside></div>
+    <div class="src">Yoshida, Y., Iriyama, T., Shibuya, M., Ariyoshi, Y., Ida, Y., Yano, E., Suzuki, K., Ichinose, M., Sayama, S., Sone, K., Hiraike, O., Kumasawa, K., Sasagawa, T., Seike, N., Kojima, R., Suzuki, T., Ueta, T., Gonçalves, I. M., Hori, T., ... Hirota, Y. (2026). Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models. <em>Science Translational Medicine</em>, 18(878), eaeg0420. https://doi.org/10.1126/scitranslmed.aeg0420<br><a href="https://doi.org/10.1126/scitranslmed.aeg0420" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p9" data-topic="behavioral" data-editors="0" data-rank="9" data-score="7"
+  data-key="https://doi.org/10.1126/science.aee5904" data-headline="Oxytocin boosts emotional pain but eases physical pain in the mouse brain" data-url="https://doi.org/10.1126/science.aee5904" data-cite="Xing, K., Gu, J., Tang, X., Zhao, K., Li, X., Gong, H., Tan, C., Zheng, L., Li, F., Zhang, M., Li, Y., &amp; Chen, T. (2026). Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex. Science, 394(6828), eaee5904. https://doi.org/10.1126/science.aee5904"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Central_pain_syndrome.jpg/500px-Central_pain_syndrome.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Behavioral &amp; Mental Health</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Central_pain_syndrome.jpg/500px-Central_pain_syndrome.jpg" alt="mechanism Central pain syndrome" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Behavioral &amp; Mental Health</span>
+        
+        
+        </div>
+      <h3 class="ct">Oxytocin boosts emotional pain but eases physical pain in the mouse brain</h3>
+      <p class="lede">Pain has a physical side (the sensation of hurt) and an emotional side (the distress and unpleasantness). Scientists know less about how the brain controls emotional pain, or how the two sides interact.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. mechanism Central pain syndrome · Olivia C. Eller-Smith,Andrea L. Nicol,Julie A. Christianson, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Pain has a physical side (the sensation of hurt) and an emotional side (the distress and unpleasantness). Scientists know less about how the brain controls emotional pain, or how the two sides interact. This study asked how oxytocin, a brain chemical best known for social bonding, shapes each side of pain in the insular cortex, a brain region involved in pain and feeling.</p><p>Working in mice, the researchers found that oxytocin acts in opposite directions in the same region. It strengthens signaling from the medial prefrontal cortex, a front brain area, into the insular cortex, which increases emotional pain. It also weakens signals arriving from the parabrachial nucleus, a brainstem area, which reduces physical pain. So two separate input pathways carry the two dimensions of pain, and oxytocin tilts them in opposite ways.<sup><a href="#ref9">[9]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The work suggests the brain handles the feeling of hurt and the distress of pain through separate wiring, and that one chemical can push them in different directions. This could help explain why physical and emotional pain do not always move together. It also hints that treatments might one day target each dimension separately.</p>
+    <h5>Caveats</h5><p>This was done in mice, so it is not yet known whether the same effects occur in people. The abstract does not describe how strong the effects were or whether they could be exploited as treatments.</p>
+    <h5>Key terms</h5><dl><dt>Oxytocin (OXT):</dt> <dd>A brain chemical and hormone, best known for its role in social bonding, that also changes how neurons communicate.</dd><dt>Insular cortex:</dt> <dd>A fold of cortex deep in the brain that helps process bodily sensations, emotions and pain.</dd><dt>Synaptic transmission:</dt> <dd>The passing of signals from one neuron to the next across a connection called a synapse.</dd><dt>Parabrachial nucleus:</dt> <dd>A brainstem region that relays pain-related signals to higher brain areas.</dd></dl>
+    <h5>Why it was picked</h5><p>Oxytocin has opposing effects on emotional and physical pain in the insular cortex, which separates the neural pathways of the two dimensions.</p>
+    </aside></div>
+    <div class="src">Xing, K., Gu, J., Tang, X., Zhao, K., Li, X., Gong, H., Tan, C., Zheng, L., Li, F., Zhang, M., Li, Y., &amp; Chen, T. (2026). Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex. <em>Science</em>, 394(6828), eaee5904. https://doi.org/10.1126/science.aee5904<br><a href="https://doi.org/10.1126/science.aee5904" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p21" data-topic="earth_water" data-editors="0" data-rank="21" data-score="6"
+  data-key="https://doi.org/10.1038/s41559-026-03220-0" data-headline="Tiny animals under Arctic sea ice survive the dark winter on very little food" data-url="https://doi.org/10.1038/s41559-026-03220-0" data-cite="Cornils, A., Flores, H., Wermeyer, K. J., Anhaus, P., Ashjian, C. J., Campbell, R. G., Castellani, G., Gelfman, C., Hildebrandt, N., Hoppe, C. J. M., Katlein, C., Knüppel, N., Sakinan, S., Schaafsma, F. L., Schmidt, K., Shoemaker, K. M., Vortkamp, M., &amp; Niehoff, B. (2026). Under-ice habitat enables survival of Arctic zooplankton during the polar night. Nature Ecology &amp; Evolution. https://doi.org/10.1038/s41559-026-03220-0"
+  data-topicname="Earth &amp; Water" data-journal="Nature Ecology &amp; Evolution" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/False_bottom_coverage_at_the_surface_plot_of_sea_ice_draft.png/960px-False_bottom_coverage_at_the_surface_plot_of_sea_ice_draft.png">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="earth"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Earth &amp; Water</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/False_bottom_coverage_at_the_surface_plot_of_sea_ice_draft.png/960px-False_bottom_coverage_at_the_surface_plot_of_sea_ice_draft.png" alt="False bottom coverage at the surface plot of sea ice draft" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Earth &amp; Water</span>
+        
+        
+        </div>
+      <h3 class="ct">Tiny animals under Arctic sea ice survive the dark winter on very little food</h3>
+      <p class="lede">The Central Arctic Ocean is losing sea ice, but it is unclear how small drifting animals (zooplankton) live under the ice through the months of polar night, or how much they depend on carbon from the ice.</p>
+      <div class="meta"><span>Nature Ecology &amp; Evolution · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. False bottom coverage at the surface plot of sea ice draft · Evgenii Salganik, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Under-ice habitat enables survival of Arctic zooplankton during the polar night”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The Central Arctic Ocean is losing sea ice, but it is unclear how small drifting animals (zooplankton) live under the ice through the months of polar night, or how much they depend on carbon from the ice. During a year-long drifting expedition called MOSAiC, researchers sampled zooplankton under the ice along the Transpolar Drift, a current that carries ice across the Arctic. They used a remotely operated underwater vehicle fitted with a net, then compared animal numbers, total weight and species mix across seasons.</p><p>The statistical analysis showed three distinct community states, matching autumn, winter and spring. The under-ice zone acted as a place to feed and shelter in autumn and winter, then as a nursery in spring. In the polar night, the carbon (food) arriving, probably from the ice, covered only a small part of what the animals needed. The authors think the gap was filled by animals eating each other and by microbes recycling carbon, which would mean food energy passes up the food chain more efficiently than expected. Size patterns of the animals&#39; biomass also pointed this way. The animals seem to live right at their energy limit.<sup><a href="#ref21">[21]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Sea ice is shrinking, and these small animals are a link in the Arctic food web. Knowing that they depend on the under-ice habitat to get through winter helps in judging how resilient the ecosystem may be. What happens as the ice declines is still unknown.</p>
+    <h5>Caveats</h5><p>The explanation that predation and microbial recycling filled the food gap is described as probable, not directly shown. How the community will respond to future ice loss has not yet been studied.</p>
+    <h5>Key terms</h5><dl><dt>Zooplankton:</dt> <dd>Small animals that drift in water and cannot swim against currents.</dd><dt>Polar night:</dt> <dd>The winter period when the sun stays below the horizon and there is no sunlight.</dd><dt>Trophic transfer efficiency:</dt> <dd>The share of energy or carbon that moves from one level of a food chain to the next.</dd><dt>Biomass size spectrum:</dt> <dd>A way of showing how total living mass is spread across organisms of different sizes.</dd><dt>Transpolar Drift:</dt> <dd>An ocean and ice current that carries sea ice across the Arctic.</dd></dl>
+    <h5>Why it was picked</h5><p>Year-round drifting expedition data show how Arctic zooplankton survive the polar night.</p>
+    </aside></div>
+    <div class="src">Cornils, A., Flores, H., Wermeyer, K. J., Anhaus, P., Ashjian, C. J., Campbell, R. G., Castellani, G., Gelfman, C., Hildebrandt, N., Hoppe, C. J. M., Katlein, C., Knüppel, N., Sakinan, S., Schaafsma, F. L., Schmidt, K., Shoemaker, K. M., Vortkamp, M., &amp; Niehoff, B. (2026). Under-ice habitat enables survival of Arctic zooplankton during the polar night. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03220-0<br><a href="https://doi.org/10.1038/s41559-026-03220-0" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p12" data-topic="climate" data-editors="0" data-rank="12" data-score="7"
+  data-key="https://doi.org/10.1038/s41558-026-02819-2" data-headline="Fast flips between dry and soaking soil cut plant growth more than either alone" data-url="https://doi.org/10.1038/s41558-026-02819-2" data-cite="Yang, Y., &amp; Zhao, R. (2026). Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity. Nature Climate Change. https://doi.org/10.1038/s41558-026-02819-2"
+  data-topicname="Climate &amp; Environment" data-journal="Nature Climate Change" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Cracked_dry_soil_Aceredo.jpg/960px-Cracked_dry_soil_Aceredo.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="earth"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Climate &amp; Environment</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Cracked_dry_soil_Aceredo.jpg/960px-Cracked_dry_soil_Aceredo.jpg" alt="Cracked dry soil Aceredo" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Climate &amp; Environment</span>
+        
+        
+        </div>
+      <h3 class="ct">Fast flips between dry and soaking soil cut plant growth more than either alone</h3>
+      <p class="lede">Plants depend on soil moisture, and it can change quickly, for example when a dry spell is followed by heavy rain.</p>
+      <div class="meta"><span>Nature Climate Change · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Cracked dry soil Aceredo · o_andras, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Plants depend on soil moisture, and it can change quickly, for example when a dry spell is followed by heavy rain. The authors asked how these rapid changes affect how much carbon ecosystems take up through photosynthesis, a measure called gross primary productivity.</p><p>They found that fast swings between drought and very wet (pluvial) conditions become more common as the climate warms. When a swing goes from one extreme to the other, the loss in gross primary productivity is larger than the loss from a single rapid change in one direction. The abstract does not say which data or models were used, so the scale and certainty of the result are unclear.<sup><a href="#ref12">[12]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Studies of climate risk to ecosystems often look at droughts or floods separately. This work suggests that quick switches between the two may add extra harm to plant growth, and that warming makes them more frequent. That could matter for how much carbon land ecosystems can absorb and for planning around crops and forests.</p>
+    <h5>Caveats</h5><p>The abstract does not describe the data, regions or methods, so it is unclear how widely the result applies or how large the losses are.</p>
+    <h5>Key terms</h5><dl><dt>Gross primary productivity:</dt> <dd>The total amount of carbon dioxide plants take in and turn into sugars through photosynthesis, a measure of how productive an ecosystem is.</dd><dt>Pluvial:</dt> <dd>A period that is unusually wet, the opposite of a drought.</dd><dt>Soil moisture swing:</dt> <dd>A fast change in how much water the soil holds, such as going from very dry to very wet.</dd></dl>
+    <h5>Why it was picked</h5><p>Shows rapid drought-to-pluvial soil moisture swings increase with warming and cause larger productivity losses.</p>
+    </aside></div>
+    <div class="src">Yang, Y., &amp; Zhao, R. (2026). Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity. <em>Nature Climate Change</em>. https://doi.org/10.1038/s41558-026-02819-2<br><a href="https://doi.org/10.1038/s41558-026-02819-2" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p10" data-topic="social_economic" data-editors="0" data-rank="10" data-score="7"
+  data-key="https://doi.org/10.1126/science.aeb5120" data-headline="Ancient DNA shows herders and farmers in northwest China mixed differently over 3,000 years" data-url="https://doi.org/10.1126/science.aeb5120" data-cite="Mao, X., Yang, X., Hou, H., Liang, Y., Mao, R., Chen, L., Xie, Y., Wu, H., Pei, J., Xu, Y., Wang, R., Zhu, K., He, H., Ma, H., Tao, L., Wang, Y., Bai, T., Yang, Y., Zheng, J., ... Wang, C. (2026). Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia. Science, 394(6828), eaeb5120. https://doi.org/10.1126/science.aeb5120"
+  data-topicname="Social &amp; Economic Sciences" data-journal="Science" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-05.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Solitary_Kiang_Qinghai.png/500px-Solitary_Kiang_Qinghai.png">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="society"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M15 14.4c2.6-.4 4.8 1.1 5.5 4.6"/></svg><span>Social &amp; Economic Sciences</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Solitary_Kiang_Qinghai.png/500px-Solitary_Kiang_Qinghai.png" alt="A solitary kiang near the sources (lake) of the Yellow River, Qinghai" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Social &amp; Economic Sciences</span>
+        
+        
+        </div>
+      <h3 class="ct">Ancient DNA shows herders and farmers in northwest China mixed differently over 3,000 years</h3>
+      <p class="lede">The Gansu-Qinghai region in northwest China sat where mobile herders and settled farmers met. The researchers wanted to know how the people there were related and how their ancestry changed over time.</p>
+      <div class="meta"><span>Science · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. A solitary kiang near the sources (lake) of the Yellow River, Qinghai · Mario Biondi writer, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The Gansu-Qinghai region in northwest China sat where mobile herders and settled farmers met. The researchers wanted to know how the people there were related and how their ancestry changed over time. They generated genome-wide DNA data from 369 ancient individuals spanning about 3,000 years and compared them with other populations.</p><p>Bronze Age people there were genetically varied, with ancestry from three sources: farmers of the middle Yellow River, highlanders of the Tibetan Plateau, and a group called Ancient Northeast Asians. In the Iron Age, the paths split. Nomadic groups gained more ancestry from the eastern steppe (the grasslands to the north) while keeping their local Bronze Age ancestry. Farming communities stayed strongly tied to the middle Yellow River farming tradition. In later historical periods, populations became more connected to each other, yet still kept traces of local ancestry.<sup><a href="#ref10">[10]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The results show how lifestyle and environment shaped who mixed with whom in a major crossroads of East Eurasia. Farmers and herders lived side by side but followed different genetic histories, even while staying in contact. This helps archaeologists and historians interpret how people and cultures moved across this region.</p>
+    <h5>Caveats</h5><p>The abstract describes results from ancient individuals who were sampled, so it may not capture every community in the region. It does not say how much ancestry change came from migration versus other causes.</p>
+    <h5>Key terms</h5><dl><dt>Genome-wide data:</dt> <dd>DNA information collected from many positions across the whole genome, rather than from one small region.</dd><dt>Ancestry:</dt> <dd>The genetic contribution a group inherited from earlier populations.</dd><dt>Agropastoral:</dt> <dd>Relating to both farming (crops) and pastoralism (herding animals).</dd><dt>Eastern steppe:</dt> <dd>The vast grassland belt of Mongolia and nearby regions, historically home to nomadic herders.</dd></dl>
+    <h5>Why it was picked</h5><p>Genome-wide data from 369 ancient individuals reconstruct 3000 years of population history at an agropastoral crossroads.</p>
+    </aside></div>
+    <div class="src">Mao, X., Yang, X., Hou, H., Liang, Y., Mao, R., Chen, L., Xie, Y., Wu, H., Pei, J., Xu, Y., Wang, R., Zhu, K., He, H., Ma, H., Tao, L., Wang, Y., Bai, T., Yang, Y., Zheng, J., ... Wang, C. (2026). Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia. <em>Science</em>, 394(6828), eaeb5120. https://doi.org/10.1126/science.aeb5120<br><a href="https://doi.org/10.1126/science.aeb5120" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p20" data-topic="resources" data-editors="0" data-rank="20" data-score="6"
+  data-key="https://doi.org/10.1038/s43016-026-01475-1" data-headline="Years of too little fertilizer are draining soil nutrients in South America&#39;s Pampas" data-url="https://doi.org/10.1038/s43016-026-01475-1" data-cite="Monzon, J. P., Andrade, J. F., Rozas, H. S., Wyngaard, N., Tenorio, F. A. M., Andrade, F. H., Bert, F. E., Brihet, J., Calviño, P. A., Cassman, K. G., Dobermann, A., Ferraris, G. N., Ferreyra, J. M., Garcia, F. O., Gayo, S., Juan, M. F. G. S., Mercau, J. L., Regeiro, D., Calvo, N. R., ... Grassini, P. (2026). Soil degradation leads to agricultural and economic costs in a major global breadbasket. Nature Food. https://doi.org/10.1038/s43016-026-01475-1"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Food" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-05.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Soil_texture.png/960px-Soil_texture.png">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="society"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M15 14.4c2.6-.4 4.8 1.1 5.5 4.6"/></svg><span>Resource &amp; Applied Fields</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Soil_texture.png/960px-Soil_texture.png" alt="Soil texture" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Resource &amp; Applied Fields</span>
+        
+        
+        </div>
+      <h3 class="ct">Years of too little fertilizer are draining soil nutrients in South America&#39;s Pampas</h3>
+      <p class="lede">The South American Pampas is one of the world&#39;s major crop-growing regions. For decades, farmers there have not put back enough nutrients to replace what harvests remove, so the soil&#39;s stored nutrients have slowly run down.</p>
+      <div class="meta"><span>Nature Food · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Soil texture · Kaerii, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Soil degradation leads to agricultural and economic costs in a major global breadbasket”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The South American Pampas is one of the world&#39;s major crop-growing regions. For decades, farmers there have not put back enough nutrients to replace what harvests remove, so the soil&#39;s stored nutrients have slowly run down. The researchers asked what this soil degradation has cost in crop production and in money.</p><p>The abstract says the study puts numbers on the agricultural and economic costs of this decline. It reports that the costs are real and argues that better soil management is needed to keep yields up and protect soil health over the long term. The abstract does not give the methods or the specific figures, so the size of the losses is not stated here.<sup><a href="#ref20">[20]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The Pampas supplies a lot of the world&#39;s food, so falling soil fertility there could affect farm incomes and food supplies beyond the region. Showing the economic cost of neglecting nutrients may give farmers and policymakers a stronger reason to replenish soils.</p>
+    <h5>Caveats</h5><p>The abstract does not describe the methods or give the size of the losses, so how large or certain the estimated costs are cannot be judged from it.</p>
+    <h5>Key terms</h5><dl><dt>Pampas:</dt> <dd>A large, fertile grassland region of South America that is now heavily farmed.</dd><dt>Nutrient replenishment:</dt> <dd>Adding nutrients, such as through fertilizer, to replace those that crops take out of the soil.</dd><dt>Soil degradation:</dt> <dd>A decline in soil quality that reduces its ability to support healthy crops.</dd></dl>
+    <h5>Why it was picked</h5><p>Quantifies agricultural and economic costs of nutrient depletion in the Pampas, a major global breadbasket.</p>
+    </aside></div>
+    <div class="src">Monzon, J. P., Andrade, J. F., Rozas, H. S., Wyngaard, N., Tenorio, F. A. M., Andrade, F. H., Bert, F. E., Brihet, J., Calviño, P. A., Cassman, K. G., Dobermann, A., Ferraris, G. N., Ferreyra, J. M., Garcia, F. O., Gayo, S., Juan, M. F. G. S., Mercau, J. L., Regeiro, D., Calvo, N. R., ... Grassini, P. (2026). Soil degradation leads to agricultural and economic costs in a major global breadbasket. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01475-1<br><a href="https://doi.org/10.1038/s43016-026-01475-1" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+</div></section>
+
+</div>
+<section>
+  <h2>References</h2>
+  <div class="flat refs-wrap">
+  <ol class="refs"><li id="ref1" value="1">Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. <em>Science</em>, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102</li><li id="ref2" value="2">Stock, J., Hally, A. M., Sriworarat, C., Palaganas, R., Lucey, J., Dolen, G., Stein-O’Brien, G., Albertin, C. B., &amp; Goff, L. A. (2026). Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system. <em>Science</em>, 394(6828), eaee8374. https://doi.org/10.1126/science.aee8374</li><li id="ref3" value="3">Boys, I. N., Quinlan, M. R., &amp; Elde, N. C. (2026). A trove of antiviral TRIM family E3 ligases in reptiles. <em>Science</em>, 394(6828), 1090-1095. https://doi.org/10.1126/science.adz8341</li><li id="ref4" value="4">Shimomura, M., Yun, H. Y., Zuzarte, P. C., Simpson, J. T., Wyatt, H. D. M., &amp; Hurd, T. R. (2026). A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance. <em>Science</em>, 394(6828), 1140-1145. https://doi.org/10.1126/science.aei0263</li><li id="ref5" value="5">Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. <em>Science</em>, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214</li><li id="ref6" value="6">Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. <em>Science</em>, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355</li><li id="ref7" value="7">Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. <em>Science</em>, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385</li><li id="ref8" value="8">Mishima, E., Chen, D., Zheng, J., Wu, Z., Zhang, W., Poschmann, G., Ito, J., Nakamura, T., Henkelmann, B., Aldrovandi, M., Trümbach, D., Özşahan, Z., Sixt, C., Becker, J., Chatterjee, S., Taguchi, H., Toyama, T., Ono, K., Yamada, G., ... Conrad, M. (2026). PSTK governs redox-sensitive forms of cell death. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.013</li><li id="ref9" value="9">Xing, K., Gu, J., Tang, X., Zhao, K., Li, X., Gong, H., Tan, C., Zheng, L., Li, F., Zhang, M., Li, Y., &amp; Chen, T. (2026). Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex. <em>Science</em>, 394(6828), eaee5904. https://doi.org/10.1126/science.aee5904</li><li id="ref10" value="10">Mao, X., Yang, X., Hou, H., Liang, Y., Mao, R., Chen, L., Xie, Y., Wu, H., Pei, J., Xu, Y., Wang, R., Zhu, K., He, H., Ma, H., Tao, L., Wang, Y., Bai, T., Yang, Y., Zheng, J., ... Wang, C. (2026). Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia. <em>Science</em>, 394(6828), eaeb5120. https://doi.org/10.1126/science.aeb5120</li><li id="ref11" value="11">Tauris, T. M. (2026). Extreme eccentricity in double neutron stars without exotic physics. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-02978-4</li><li id="ref12" value="12">Yang, Y., &amp; Zhao, R. (2026). Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity. <em>Nature Climate Change</em>. https://doi.org/10.1038/s41558-026-02819-2</li><li id="ref13" value="13">Gao, J., Qin, S., Tang, F., Ding, M., Xu, J., Wang, E. J., Li, H., Shukla, D., Vicuna, L., Guerrero, E., Deng, L., Miyagi, M., Liang, J., Li, P. P., &amp; Wang, X. (2026). Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD. <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02516-5</li><li id="ref14" value="14">Jiang, M., Shan, K., Du, Z., Yang, B., Qiu, R., Tong, Y., He, C., Li, Z., Xiao, Y., Mao, R., He, P., Lin, P., &amp; Li, C. (2026). Compute-in-physics with a memristor dynamic system for combinatorial optimization. <em>Science</em>, 394(6828), 1101-1109. https://doi.org/10.1126/science.aec3435</li><li id="ref15" value="15">Mahlandt, A., Singh, D. K., Kalde, A., Khanday, I., Acosta, I. F., López, H., &amp; Mercier, R. (2026). Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02468-5</li><li id="ref16" value="16">Ge, Z., Tsang, C. Y., Lv, S., Liang, Q., Jin, Y., Wu, Z., Fan, S., Wang, Z., Li, Z., Pan, S., Wu, J., Zhang, C., Liu, Y., Zhao, J., Gao, B., Zhang, Y., Yu, H., Liu, L., Wang, Z., &amp; Lim, C. T. (2026). Photopolymerization-based in vivo printing of organic bioelectronics. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02809-x</li><li id="ref17" value="17">Hao, Y., &amp; Ning, B. (2026). A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.04436</li><li id="ref18" value="18">Davis, A. G., Cintron-Cruz, J. A., Fitz, S., Kim, M., Ko, K., Bobylev, E. O., Worthington, S., Cruz, M. O. d. l., Craig, S. L., &amp; Johnson, J. A. (2026). Topologically selective deconstruction of polymers. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11343-4</li><li id="ref19" value="19">Yoshida, Y., Iriyama, T., Shibuya, M., Ariyoshi, Y., Ida, Y., Yano, E., Suzuki, K., Ichinose, M., Sayama, S., Sone, K., Hiraike, O., Kumasawa, K., Sasagawa, T., Seike, N., Kojima, R., Suzuki, T., Ueta, T., Gonçalves, I. M., Hori, T., ... Hirota, Y. (2026). Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models. <em>Science Translational Medicine</em>, 18(878), eaeg0420. https://doi.org/10.1126/scitranslmed.aeg0420</li><li id="ref20" value="20">Monzon, J. P., Andrade, J. F., Rozas, H. S., Wyngaard, N., Tenorio, F. A. M., Andrade, F. H., Bert, F. E., Brihet, J., Calviño, P. A., Cassman, K. G., Dobermann, A., Ferraris, G. N., Ferreyra, J. M., Garcia, F. O., Gayo, S., Juan, M. F. G. S., Mercau, J. L., Regeiro, D., Calvo, N. R., ... Grassini, P. (2026). Soil degradation leads to agricultural and economic costs in a major global breadbasket. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01475-1</li><li id="ref21" value="21">Cornils, A., Flores, H., Wermeyer, K. J., Anhaus, P., Ashjian, C. J., Campbell, R. G., Castellani, G., Gelfman, C., Hildebrandt, N., Hoppe, C. J. M., Katlein, C., Knüppel, N., Sakinan, S., Schaafsma, F. L., Schmidt, K., Shoemaker, K. M., Vortkamp, M., &amp; Niehoff, B. (2026). Under-ice habitat enables survival of Arctic zooplankton during the polar night. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03220-0</li></ol>
+  </div>
+</section>
+<p class="ainote">Summaries are paraphrased by AI from each paper's abstract, plus its full text when a free, legal copy was available. Preprints have not been peer reviewed. Images are open-access figures from the paper or free-licensed illustrations, credited on each card. Check the original paper before citing it in your own work.</p>
+</main>
+<footer class="sitefoot" role="contentinfo">
+  <nav aria-label="Legal and information">
+    <a href="../privacy.html">Privacy</a>
+    <a href="../terms.html">Terms</a>
+    <a href="../cookies.html">Cookies &amp; storage</a>
+    <a href="../credits.html">Credits &amp; licenses</a>
+    <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact</a>
+  </nav>
+  <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
+</footer>
+</div>
+
+<dialog class="settings" id="settings" aria-labelledby="settings-title">
+  <div class="sheet">
+    <header><h2 id="settings-title">Settings</h2><button type="button" class="close" data-close aria-label="Close">×</button></header>
+    <div class="content">
+
+      <section aria-labelledby="s-account">
+        <h3 id="s-account">Account</h3>
+        <div id="account-box"></div>
+      </section>
+
+      <section aria-labelledby="s-topics">
+        <h3 id="s-topics">Your topics</h3>
+        <p class="help" style="margin-top:0">Choose the fields you want to read about. Every daily digest and every weekly and monthly review will show these first. Changing topics costs nothing: papers are re-sorted on your device.</p>
+        <label class="opt" style="margin-top:12px"><input type="checkbox" id="all-topics"><span><span class="n">All topics</span><br><span class="c">The editor's picks across every field</span></span></label>
+        
+        <h4 class="grp"><span>Physical Sciences, Math &amp; Computing</span><button type="button" class="selgroup" data-group="physical">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="physics" data-group="physical"><span><span class="n">Physics</span><br><span class="c">Classical mechanics, quantum science, optics and photonics, condensed matter, mathematical physics, space physics</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="chemistry" data-group="physical"><span><span class="n">Chemistry</span><br><span class="c">Organic, inorganic, physical and analytical chemistry, chemical biology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="math_stats" data-group="physical"><span><span class="n">Mathematics &amp; Statistics</span><br><span class="c">Algebra, geometry, topology, differential equations, probability, numerical analysis, optimization, statistics theory</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="computing" data-group="physical"><span><span class="n">Computer Science &amp; IT</span><br><span class="c">Artificial intelligence and machine learning, cybersecurity, data science, information theory, computational systems</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="astronomy" data-group="physical"><span><span class="n">Astronomy &amp; Planetary Science</span><br><span class="c">Astrophysics, observational astronomy, planetary geology, cosmology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="materials" data-group="physical"><span><span class="n">Materials &amp; Nanoscience</span><br><span class="c">Nanomaterials, polymers, metallurgy, semiconductors, energy materials</span></span></label>
+        
+        <h4 class="grp"><span>Engineering &amp; Technology</span><button type="button" class="selgroup" data-group="engineering">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="core_engineering" data-group="engineering"><span><span class="n">Core Engineering</span><br><span class="c">Mechanical, electrical, civil, chemical and aerospace engineering</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="applied_tech" data-group="engineering"><span><span class="n">Applied &amp; Emerging Tech</span><br><span class="c">Biomedical engineering, robotics, automation and control systems, energy science, biotechnology</span></span></label>
+        
+        <h4 class="grp"><span>Biological &amp; Life Sciences</span><button type="button" class="selgroup" data-group="life">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="cell_molecular" data-group="life"><span><span class="n">Cellular &amp; Molecular</span><br><span class="c">Cell biology, molecular biology, genetics, genomics, biochemistry, structural biology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="organismal" data-group="life"><span><span class="n">Organismal &amp; Systems</span><br><span class="c">Microbiology, immunology, neuroscience, physiology, developmental biology, evolutionary biology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="ecology" data-group="life"><span><span class="n">Ecology &amp; Biodiversity</span><br><span class="c">Ecology, conservation biology, zoology, plant sciences, entomology, computational biology and bioinformatics</span></span></label>
+        
+        <h4 class="grp"><span>Health &amp; Medical Sciences</span><button type="button" class="selgroup" data-group="health">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="clinical" data-group="health"><span><span class="n">Clinical &amp; Disease Research</span><br><span class="c">Oncology, cardiology, neurology, infectious diseases, clinical immunology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="therapeutics" data-group="health"><span><span class="n">Therapeutics &amp; Care</span><br><span class="c">Pharmacology, drug discovery, nursing, dentistry, medical informatics, public and occupational health</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="behavioral" data-group="health"><span><span class="n">Behavioral &amp; Mental Health</span><br><span class="c">Clinical, cognitive, experimental and social psychology, behavioral sciences</span></span></label>
+        
+        <h4 class="grp"><span>Earth &amp; Environmental Sciences</span><button type="button" class="selgroup" data-group="earth">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="earth_water" data-group="earth"><span><span class="n">Earth &amp; Water</span><br><span class="c">Geology (solid earth), hydrology, ocean sciences, limnology, natural hazards</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="climate" data-group="earth"><span><span class="n">Climate &amp; Environment</span><br><span class="c">Climate science, atmospheric science, environmental science, biogeochemistry, sustainability</span></span></label>
+        
+        <h4 class="grp"><span>Society, Policy &amp; Interdisciplinary Studies</span><button type="button" class="selgroup" data-group="society">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="social_economic" data-group="society"><span><span class="n">Social &amp; Economic Sciences</span><br><span class="c">Economics, finance, sociology, political science, public policy, education, geography</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="resources" data-group="society"><span><span class="n">Resource &amp; Applied Fields</span><br><span class="c">Agriculture, forestry, water resources, food science, veterinary science, science communication and ethics</span></span></label>
+        
+      </section>
+
+      <section aria-labelledby="s-reading">
+        <h3 id="s-reading">Reading</h3>
+        <div class="setrow"><span class="n">Text size</span>
+          <div class="seg small" role="radiogroup" aria-label="Text size">
+            <label><input type="radio" name="size" value="s"><span style="font-size:.8em">A</span></label>
+            <label><input type="radio" name="size" value="m">A</label>
+            <label><input type="radio" name="size" value="l"><span style="font-size:1.15em">A</span></label>
+            <label><input type="radio" name="size" value="xl"><span style="font-size:1.3em">A</span></label>
+          </div></div>
+        <div class="setrow"><span><span class="n">Papers per report</span><br><span class="c">The best ones first; the rest are one tap away</span></span>
+          <div class="seg small" role="radiogroup" aria-label="Papers per report">
+            <label><input type="radio" name="count" value="6">6</label>
+            <label><input type="radio" name="count" value="12">12</label>
+            <label><input type="radio" name="count" value="20">20</label>
+            <label><input type="radio" name="count" value="0">All</label>
+          </div></div>
+        <label class="setrow switch"><span><span class="n">Data saver</span><br><span class="c">Don't load images</span></span><input type="checkbox" id="opt-saver" role="switch"></label>
+        <label class="setrow switch"><span><span class="n">Reduce motion</span><br><span class="c">Turn off animations</span></span><input type="checkbox" id="opt-motion" role="switch"></label>
+        <label class="setrow switch"><span><span class="n">Dim papers I've read</span><br><span class="c">Papers you opened fade slightly</span></span><input type="checkbox" id="opt-dimread" role="switch"></label>
+      </section>
+
+      <section aria-labelledby="s-look">
+        <h3 id="s-look">Appearance</h3>
+        <div class="seg" role="radiogroup" aria-label="Appearance">
+          <label><input type="radio" name="theme" value="">System</label>
+          <label><input type="radio" name="theme" value="light">Light</label>
+          <label><input type="radio" name="theme" value="dark">Dark</label>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-idea">
+        <h3 id="s-idea">Server for Idea Check and accounts</h3>
+        <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
+        <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
+        <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
+      </section>
+
+      <section aria-labelledby="s-data">
+        <h3 id="s-data">Data and privacy</h3>
+        <div class="btnlist">
+          <button type="button" class="listbtn" id="export-data">Export my data<small>Settings, saved papers and idea checks as a file</small></button>
+          <button type="button" class="listbtn" id="clear-history">Clear reading history and saved papers</button>
+          <button type="button" class="listbtn danger" id="reset-all">Reset everything on this device</button>
+          <a class="listbtn" href="../privacy.html">Privacy policy</a>
+          <a class="listbtn" href="../terms.html">Terms of service</a>
+          <a class="listbtn" href="../cookies.html">Cookies and storage</a>
+          <a class="listbtn" href="../credits.html">Credits and licenses</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-about">
+        <h3 id="s-about">About</h3>
+        <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
+        <p class="help">Version 1.4 · Updated Dec 04, 2026</p>
+        <div class="btnlist" style="margin-top:12px">
+          <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
+          <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
+        </div>
+      </section>
+    </div>
+    <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
+  </div>
+</dialog>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 04, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script src="../app.js" defer></script>
+<script>
+document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});
+(function(){var KEY="scidigest-topic",btns=[].slice.call(document.querySelectorAll(".chips button"));if(!btns.length)return;
+function apply(t){btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.topic===t))});
+var rb=document.getElementById("report-body");if(rb)rb.classList.toggle("filtering",!!t);var mb=document.querySelector(".morebox");if(mb)mb.classList.toggle("hidden",!!t);
+document.querySelectorAll("article.card").forEach(function(c){c.classList.toggle("hidden",!!t&&c.dataset.topic!==t)});
+document.querySelectorAll(".topic-section").forEach(function(s){s.classList.toggle("hidden",!s.querySelector("article.card:not(.hidden)"))});
+document.querySelectorAll("h2.by-topic").forEach(function(h){h.classList.toggle("hidden",!document.querySelector(".topic-section:not(.hidden)"))});
+try{localStorage.setItem(KEY,t)}catch(e){}}
+btns.forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.topic)})});
+var saved="";try{saved=localStorage.getItem(KEY)||""}catch(e){}
+if(saved&&btns.some(function(b){return b.dataset.topic===saved}))apply(saved);})();
+</script>
+</body></html>

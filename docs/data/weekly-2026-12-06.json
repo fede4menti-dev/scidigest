@@ -6,7 +6,7 @@
  "date": "2026-12-06",
  "period_start": "2026-11-30",
  "period_end": "2026-12-06",
- "generated_at": "2026-12-05T16:51:00+00:00",
+ "generated_at": "2026-12-05T18:14:08+00:00",
  "scanned": 80,
  "journals": [
   "Cell",
@@ -55,7 +55,7 @@
  ],
  "ai_summaries": true,
  "headlines_v": 2,
- "intro": "This week combined large clinical studies with notable advances in the physical and life sciences. A pooled analysis of 51 trials found that blood-pressure drugs cut heart and stroke risk even in lower-risk people, and a phase 3 trial reported a breast cancer pill that lowered recurrence compared with standard hormone therapy. Other studies showed AI designing enzymes from scratch, a quantum chip running logic steps on error-protected qubits, and rivers and lakes shrinking sharply during 2023-2024, the hottest years on record. In egg biology, a synthetic tether that holds chromosome copies together cut errors in older mice. Several randomized trials, including a large ketamine trial with a null result, are a reminder that careful testing can confirm or temper early promise.",
+ "intro": "This week combined large medical evidence with advances in tools for designing and observing the natural world. A pooled analysis of 51 trials found that blood-pressure drugs cut heart and stroke risk across risk levels, and a phase 3 trial reported fewer breast cancer recurrences with a new pill. A generative AI model designed enzymes at the atomic level, and a quantum chip ran basic logic on error-protected qubits. In Earth science, rivers and lakes shrank sharply during the record-hot years of 2023 to 2024. In cell biology, a synthetic tether reduced egg chromosome errors in older mice, though that is still far from use in people.",
  "papers": [
   {
    "rank": 1,
@@ -64,7 +64,7 @@
    "journal": "The New England Journal of Medicine",
    "field": "Cardiology / Clinical Epidemiology",
    "significance": 9,
-   "reason": "Pooling 357,440 participants from 51 randomized trials suggests blood-pressure drugs give proportional protection across the whole risk range, which bears directly on treatment guidelines.",
+   "reason": "Pooled data from 357,440 people in 51 randomized trials suggest blood-pressure drugs give proportional benefit at every level of cardiovascular risk, which bears directly on treatment guidelines.",
    "summary": "Blood-pressure medicines are known to protect people at high risk of heart attacks, strokes and heart failure, but it has been unclear whether people at low risk benefit too. To find out, researchers pooled the individual records of 357,440 participants from 51 randomized trials. These trials compared blood-pressure drugs against a dummy pill (placebo), a different drug, or standard care. Participants were split into ten equal groups (deciles) according to their predicted chance of a major cardiovascular event over five years.\n\nOver about four years of follow-up, 11.4% of treated people had a major event, compared with 13.0% of comparison participants. Each 5 mm Hg drop in systolic (upper-number) pressure lowered the risk by roughly 10%, and this relative benefit was similar in every risk group, including people with a predicted 5-year risk under 4%. Because high-risk people have more events to begin with, the absolute gain was bigger for them: 38 high-risk people needed treatment for five years to prevent one event, versus 255 in the lowest-risk group. Treatment also brought more side effects, such as low blood pressure or slow heartbeat, kidney problems, and dizziness or falls, and the relative increase in these was similar across risk groups.",
    "why_it_matters": "Guidelines often reserve blood-pressure drugs for people at high overall risk. This large pooled analysis suggests that the proportional benefit holds for everyone, so treatment decisions for lower-risk people can be framed as weighing a smaller absolute benefit against side effects and cost.",
    "limitations": "The safety analysis used only trials that compared treatment with placebo or usual care. For the lowest-risk people, the small absolute benefit has to be weighed against the higher rate of side effects such as hypotension (low blood pressure) and falls.",
@@ -139,7 +139,7 @@
    "journal": "The New England Journal of Medicine",
    "field": "Breast Cancer Oncology",
    "significance": 9,
-   "reason": "A 4,170-patient phase 3 trial found an oral drug lowered recurrence risk by 30% versus standard hormone therapy in the most common type of breast cancer.",
+   "reason": "A 4170-patient phase 3 trial found an oral drug cut recurrence risk by about 30% in the most common type of breast cancer.",
    "summary": "Many breast cancers depend on estrogen to grow (called ER-positive). After surgery, patients usually take hormone-blocking pills for years, yet up to a quarter still see the cancer return within 5 years. The researchers asked whether giredestrant, a newer pill that both blocks the estrogen receptor and breaks it down, would prevent recurrence better than the usual hormone therapy.\n\nIn a phase 3 trial, 4170 patients with early-stage ER-positive, HER2-negative breast cancer were randomly split into two equal groups. One group took giredestrant and the other took standard hormone therapy. Patients and doctors knew which drug was given (open-label). At an interim check after a median of about 32 months, the cancer had returned or the patient had died in 6.7% of the giredestrant group versus 9.4% of the standard group, a 30% lower risk (hazard ratio 0.70). Overall deaths were lower with giredestrant (2.7% vs 3.4%), but this gap was small enough to be due to chance. Total side effects were similar (about 95% in both groups). Bradycardia (slow heart rate) was more common with giredestrant (11.3% vs 3.2%), while fewer patients stopped treatment because of side effects (5.3% vs 8.2%).",
    "why_it_matters": "Recurrence after hormone therapy is a major problem for ER-positive breast cancer, the most common type. If confirmed with longer follow-up, an oral drug that lowers recurrence without more overall side effects could become a new option after surgery.",
    "limitations": "This is an interim analysis with a median follow-up of only about 32 months, so long-term benefit and survival effects are still unclear. The trial was open-label and funded by the drug's manufacturer.",
@@ -225,7 +225,7 @@
    "journal": "Science",
    "field": "AI for Protein Design",
    "significance": 9,
-   "reason": "A generative AI model working at the level of individual atoms produced working designed enzymes, a step toward practical from-scratch catalyst design.",
+   "reason": "A generative model that places individual atoms to design new enzymes from scratch moves protein design toward practical custom catalysts.",
    "summary": "Proteins and RNA do chemistry because particular atoms sit in exactly the right spots in 3D. The question here is whether a generative AI model can build whole new biomolecules around such precise atomic requirements. The authors present RFdiffusion3 (RFD3), a diffusion-based generative model that works directly with individual free atoms rather than coarser building blocks, so it can satisfy complicated sets of atomic constraints. They report it is faster and more accurate than earlier design methods on a range of tasks, from designing enzyme active sites to shaping RNA structures.\n\nThey also tested designs in the lab. Using RFD3, they created from scratch phosphotriesterases (enzymes that cut phosphate-ester bonds) with an intricate active site featuring a chemically modified lysine bridging two metal ions, and zinc-dependent proteases aimed at transthyretin, a protein linked to amyloid diseases. In both cases they made working catalysts on the first try, testing just 96 designed constructs per campaign without iterative optimization.",
    "why_it_matters": "Designing enzymes from scratch has been hard because catalysis depends on atom-level geometry that earlier design tools struggled to specify. Getting active enzymes from a single small round of testing suggests the design pipeline is becoming practical. That could speed up making custom catalysts for industry, environmental cleanup, or medicine, such as enzymes that chop up disease-related proteins.",
    "limitations": "The abstract reports that active catalysts were obtained but does not give their efficiency compared with natural enzymes, and success is shown for a limited number of design targets.",
@@ -331,7 +331,7 @@
    "journal": "Science",
    "field": "Hydrology",
    "significance": 9,
-   "reason": "River-flow records from 150 basins combined with satellite data on over a million lakes show surface water dropped sharply in the hottest years on record, exposing a weak spot in water supplies.",
+   "reason": "Combining river-flow data from 150 basins with satellite data on more than 1.2 million water bodies shows surface water dropped sharply during the hottest years on record.",
    "summary": "Scientists expect a warmer planet to speed up the water cycle, but it is unclear whether that means more or less water on land. This study asked how rivers and surface water bodies behaved during 2023–2024, the hottest period on record. The researchers combined river-flow measurements from 150 large river basins, blended with models through a process called data assimilation, with satellite observations of more than 1.2 million lakes, reservoirs and other water bodies.\n\nThey found that river flow and stored surface water dropped together across the globe during this period, the biggest fall since 1991. South America made up about 70% of the global loss in river flow. The authors link the drop to two ocean warmings happening at once, an El Niño event in the Pacific and unusually warm waters in the tropical North Atlantic. Together these pushed air downward over large regions and carried moisture away, which suppressed rainfall and worsened drought.",
    "why_it_matters": "The results suggest that extreme warm periods can drain surface water quickly, even in normally wet places such as parts of South America. This points to a weak spot in global water supplies that matters for drinking water, farming, hydropower and ecosystems as warming continues.",
    "limitations": "This covers one two-year extreme event, so it is not yet clear how often such abrupt losses will recur or how much of the drop is due to long-term warming rather than the natural El Niño cycle. The abstract also does not say how quickly the water recovered.",
@@ -418,7 +418,7 @@
    "journal": "Science",
    "field": "Quantum Computing",
    "significance": 9,
-   "reason": "Running logic operations on error-protected qubits on real hardware is the key step beyond merely storing information in them.",
+   "reason": "Running logic operations on error-protected qubits on a 107-qubit chip is a key step toward useful quantum computers.",
    "summary": "Quantum computers are fragile, so information is spread across many physical qubits to form a protected 'logical qubit'. Earlier experiments showed that such protected qubits can store information. The harder step is to compute with them while the protection stays on. The team used a 107-qubit superconducting chip to build small protected qubits called surface-code patches, and then to move, join, split, resize and twist them in ways that act as logic operations.\n\nUsing these building blocks, they moved an encoded state across the chip, and performed three logic gates: CNOT, Hadamard and phase. Together these generate the full set of so-called Clifford gates. They used the smallest code size (distance three), repeated error checks, and a neural-network decoder, and they kept all runs rather than discarding bad ones. Average gate fidelities were about 0.64 for CNOT, 0.85 for Hadamard and 0.85 for phase. Moved states had fidelities of roughly 0.84 to 0.91, and the CNOT's output states passed a test showing entanglement.",
    "why_it_matters": "A useful quantum computer needs to run logic on protected qubits, not just store them. This work shows the main pieces of that kind of processing working together on real hardware. It is a step toward larger machines, though many steps remain.",
    "limitations": "This is a preprint that has not been peer reviewed, so numbers in the final published paper may differ. The code is the smallest size, gate fidelities are well below 1 (CNOT about 0.64), and the extra 'magic states' needed for full universal computing were not demonstrated.",
@@ -625,7 +625,7 @@
    "journal": "Science",
    "field": "Reproductive Cell Biology",
    "significance": 9,
-   "reason": "An artificial cohesion system reduced chromosome errors in eggs of older mice, tackling a leading cause of age-related infertility and miscarriage.",
+   "reason": "A synthetic cohesion system reduced chromosome errors in eggs from older mice, addressing a leading cause of age-related infertility and miscarriage.",
    "summary": "Female fertility falls sharply from about age 35, mainly because more eggs end up with the wrong number of chromosomes (called aneuploidy). A major cause is that the two identical copies of each chromosome, called sister chromatids, come apart too early. This happens because cohesin, the natural protein ring that holds the copies together, is gradually lost from chromosomes as eggs age.\n\nThe researchers built an artificial cohesion system, a synthetic way of tethering sister chromatids together, and showed that it reduced early chromatid separation in eggs from aged mice. They also added a site that separase can cut. Separase is the enzyme that normally releases chromatids at the right moment of cell division, so the artificial tether switches off when the chromosomes are meant to separate (anaphase). Finally, they showed the system could be adapted to hold human chromosomes together, which they describe as a proof of principle.",
    "why_it_matters": "Egg chromosome errors are a leading reason for age-related infertility, miscarriage and conditions caused by extra or missing chromosomes. This work suggests that replacing lost cohesion artificially might one day reduce these errors in eggs from older women, although that application is still far off.",
    "limitations": "The reduction in errors was shown in aged mouse eggs. For human chromosomes the authors only showed that the system can tether them, so whether it is safe or effective in human eggs remains untested.",
@@ -696,64 +696,74 @@
   },
   {
    "rank": 7,
-   "headline": "AI-selected women benefit from extra MRI after normal mammograms, trial finds",
-   "original_title": "Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial",
-   "journal": "The Lancet",
-   "field": "Oncology / Screening",
+   "headline": "Dengue cases in Yogyakarta stayed about 76% lower for years after Wolbachia mosquito releases",
+   "original_title": "Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment",
+   "journal": "Nature Medicine",
+   "field": "Infectious Disease / Vector Control",
    "significance": 9,
-   "reason": "A randomized trial of nearly 60,000 women shows AI analysis of normal mammograms can target extra MRI to those who benefit most.",
-   "summary": "Mammography screening saves lives but misses some important cancers, such as larger tumours or ones that have spread to lymph nodes. MRI finds more cancers but is expensive and limited in availability, so it can't be given to everyone. This trial asked whether an AI tool could pick out women who would gain most from an extra MRI after a normal mammogram.\n\nAt one Swedish hospital, nearly 60,000 women aged 40-74 with normal mammograms were scored by an AI risk tool that analyses the mammogram image. About 7.6% were labelled high risk, and 1315 of the women who were invited agreed to join. They were randomly assigned to an extra MRI (663 women, of whom 84% actually had the scan) or to no MRI (652 women). Over 27 months, 'early detection failure' (a cancer appearing between screenings, or an invasive cancer over 15 mm, or one with lymph node spread) occurred in about 4.8 per 1000 women in the MRI group versus 26.1 per 1000 in the no-MRI group. That is roughly 21 fewer per 1000 women with MRI.",
-   "why_it_matters": "If screening programmes can't afford MRI for everyone, they need a way to target it. This randomised trial suggests AI analysis of ordinary mammograms can help choose women who benefit from extra imaging, so limited MRI capacity is used where it helps most.",
-   "limitations": "The trial was run at a single hospital and only about a third of invited high-risk women agreed to take part, so results may not apply to all women. Event numbers were small, giving wide uncertainty ranges, and the abstract does not show whether MRI reduces deaths.",
+   "reason": "Dengue stayed about 76% lower for years after city-wide Wolbachia releases in Yogyakarta, showing lasting protection.",
+   "summary": "Dengue is a mosquito-borne virus whose outbreaks are growing worldwide. Releasing Aedes aegypti mosquitoes that carry a harmless bacterium called Wolbachia (the wMel strain) has cut dengue in earlier short-term trials, but little was known about long-term effects after a whole city was covered. Researchers followed Yogyakarta, Indonesia, the first dengue-endemic city where Wolbachia became established across the city. Releases finished in January 2021 and the team began enhanced surveillance two years later. They used routine case reports, clinic-based virus testing, spatial analyses and blood tests for past infection in the population.\n\nOver the 5 years after deployment, dengue incidence in Yogyakarta was 76% lower than in untreated cities in Java, and lower than in any comparable period in the previous three decades. Among children under 10, the share with signs of past dengue infection fell from 72% before the intervention (2015) to 34% in 2023-2024. Still, confirmed cases in 2024 showed some local transmission, with several dengue serotypes (virus types) circulating, during a very large global epidemic. So dengue was strongly suppressed, but not eliminated.",
+   "why_it_matters": "Dengue is hard to control, and many cities need methods that last without constant repeated effort. This study suggests one round of city-wide Wolbachia releases can keep protecting people for years, even through a major global epidemic. It supports using Wolbachia alongside other control measures rather than as a sole solution.",
+   "limitations": "This was an observational comparison of one city with other Javan cities, not a randomized trial, so other differences between places could play a role. Dengue was reduced but not eliminated, and results may differ in other cities.",
    "key_terms": [
     {
-     "term": "Supplemental MRI",
-     "meaning": "An extra magnetic resonance imaging scan of the breasts, done in addition to the standard mammogram."
+     "term": "Wolbachia",
+     "meaning": "A common insect bacterium that, when it lives in Aedes aegypti mosquitoes, makes them much less able to pass on dengue virus."
     },
     {
-     "term": "Interval cancer",
-     "meaning": "A cancer found between scheduled screenings, after a screening result that looked normal."
+     "term": "Seroprevalence",
+     "meaning": "The share of people whose blood shows antibodies, meaning they have been infected with a virus before."
     },
     {
-     "term": "Node-positive disease",
-     "meaning": "Cancer that has spread to nearby lymph nodes, usually a sign of more advanced disease."
+     "term": "Serotype",
+     "meaning": "One of several distinct varieties of the dengue virus."
     },
     {
-     "term": "Randomised controlled trial",
-     "meaning": "A study where participants are randomly placed in groups, so differences in outcomes are more likely due to the treatment itself."
+     "term": "Incidence",
+     "meaning": "How many new cases occur in a population over a given time."
     },
     {
-     "term": "Modified intention to treat",
-     "meaning": "Analysing women in the group they were assigned to, even if some didn't have the MRI, after excluding those already diagnosed with cancer at baseline."
+     "term": "Hyperendemic",
+     "meaning": "A setting where a disease is constantly present at high levels, often with multiple virus types circulating."
     }
    ],
    "based_on": "abstract",
    "authors": [
-    "Mattie Salim",
-    "Alessio Crippa",
-    "Hossein Azizpour",
-    "Martin Eklund",
-    "Kevin Smith",
-    "Fredrik Strand"
+    "Citra Indriani",
+    "Endah Supriyati",
+    "Eggi Arguni",
+    "Stephanie K. Tanamas",
+    "Muhammad Ridwan Ansari",
+    "Suzanne M. Dufault",
+    "Dinesh Bhandari",
+    "Nida Budiwati",
+    "Vivin Fitriana",
+    "Lana Unwanah",
+    "Burhanuddin Thohir",
+    "Fadjar S. M. Silalahi",
+    "Adi Utarini",
+    "Riris Andono Ahmad",
+    "Cameron P. Simmons",
+    "Katherine L. Anders"
    ],
-   "published": "2026-11-30T15:30:01+00:00",
-   "doi": "10.1016/S0140-6736(26)01728-9",
-   "url": "https://doi.org/10.1016/S0140-6736(26)01728-9",
-   "citation": "Salim, M., Crippa, A., Azizpour, H., Eklund, M., Smith, K., & Strand, F. (2026). Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)01728-9",
+   "published": "2026-12-03T00:00:00+00:00",
+   "doi": "10.1038/s41591-026-04764-1",
+   "url": "https://doi.org/10.1038/s41591-026-04764-1",
+   "citation": "Indriani, C., Supriyati, E., Arguni, E., Tanamas, S. K., Ansari, M. R., Dufault, S. M., Bhandari, D., Budiwati, N., Fitriana, V., Unwanah, L., Thohir, B., Silalahi, F. S. M., Utarini, A., Ahmad, R. A., Simmons, C. P., & Anders, K. L. (2026). Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment. Nature Medicine. https://doi.org/10.1038/s41591-026-04764-1",
    "free_copy": null,
    "featured_on": [
-    "2026-12-02"
+    "2026-12-03"
    ],
    "image": {
     "kind": "illustration",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Breast_MRI_05_18.jpg/500px-Breast_MRI_05_18.jpg",
-    "caption": "Color MRI of the Breast",
-    "credit": "Nevit Dilmen ( talk ), via Wikimedia Commons",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Aedes_aegypti_%2883920%29.jpg/960px-Aedes_aegypti_%2883920%29.jpg",
+    "caption": "Aedes aegypti mosquito on a leaf",
+    "credit": "Dr. Chinchu C., via Wikimedia Commons",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Breast_MRI_05_18.jpg"
+    "source_url": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti_(83920).jpg"
    },
-   "image_query": "breast MRI scanner",
+   "image_query": "Aedes aegypti mosquito",
    "category": "clinical",
    "category_name": "Clinical & Disease Research",
    "editors_pick": false,
@@ -766,7 +776,7 @@
    "journal": "Nature",
    "field": "Genome Editing",
    "significance": 9,
-   "reason": "A brief-acting booster allowed precise gene insertion in non-dividing adult mouse liver cells with less viral vector, though only in mice.",
+   "reason": "A short-lived booster enabled precise gene insertion in non-dividing mouse liver cells with less viral vector, though human use is far off.",
    "summary": "CRISPR-Cas9 cuts DNA at a chosen spot, and cells can then fix the cut in two main ways. One is quick but sloppy. The other, homology-directed repair, copies in a supplied DNA template accurately, which is what you need to insert or correct a gene. Most adult liver cells are quiescent, meaning they are not dividing, and they rarely use the precise route. That makes accurate gene insertion in living animals hard.\n\nThe researchers built a homology-directed repair booster that is delivered only briefly. It does two things: it brings a protein called CtIP to the Cas9 cut site, and it blocks another protein, 53BP1. Both changes tilt the cell toward the precise repair route. In living mice, this allowed precise gene insertion in non-dividing liver cells. In mice with haemophilia B, a bleeding disorder, it restored blood clotting, and it did so with lower doses of the AAV virus used to deliver the editing tools.",
    "why_it_matters": "Precise gene insertion in adult tissues could help treat inherited diseases without relying on cells dividing. Needing less AAV, a virus used as a delivery vehicle, could also make such therapies safer and cheaper. This is mouse work, so human use is still a long way off.",
    "limitations": "The results are in mice, and the abstract does not say how safe the approach is or whether it would work in people. Effects of temporarily blocking 53BP1 over the longer term are not described.",
@@ -858,7 +868,7 @@
    "journal": "Nature",
    "field": "Gas Dynamics",
    "significance": 9,
-   "reason": "This is the first experimental observation of a pressure-dropping shock wave predicted about 80 years ago.",
+   "reason": "Experiments finally produced pressure-dropping shock waves, an effect predicted in the 1940s and never observed before.",
    "summary": "In ordinary shock waves, such as a sonic boom, pressure jumps up suddenly. In the 1940s, Hans Bethe and Yakov Zel'dovich showed in theory that a fluid with a large heat capacity, close to its vapour-liquid critical point, could instead form a shock where pressure drops suddenly. Air and steam cannot do this. Later work by Philip Thompson built a theory called nonclassical gas dynamics, but nobody had managed to see it in an experiment.\n\nThe authors built a special Ludwieg tube, a long tube used to produce sudden pressure waves in a gas. They filled it with the dense, hot, high-pressure vapour of siloxane D6, a light silicone oil. They measured the pressure jump of the rarefaction shock waves and found the waves travel faster than sound, as theory says they should. The results were repeatable and met several theoretical requirements.",
    "why_it_matters": "This is the first experimental evidence for a kind of fluid behaviour that had been only theoretical for about 80 years. The authors suggest it could matter for making tiny particles with organic solvents, for designing turbines in small power cycles and large heat pumps that avoid shocks, and for studying astrophysical plasmas.",
    "limitations": "The abstract describes experiments with a single fluid, siloxane D6, so how widely the results apply is not clear. The industrial uses it lists are possibilities, not demonstrated results.",
@@ -925,7 +935,7 @@
    "journal": "Science",
    "field": "Seismology",
    "significance": 8,
-   "reason": "It suggests a rough fault patch can start a great earthquake, which may change how seismic hazard is assessed.",
+   "reason": "The study proposes that a rough fault patch can start a great earthquake, which could change how seismic hazard is assessed.",
    "summary": "Parts of a fault that are geologically rough, with uneven surfaces and properties, are usually thought to stop big earthquakes from growing. This study asked whether the 2025 magnitude 8.8 earthquake off Kamchatka, a megathrust event where one tectonic plate dives beneath another, might instead have started in such a rough zone. The researchers examined how the rupture unfolded over time, including how far the fault slipped and how much high-frequency (rapidly vibrating) seismic energy it released. They also studied four magnitude 7+ quakes that came just before and after the main shock.\n\nThe first roughly 50 seconds of the main quake were slow and produced little slip, but gave off strong, patchy high-frequency shaking, which fits a start in a rough area. The rupture then moved south into a smoother section, where the fault slipped by more than 20 meters while releasing less intense high-frequency energy. The foreshocks and aftershocks pointed to seismic patches of various sizes inside the rough zone. The authors interpret this as uneven stress or friction on the rough segment, which usually causes only local failures but can kick off a giant rupture when it sits next to a smooth, stuck (locked) segment.",
    "why_it_matters": "This kind of setup, where a rough fault area triggers a huge quake on a neighboring smooth one, has received little attention. If such cases are more common than thought, seismic hazard assessments may need to treat rough zones as possible starting points for great earthquakes, not only as barriers.",
    "limitations": "The conclusions draw on a single great earthquake and its related quakes, and the explanation of stress or friction variations is the authors' interpretation of rupture behavior, not a direct measurement of the fault.",
@@ -995,78 +1005,59 @@
   },
   {
    "rank": 11,
-   "headline": "Ancient DNA shows Ice Age people in France mixed with newcomers in waves",
-   "original_title": "The dynamic genomic prehistory of glacial western Europe",
+   "headline": "Bogong moths also steer using the angle at which Earth's magnetic field dips",
+   "original_title": "Bogong moths can migrate using an internal geomagnetic compass",
    "journal": "Nature",
-   "field": "Palaeogenomics",
+   "field": "Animal Navigation / Sensory Biology",
    "significance": 8,
-   "reason": "Ancient genomes from 23,000 to 13,000 years ago show Ice Age southwestern Europe saw repeated mixing with newcomers rather than steady continuity.",
-   "summary": "Southwestern Europe is often seen as a refuge where people survived the coldest part of the last Ice Age. The researchers asked how stable its human population really was. They produced a series of ancient human genomes from southwestern France, spanning roughly 23,000 to 13,000 years ago, and compared their ancestry over time.\n\nThey found that a local Franco-Iberian ancestry (from a refuge in France and Spain) persisted throughout. It was interrupted by short-lived arrivals of outside ancestry. The oldest genome, from the Badegoulian culture, carried a surprising Siberian-linked ancestry plus the earliest sign of ancestry from a Balkan-Italian refuge, and this mix later vanished. Later, two separate waves of Balkan-Italian ancestry arrived, around 19,200 and 14,200 years ago, each at a time when the climate warmed. The second was part of a major population turnover at the end of the Upper Palaeolithic.",
-   "why_it_matters": "The results suggest Ice Age Europe was not a place of simple, steady continuity. Groups moved long distances and mixed, yet populations could also be replaced or reshaped. This helps archaeologists link cultural changes to real movements of people and to climate shifts.",
-   "limitations": "The abstract does not say how many genomes were studied, and ancient DNA from a single region may not capture every movement of people. The causes of the ancestry waves, including any link to climate, are suggested rather than proven.",
+   "reason": "Bogong moths turn out to have a magnetic compass based on field inclination, which hints at a shared light-dependent magnetic sense across animals.",
+   "summary": "Bogong moths are Australian insects that fly long distances during their yearly migration. Earlier work showed they can use the stars to keep their heading. This piece asks whether the moths have a second way to find direction, one based on Earth's magnetic field.\n\nThe report says the moths do have such a backup: a magnetic compass that reads the inclination of the field lines, meaning the angle at which those lines dip relative to the ground, rather than which way is magnetic north. The compass most likely depends on light and on a quantum-mechanical process, similar to the one thought to guide songbirds that migrate at night. The short description does not explain how the experiments were done.",
+   "why_it_matters": "It shows that an insect may share a light-dependent, quantum-based magnetic sense with migratory birds, which hints that this way of navigating could be widespread across very different animals. Having two independent compasses, the stars and the magnetic field, may help the moths stay on course when one of them is unavailable.",
+   "limitations": "The description says the moths' compass 'probably' relies on the light-dependent quantum mechanism, so that part is not yet confirmed. The summary also gives no detail on the experiments behind the findings.",
    "key_terms": [
     {
-     "term": "Glacial refugium",
-     "meaning": "A region where people or species survived during the coldest Ice Age periods, when much of the surrounding land was uninhabitable."
+     "term": "Inclination compass",
+     "meaning": "A direction sense that reads the angle at which Earth's magnetic field lines tilt toward the ground. It does not detect which way is north or south."
     },
     {
-     "term": "Genomic transect",
-     "meaning": "A series of genomes sampled across a span of time or space to track change."
+     "term": "Geomagnetic",
+     "meaning": "Relating to Earth's magnetic field."
     },
     {
-     "term": "Admixture",
-     "meaning": "The mixing of genes from previously separate populations when they meet and have children."
-    },
-    {
-     "term": "Ancient North Eurasian ancestry",
-     "meaning": "A genetic signature from an Ice Age population of northern Eurasia, here linked to Siberia."
-    },
-    {
-     "term": "Last Glacial Maximum",
-     "meaning": "The coldest and most extensive ice period of the last Ice Age, roughly 20,000 years ago."
+     "term": "Light-dependent quantum mechanism",
+     "meaning": "A proposed process in which light triggers chemical reactions in the eye, and the outcome of those reactions is sensitive to magnetic fields because of quantum effects. It is thought to underlie the magnetic sense of night-migrating songbirds."
     }
    ],
    "based_on": "abstract",
-   "authors": [
-    "Emily M. Breslin",
-    "Valeria Mattiangeli",
-    "Emilia Huerta-Sanchez",
-    "Mathieu Langlais",
-    "Sylvain Ducasse",
-    "Francesco d’Errico",
-    "Linda Ongaro",
-    "Lara M. Cassidy",
-    "William E. Banks",
-    "Andrea Manica",
-    "Daniel G. Bradley"
-   ],
-   "published": "2026-12-02T00:00:00+00:00",
-   "doi": "10.1038/s41586-026-11193-0",
-   "url": "https://doi.org/10.1038/s41586-026-11193-0",
-   "citation": "Breslin, E. M., Mattiangeli, V., Huerta-Sanchez, E., Langlais, M., Ducasse, S., d’Errico, F., Ongaro, L., Cassidy, L. M., Banks, W. E., Manica, A., & Bradley, D. G. (2026). The dynamic genomic prehistory of glacial western Europe. Nature. https://doi.org/10.1038/s41586-026-11193-0",
+   "authors": [],
+   "published": "2026-11-25T00:00:00+00:00",
+   "doi": "10.1038/d41586-026-03693-w",
+   "url": "https://doi.org/10.1038/d41586-026-03693-w",
+   "citation": "Bogong moths can migrate using an internal geomagnetic compass. (2026). Nature. https://doi.org/10.1038/d41586-026-03693-w",
    "free_copy": {
-    "url": "https://doi.org/10.1038/s41586-026-11193-0",
+    "url": "https://doi.org/10.1038/d41586-026-03693-w",
     "version": "Published version",
     "host": "publisher",
     "license": "cc-by"
    },
    "featured_on": [
-    "2026-12-03"
+    "2026-11-30"
    ],
    "image": {
     "kind": "illustration",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg/960px-Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg",
-    "caption": "Lubang Jeriji Saléh cave painting of Bull",
-    "credit": "@ photo Luc-Henri Fage, www.fage.fr ., via Wikimedia Commons",
-    "license": "Public domain",
-    "license_url": null,
-    "source_url": "https://commons.wikimedia.org/wiki/File:Lubang_Jeriji_Sal%C3%A9h_cave_painting_of_Bull.jpg"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg/960px-CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg",
+    "caption": "CSIRO ScienceImage 2 Agrotis infusa the Bogong Moth",
+    "credit": "Entomology, CSIRO, via Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg"
    },
-   "image_query": "Palaeolithic cave painting",
+   "image_query": "Bogong moth",
    "category": "organismal",
    "category_name": "Organismal & Systems",
    "editors_pick": false,
-   "preprint": false
+   "preprint": false,
+   "previous_headline": "Bogong moths also steer by sensing the tilt of Earth's magnetic field"
   },
   {
    "rank": 12,
@@ -1075,7 +1066,7 @@
    "journal": "Nature Medicine",
    "field": "Neural Engineering",
    "significance": 8,
-   "reason": "A review of 14 participants over 20 years gives the largest benchmark yet for how long implanted brain electrodes keep working in people.",
+   "reason": "A 20-year review of 14 BrainGate participants gives the first large benchmark of how long implanted brain electrodes keep working.",
    "summary": "Brain–computer interfaces (BCIs) let people with paralysis move a cursor or type by reading signals from neurons. Many of the best systems use the 'Utah' array, a small silicon chip with 96 needle-like electrodes pushed into the brain's surface. Until now, most reports came from just one or two users, so it was unclear how long these arrays keep working and how much they vary between people. The researchers looked back at data from the BrainGate clinical trials: 14 participants with paralysis, 20 arrays (almost all placed in the hand area of the motor cortex), and 2,289 recording sessions collected between 2004 and 2019.\n\nOn average, about 36% of electrodes picked up clear neuron 'spikes'. This share fell only modestly over time, from about 41% in the first three months to about 34% in the last three months, across recording periods of up to 7.3 years. Results varied a lot between arrays: a few failed early, and some improved. To measure how well intended movements could be read out, the team used a score called dSNR, tested on 729 cursor-control sessions from 9 participants. Eleven of 14 arrays allowed meaningful decoding throughout the study. The best three reached about 71% of the accuracy of healthy people using a computer mouse, while a typical array reached about one-third. How the brain signals encoded movement was mostly stable over about a month. Decoding improved with more electrodes, but with diminishing returns, roughly following a logarithmic curve.",
    "why_it_matters": "This is the largest long-term look at how well implanted brain electrodes perform in people. It gives a benchmark for judging new devices, and it suggests that adding more electrodes could improve how well these systems work. Because tuning stayed stable over weeks, decoders might only need small automatic updates rather than frequent full recalibration.",
    "limitations": "This was a look back at data collected for other purposes, with only 14 participants, and decoding data were available for only 9 of them. Performance varied widely between arrays for reasons that are not fully understood, so reaching top performance reliably may still require better devices.",
@@ -1268,200 +1259,81 @@
   },
   {
    "rank": 13,
-   "headline": "Ketamine during surgery did not clearly prevent long-lasting pain, and it caused more side-effects",
-   "original_title": "Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial",
+   "headline": "New daily psoriasis pill beat placebo and an existing pill in two large trials",
+   "original_title": "Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials",
    "journal": "The Lancet",
-   "field": "Perioperative Medicine/Pain",
+   "field": "Dermatology / Pharmacology",
    "significance": 8,
-   "reason": "A large, well-controlled trial of about 4,800 patients found ketamine did not clearly prevent long-lasting pain after surgery and caused more side-effects.",
-   "summary": "Some patients keep having pain for months after major surgery. Earlier small studies hinted that ketamine, an anaesthetic and painkiller already used during operations, might stop short-term pain from turning into long-term pain. The ROCKet team tested this in a large trial across 36 hospitals in Australia, New Zealand and Hong Kong. About 4,800 adults having major surgery (such as abdominal, chest, joint or spine operations) were randomly given either ketamine through a drip, starting before the first cut and continuing for up to 72 hours, or a salt-water placebo. Neither patients nor staff knew who got which.\n\nThree months later, pain in the surgical area (or death) was found in 22.6% of the ketamine group and 24.6% of the placebo group. That gap was small and not statistically significant, so chance could explain it. Moderate or severe pain showed a similar, also non-significant, difference (14.9% vs 16.4%). Side-effects such as unusual or unpleasant mental sensations were about twice as common with ketamine (28.0% vs 13.0%), and clinicians stopped the infusion early in 17.0% of ketamine patients versus 7.6% of placebo patients. Serious complications, readmissions and reoperations did not differ clearly between groups.",
-   "why_it_matters": "Ketamine is widely used around surgery, and some doctors hoped it would also cut the risk of lasting pain. This large, well-controlled trial suggests it does not reliably do so, which helps clinicians weigh benefits against its side-effects. It also shows how small trials can look more promising than a larger one confirms.",
-   "limitations": "The result applies to major non-cardiac surgery at one dose and followed patients only to 3 months, so later effects or other doses and patient groups are not covered. The small drop seen with ketamine was not statistically significant, so a modest benefit cannot be fully ruled out.",
+   "reason": "Two large phase 3 trials with placebo and active comparators found a new oral psoriasis drug effective.",
+   "summary": "Moderate-to-severe plaque psoriasis causes thick, scaly patches over large areas of skin, and there are few oral treatments for it that are both safe and strongly effective. These two matched phase 3 trials, ONWARD1 and ONWARD2, tested envudeucitinib (ESK-001), an experimental pill that blocks an immune-signalling enzyme called tyrosine kinase 2 (TYK2). Together the trials enrolled 1,771 adults at 333 sites in 19 countries. Participants were randomly assigned in a 2:1:1 ratio to envudeucitinib 40 mg twice a day, a dummy pill (placebo), or apremilast 30 mg twice a day, an oral psoriasis drug already in use. Treatment lasted 24 weeks, and neither patients nor doctors knew who was getting which pill. The placebo group was switched to envudeucitinib at week 16.\n\nThe two main goals were measured at week 16: whether a patient's psoriasis severity score dropped by at least 75%, and whether a doctor rated the skin as clear or almost clear. Envudeucitinib met both goals compared with placebo in both trials. It also met every key secondary goal at weeks 16 and 24, including the comparisons with apremilast. The authors report better skin signs and better patient-reported outcomes, and say the drug was well tolerated. The abstract available here does not give the exact response rates.",
+   "why_it_matters": "Many effective psoriasis treatments are injections, so a pill that works well and is tolerated could widen patients' choices. Having two large, replicate trials with both a placebo group and an existing-drug comparison makes the findings more convincing than a single study would.",
+   "limitations": "Treatment lasted only 24 weeks, so long-term safety and how well the benefit lasts are not yet known. The trials were funded by Alumis, the company developing the drug, and the abstract does not give exact effect sizes or adverse event rates.",
    "key_terms": [
     {
-     "term": "Chronic post-surgical pain",
-     "meaning": "Pain in the area of an operation that continues for months after the surgery, well beyond normal healing."
+     "term": "Tyrosine kinase 2 (TYK2)",
+     "meaning": "An enzyme inside immune cells that passes on inflammatory signals; blocking it calms the immune activity that drives psoriasis."
     },
     {
-     "term": "Ketamine",
-     "meaning": "A drug that blocks a type of nerve receptor (NMDA) and is used for anaesthesia and pain relief."
+     "term": "Allosteric inhibitor",
+     "meaning": "A drug that switches an enzyme off by binding a site other than its main active site, which can make it more selective."
     },
     {
-     "term": "Psychomimetic side-effects",
-     "meaning": "Unwanted effects that mimic mental disturbances, such as hallucinations or feeling detached."
+     "term": "PASI 75",
+     "meaning": "At least a 75% improvement in the Psoriasis Area Severity Index, a score combining how much skin is affected and how severe the patches are."
     },
     {
-     "term": "Placebo-controlled randomised trial",
-     "meaning": "A study where people are assigned by chance to the real drug or a dummy treatment, so the two groups can be compared fairly."
+     "term": "sPGA 0 or 1",
+     "meaning": "A doctor's overall rating of the skin as clear (0) or almost clear (1)."
     },
     {
-     "term": "Risk ratio",
-     "meaning": "The risk in one group divided by the risk in another; 1 means no difference, below 1 means lower risk."
+     "term": "Phase 3 trial",
+     "meaning": "A large late-stage study that tests whether a drug works and is safe before regulators consider approving it."
+    },
+    {
+     "term": "Apremilast",
+     "meaning": "An approved oral psoriasis drug, used here as the active comparator."
     }
    ],
    "based_on": "abstract",
    "authors": [
-    "Philip J Peyton",
-    "Kate Leslie",
-    "David A Story",
-    "Paul S Myles",
-    "Matthew T V Chan",
-    "Stephan A Schug",
-    "Lisbeth Evered",
-    "Sofia Sidiropoulos",
-    "Nadine Phillips",
-    "Anurika De Silva",
-    "Sabine Braat",
-    "Philip J Peyton",
-    "Kate Leslie",
-    "David A Story",
-    "Paul S Myles",
-    "Matthew T V Chan",
-    "Stephan Schug",
-    "Lisbeth Evered",
-    "Sofia Sidiropoulos",
-    "Nadine Phillips",
-    "Anurika De Silva",
-    "Sabine Braat",
-    "Malcolm Hogg",
-    "Anna Parker",
-    "Violet Mukaro",
-    "Gayle Claxton",
-    "Will Howard",
-    "Chris Woodgate",
-    "Esther Dube",
-    "Irina Hollington",
-    "Rajiv Chawla",
-    "Sarah Donovan",
-    "Ilonka Meyer",
-    "Andrew Huang",
-    "Stiofan O'Conghaile",
-    "Jamie Sleigh",
-    "Guy Ludbrook",
-    "Stephane Heritier",
-    "Lesley Colvin",
-    "Alan Merry",
-    "Sarah Baulch",
-    "Saskia Harris",
-    "Grace Beaton",
-    "Aimee Neylan",
-    "Mayumi Ueoka",
-    "Sophie Wallace",
-    "Gordon Mar",
-    "Ruowen Peng",
-    "Lyndall Watkins",
-    "Richard Bulach",
-    "Lauren Bulfin",
-    "Tina Maggio",
-    "Edmond O'Loughlin",
-    "Michal Luniewski",
-    "Benjamin Moran",
-    "Mary Keehan",
-    "Doaa Sayed",
-    "Nigel Dunk",
-    "Natasha Pearson",
-    "Helen Roberts",
-    "Greg Henderson",
-    "Siju J Abraham",
-    "Natasha Brice",
-    "Rachel Heinrich",
-    "Melissa Liersch",
-    "Alana Wilson",
-    "Daniel Chang",
-    "Caitlyn Lovi",
-    "Mahdi Panahkhahi",
-    "Susan Nickolai",
-    "Colin Steven",
-    "Daniel Bartlett",
-    "Suresh Singaravelu",
-    "Tracy Hess",
-    "Gillian Wright",
-    "Suet L Goh",
-    "Amy Skiller",
-    "Belinda Phillips",
-    "Dhiraj Bhatia Dwivedi",
-    "Jeff Kim",
-    "Vanessa Wilkinson",
-    "Ashley R Webb",
-    "Vanita Bodhankar",
-    "Lisa Coward",
-    "Jamie Young",
-    "Elizabeth Crone",
-    "Sibi M Kurian",
-    "Joann Rotherham",
-    "Victoria Forrester",
-    "Allison Kearney",
-    "Matthys Campher",
-    "Maree Duroux",
-    "Megan Ratcliffe",
-    "Samantha Shone",
-    "Beena Parker",
-    "Raymond Casey",
-    "Thomas Painter",
-    "Kate Drummond",
-    "Louise de Prinse",
-    "Jaseen Hayer",
-    "Elystan Hughes",
-    "Edith B Waugh",
-    "Vi Ha",
-    "Tomás B Corcoran",
-    "Susan March",
-    "Tim McCulloch",
-    "Kaitlin Kramer",
-    "Dale Currigan",
-    "Peri Mickle",
-    "Yvonne Buller",
-    "Louise Bowles",
-    "Natalie Hird",
-    "David A Scott",
-    "Petrea Corcoran",
-    "Dima Jayaratne",
-    "Darren Lowen",
-    "Simone Said",
-    "Peter Correa",
-    "Allison Taylor",
-    "Andrew Marriott",
-    "Sara Aldred",
-    "Kayla Eldridge",
-    "Rachel Fiddes",
-    "Melissa Formica",
-    "Madeleine Newell",
-    "Alan Yam",
-    "Louise Cope",
-    "Natalie A Smith",
-    "Rupali Kini",
-    "Ka Yan Hui",
-    "Eva Lee",
-    "Michelle Lee",
-    "Chee S Chan",
-    "William K K Wu",
-    "Joyce Tai",
-    "Helen Houston",
-    "Sue Olliff"
+    "Andrew Blauvelt",
+    "April W Armstrong",
+    "Benjamin D Ehst",
+    "Linda F Stein Gold",
+    "Howard Sofen",
+    "Stephen K Tyring",
+    "Jennifer Soung",
+    "Kim A Papp",
+    "Neal Bhatia",
+    "Maryam Shayesteh Alam",
+    "David Rodriguez",
+    "Jolanta Weglowska",
+    "Akimichi Morita",
+    "Adam Reich",
+    "Keiichi Yamanaka",
+    "Domenico Vitarella",
+    "Grace Ma",
+    "Roman G Rubio",
+    "Elisa Muscianisi"
    ],
-   "published": "2026-12-03T23:30:00+00:00",
-   "doi": "10.1016/S0140-6736(26)01764-2",
-   "url": "https://doi.org/10.1016/S0140-6736(26)01764-2",
-   "citation": "Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S. A., Evered, L., Sidiropoulos, S., Phillips, N., Silva, A. D., Braat, S., Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S., Evered, L., Sidiropoulos, S., ... Olliff, S. (2026). Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)01764-2",
-   "free_copy": {
-    "url": "https://doi.org/10.1016/s0140-6736(26)01764-2",
-    "version": "Published version",
-    "host": "publisher",
-    "license": "cc-by"
-   },
+   "published": "2026-11-26T23:30:03+00:00",
+   "doi": "10.1016/S0140-6736(26)01649-1",
+   "url": "https://doi.org/10.1016/S0140-6736(26)01649-1",
+   "citation": "Blauvelt, A., Armstrong, A. W., Ehst, B. D., Gold, L. F. S., Sofen, H., Tyring, S. K., Soung, J., Papp, K. A., Bhatia, N., Alam, M. S., Rodriguez, D., Weglowska, J., Morita, A., Reich, A., Yamanaka, K., Vitarella, D., Ma, G., Rubio, R. G., & Muscianisi, E. (2026). Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials. The Lancet. https://doi.org/10.1016/S0140-6736(26)01649-1",
+   "free_copy": null,
    "featured_on": [
-    "2026-12-06"
+    "2026-11-30"
    ],
    "image": {
     "kind": "illustration",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Operating_theatre.jpg/960px-Operating_theatre.jpg",
-    "caption": "Photo shows an operating theatre.",
-    "credit": "Piotr Bodzek, MD, via Wikimedia Commons",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Operating_theatre.jpg"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Psoriasis_black_skin_leg.jpg/960px-Psoriasis_black_skin_leg.jpg",
+    "caption": "Psoriasis on black skin",
+    "credit": "TealComet, via Wikimedia Commons",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Psoriasis_black_skin_leg.jpg"
    },
-   "image_query": "operating theatre",
+   "image_query": "psoriasis skin plaques",
    "category": "therapeutics",
    "category_name": "Therapeutics & Care",
    "editors_pick": false,
@@ -1474,7 +1346,7 @@
    "journal": "Nature",
    "field": "Climate Science / Biogeochemistry",
    "significance": 8,
-   "reason": "Weighing carbon dioxide against methane, this work attributes about 3% of human-caused warming to peatland drainage since 1800, with the effect projected to grow.",
+   "reason": "Drained peatlands have added about 3% of human-caused warming since 1800, a share projected to grow if nothing changes.",
    "summary": "Peatlands are wet, carbon-rich soils built from partly decayed plants. People have drained them for farming and other uses for centuries. The question is how this drainage has changed Earth's temperature, given that it has two opposite effects: draining releases carbon dioxide, which warms the planet, but it also cuts methane emissions, which cools it compared with a wet peatland.\n\nThe work, summarised in this Nature piece, weighs those two effects for drainage since 1800. The warming from carbon dioxide outweighs the cooling from reduced methane. The net result explains about 3% of the human-caused warming seen today. If existing drainage stays in place, this extra warming could almost double by 2100.",
    "why_it_matters": "Peatlands are often left out of the picture when people think about climate change, yet drained ones keep adding to warming. The result suggests that how we manage existing drained peatland could matter for future temperatures, since the warming effect is projected to grow if nothing changes.",
    "limitations": "The text available gives only a brief summary, so it does not explain the methods or the uncertainty in the 3% figure or the 2100 projection. The future estimate assumes current drainage is maintained.",
@@ -1533,7 +1405,7 @@
    "journal": "Science",
    "field": "Energy Materials",
    "significance": 8,
-   "reason": "A meltable layered solid electrolyte that supports thousands of battery cycles tackles a major obstacle for solid-state batteries.",
+   "reason": "A new solid electrolyte conducts lithium well, melts into electrodes for good contact and supports thousands of battery cycles.",
    "summary": "Solid-state batteries replace the flowing liquid inside a battery with a solid material, but it has been hard to find a solid that carries lithium ions quickly, stays stable at high voltage, is soft enough to press against electrodes, and is cheap. The researchers made a layered crystal built from a metal–organic framework (a crystal of metal atoms linked by carbon-based molecules), held together by links involving lithium. They went beyond the very high salt concentrations usually used for this kind of material.\n\nThe perfectly ordered crystal let ions move poorly. Guided by computer calculations of atomic behavior, the team added local disorder to the structure, which made ions move quickly. The disordered material worked across 0 to 5.1 volts, allowed lithium metal to be deposited and removed smoothly for over 3000 hours, and could be melted and soaked into electrodes for close contact. Lithium–LiCoO2 cells using it kept about 80% of their capacity after 5900 cycles at 4.6 volts under 0.8 megapascals of pressure.",
    "why_it_matters": "Solid electrolytes that conduct well, last long, and are easy to make could lead to safer, longer-lasting batteries. Being able to melt the material into electrodes avoids a common manufacturing problem of poor contact between solid layers.",
    "limitations": "The abstract describes lab test cells, so performance at larger scale, other electrode types, and in real-world conditions is not yet shown. Cost claims are not backed with numbers in the abstract.",
@@ -1604,76 +1476,142 @@
   },
   {
    "rank": 16,
-   "headline": "Light can move a pyridine's nitrogen atom, rearranging its ring substituents",
-   "original_title": "Photochemical isomerization of alkyl pyridines",
-   "journal": "Nature",
-   "field": "Synthetic Organic Chemistry",
+   "headline": "Wallaby bones suggest early humans carried animals across open sea 42,000 years ago",
+   "original_title": "Deliberate translocation of two wallaby species to Wallacea 42,000 years ago",
+   "journal": "Science",
+   "field": "Archaeology",
    "significance": 8,
-   "reason": "Light-driven movement of a pyridine's nitrogen atom offers a new way to reach substitution patterns that are hard to make by standard methods.",
-   "summary": "Pyridines are six-membered rings of five carbons and one nitrogen, found in many drugs and chemicals. Chemists normally set where groups sit on the ring either while building it or by modifying a ready-made ring. Turning one positional isomer (same atoms, different arrangement) directly into another has barely been tried, because it needs reactive intermediates that can reshuffle the ring in a controlled direction.\n\nThe authors treated pyridines carrying alkyl groups (carbon chains) with acid and then shone light on them. The light made the ring shrink into strained two-ring cations containing nitrogen (aziridinium ions). These rearranged and then reopened into a different pyridine isomer, effectively shifting the nitrogen relative to the substituents. Experiments and calculations point to a pathway through aza-benzvalenium intermediates, with the final product set by the energy barriers for reopening the ring. When the 3 and 5 positions held alkyl groups of different sizes, the reaction strongly moved the smaller group next to the nitrogen.",
-   "why_it_matters": "This gives chemists a new way to make pyridine substitution patterns that are hard to reach with standard methods. Being able to rearrange an existing pyridine, rather than rebuilding it, could simplify making related compounds. It also shows that excited-state (light-driven) and ground-state behaviour of pyridinium ions complement each other.",
-   "limitations": "The abstract describes selectivity mainly for pyridines with differently sized alkyl groups at the 3,5-positions, so how widely the method works on other pyridines is unclear. It gives no yields or scale.",
+   "reason": "Wallaby bones from 42,000 years ago suggest early humans carried animals across open sea and shaped the ecology of islands they settled.",
+   "summary": "Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce. They studied a rock-shelter called Elivavan on Fordata Island, in the Tanimbar group, and looked at the animal remains found there.\n\nThey found many bones from two wallaby species (small kangaroo relatives), dated to about 42,000 years ago, the same time as the first signs of people living on the island. These wallabies come from the Australia-New Guinea landmass (Sahul) and are poor at crossing water, so they are unlikely to have arrived on their own. The authors conclude that people probably carried several wallabies across more than 100 kilometers of open sea on purpose.",
+   "why_it_matters": "If correct, this shows that early Homo sapiens did more than just reach new islands. They planned ahead and moved animals to shape the ecology of places they settled, possibly to secure food. It adds to our picture of how humans spread through Island Southeast Asia.",
+   "limitations": "The conclusion is an inference: the bones show the wallabies were there, but not directly how they got there, so deliberate transport is the most likely explanation rather than something directly observed.",
    "key_terms": [
     {
-     "term": "Pyridine",
-     "meaning": "A six-membered aromatic ring made of five carbons and one nitrogen."
+     "term": "Wallacea",
+     "meaning": "A region of islands between mainland Asia and Australia-New Guinea, separated by deep water that animals and people could only cross by sea."
     },
     {
-     "term": "Constitutional isomer",
-     "meaning": "A compound with the same atoms as another but connected in a different arrangement."
+     "term": "Sahul",
+     "meaning": "The ancient landmass joining Australia and New Guinea, home to wallabies and their relatives."
     },
     {
-     "term": "Aziridinium ion",
-     "meaning": "A strained, positively charged three-membered ring containing nitrogen."
+     "term": "Translocation",
+     "meaning": "Moving animals from one place to another, here done by people rather than by natural spread."
     },
     {
-     "term": "Cycloreversion",
-     "meaning": "A ring-opening step that breaks a ring back into a different structure; its energy barrier affects which product forms."
-    },
-    {
-     "term": "Pyridinium",
-     "meaning": "A pyridine that has picked up a proton and carries a positive charge."
+     "term": "Endemic",
+     "meaning": "Naturally found only in a particular region."
     }
    ],
    "based_on": "abstract",
    "authors": [
-    "Colin C. Regli",
-    "Camille Pinard",
-    "Enrique Arpa",
-    "Joyce A. A. Grimm",
-    "Daniele Leonori"
+    "Hendri A. F. Kaharudin",
+    "Shimona Kealy",
+    "Kristofer M. Helgen",
+    "Ceri Shipton",
+    "Marlon N. R. Ririmasse",
+    "Sue O’Connor"
    ],
-   "published": "2026-12-03T00:00:00+00:00",
-   "doi": "10.1038/s41586-026-11500-9",
-   "url": "https://doi.org/10.1038/s41586-026-11500-9",
-   "citation": "Regli, C. C., Pinard, C., Arpa, E., Grimm, J. A. A., & Leonori, D. (2026). Photochemical isomerization of alkyl pyridines. Nature. https://doi.org/10.1038/s41586-026-11500-9",
+   "published": "2026-12-03T07:00:04+00:00",
+   "doi": "10.1126/science.aeh5214",
+   "url": "https://doi.org/10.1126/science.aeh5214",
+   "citation": "Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., & O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. Science, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214",
    "free_copy": null,
    "featured_on": [
-    "2026-12-06"
+    "2026-12-05"
    ],
    "image": {
     "kind": "illustration",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Graduated_chemical_glassware_%28Alessandri_1895.2%29.png/500px-Graduated_chemical_glassware_%28Alessandri_1895.2%29.png",
-    "caption": "Graduated cylinders.",
-    "credit": "valeg96, via Wikimedia Commons",
-    "license": "Public domain",
-    "license_url": null,
-    "source_url": "https://commons.wikimedia.org/wiki/File:Graduated_chemical_glassware_(Alessandri_1895.2).png"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Wallaby_001.jpg/960px-Wallaby_001.jpg",
+    "caption": "Wallaby",
+    "credit": "DestinationFearFan, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wallaby_001.jpg"
    },
-   "image_query": "chemistry laboratory glassware",
+   "image_query": "wallaby",
+   "category": "social_economic",
+   "category_name": "Social & Economic Sciences",
+   "editors_pick": false,
+   "preprint": false
+  },
+  {
+   "rank": 17,
+   "headline": "Chemists make the fungal anticancer compound chetomin in 11 steps, at gram scale",
+   "original_title": "Practical synthesis of chetomin-type alkaloids",
+   "journal": "Science",
+   "field": "Total Synthesis",
+   "significance": 8,
+   "reason": "An 11-step, gram-scale synthesis of chetomin makes a complex anticancer fungal compound available for systematic modification and testing.",
+   "summary": "Chetomin is a complex molecule made by fungi that has been studied as a possible cancer drug. It belongs to a family of sulfur-containing compounds called ETPs, and the chetomin type is among the most intricate of them. Chemists had long been unable to build these molecules in the lab, so it was hard to make modified versions to test.\n\nThe authors report a way to make (+)-chetomin in 11 steps, with 19% of the starting material ending up as product, at a scale of grams. The key step adds all the needed sulfur atoms in one operation by attaching sulfur to carbon-hydrogen bonds in a precursor ring structure. This step gets around a built-in tendency of the molecule's shape to favor the wrong 3D arrangement. The route also gave access to chetomin analogs with altered skeletons and enhanced potency, and to three related natural products, chaetocochins A to C.",
+   "why_it_matters": "Until now, researchers depended on the fungus or on very long lab routes, which made it hard to design and test improved versions of these molecules. A practical synthesis lets chemists change the structure in a systematic way and see how each change affects activity. That could help in developing better drug candidates or drug conjugates, though this paper is about making the molecules, not about treating patients.",
+   "limitations": "The abstract only says the analogs have enhanced potency and gives no details on how they were tested or how much better they are. Whether any analog would work as a medicine is not addressed.",
+   "key_terms": [
+    {
+     "term": "ETP (epidithiodiketopiperazine)",
+     "meaning": "A class of natural products built around a ring containing a sulfur-sulfur bridge, often biologically active."
+    },
+    {
+     "term": "Total synthesis",
+     "meaning": "Building a complex natural molecule in the lab from simple starting chemicals."
+    },
+    {
+     "term": "Overall yield",
+     "meaning": "The share of starting material that ends up as final product after all steps; here 19%."
+    },
+    {
+     "term": "Analog",
+     "meaning": "A modified version of a molecule, made to test how structure affects activity."
+    },
+    {
+     "term": "Stereochemical bias",
+     "meaning": "A built-in preference of a molecule to form one 3D arrangement of atoms over another."
+    }
+   ],
+   "based_on": "abstract",
+   "authors": [
+    "Jian Liu",
+    "Robin Ekberg",
+    "Hugo Talbot",
+    "Mattias Belting",
+    "Daniel Strand"
+   ],
+   "published": "2026-12-03T07:00:04+00:00",
+   "doi": "10.1126/science.aei2385",
+   "url": "https://doi.org/10.1126/science.aei2385",
+   "citation": "Liu, J., Ekberg, R., Talbot, H., Belting, M., & Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. Science, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385",
+   "free_copy": {
+    "url": "https://doi.org/10.26434/chemrxiv.15005235/v1",
+    "version": "Preprint (before peer review)",
+    "host": "repository",
+    "license": "cc-by"
+   },
+   "featured_on": [
+    "2026-12-05"
+   ],
+   "image": {
+    "kind": "illustration",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Chimie_Organique.jpg/500px-Chimie_Organique.jpg",
+    "caption": "cours Chimie Organique",
+    "credit": "Mohamed Nahli, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chimie_Organique.jpg"
+   },
+   "image_query": "organic chemistry laboratory flask",
    "category": "chemistry",
    "category_name": "Chemistry",
    "editors_pick": false,
    "preprint": false
   },
   {
-   "rank": 17,
+   "rank": 18,
    "headline": "Big galaxies hold less dark matter in their centres than simulations predict",
    "original_title": "Lower central dark matter densities in nearby galaxies than predicted by simulations",
    "journal": "Nature Astronomy",
    "field": "Galactic Dynamics / Cosmology",
    "significance": 8,
-   "reason": "Observations across a wide range of galaxy masses show big galaxies hold less central dark matter than simulations predict, pointing to missing physics.",
+   "reason": "Observations show big galaxies hold less central dark matter than standard simulations predict, giving future models a clear target.",
    "summary": "Computer simulations of the universe based on the standard cold dark matter model (ΛCDM) predict how dark matter, the invisible mass that holds galaxies together, should be spread out inside galaxies. In massive galaxies, these simulations tend to pile dark matter up in the centre, because ordinary matter collapsing inward drags dark matter with it. The researchers wanted to check this against real galaxies across a wide range of masses, from the inner few kiloparsecs out to 20–50 kpc. They studied 136 nearby galaxies, combining maps of star motions in the inner regions (from the MaNGA and CALIFA surveys) with radio measurements of hydrogen gas reaching further out (from HI-MaNGA and China's FAST telescope). They fitted dynamical models to separate the gravity due to stars from the gravity due to dark matter.\n\nFor the smallest galaxies in the sample (about 1–10 billion solar masses of stars), the dark matter roughly matched simulations. In more massive galaxies, the centres held clearly less dark matter than simulations predicted. This low-density zone grew with galaxy mass: about 10 kpc across in mid-sized galaxies, 20–30 kpc in larger ones, and possibly beyond 50 kpc in the biggest. About 90% of the most massive galaxies had less dark matter within 20 kpc than the typical simulated galaxy. A simulation using 'self-interacting' dark matter moved in the right direction but did not create large enough low-density cores.",
    "why_it_matters": "Current galaxy-formation simulations appear to be missing something, whether in how dark matter behaves or in how processes like black hole outbursts push matter around. The measurements give modellers a consistent observational target that future simulations must reproduce.",
    "limitations": "Dark matter amounts in individual galaxy centres are uncertain (sometimes over 50%) because it is hard to tell star mass from dark matter mass, and the physical cause of the low-density cores is still unknown. This summary is based on a preprint that had not been peer reviewed, so numbers in the final published paper may differ.",
@@ -1747,74 +1685,13 @@
    "preprint": false
   },
   {
-   "rank": 18,
-   "headline": "Wallaby bones suggest early humans carried animals across open sea 42,000 years ago",
-   "original_title": "Deliberate translocation of two wallaby species to Wallacea 42,000 years ago",
-   "journal": "Science",
-   "field": "Archaeology",
-   "significance": 8,
-   "reason": "Wallaby remains dated to about 42,000 years ago suggest early humans carried animals across open sea and shaped island ecology.",
-   "summary": "Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce. They studied a rock-shelter called Elivavan on Fordata Island, in the Tanimbar group, and looked at the animal remains found there.\n\nThey found many bones from two wallaby species (small kangaroo relatives), dated to about 42,000 years ago, the same time as the first signs of people living on the island. These wallabies come from the Australia-New Guinea landmass (Sahul) and are poor at crossing water, so they are unlikely to have arrived on their own. The authors conclude that people probably carried several wallabies across more than 100 kilometers of open sea on purpose.",
-   "why_it_matters": "If correct, this shows that early Homo sapiens did more than just reach new islands. They planned ahead and moved animals to shape the ecology of places they settled, possibly to secure food. It adds to our picture of how humans spread through Island Southeast Asia.",
-   "limitations": "The conclusion is an inference: the bones show the wallabies were there, but not directly how they got there, so deliberate transport is the most likely explanation rather than something directly observed.",
-   "key_terms": [
-    {
-     "term": "Wallacea",
-     "meaning": "A region of islands between mainland Asia and Australia-New Guinea, separated by deep water that animals and people could only cross by sea."
-    },
-    {
-     "term": "Sahul",
-     "meaning": "The ancient landmass joining Australia and New Guinea, home to wallabies and their relatives."
-    },
-    {
-     "term": "Translocation",
-     "meaning": "Moving animals from one place to another, here done by people rather than by natural spread."
-    },
-    {
-     "term": "Endemic",
-     "meaning": "Naturally found only in a particular region."
-    }
-   ],
-   "based_on": "abstract",
-   "authors": [
-    "Hendri A. F. Kaharudin",
-    "Shimona Kealy",
-    "Kristofer M. Helgen",
-    "Ceri Shipton",
-    "Marlon N. R. Ririmasse",
-    "Sue O’Connor"
-   ],
-   "published": "2026-12-03T07:00:04+00:00",
-   "doi": "10.1126/science.aeh5214",
-   "url": "https://doi.org/10.1126/science.aeh5214",
-   "citation": "Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., & O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. Science, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214",
-   "free_copy": null,
-   "featured_on": [
-    "2026-12-05"
-   ],
-   "image": {
-    "kind": "illustration",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Wallaby_001.jpg/960px-Wallaby_001.jpg",
-    "caption": "Wallaby",
-    "credit": "DestinationFearFan, via Wikimedia Commons",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Wallaby_001.jpg"
-   },
-   "image_query": "wallaby",
-   "category": "social_economic",
-   "category_name": "Social & Economic Sciences",
-   "editors_pick": false,
-   "preprint": false
-  },
-  {
    "rank": 19,
    "headline": "A large genetic study links DNA variants to depression that starts in the teenage years",
    "original_title": "Multi-ancestry genome-wide association study of adolescent-onset depression",
    "journal": "Nature Genetics",
    "field": "Psychiatric Genetics",
    "significance": 8,
-   "reason": "A genome-wide study of about 107,000 cases links DNA variants to depression starting in adolescence, suggesting partly distinct biology.",
+   "reason": "A genome-wide study of about 107,000 cases points to biology specific to depression that begins in adolescence.",
    "summary": "Depression that begins in the teenage years runs in families and is becoming more common worldwide, but scientists know little about its biology. To look for genetic clues, researchers ran a genome-wide association study, scanning DNA across the whole genome of about 107,000 people whose depression began in adolescence (identified by diagnosis or by symptom scores above a clinical cut-off) and about 451,000 people without it. The sample included people of several ancestries.\n\nCombining all ancestries, the team found 66 independent DNA variants at 19 regions of the genome. Analysing only people of European ancestry gave 74 variants at 27 regions. Common variants explained about 11.4% of the variation in risk. Follow-up analyses pointed to 56 genes. Of these, 38 differ from genes previously tied to depression at any age, and they tend to be active in inhibitory interneurons, nerve cells that dampen brain activity. Three genes make proteins that existing drugs might target. A combined genetic risk score predicted adolescent-onset depression across ancestries, as well as worse illness courses, severe outcomes and weaker white-matter wiring in the brains of young teens. Further statistical analyses suggested genetic overlap with, and possible causal links to, early puberty and changeable health and behaviour factors.",
    "why_it_matters": "The results suggest that depression starting in adolescence may involve partly different biology from depression in general. This points to new genes, brain cell types and possible existing drugs to study. Links to modifiable risk factors hint at chances for earlier prevention.",
    "limitations": "The study is observational and genetic. Common variants explain only about 11% of risk, and more loci were found in the European-only analysis than in the multi-ancestry one. The suggested drug targets and causal links still need direct testing.",
@@ -1950,79 +1827,67 @@
   },
   {
    "rank": 20,
-   "headline": "Reinforcement learning steers AI crystal generators toward materials with chosen properties",
-   "original_title": "Accelerating inverse materials design using generative diffusion models with reinforcement learning",
+   "headline": "When AI chatbots talk to each other, their words keep growing but their meanings narrow",
+   "original_title": "Multi-large language model systems exhibit robust semantic collapse",
    "journal": "Nature Machine Intelligence",
-   "field": "AI for Materials Discovery",
+   "field": "Artificial Intelligence",
    "significance": 7,
-   "reason": "Reinforcement learning steers crystal generators to desired properties with far fewer costly property calculations.",
-   "summary": "Diffusion models are AI systems that build new crystal structures by starting from random noise and gradually cleaning it up into an arrangement of atoms. Getting them to produce crystals with a specific property (say, a certain band gap) normally means retraining them on tens of thousands of crystals whose properties have already been computed, which is costly. The authors built MatInvent, a workflow that instead uses reinforcement learning: the model generates crystals, the stable and new ones are scored on the target property, and the highest-scoring ones are used to nudge the model, while a penalty keeps it from drifting too far from what it learned originally. Two extra tricks help: replaying past high-scoring crystals, and lowering the score of repeated structures so the model keeps exploring.\n\nIn computer tests on eight single-property goals (including band gap, magnetism, heat capacity, stiffness, dielectric constant, synthesizability and supply-chain risk), the average property of generated crystals typically reached the target within about 60 rounds, or roughly 1,000 property calculations. Compared with a leading conditional-generation approach (MatterGen), it used about 1,600 quantum-mechanical (DFT) calculations instead of 42,000 or 160,000 labelled examples, roughly doubled the share of stable, unique, novel crystals, and found far more crystals with a band gap near 3.0 eV (43 vs 11). It also handled competing goals, proposing magnets that avoid supply-risky elements and candidate high-κ insulators for microchips.",
-   "why_it_matters": "Finding new functional materials for electronics, energy and catalysis is slow, and computing properties is expensive. A method that reaches design targets with far fewer property calculations, and works with different generative models and property tools, could make computer-guided materials discovery cheaper and more flexible.",
-   "limitations": "All results are computational: no generated crystals were made in the lab, and many properties came from machine-learning predictors. For dielectrics, only about 20% of top candidates confirmed by DFT actually exceeded the dielectric-constant target, reflecting errors in the predictor.",
+   "reason": "Chatbots talking to each other grew their vocabulary while their meanings narrowed, a risk for systems built from many interacting AI models.",
+   "summary": "The researchers asked what happens when several large language models (LLMs, the AI systems behind chatbots) talk to one another in a closed loop, where each model's output becomes the next model's input. They looked at how the vocabulary and the range of meanings in the conversation changed over time.\n\nThey found a split: the number of distinct words kept growing, but the range of meanings narrowed. They call this semantic collapse. They also tried 13 different fixes, ranging from changes in how text is generated (decoding) to training with reinforcement learning, and none of them reliably reversed the narrowing.",
+   "why_it_matters": "Systems built from many interacting AI models are becoming more common, and this suggests that chatting among themselves can quietly reduce the diversity of ideas they produce. Richer wording can hide this problem, so counting different words is not a good way to check for it. It also shows that simple fixes may not be enough.",
+   "limitations": "The abstract does not say which models, tasks or measures of meaning were used, so it is unclear how widely the result applies. Failing to fix the problem with 13 interventions does not prove that no fix exists.",
    "key_terms": [
     {
-     "term": "Diffusion model",
-     "meaning": "A generative AI model that creates new data (here, crystal structures) by gradually removing noise from a random starting point."
+     "term": "Large language model (LLM)",
+     "meaning": "An AI system trained on huge amounts of text that can generate human-like writing."
+    },
+    {
+     "term": "Semantic collapse",
+     "meaning": "A shrinking of the range of meanings expressed, so ideas become more alike even if the wording stays varied."
+    },
+    {
+     "term": "Closed loop",
+     "meaning": "A setup where the models only respond to each other's outputs, with no fresh outside input."
+    },
+    {
+     "term": "Decoding",
+     "meaning": "The method used to pick each next word when a model generates text; changing it is one type of intervention."
     },
     {
      "term": "Reinforcement learning",
-     "meaning": "A training approach where a model tries actions, receives a reward score, and adjusts itself to earn higher rewards."
-    },
-    {
-     "term": "KL regularization",
-     "meaning": "A penalty that keeps the fine-tuned model's behaviour close to the original model, so it doesn't forget basic chemistry while chasing rewards."
-    },
-    {
-     "term": "SUN structures",
-     "meaning": "Generated crystals that are stable, unique (not repeats) and novel (not already known)."
-    },
-    {
-     "term": "Density functional theory (DFT)",
-     "meaning": "A widely used, computationally expensive quantum-mechanical method for calculating material properties."
-    },
-    {
-     "term": "High-κ dielectric",
-     "meaning": "An insulating material with a high dielectric constant, used in transistors and memory chips."
-    },
-    {
-     "term": "Herfindahl–Hirschman index (HHI)",
-     "meaning": "A score of how concentrated the global supply of a material's elements is; lower means less supply-chain risk."
+     "meaning": "A training approach where a model is adjusted using rewards for desired behavior."
     }
    ],
-   "based_on": "full text",
+   "based_on": "abstract",
    "authors": [
-    "Junwu Chen",
-    "Jeff Guo",
-    "Edvin Fako",
-    "Philippe Schwaller"
+    "Weiyi Kong",
+    "Shiyang Lai",
+    "Jinghua Piao",
+    "James Evans"
    ],
-   "published": "2026-11-26T00:00:00+00:00",
-   "doi": "10.1038/s42256-026-01334-5",
-   "url": "https://doi.org/10.1038/s42256-026-01334-5",
-   "citation": "Chen, J., Guo, J., Fako, E., & Schwaller, P. (2026). Accelerating inverse materials design using generative diffusion models with reinforcement learning. Nature Machine Intelligence, 8(11), 1812-1822. https://doi.org/10.1038/s42256-026-01334-5",
-   "free_copy": {
-    "url": "https://doi.org/10.1038/s42256-026-01334-5",
-    "version": "Published version",
-    "host": "publisher",
-    "license": "cc-by"
-   },
+   "published": "2026-12-01T00:00:00+00:00",
+   "doi": "10.1038/s42256-026-01345-2",
+   "url": "https://doi.org/10.1038/s42256-026-01345-2",
+   "citation": "Kong, W., Lai, S., Piao, J., & Evans, J. (2026). Multi-large language model systems exhibit robust semantic collapse. Nature Machine Intelligence. https://doi.org/10.1038/s42256-026-01345-2",
+   "free_copy": null,
    "featured_on": [
-    "2026-11-30"
+    "2026-12-02"
    ],
    "image": {
     "kind": "illustration",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Model_Kronig-Penney.png/500px-Model_Kronig-Penney.png",
-    "caption": "Graph of the Kronig-Penney model for P=3",
-    "credit": "Unknown author, via Wikimedia Commons",
-    "license": "Public domain",
-    "license_url": null,
-    "source_url": "https://commons.wikimedia.org/wiki/File:Model_Kronig-Penney.png"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Server_Room_%2822397102849%29.jpg/960px-Server_Room_%2822397102849%29.jpg",
+    "caption": "Real Estate",
+    "credit": "Carl Lender from Sunrise, USA, via Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Server_Room_(22397102849).jpg"
    },
-   "image_query": "crystal lattice model",
+   "image_query": "server room data center",
    "category": "computing",
    "category_name": "Computer Science & IT",
    "editors_pick": false,
-   "preprint": false
+   "preprint": false,
+   "previous_headline": "AI chatbots talking to each other end up saying less varied things"
   },
   {
    "rank": 21,
@@ -2031,7 +1896,7 @@
    "journal": "Nature Genetics",
    "field": "Plant Genetics / Crop Disease Resistance",
    "significance": 7,
-   "reason": "Showing that two known wheat stem rust resistance genes are variants of one gene helps breeders track and combine them.",
+   "reason": "Two known wheat stem-rust resistance genes turn out to be variants of one gene, which helps breeders and reveals an unusual immune protein fusion.",
    "summary": "Stem rust is a fungal disease that attacks wheat, and farmers rely on resistance genes in the plant to stop it. This study asked what two known resistance genes, Sr39 and Sr32, actually are at the molecular level.\n\nThe authors show that both are variants of a single gene called PKCL1. It makes a protein that joins a kinase (an enzyme that switches other proteins on or off) to a domain resembling CBP60 proteins. After infection, the PKCL1 protein builds up in the cell nucleus and turns on defenses driven by salicylic acid, a plant defense hormone.",
    "why_it_matters": "Knowing what these resistance genes are could help breeders track and combine them in new wheat varieties. It also shows that an unusual protein fusion can work as a plant immune defense, which adds to our picture of how crops resist disease.",
    "limitations": "The abstract gives little detail on how well these variants protect wheat in the field or against different rust strains.",
@@ -2089,7 +1954,7 @@
    "journal": "Nature Ecology & Evolution",
    "field": "Biodiversity and Ecosystem Function",
    "significance": 7,
-   "reason": "Combining over 700,000 forest plots with satellite data shows that the benefit of tree diversity for recovery depends on local climate.",
+   "reason": "Combining 700,000 forest plots with satellite data shows tree diversity helps recovery in some climates but hurts it in others.",
    "summary": "Ecologists often assume that forests with many tree species cope better with disturbance. This study checked whether that holds worldwide and whether it will still hold as the climate warms. The researchers combined counts of tree species from more than 700,000 forest plots with satellite measurements of how quickly forest greenness recovers after small disturbances. They then used machine learning to relate diversity to this resilience and projected the patterns forward to 2100 using standard climate model scenarios.\n\nFor 2000–2021, having more tree species went along with higher resilience in about 51.5% of the world's forests, especially dry ones. In the other 48.5%, mostly wet forests, more species went along with lower resilience. Climate stresses largely explained which pattern a region showed, notably how much temperature swings across the year and how hot and dry the warmest and driest seasons are. Under future scenarios, diversity's stabilizing effect strengthened where cold or water limits are expected to ease. It weakened where forests are near, or may pass, climate tipping points. Model simulations suggested that planting more species in tree plantations could raise resilience most in dry biomes that currently have few species.",
    "why_it_matters": "The work suggests that the benefit of tree diversity depends on local climate and may change over time, rather than being a fixed rule. This could help forest managers decide where adding species to restoration projects or plantations is likely to pay off most.",
    "limitations": "The findings are correlations from observational and satellite data, and the future and plantation results come from models rather than field experiments. Resilience is measured indirectly through a greenness index.",
@@ -2157,7 +2022,7 @@
    "journal": "Nature Nanotechnology",
    "field": "Electrochemical Engineering",
    "significance": 7,
-   "reason": "A simple electrolyte redesign keeps lithium-ion batteries working down to -50 °C, at practical battery scale.",
+   "reason": "A redesigned electrolyte keeps lithium-ion batteries working down to −50 °C, tested at practical battery scale.",
    "summary": "Lithium-ion batteries struggle in the cold because lithium ions move slowly through the liquid electrolyte and have trouble shedding the solvent molecules that cling to them before entering an electrode. 'Weakly solvated' electrolytes, where solvents hold lithium loosely, make that shedding easier. The catch is that lithium then binds tightly to the negatively charged salt ions (anions), which slows ion movement and makes the salt clump together below freezing. The researchers set out to get around this trade-off.\n\nThey started from a standard carbonate-based weakly solvated electrolyte and added a small amount (15% by volume) of triethyl phosphate (TEP), a solvent that binds lithium strongly, plus a second salt, lithium difluoro(oxalate)borate (LiDFOB). Lab measurements suggested two useful structures. TEP pulls two lithium ions together into a pair, mostly near the electrode surface, which spreads out their charge and lowers the energy needed to strip off solvent. Around this two-lithium-plus-TEP core sits a loose outer shell of DFOB anions and carbonate solvents, which let go easily so lithium can move quickly. Batteries using the electrolyte worked with several electrode materials and sizes, from small coin cells up to 48-volt, 30-amp-hour battery modules, and kept operating stably down to −50 °C.",
    "why_it_matters": "Electric vehicles, grid storage and equipment used in polar, high-altitude or aerospace settings lose much of their battery performance in the cold. This work points to a fairly simple change to a conventional electrolyte that tackles that problem, and it was tested at the scale of practical battery modules, not just tiny lab cells.",
    "limitations": "The abstract does not give figures for capacity, cycle life or performance at −50 °C compared with standard electrolytes. Long-term durability and safety of the full-size modules are not described.",

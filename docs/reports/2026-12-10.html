@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Science Digest</title>
+<style>
+:root{
+  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
+  --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
+  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
+  --blur:saturate(180%) blur(22px);
+  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --shadow:0 20px 60px rgba(15,23,42,.22);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
+  --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
+  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
+  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --shadow:0 20px 60px rgba(0,0,0,.6);}}
+:root[data-theme="dark"]{
+  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
+  --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
+  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
+  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
+  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --shadow:0 20px 60px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+html{background:var(--bg);font-size:16px}
+html[data-size="s"]{font-size:14.5px}html[data-size="l"]{font-size:17.5px}html[data-size="xl"]{font-size:19px}
+html:has(dialog[open]){overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html[data-motion="reduce"] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html[data-saver] .thumb img,html[data-saver] .pic img{display:none!important}
+body{margin:0;min-height:100vh;color:var(--ink);background:transparent;font:1rem/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;background:
+  radial-gradient(38vmax 34vmax at 12% 8%,var(--glow1),transparent 70%),
+  radial-gradient(34vmax 30vmax at 92% 14%,var(--glow2),transparent 70%),
+  radial-gradient(40vmax 32vmax at 78% 96%,var(--glow3),transparent 70%),
+  radial-gradient(34vmax 30vmax at 4% 88%,var(--glow4),transparent 70%)}
+a{color:var(--accent)}
+.glass,.card,.mytopics,.row,.panel,.navpill,.tabbar,.iconbtn,.notice{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass,.card,.mytopics,.row,.panel,.navpill,.tabbar,.iconbtn{background:var(--glass-strong)}}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 110px}
+@media (min-width:760px){.wrap{padding-bottom:64px}}
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+@media (min-width:760px){.topbar{position:sticky;top:10px;z-index:5;padding:6px 6px 6px 14px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)}
+.topbar .navpill{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;font-size:1.02rem}
+.brand img{width:28px;height:28px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.navpill{display:none;gap:4px;padding:4px;border-radius:999px}
+.navpill a,.navpill button{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:0;background:none;color:var(--soft);font:inherit;font-size:.9rem;font-weight:500;text-decoration:none;cursor:pointer}
+.navpill a:hover,.navpill button:hover{color:var(--ink)}
+.navpill [aria-current=page]{background:var(--glass-strong);color:var(--ink);font-weight:600;box-shadow:0 1px 6px rgba(15,23,42,.10)}
+.navpill svg,.tabbar svg{width:18px;height:18px;flex:none}
+@media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
+/* mobile tab bar */
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar svg{width:22px;height:22px}
+.tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
+.getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
+  background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.getapp svg{width:16px;height:16px}
+.getapp[hidden]{display:none}
+@media (max-width:759px){.getapp{margin-right:0}}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
+.iconbtn svg{width:16px;height:16px}
+@media (min-width:760px){.topbar .iconbtn{display:none}}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 10px}
+.back:hover{color:var(--ink)}
+/* "your topics" bar */
+.mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.mytopics .t{display:block;font-weight:600;font-size:.92rem}.mytopics .s{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mytopics .grow{flex:1;min-width:0}.mytopics .act{flex:none;color:var(--accent);font-weight:600;font-size:.88rem}
+
+/* Surface language. Raised glass + arrow + lift = you can tap it. Flat, tinted, no shadow = information only. */
+.tap{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s}
+@media (hover:hover){.tap:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));
+  box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 18px 40px rgba(30,41,59,.15)}}
+.tap:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.tap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.chev{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-bg);color:var(--accent);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,color .22s}
+.chev svg{width:15px;height:15px}
+.tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
+.flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
+/* settings panel */
+dialog.settings{overflow:hidden;border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
+dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:600px){dialog.settings{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);border-radius:22px 22px 0 0;margin:0;border:0;overflow:hidden}
+  dialog.settings[open]{animation:sheetup .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet header{position:relative;padding-top:22px}
+  .sheet header::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38px;height:5px;border-radius:3px;background:var(--line)}}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+dialog.mini{border:1px solid var(--glass-border);padding:0;border-radius:22px;width:min(400px,calc(100vw - 32px));background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
+dialog.mini::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.mini .mb{padding:20px 20px 8px}dialog.mini h2{margin:0 0 6px;font-size:1.1rem}dialog.mini p{margin:0;color:var(--soft);font-size:.93rem;white-space:pre-line}
+dialog.mini .mf{display:flex;gap:10px;padding:14px 20px 18px}dialog.mini .mf button{flex:1}
+dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
+.sheet .content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet{display:flex;flex-direction:column;max-height:inherit;height:100%}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sheet header h2{margin:0;font-size:1.15rem}
+.sheet .close{border:0;background:var(--ph);color:var(--soft);width:32px;height:32px;border-radius:50%;font-size:1.2rem;line-height:1;cursor:pointer}
+.sheet .content{overflow:auto;padding:4px 20px 20px;flex:1}
+.sheet section{padding-bottom:6px}
+.sheet h4.grp{font-size:.82rem;color:var(--soft);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px}
+.setrow .n{font-weight:600;font-size:.93rem}.setrow .c{color:var(--muted);font-size:.8rem}
+.seg.small{flex:none;width:190px}.seg.small label{padding:5px}
+.switch{cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0;border:1px solid var(--line)}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked{background:var(--accent)}.switch input:checked::after{transform:translateX(20px)}
+.btnlist{display:grid;gap:8px}
+.listbtn{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:14px;font:inherit;font-size:.93rem;font-weight:500;text-decoration:none;cursor:pointer}
+.listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
+.listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
+.acct{display:grid;gap:10px}
+.acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
+.acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.acct .em{font-weight:600;overflow-wrap:anywhere}.acct .st{color:var(--muted);font-size:.8rem}
+.acct .tabs{display:flex;gap:6px}.acct .tabs button{flex:1}
+.acct .msg{font-size:.86rem;border-radius:12px;padding:10px 12px}
+.acct .msg.err{background:var(--warn-bg);color:var(--warn)}.acct .msg.ok{background:var(--ok-bg);color:var(--ok)}
+.acct .code{font:600 1.15rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:12px;border-radius:12px;background:var(--ph)}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left}
+.sheet h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:24px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
+.sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
+.opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
+.field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:flex;background:var(--ph);border-radius:12px;padding:3px;gap:3px}
+.seg label{position:relative;flex:1;text-align:center;padding:8px;border-radius:10px;font-size:.88rem;cursor:pointer;color:var(--soft)}
+/* The real radio sits inside its own label (not the dialog), so focusing it never scrolls the panel. */
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.seg label:has(input:checked){background:var(--glass-strong);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.sheet footer{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px}
+.primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.primary:disabled{opacity:.55;cursor:default}
+.secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+@media (min-width:760px){.toast{bottom:28px}}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+.sitefoot{margin-top:40px;color:var(--muted);font-size:.82rem}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.sitefoot a{color:var(--soft);text-decoration:none}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot p{margin:0;max-width:720px}
+.notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice p{margin:0;flex:1}.notice a{font-weight:600}
+.notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+.notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
+@media (min-width:760px){.notice{bottom:24px}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+</style>
+<meta name="description" content="Thursday, December 10, 2026 · 18 papers chosen from 631 recent research articles in 42 journals. Top pick: Free electrons and single light particles shown to be quantum entangled in an electron microscope">
+<link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-10.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SciDigest">
+<meta property="og:title" content="Daily Science Digest, Thursday, December 10, 2026 · SciDigest">
+<meta property="og:description" content="Thursday, December 10, 2026 · 18 papers chosen from 631 recent research articles in 42 journals. Top pick: Free electrons and single light particles shown to be quantum entangled in an electron microscope">
+<meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-10.html">
+<meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SciDigest: science, explained daily">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily Science Digest, Thursday, December 10, 2026 · SciDigest">
+<meta name="twitter:description" content="Thursday, December 10, 2026 · 18 papers chosen from 631 recent research articles in 42 journals. Top pick: Free electrons and single light particles shown to be quantum entangled in an electron microscope">
+<meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SciDigest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f766e">
+<script>
+/* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
+function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+</script>
+<style>
+h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
+.sub{color:var(--soft);font-size:.95rem}
+.intro{max-width:760px;font-size:1.05rem;margin:14px 0 0}
+.note{display:inline-block;margin-top:12px;background:var(--warn-bg);color:var(--warn);padding:6px 10px;border-radius:10px;font-size:.85rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--glass-border);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--soft);padding:8px 14px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
+.topic-section>h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;align-items:start}
+#report-body:not(.showall):not(.filtering) .over{display:none}
+.morebox{margin-top:22px;max-width:420px}.morebox .small{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+.card{border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card.open,.card.open:hover,.card.open:active{grid-column:1/-1;background:var(--glass-strong);transform:none;cursor:auto}
+.card summary{list-style:none;cursor:pointer;display:block}
+.card summary::-webkit-details-marker{display:none}
+.thumb{aspect-ratio:16/9;background:var(--ph);overflow:hidden;position:relative;margin:8px 8px 0;border-radius:18px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;color:transparent;font-size:0}
+.thumb{--g:#0d7a70}.thumb[data-group=physical]{--g:#6366f1}.thumb[data-group=engineering]{--g:#ea580c}.thumb[data-group=life]{--g:#16a34a}
+.thumb[data-group=health]{--g:#db2777}.thumb[data-group=earth]{--g:#0891b2}.thumb[data-group=society]{--g:#9333ea}
+.thumb .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--g);
+  background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--g) 30%,transparent),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--g) 16%,transparent),color-mix(in srgb,var(--g) 6%,transparent))}
+.thumb .ph svg{width:46px;height:46px;opacity:.85}
+.thumb .ph span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.card.open .thumb{aspect-ratio:auto;max-height:460px}
+.card.open .thumb img{object-fit:contain;max-height:460px}
+.body{padding:14px 18px 18px}
+.kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;font-weight:700;margin-bottom:7px}
+.topic{color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.pill{padding:2px 8px;border-radius:999px;font-weight:600}
+.pill.pre{background:var(--warn-bg);color:var(--warn)}.pill.full{background:var(--ok-bg);color:var(--ok)}.pill.rep{background:var(--accent-bg);color:var(--accent)}
+.card .ct{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0 0 6px;letter-spacing:-.015em;text-transform:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.open .ct{display:block;font-size:1.35rem}
+.lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
+.more::after{content:"›";font-size:1.1rem;line-height:1}
+.card:not(.open):hover .more{gap:10px;background:var(--accent);color:var(--accent-ink)}
+.card.open .more,.card.open .lede{display:none}
+div.full{padding:0 18px 20px;max-width:780px}
+/* Wide screens: the summary on the left, why it matters / caveats / key terms on the right. */
+@media (min-width:980px){.card.open div.full{max-width:none}
+  .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start}
+  .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
+  .cols .side h5:first-child{margin-top:0}}
+div.full p{margin:0 0 12px}
+div.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
+div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
+.orig{color:var(--muted);font-size:.85rem;font-style:italic}
+.credit{color:var(--muted);font-size:.75rem;padding:8px 18px 0}
+.src{background:color-mix(in srgb,var(--ink) 3.5%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.85rem;margin-top:16px;overflow-wrap:anywhere}
+sup a{text-decoration:none;font-size:.7rem}
+.refs-wrap{border-radius:22px;padding:6px 18px 10px;margin-top:8px}
+.refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
+.ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--glass-border);background:var(--glass);color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer}
+.act svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{position:relative}
+.qsave{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--glass-border);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);transition:transform .15s}
+.qsave:hover{transform:scale(1.06)}.qsave:active{transform:scale(.94)}
+.qsave svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.card.is-saved .qsave{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.card.is-saved .qsave svg{fill:currentColor}
+.card.is-saved .act[data-act=save]{background:var(--accent-bg);color:var(--accent);border-color:transparent}
+.card.is-saved .act[data-act=save] svg{fill:currentColor}
+.card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
+html[data-dimread] .card.is-read:not(.open){opacity:.62}
+html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+</style>
+</head>
+<body><div class="wrap">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar" role="banner">
+  <a class="brand" href="../index.html"><img src="../apple-touch-icon.png" alt="">SciDigest</a>
+  <button type="button" class="getapp" data-install hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Get the app</span></button>
+  <nav class="navpill" aria-label="Main">
+    
+    <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
+    <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
+    <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+  </nav>
+</header>
+<nav class="tabbar" aria-label="Main">
+  
+    <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
+    <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
+    <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+  <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+</nav>
+<nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
+<main id="main">
+<header class="page-head">
+  <h1>Daily Science Digest</h1>
+  <div class="sub">Thursday, December 10, 2026 · 18 papers chosen from 631 recent research articles in 42 journals</div>
+  
+  
+</header>
+
+
+<button type="button" class="mytopics tap" data-open-settings>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+  <span class="grow"><span class="t">Showing all topics</span><span class="s">All topics</span></span>
+  <span class="act">Choose topics</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+</button>
+
+<nav class="chips" aria-label="Filter by topic">
+  <button type="button" data-topic="" aria-pressed="true">All topics</button>
+  <button type="button" data-topic="physics" aria-pressed="false">Physics</button><button type="button" data-topic="math_stats" aria-pressed="false">Mathematics &amp; Statistics</button><button type="button" data-topic="computing" aria-pressed="false">Computer Science &amp; IT</button><button type="button" data-topic="astronomy" aria-pressed="false">Astronomy &amp; Planetary Science</button><button type="button" data-topic="materials" aria-pressed="false">Materials &amp; Nanoscience</button><button type="button" data-topic="core_engineering" aria-pressed="false">Core Engineering</button><button type="button" data-topic="applied_tech" aria-pressed="false">Applied &amp; Emerging Tech</button><button type="button" data-topic="cell_molecular" aria-pressed="false">Cellular &amp; Molecular</button><button type="button" data-topic="organismal" aria-pressed="false">Organismal &amp; Systems</button><button type="button" data-topic="ecology" aria-pressed="false">Ecology &amp; Biodiversity</button><button type="button" data-topic="clinical" aria-pressed="false">Clinical &amp; Disease Research</button><button type="button" data-topic="therapeutics" aria-pressed="false">Therapeutics &amp; Care</button><button type="button" data-topic="behavioral" aria-pressed="false">Behavioral &amp; Mental Health</button><button type="button" data-topic="earth_water" aria-pressed="false">Earth &amp; Water</button><button type="button" data-topic="climate" aria-pressed="false">Climate &amp; Environment</button><button type="button" data-topic="resources" aria-pressed="false">Resource &amp; Applied Fields</button>
+</nav>
+
+
+
+
+
+<div id="report-body">
+  <h2 class="editors">Editor&#39;s picks</h2>
+  <div class="grid editors-grid">
+<article class="card tap" id="p1" data-topic="physics" data-editors="1" data-rank="1" data-score="9"
+  data-key="https://doi.org/10.1038/s41567-026-03508-9" data-headline="Free electrons and single light particles shown to be quantum entangled in an electron microscope" data-url="https://doi.org/10.1038/s41567-026-03508-9" data-cite="Henke, J., Jeng, H., Sivis, M., &amp; Ropers, C. (2026). Observation of quantum entanglement between free electrons and photons. Nature Physics. https://doi.org/10.1038/s41567-026-03508-9"
+  data-topicname="Physics" data-journal="Nature Physics" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich-edit.jpg/960px-Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich-edit.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Physics</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich-edit.jpg/960px-Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich-edit.jpg" alt="Ernst Ruska Electron Microscope - Deutsches Museum - Munich-edit" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Physics</span>
+        
+        
+        </div>
+      <h3 class="ct">Free electrons and single light particles shown to be quantum entangled in an electron microscope</h3>
+      <p class="lede">Entanglement is a quantum link between two particles, where the state of one cannot be described without the other.</p>
+      <div class="meta"><span>Nature Physics · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Ernst Ruska Electron Microscope - Deutsches Museum - Munich-edit · J Brew , uploaded on the English-speaking Wikipedia by en:User:Hat&#39;nCoat ., via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Observation of quantum entanglement between free electrons and photons”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Entanglement is a quantum link between two particles, where the state of one cannot be described without the other. It has been seen in atoms, ions, photons and other systems, but never between a free electron (one travelling through space, not bound in an atom) and a photon, a particle of light. The researchers asked whether an electron microscope could produce this kind of link.</p><p>They put an electron into a superposition of two beams, meaning it travels along both paths at once. Each path produces light (called transition radiation) with a different polarization, which is the direction the light wave oscillates. This ties the electron&#39;s path to the photon&#39;s polarization, forming a two-qubit state. Using quantum state tomography, they reconstructed the full description of the pair&#39;s state. They then showed it was entangled by violating a standard mathematical test of separability (the Peres–Horodecki criterion) by more than seven standard deviations, a strong statistical margin.<sup><a href="#ref1">[1]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>This opens a new way to produce entangled states of matter and light using electron microscopes. The authors suggest it could be extended to more complex states and to entanglement among several particles. They propose uses in quantum information and quantum-enhanced imaging.</p>
+    <h5>Caveats</h5><p>The abstract describes a two-qubit demonstration. Extending it to high-dimensional states, multiparticle entanglement and practical applications is proposed but not yet shown.</p>
+    <h5>Key terms</h5><dl><dt>Quantum entanglement:</dt> <dd>A link between particles in which their properties are correlated in ways that cannot be explained by treating each particle separately.</dd><dt>Free electron:</dt> <dd>An electron moving through space or a vacuum, rather than being held inside an atom or solid.</dd><dt>Transition radiation:</dt> <dd>Light emitted when a charged particle such as an electron crosses a boundary between two materials.</dd><dt>Quantum state tomography:</dt> <dd>A method of measuring a system many times in different ways to reconstruct its complete quantum state.</dd><dt>Peres–Horodecki criterion:</dt> <dd>A mathematical test that shows a two-part quantum state is entangled if it fails the test.</dd></dl>
+    <h5>Why it was picked</h5><p>First observation of quantum entanglement between a free electron and a photon in an electron microscope, a long-missing demonstration (a companion paper [53] reports the same result, so only one is chosen).</p>
+    </aside></div>
+    <div class="src">Henke, J., Jeng, H., Sivis, M., &amp; Ropers, C. (2026). Observation of quantum entanglement between free electrons and photons. <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03508-9<br><a href="https://doi.org/10.1038/s41567-026-03508-9" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="9"
+  data-key="https://doi.org/10.1038/s41586-026-11386-7" data-headline="Early humans used stone tools to butcher an elephant 2.6 million years ago" data-url="https://doi.org/10.1038/s41586-026-11386-7" data-cite="Braun, D. R., Baraki, N. G., Reeves, J. S., Aldeias, V., McPherron, S. P., Thompson, J. C., Campisano, C. J., Abrha, T. A., Arrowsmith, J. R., Assefa, E., Bender, S. A., Coster, P., Chupik, D., DiMaggio, E. N., Dupont-Nivet, G., Feary, D. A., Habtu, T. K., Jukar, A. M., Mann, N. J., ... Reed, K. E. (2026). The oldest known elephant butchery event. Nature. https://doi.org/10.1038/s41586-026-11386-7"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Oldowan_Chopper_Stone_Tool_Sketch.jpeg/960px-Oldowan_Chopper_Stone_Tool_Sketch.jpeg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Organismal &amp; Systems</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Oldowan_Chopper_Stone_Tool_Sketch.jpeg/960px-Oldowan_Chopper_Stone_Tool_Sketch.jpeg" alt="Oldowan Chopper Stone Tool Sketch" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Organismal &amp; Systems</span>
+        
+        
+        </div>
+      <h3 class="ct">Early humans used stone tools to butcher an elephant 2.6 million years ago</h3>
+      <p class="lede">Simple flaked stone tools, called Oldowan tools, appear around the time the genus Homo arose. It has been unclear how early toolmakers actually used them to get food.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Oldowan Chopper Stone Tool Sketch · Me, via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “The oldest known elephant butchery event”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Simple flaked stone tools, called Oldowan tools, appear around the time the genus Homo arose. It has been unclear how early toolmakers actually used them to get food. The researchers report on Ali Toyta 2, a site in the Afar Region of Ethiopia dated to 2.6 million years ago. It holds the bones of one elephant along with hundreds of stone tools.</p><p>The team fitted flakes back onto their parent stones and mapped where bones, cut marks and tool fragments lay. Tools were made at several stages and from several different cobbles. Together these stones weigh more than one individual could have carried. Toolmaking was concentrated around the carcass itself. The authors conclude that several individuals made tools and processed the carcass during the short time the meat stayed nutritious, which ties toolmaking directly to butchery.<sup><a href="#ref2">[2]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>This is direct evidence that the earliest Oldowan tools were used to get food from very large animals. Such a carcass is a rich food source, and it would have put early humans in competition with meat-eating predators. The authors say it supports the idea that making stone tools helped early hominins expand into new ways of living.</p>
+    <h5>Caveats</h5><p>The evidence comes from a single site with one elephant, so it may not show how typical this behaviour was. The number of individuals involved is inferred from the tool and carcass patterns, not counted directly.</p>
+    <h5>Key terms</h5><dl><dt>Oldowan:</dt> <dd>The earliest known stone tool style, made by knocking sharp flakes off cobbles.</dd><dt>Hominin:</dt> <dd>A member of the human family line, including Homo and its close relatives.</dd><dt>Refitting:</dt> <dd>Fitting flakes back onto the stone they were struck from, to reconstruct how a tool was made.</dd><dt>Niche expansion:</dt> <dd>A species starting to use new foods or habitats that were previously out of reach.</dd></dl>
+    <h5>Why it was picked</h5><p>Evidence of hominins butchering an elephant 2.6 million years ago is the oldest known case and shows early tool use, diet and competition with carnivores.</p>
+    </aside></div>
+    <div class="src">Braun, D. R., Baraki, N. G., Reeves, J. S., Aldeias, V., McPherron, S. P., Thompson, J. C., Campisano, C. J., Abrha, T. A., Arrowsmith, J. R., Assefa, E., Bender, S. A., Coster, P., Chupik, D., DiMaggio, E. N., Dupont-Nivet, G., Feary, D. A., Habtu, T. K., Jukar, A. M., Mann, N. J., ... Reed, K. E. (2026). The oldest known elephant butchery event. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11386-7<br><a href="https://doi.org/10.1038/s41586-026-11386-7" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p3" data-topic="clinical" data-editors="1" data-rank="3" data-score="9"
+  data-key="https://doi.org/10.1038/s41586-026-11419-1" data-headline="Reported dengue cases rose almost 34-fold worldwide between 1990 and 2024, faster than thought" data-url="https://doi.org/10.1038/s41586-026-11419-1" data-cite="Lim, A., Joshi, K., Lakshminarayanan, P., Susong, K. M., Clarke, J., Poongavanan, J., Quandelacy, T. M., Cousin, E., Tegally, H., Lim, J. T., Mosser, J. F., Johansson, M. A., Hay, S. I., &amp; Brady, O. J. (2026). Rapid global growth and intensification of dengue since 1990. Nature. https://doi.org/10.1038/s41586-026-11419-1"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Aedes_aegypti_CDC-Gathany.jpg/500px-Aedes_aegypti_CDC-Gathany.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Clinical &amp; Disease Research</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Aedes_aegypti_CDC-Gathany.jpg/500px-Aedes_aegypti_CDC-Gathany.jpg" alt="The yellowfever mosquito Aedes aegypti . Note the marking on the thorax in the form of a lyre." loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Clinical &amp; Disease Research</span>
+        
+        
+        </div>
+      <h3 class="ct">Reported dengue cases rose almost 34-fold worldwide between 1990 and 2024, faster than thought</h3>
+      <p class="lede">Dengue is a mosquito-borne viral disease that is spreading, but patchy reporting has made it hard to measure how fast. The researchers combined the OpenDengue database with extra surveillance data for 143 countries.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. The yellowfever mosquito Aedes aegypti . Note the marking on the thorax in the form of a lyre. · James Gathany, via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Rapid global growth and intensification of dengue since 1990”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Dengue is a mosquito-borne viral disease that is spreading, but patchy reporting has made it hard to measure how fast. The researchers combined the OpenDengue database with extra surveillance data for 143 countries. They then used statistical methods (Bayesian imputation to fill gaps, and temporal disaggregation to split yearly totals into monthly counts) to rebuild monthly reported case counts from 1990 to 2024.</p><p>They estimate about 74 million cases were reported over this period, including 10.7 million missing from World Health Organization digitized databases. Reported cases grew 33.9-fold, or about 9% per year, roughly 60% above the earlier global estimate. Growth was fastest in recently affected regions such as Africa (24.4% per year), the Middle East (19.0%) and South Asia (15.3%), and slower in long-established regions like Southeast Asia (4.4%). Countries&#39; growth slowed by about 1.1 percentage points for each extra year since they first reported dengue. Yearly and multi-year epidemic cycles also became more synchronized across countries, and the biggest multi-year epidemics hit both hemispheres.<sup><a href="#ref3">[3]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>A more complete history shows dengue is spreading faster, and in a more coordinated way across the world, than previously recognized. The reconstructed record gives researchers a base for studying what drives this growth, testing whether interventions work, and improving forecasts of future disease burden.</p>
+    <h5>Caveats</h5><p>The study is based on reported cases, which depend on how well countries detect and record dengue, so it may not match the true number of infections. Why growth and synchrony are rising is not answered here.</p>
+    <h5>Key terms</h5><dl><dt>Dengue:</dt> <dd>A viral disease spread by mosquitoes that causes fever and can sometimes be severe.</dd><dt>Bayesian imputation:</dt> <dd>A statistical way to estimate missing data by combining what is known with probabilities, while tracking the uncertainty.</dd><dt>Temporal disaggregation:</dt> <dd>Splitting coarse totals, such as yearly counts, into finer time periods such as months.</dd><dt>Endemic:</dt> <dd>Present and circulating in a region all the time, rather than appearing only occasionally.</dd><dt>Synchronized epidemics:</dt> <dd>Outbreaks that peak at about the same time in different places.</dd></dl>
+    <h5>Why it was picked</h5><p>Reconstructs 35 years of dengue case counts across 143 countries, quantifying its global growth and intensification, an issue of major public health importance.</p>
+    </aside></div>
+    <div class="src">Lim, A., Joshi, K., Lakshminarayanan, P., Susong, K. M., Clarke, J., Poongavanan, J., Quandelacy, T. M., Cousin, E., Tegally, H., Lim, J. T., Mosser, J. F., Johansson, M. A., Hay, S. I., &amp; Brady, O. J. (2026). Rapid global growth and intensification of dengue since 1990. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11419-1<br><a href="https://doi.org/10.1038/s41586-026-11419-1" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p4" data-topic="materials" data-editors="1" data-rank="4" data-score="8"
+  data-key="https://doi.org/10.1038/s41586-026-11296-8" data-headline="New molecular trick keeps tandem solar panels stable enough for use on vehicles" data-url="https://doi.org/10.1038/s41586-026-11296-8" data-cite="Xu, Z., Liu, X., Zhang, Z., Liang, K., Li, Y., Ren, Y., Li, Z., Xu, J., Hou, S., Tian, H., Xu, X., Yang, H., Zhao, H., Hua, J., Guo, T., Ren, D., Chen, Y., Chang, G., Bi, E., ... Ouyang, M. (2026). Perovskite/silicon tandem solar modules for automotive photovoltaics. Nature. https://doi.org/10.1038/s41586-026-11296-8"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Solar_roof_for_the_car_park%2C_The_Reef_leisure_centre_-_geograph.org.uk_-_7621306.jpg/960px-Solar_roof_for_the_car_park%2C_The_Reef_leisure_centre_-_geograph.org.uk_-_7621306.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Materials &amp; Nanoscience</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Solar_roof_for_the_car_park%2C_The_Reef_leisure_centre_-_geograph.org.uk_-_7621306.jpg/960px-Solar_roof_for_the_car_park%2C_The_Reef_leisure_centre_-_geograph.org.uk_-_7621306.jpg" alt="Solar roof for the car park, The Reef leisure centre" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Materials &amp; Nanoscience</span>
+        
+        
+        </div>
+      <h3 class="ct">New molecular trick keeps tandem solar panels stable enough for use on vehicles</h3>
+      <p class="lede">The question is whether solar panels that stack a perovskite layer on top of a silicon layer can work on cars and other vehicles.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Solar roof for the car park, The Reef leisure centre · Hugh Venables, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Perovskite/silicon tandem solar modules for automotive photovoltaics”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The question is whether solar panels that stack a perovskite layer on top of a silicon layer can work on cars and other vehicles. Perovskites are crystalline materials that absorb light well, but the wide-bandgap kind (which captures higher-energy light, the top layer in a tandem) tends to be unstable.</p><p>The authors used a strategy that places specific molecules at selected positions in the perovskite material, which they call positional-selective molecular enrichment. According to the abstract, this stabilizes the wide-bandgap perovskite and allowed them to build high-performance tandem modules. The abstract says the modules support vehicle-integrated solar panels that meet standard requirements, as an extra source of energy for vehicles. It gives no specific efficiency or lifetime numbers.<sup><a href="#ref4">[4]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Solar panels built into vehicle surfaces could supply some extra power and help cut energy use in transport. Tandem panels capture more of the sunlight than silicon alone, which matters on small areas like a car roof. Stability is a major obstacle for perovskites, so a way to improve it is a step toward real-world use.</p>
+    <h5>Caveats</h5><p>The abstract gives no figures for efficiency, durability or cost, so it is unclear how the modules would perform over years of real driving conditions.</p>
+    <h5>Key terms</h5><dl><dt>Perovskite:</dt> <dd>A family of crystalline materials that absorb sunlight efficiently and can be made into thin solar layers.</dd><dt>Tandem solar cell:</dt> <dd>A solar cell with two light-absorbing layers stacked, each using a different part of the sunlight, so more energy is captured.</dd><dt>Wide bandgap:</dt> <dd>A material that absorbs only higher-energy light, such as blue and green, and lets the rest pass through to the layer below.</dd><dt>Vehicle-integrated photovoltaics:</dt> <dd>Solar panels built into the body of a vehicle to provide some of its power.</dd></dl>
+    <h5>Why it was picked</h5><p>Stabilized wide-bandgap perovskite/silicon tandem modules that meet automotive standards, a step toward practical vehicle-integrated solar power.</p>
+    </aside></div>
+    <div class="src">Xu, Z., Liu, X., Zhang, Z., Liang, K., Li, Y., Ren, Y., Li, Z., Xu, J., Hou, S., Tian, H., Xu, X., Yang, H., Zhao, H., Hua, J., Guo, T., Ren, D., Chen, Y., Chang, G., Bi, E., ... Ouyang, M. (2026). Perovskite/silicon tandem solar modules for automotive photovoltaics. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11296-8<br><a href="https://doi.org/10.1038/s41586-026-11296-8" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p5" data-topic="cell_molecular" data-editors="1" data-rank="5" data-score="8"
+  data-key="https://doi.org/10.1038/s41586-026-11362-1" data-headline="Ageing immune signal in brain cells may block amyloid cleanup; blocking it helps in Alzheimer&#39;s models" data-url="https://doi.org/10.1038/s41586-026-11362-1" data-cite="Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. Nature. https://doi.org/10.1038/s41586-026-11362-1"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Unctional_complex_and_pinocytotic_vesicles_-_embryonic_brain_-_TEM.jpg/960px-Unctional_complex_and_pinocytotic_vesicles_-_embryonic_brain_-_TEM.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Cellular &amp; Molecular</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Unctional_complex_and_pinocytotic_vesicles_-_embryonic_brain_-_TEM.jpg/960px-Unctional_complex_and_pinocytotic_vesicles_-_embryonic_brain_-_TEM.jpg" alt="Unctional complex and pinocytotic vesicles - embryonic brain - TEM" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Cellular &amp; Molecular</span>
+        
+        
+        </div>
+      <h3 class="ct">Ageing immune signal in brain cells may block amyloid cleanup; blocking it helps in Alzheimer&#39;s models</h3>
+      <p class="lede">Microglia are the brain&#39;s resident immune cells, and one of their jobs is clearing amyloid-β, the sticky protein that builds up in Alzheimer&#39;s disease. This study asked why they get worse at this job with age.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Unctional complex and pinocytotic vesicles - embryonic brain - TEM · Louisa Howard, Miguel Marin-Padilla, via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Age-dependent cGAS–STING activation impairs microglial amyloid clearance”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Microglia are the brain&#39;s resident immune cells, and one of their jobs is clearing amyloid-β, the sticky protein that builds up in Alzheimer&#39;s disease. This study asked why they get worse at this job with age. The authors looked at an internal alarm pathway called cGAS–STING, which is part of the innate (first-line) immune system and is known to become more active as we age.</p><p>According to the summary, the researchers found that this pathway connects to a gene-regulating protein called MEF2C, forming a chain of signals that weakens microglia&#39;s ability to clear amyloid-β. When they targeted cGAS–STING in models of Alzheimer&#39;s disease, the microglia regained their protective function. The summary does not give details such as which models were used or how large the effects were.<sup><a href="#ref5">[5]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Alzheimer&#39;s disease is strongly tied to age, yet it is not well understood how ageing makes the brain&#39;s cleanup cells less effective. This work points to a specific immune pathway that might be adjusted to keep those cells working. It could suggest new drug targets, though that is far from proven.</p>
+    <h5>Caveats</h5><p>The findings come from models of Alzheimer&#39;s disease, so it is not yet known whether the same approach would work in people. The abstract gives no details on how strong the effect was.</p>
+    <h5>Key terms</h5><dl><dt>Microglia:</dt> <dd>Immune cells that live in the brain and clear debris, including misfolded proteins.</dd><dt>Amyloid-β:</dt> <dd>A protein that clumps into plaques in the brain in Alzheimer&#39;s disease.</dd><dt>cGAS–STING:</dt> <dd>An innate immune alarm pathway that senses stray DNA in a cell and triggers inflammatory responses.</dd><dt>MEF2C:</dt> <dd>A transcription factor, meaning a protein that switches genes on or off, linked here to microglial function.</dd></dl>
+    <h5>Why it was picked</h5><p>Identifies a cGAS–STING–MEF2C axis that impairs microglial amyloid clearance with age, and shows that targeting it restores function in Alzheimer&#39;s models.</p>
+    </aside></div>
+    <div class="src">Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11362-1<br><a href="https://doi.org/10.1038/s41586-026-11362-1" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p6" data-topic="therapeutics" data-editors="1" data-rank="6" data-score="8"
+  data-key="https://doi.org/10.1016/j.cell.2026.11.019" data-headline="Redesigned immune cells settle in healthy mouse brains and help clear Alzheimer&#39;s plaques" data-url="https://doi.org/10.1016/j.cell.2026.11.019" data-cite="Xie, W. H., Negahban, M., Goktas, S., Wen, X., Nyberg, W. A., Ding, B., Oberhauser, J., Pennacchio, A. J., Steele, M., Schneider, A. M., Wang, C. H., Kortleve, D., Khan, S. H., Kono, E., Akula, A. V., Jung, H., Dinh, L., Domke, L., Lo, I., ... Yang, A. C. (2026). Engineered T cells extensively populate the healthy brain via calibrated signaling. Cell. https://doi.org/10.1016/j.cell.2026.11.019"
+  data-topicname="Therapeutics &amp; Care" data-journal="Cell" data-date="Dec 7, 2026"
+  data-report="reports/2026-12-10.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Lab_mouse_mg_3301.jpg/960px-Lab_mouse_mg_3301.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Therapeutics &amp; Care</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Lab_mouse_mg_3301.jpg/960px-Lab_mouse_mg_3301.jpg" alt="Laboratory mouse" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Therapeutics &amp; Care</span>
+        
+        
+        </div>
+      <h3 class="ct">Redesigned immune cells settle in healthy mouse brains and help clear Alzheimer&#39;s plaques</h3>
+      <p class="lede">The brain normally holds very few T cells, the immune cells that attack infected or abnormal cells. The researchers asked why.</p>
+      <div class="meta"><span>Cell · Dec 7, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Laboratory mouse · Rama, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en" target="_blank" rel="noopener">CC BY-SA 2.0 fr</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Engineered T cells extensively populate the healthy brain via calibrated signaling”<br>Published Dec 7, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The brain normally holds very few T cells, the immune cells that attack infected or abnormal cells. The researchers asked why. They found that the brain acts like a checkpoint on survival: T cells stay only if they are in a stem-like memory state, a long-lived, self-renewing form. To exploit this, they built a CAR (a lab-made receptor that points T cells at a chosen target) called 4X3, whose internal signaling switches (ITAMs) were tuned to keep cells in that state.</p><p>In mice, a single injection into the bloodstream of 4X3 CAR T cells aimed at a brain antigen gave over 200,000 T cells that lasted in healthy brains, without damaging the blood-brain barrier, the tight lining that shields the brain. Standard CARs using the same targeting part failed, even when injected straight into the brain. In Alzheimer&#39;s mouse models, 4X3 cells that targeted amyloid-beta and released a therapeutic payload gathered at plaques, helped clear them, and improved cognitive deficits.<sup><a href="#ref6">[6]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The work suggests that whether T cells survive in the brain depends on their internal state, not just on reaching the brain or recognizing a target. It offers a possible way to deliver long-lasting cell therapies to the brain with one injection into the blood, which could matter for diseases like Alzheimer&#39;s.</p>
+    <h5>Caveats</h5><p>All results are from mice, so it is unknown whether the approach will work or be safe in people. The abstract does not say how long benefits last or what long-term effects of many T cells in the brain might be.</p>
+    <h5>Key terms</h5><dl><dt>CAR T cell:</dt> <dd>A T cell engineered with an artificial receptor so it recognizes a specific target molecule.</dd><dt>Stem-like memory T cell:</dt> <dd>A long-lived T cell state that can persist for a long time and renew itself.</dd><dt>ITAM:</dt> <dd>A signaling segment in the receptor&#39;s tail that tells the T cell how strongly to activate.</dd><dt>Blood-brain barrier:</dt> <dd>A tightly sealed layer of blood vessel cells that limits what can pass from blood into the brain.</dd><dt>Amyloid-beta plaques:</dt> <dd>Clumps of protein that build up in the brains of people with Alzheimer&#39;s disease.</dd></dl>
+    <h5>Why it was picked</h5><p>Calibrated ITAM-tuned CAR T cells can extensively populate the healthy brain after one injection, opening a route to treating brain disease; it is still fairly recent (3 days ago).</p>
+    </aside></div>
+    <div class="src">Xie, W. H., Negahban, M., Goktas, S., Wen, X., Nyberg, W. A., Ding, B., Oberhauser, J., Pennacchio, A. J., Steele, M., Schneider, A. M., Wang, C. H., Kortleve, D., Khan, S. H., Kono, E., Akula, A. V., Jung, H., Dinh, L., Domke, L., Lo, I., ... Yang, A. C. (2026). Engineered T cells extensively populate the healthy brain via calibrated signaling. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.019<br><a href="https://doi.org/10.1016/j.cell.2026.11.019" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.019" target="_blank" rel="noopener">Free to read: Published version</a></div>
+  </div>
+</details>
+</article>
+</div>
+  <h2 class="by-topic">More by topic</h2>
+  <section class="topic-section"><div class="grid">
+<article class="card tap" id="p13" data-topic="math_stats" data-editors="0" data-rank="13" data-score="7"
+  data-key="https://doi.org/10.1103/5jfn-ms77" data-headline="Proof shows a common type of quantum state is no less entangled than its Gaussian match" data-url="https://doi.org/10.1103/5jfn-ms77" data-cite="Adesso, G. (2026). Optimality of Gaussian Entanglement of Formation. Physical Review Letters, 137(24), 240203. https://doi.org/10.1103/5jfn-ms77"
+  data-topicname="Mathematics &amp; Statistics" data-journal="Physical Review Letters" data-date="Dec 8, 2026"
+  data-report="reports/2026-12-10.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Optical_fiber_in_protective_coating_that_transports_a_Laser_beam_-_Laser_Physics_Lab_-_NTNU-NT.jpg/960px-Optical_fiber_in_protective_coating_that_transports_a_Laser_beam_-_Laser_Physics_Lab_-_NTNU-NT.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Mathematics &amp; Statistics</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Optical_fiber_in_protective_coating_that_transports_a_Laser_beam_-_Laser_Physics_Lab_-_NTNU-NT.jpg/960px-Optical_fiber_in_protective_coating_that_transports_a_Laser_beam_-_Laser_Physics_Lab_-_NTNU-NT.jpg" alt="Optical fiber in protective coating that transports a Laser beam - Laser Physics Lab - NTNU-NT" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Mathematics &amp; Statistics</span>
+        
+        
+        </div>
+      <h3 class="ct">Proof shows a common type of quantum state is no less entangled than its Gaussian match</h3>
+      <p class="lede">Entanglement is the strong link between quantum systems that lets them share correlations no classical system can.</p>
+      <div class="meta"><span>Physical Review Letters · Dec 8, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Optical fiber in protective coating that transports a Laser beam - Laser Physics Lab - NTNU-NT · NTNU, Faculty of Natural Sciences and Technology, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Optimality of Gaussian Entanglement of Formation”<br>Published Dec 8, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Entanglement is the strong link between quantum systems that lets them share correlations no classical system can. One standard way to measure it is the entanglement of formation: the least entanglement needed, on average, to build a given state from pure entangled states. Computing it is hard. For two-mode Gaussian states (a widely used family of light-like quantum states described by averages and spreads), people could only compute a restricted version, using Gaussian building blocks. Whether that restriction gave the true minimum had been an open question for a long time.</p><p>The authors prove, mathematically, that it does: for every two-mode Gaussian state the restricted value equals the true entanglement of formation. Their key step is an exact linear relation between a pure state&#39;s entanglement and a generalized version of an observable linked to Einstein-Podolsky-Rosen correlations, valid even for non-Gaussian pure states. They also show the measure is additive when many such states are combined, so it equals the entanglement cost, the entanglement needed per copy to make many copies. From this they derive closed-form costs for several noisy bosonic channels (thermal-loss, thermal-amplifier, additive-noise), and show that no two-mode state is less entangled than the Gaussian state with the same covariance matrix.<sup><a href="#ref13">[13]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>It settles a long-standing problem and turns hard optimization questions into formulas for an important class of quantum states. Because the result gives lower bounds that can be measured, experimenters could use it to certify a minimum amount of entanglement in messy, non-Gaussian states. The channel results could help in assessing how much entanglement is needed to simulate or send quantum information through noisy optical links.</p>
+    <h5>Caveats</h5><p>The results cover two-mode states and certain symmetric multimode states, not arbitrary many-mode states. It is a mathematical proof, so how easily the bounds can be tested in experiments is not addressed here.</p>
+    <h5>Key terms</h5><dl><dt>Gaussian state:</dt> <dd>A quantum state of light-like modes fully described by its averages and covariance matrix (the spreads and correlations of its measurable quantities).</dd><dt>Entanglement of formation:</dt> <dd>The minimum average amount of entanglement in pure states needed to build a given state.</dd><dt>Entanglement cost:</dt> <dd>The entanglement needed per copy to create many copies of a state, as the number of copies grows large.</dd><dt>Covariance matrix:</dt> <dd>A table summarizing how much measured quantities fluctuate and how they are correlated.</dd><dt>Bosonic channel:</dt> <dd>A noisy transmission path, such as an optical fiber, that carries light-like quantum modes.</dd></dl>
+    <h5>Why it was picked</h5><p>Proves that the entanglement of formation of every two-mode Gaussian state equals its Gaussian restriction, solving a long-standing open problem.</p>
+    </aside></div>
+    <div class="src">Adesso, G. (2026). Optimality of Gaussian Entanglement of Formation. <em>Physical Review Letters</em>, 137(24), 240203. https://doi.org/10.1103/5jfn-ms77<br><a href="https://doi.org/10.1103/5jfn-ms77" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1103/5jfn-ms77" target="_blank" rel="noopener">Free to read: Published version</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p18" data-topic="computing" data-editors="0" data-rank="18" data-score="6"
+  data-key="https://doi.org/10.1103/8jyg-m72v" data-headline="Photonic quantum computer could use less energy than a supercomputer on a sampling task, even while slower" data-url="https://doi.org/10.1103/8jyg-m72v" data-cite="Soret, A., Dridi, N., Wein, S. C., Giesz, V., Mansfield, S., &amp; Emeriau, P. (2026). Quantum Energetic Advantage before Computational Advantage in Boson Sampling. Physical Review Letters, 137(23), 230602. https://doi.org/10.1103/8jyg-m72v"
+  data-topicname="Computer Science &amp; IT" data-journal="Physical Review Letters" data-date="Dec 4, 2026"
+  data-report="reports/2026-12-10.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/PhotonicsForQuantumWorkshop2019MicroelectronicsEngineeringTour.jpg/960px-PhotonicsForQuantumWorkshop2019MicroelectronicsEngineeringTour.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Computer Science &amp; IT</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/PhotonicsForQuantumWorkshop2019MicroelectronicsEngineeringTour.jpg/960px-PhotonicsForQuantumWorkshop2019MicroelectronicsEngineeringTour.jpg" alt="The 2019 Photonics for Quantum Workshop at the Rochester Institute of Technology" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Computer Science &amp; IT</span>
+        
+        <span class="pill full">Full text</span>
+        </div>
+      <h3 class="ct">Photonic quantum computer could use less energy than a supercomputer on a sampling task, even while slower</h3>
+      <p class="lede">Quantum computers are usually judged by speed. This study asks a different question: can one use less energy than a classical computer for the same job, even when it is not yet faster?</p>
+      <div class="meta"><span>Physical Review Letters · Dec 4, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. The 2019 Photonics for Quantum Workshop at the Rochester Institute of Technology · DanielPenfield, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Quantum Energetic Advantage before Computational Advantage in Boson Sampling”<br>Published Dec 4, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Quantum computers are usually judged by speed. This study asks a different question: can one use less energy than a classical computer for the same job, even when it is not yet faster? The authors looked at boson sampling, a task where particles of light (photons) are sent through a network of optical paths and the pattern of where they land is recorded. They built a model of a photonic quantum computer with single-photon sources and detectors cooled in small cryostats (cooling units), and counted its energy per sample, with cooling as the main cost. They used a framework that links control settings, noise (photon loss and photons not being perfectly identical) and resource use, and chose settings that minimize energy.</p><p>They compared this with a best-case estimate of the energy a very efficient supercomputer needs to run a leading classical algorithm for the same task. The classical estimate was deliberately generous to the classical side. In their model, the quantum device used less energy per sample once the problem reached a moderate size, while the classical computer was still faster. The catch is that the quantum advantage requires increasingly low photon loss as problems grow. The authors also propose a hardware design, with a noise and loss budget, that they say could show this energy advantage in the near term.<sup><a href="#ref18">[18]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Energy use could become a key way to judge whether quantum computers are worth building, alongside speed. The result suggests a quantum device might offer a practical benefit earlier than a speed advantage. It also shows which hardware improvements, such as lower photon loss, matter most for energy efficiency.</p>
+    <h5>Caveats</h5><p>This is a preprint that has not been peer reviewed, so numbers in the final published paper may differ. The results come from a model with assumed hardware values, not a built device, and the advantage depends on achieving very low photon loss.</p>
+    <h5>Key terms</h5><dl><dt>Boson sampling:</dt> <dd>A task where photons pass through a network of optical paths and you record where they exit; it is hard for classical computers to simulate.</dd><dt>Quantum energetic advantage:</dt> <dd>A quantum device using less energy per result than the best known classical method, whether or not it is faster.</dd><dt>Photon distinguishability:</dt> <dd>How far photons differ from each other; perfectly identical photons are needed for the quantum effect to work best.</dd><dt>Cryostat:</dt> <dd>A cooling device that keeps the light sources and detectors at a few degrees above absolute zero.</dd></dl>
+    <h5>Why it was picked</h5><p>Shows that boson sampling reaches a quantum energetic advantage before a computational advantage, a new angle on the efficiency of quantum computers.</p>
+    </aside></div>
+    <div class="src">Soret, A., Dridi, N., Wein, S. C., Giesz, V., Mansfield, S., &amp; Emeriau, P. (2026). Quantum Energetic Advantage before Computational Advantage in Boson Sampling. <em>Physical Review Letters</em>, 137(23), 230602. https://doi.org/10.1103/8jyg-m72v<br><a href="https://doi.org/10.1103/8jyg-m72v" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2601.08068" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p8" data-topic="astronomy" data-editors="0" data-rank="8" data-score="8"
+  data-key="https://doi.org/10.1038/s41586-026-11444-0" data-headline="Mercury in Ryugu and Bennu asteroid samples helps trace where Earth&#39;s water-forming ingredients came from" data-url="https://doi.org/10.1038/s41586-026-11444-0" data-cite="Moynier, F., Chen, J., Savage, P. S., Siebert, J., Shi, Z., &amp; Day, J. M. D. (2026). Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu. Nature. https://doi.org/10.1038/s41586-026-11444-0"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/A_Box_of_Treasure_from_Asteroid_Ryugu_%28SVS14089_-_AsteroidRyuguOrganicsV4%29.png/960px-A_Box_of_Treasure_from_Asteroid_Ryugu_%28SVS14089_-_AsteroidRyuguOrganicsV4%29.png">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Astronomy &amp; Planetary Science</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/A_Box_of_Treasure_from_Asteroid_Ryugu_%28SVS14089_-_AsteroidRyuguOrganicsV4%29.png/960px-A_Box_of_Treasure_from_Asteroid_Ryugu_%28SVS14089_-_AsteroidRyuguOrganicsV4%29.png" alt="A Box of Treasure from Asteroid Ryugu (SVS14089 - AsteroidRyuguOrganicsV4)" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Astronomy &amp; Planetary Science</span>
+        
+        
+        </div>
+      <h3 class="ct">Mercury in Ryugu and Bennu asteroid samples helps trace where Earth&#39;s water-forming ingredients came from</h3>
+      <p class="lede">Earth has far more easily vaporized ingredients, called volatiles, than you might expect for a planet formed close to the Sun. Scientists want to know where these ingredients came from.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. A Box of Treasure from Asteroid Ryugu (SVS14089 - AsteroidRyuguOrganicsV4) · NASA&#39;s Scientific Visualization Studio - KBR Wyle Services, LLC/Dan Gallagher, Advocates in Manpower Management, Inc./Jo…, via Wikimedia Commons · Public domain</div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Earth has far more easily vaporized ingredients, called volatiles, than you might expect for a planet formed close to the Sun. Scientists want to know where these ingredients came from. The researchers measured how much mercury, and which mercury isotopes (atoms of the same element with different weights), are in samples brought back from two asteroids, Ryugu and Bennu.</p><p>They found that mercury differs between two broad meteorite families: non-carbonaceous meteorites and carbonaceous ones. The abstract says these differences can be used as a tracer to follow the origin and later history of Earth&#39;s volatile supply. The abstract does not give the specific numbers or the final conclusion about Earth&#39;s source.<sup><a href="#ref8">[8]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Knowing where Earth&#39;s volatiles came from helps explain how our planet became habitable. Samples returned directly by spacecraft are cleaner than meteorites that fell through the atmosphere, so they give a more reliable reference. Mercury could become a useful chemical fingerprint for this question.</p>
+    <h5>Caveats</h5><p>The abstract gives no figures or detailed results, so it is unclear how strongly the mercury tracer pins down Earth&#39;s sources. Only two asteroids were sampled.</p>
+    <h5>Key terms</h5><dl><dt>Volatiles:</dt> <dd>Elements and compounds that vaporize easily, such as water, carbon compounds and mercury.</dd><dt>Isotopes:</dt> <dd>Versions of the same element with different numbers of neutrons, so slightly different masses.</dd><dt>Carbonaceous meteorites:</dt> <dd>Meteorites rich in carbon and often water-bearing, thought to come from the outer Solar System.</dd><dt>Non-carbonaceous meteorites:</dt> <dd>A separate meteorite family that is generally drier and thought to have formed closer to the Sun.</dd></dl>
+    <h5>Why it was picked</h5><p>Mercury isotopes in Ryugu and Bennu samples help trace the origin of Earth&#39;s volatiles.</p>
+    </aside></div>
+    <div class="src">Moynier, F., Chen, J., Savage, P. S., Siebert, J., Shi, Z., &amp; Day, J. M. D. (2026). Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11444-0<br><a href="https://doi.org/10.1038/s41586-026-11444-0" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p15" data-topic="core_engineering" data-editors="0" data-rank="15" data-score="7"
+  data-key="https://doi.org/10.1038/s41586-026-11402-w" data-headline="Tiny LEDs assemble themselves in liquid onto solder pads, with 99.77% placed correctly" data-url="https://doi.org/10.1038/s41586-026-11402-w" data-cite="Soydan, A. K., Isaac, N. A., Kambala, G. A., Baumer, C., Freiberg, K., Arif, M. S. B., Biswas, S., Mukherjee, A., Lippmann, S., Bund, A., &amp; Jacobs, H. O. (2026). Microscopic light-emitting diode integration by fluidic self-assembly. Nature. https://doi.org/10.1038/s41586-026-11402-w"
+  data-topicname="Core Engineering" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/The_Wall_%28Samsung_MicroLED_display%29.jpg/960px-The_Wall_%28Samsung_MicroLED_display%29.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Core Engineering</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/The_Wall_%28Samsung_MicroLED_display%29.jpg/960px-The_Wall_%28Samsung_MicroLED_display%29.jpg" alt="Samsung MciroLED display - The Wall (Debuted at CES 2024)" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Core Engineering</span>
+        
+        
+        </div>
+      <h3 class="ct">Tiny LEDs assemble themselves in liquid onto solder pads, with 99.77% placed correctly</h3>
+      <p class="lede">Building displays and chips from many tiny separate parts is hard, because placing each part one by one is slow.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Samsung MciroLED display - The Wall (Debuted at CES 2024) · Santasgift, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Microscopic light-emitting diode integration by fluidic self-assembly”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Building displays and chips from many tiny separate parts is hard, because placing each part one by one is slow. Fluidic self-assembly lets parts float in liquid and settle into place on their own, but until now it only worked for parts larger than several tens of micrometres. The researchers wanted to push it to much smaller parts.</p><p>They assembled microscopic LEDs, each 18 × 18 × 2 micrometres, onto arrays of pads topped with solder that melts. The LEDs stuck to the pads, lined themselves up and made electrical contact without help. Yield was 99.77%, at over 12,000 LEDs per minute, and reached 99.92% after 75 seconds. These parts are about five times smaller in area and twelve times smaller in volume than the previous record. Three conditions were needed: a freely moving mix of LEDs in liquid, a carefully tuned acid level so the molten solder spreads properly, and cutting oxidation (surface rusting of the metal) about 20-fold. They also built a working display from self-assembled microLEDs.<sup><a href="#ref15">[15]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Displays and other photonic devices could need millions of tiny LEDs placed accurately. A fast, self-guided method could make that practical at sizes where picking and placing parts by machine is difficult.</p>
+    <h5>Caveats</h5><p>The abstract describes a demonstration with one LED size and a display built with a transparent top electrode; it does not say how well this works for other sizes, materials or large-scale manufacturing.</p>
+    <h5>Key terms</h5><dl><dt>Fluidic self-assembly:</dt> <dd>A method where small parts float in liquid and settle into matching sites on their own.</dd><dt>MicroLED:</dt> <dd>A very small light-emitting diode, used as a pixel-sized light source in displays.</dd><dt>Chiplet:</dt> <dd>A small, separate piece of semiconductor that is joined with others to make a larger device.</dd><dt>Solder wetting:</dt> <dd>How well melted solder spreads over and bonds to a surface.</dd><dt>Oxidation:</dt> <dd>A reaction with oxygen that forms a surface layer on metal and hinders solder from bonding.</dd></dl>
+    <h5>Why it was picked</h5><p>Fluidic self-assembly of microscopic LEDs reaches record yields and massively parallel assembly at scales that were previously out of reach.</p>
+    </aside></div>
+    <div class="src">Soydan, A. K., Isaac, N. A., Kambala, G. A., Baumer, C., Freiberg, K., Arif, M. S. B., Biswas, S., Mukherjee, A., Lippmann, S., Bund, A., &amp; Jacobs, H. O. (2026). Microscopic light-emitting diode integration by fluidic self-assembly. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11402-w<br><a href="https://doi.org/10.1038/s41586-026-11402-w" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p9" data-topic="applied_tech" data-editors="0" data-rank="9" data-score="8"
+  data-key="https://doi.org/10.1038/s41586-026-11441-3" data-headline="Surgeons in the US safely operated on patients in Angola using remote-controlled robots" data-url="https://doi.org/10.1038/s41586-026-11441-3" data-cite="Patel, V., Lutucuta, S., Paxi, A., Direito, F., Palmer, K., Corder, C., Marquinez, J., Carnegie, P., Dhanji, T., Luís, B., Barani, G., Matos, A., Saikali, S., Rogers, T., Harvey, T., Dohler, M., Kalaa, M. O. A., Neves, O. C., Parra-Davila, E., ... Moschovas, M. C. (2026). Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial. Nature. https://doi.org/10.1038/s41586-026-11441-3"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Laproscopic_Surgery_Robot.jpg/500px-Laproscopic_Surgery_Robot.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Applied &amp; Emerging Tech</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Laproscopic_Surgery_Robot.jpg/500px-Laproscopic_Surgery_Robot.jpg" alt="A laparoscopic robotic surgery machine. Patient-side cart of the da Vinci surgical system." loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Applied &amp; Emerging Tech</span>
+        
+        
+        </div>
+      <h3 class="ct">Surgeons in the US safely operated on patients in Angola using remote-controlled robots</h3>
+      <p class="lede">The question was whether robotic surgery can be done safely across continents, with the surgeon far from the patient.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. A laparoscopic robotic surgery machine. Patient-side cart of the da Vinci surgical system. · Nimur at English Wikipedia, via Wikimedia Commons · <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The question was whether robotic surgery can be done safely across continents, with the surgeon far from the patient. The researchers ran a clinical trial regulated by the US Food and Drug Administration, under a special permit for testing unapproved medical devices. In it, surgeons in the USA carried out operations on patients in Angola by controlling a robot remotely.</p><p>The trial used a structured plan with technical monitoring of the connection and equipment, plus clinical safeguards for patients. According to the publisher&#39;s summary, the operations were safe and could be repeated reliably. The summary gives no numbers, such as how many patients took part or which operations were done.<sup><a href="#ref9">[9]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Many places in the world have too few surgeons. If remote surgery can be done safely, specialists in one country might help patients in another without travelling. This trial offers an early, regulated example of how to do that with safety checks.</p>
+    <h5>Caveats</h5><p>The available description gives no details on the number of patients, the types of surgery or any problems seen, so the strength of the evidence is unclear. Whether this works at larger scale or in other settings remains open.</p>
+    <h5>Key terms</h5><dl><dt>Telesurgery:</dt> <dd>Surgery in which the surgeon operates a robot from a distant location instead of standing next to the patient.</dd><dt>Investigational Device Exemption (IDE):</dt> <dd>An FDA permit that allows a medical device to be tested in a clinical trial before it is approved for general use.</dd><dt>Transcontinental:</dt> <dd>Spanning continents, here from the USA to Angola in Africa.</dd></dl>
+    <h5>Why it was picked</h5><p>An FDA-regulated trial of transcontinental robotic telesurgery between the USA and Angola demonstrates safety and reproducibility.</p>
+    </aside></div>
+    <div class="src">Patel, V., Lutucuta, S., Paxi, A., Direito, F., Palmer, K., Corder, C., Marquinez, J., Carnegie, P., Dhanji, T., Luís, B., Barani, G., Matos, A., Saikali, S., Rogers, T., Harvey, T., Dohler, M., Kalaa, M. O. A., Neves, O. C., Parra-Davila, E., ... Moschovas, M. C. (2026). Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11441-3<br><a href="https://doi.org/10.1038/s41586-026-11441-3" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p10" data-topic="cell_molecular" data-editors="0" data-rank="10" data-score="7"
+  data-key="https://doi.org/10.1038/s41588-026-02869-4" data-headline="Myeloma cells that lose plasma cell traits often resist BCMA-targeted immune therapies" data-url="https://doi.org/10.1038/s41588-026-02869-4" data-cite="Maura, F., Freeman, C. L., Maclachlan, K. H., Ilundain, M. L., Chesi, M., Ziccheddu, B., Meermeier, E. W., Garces, J., Durante, M., Lee, H., Firestone, R., Menges, M., Reid, K., Diamond, B., Papadimitriou, M., Silva, A. S., Sudalagunta, P. R., Leblay, N., Ahn, S., ... Shain, K. H. (2026). Plasma cell identity escape is associated with resistance to anti-BCMA T cell-redirecting therapy in multiple myeloma. Nature Genetics. https://doi.org/10.1038/s41588-026-02869-4"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Dec 8, 2026"
+  data-report="reports/2026-12-10.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Chicken_bone_marrow.jpg/960px-Chicken_bone_marrow.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Cellular &amp; Molecular</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Chicken_bone_marrow.jpg/960px-Chicken_bone_marrow.jpg" alt="Chicken bone marrow" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Cellular &amp; Molecular</span>
+        
+        <span class="pill full">Full text</span>
+        </div>
+      <h3 class="ct">Myeloma cells that lose plasma cell traits often resist BCMA-targeted immune therapies</h3>
+      <p class="lede">Multiple myeloma is a cancer of plasma cells, the antibody-making immune cells.</p>
+      <div class="meta"><span>Nature Genetics · Dec 8, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Chicken bone marrow · Kiwiz1338, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Plasma cell identity escape is associated with resistance to anti-BCMA T cell-redirecting therapy in multiple myeloma”<br>Published Dec 8, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Multiple myeloma is a cancer of plasma cells, the antibody-making immune cells. Therapies that target a protein on its surface called BCMA (CAR-T cells and T cell engagers, which steer a patient&#39;s T cells to the tumour) often work at first, but most patients relapse. Some never respond at all. The researchers sequenced the full genomes of myeloma cells from 102 patients treated with these therapies. They also read gene activity in single cells from 16 patients, and tested the idea in two mouse models.</p><p>Patients who responded poorly tended to have very complex, unstable tumour genomes, including changes in the TP53 gene. Their tumours more often lacked working copies of genes that keep a cell a plasma cell, such as CD38, XBP1 and IKZF3. In CAR-T non-responders, myeloma cells grew faster, made less BCMA and switched off many plasma cell programs. The authors call this &#39;plasma cell identity escape&#39;. Their CD8 T cells also showed more signs of activation and exhaustion. The mouse models supported a shift toward faster-growing, less plasma-cell-like, resistant tumours.<sup><a href="#ref10">[10]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Doctors lack good ways to predict who will not benefit from BCMA-targeted therapy. Genome features and loss of plasma cell identity could help flag high-risk patients early so they can be offered other treatments. The work also suggests that resistance can be present before treatment starts, not only arise afterward.</p>
+    <h5>Caveats</h5><p>The single-cell analyses covered only 16 patients (6 non-responders), and the genome cohort was modest in size and from a limited set of centres, so findings need confirming in larger groups. The results show associations with poor response rather than proof that each feature causes resistance.</p>
+    <h5>Key terms</h5><dl><dt>BCMA:</dt> <dd>A protein on the surface of myeloma cells that CAR-T and T cell engager therapies use as a target.</dd><dt>CAR-T cell:</dt> <dd>A patient&#39;s own T cells, engineered to recognise and kill cells carrying a specific target such as BCMA.</dd><dt>T cell engager (TCE):</dt> <dd>An antibody-based drug that links a patient&#39;s T cells to cancer cells so the T cells attack them.</dd><dt>Plasma cell identity escape:</dt> <dd>The authors&#39; term for tumour cells with unstable genomes that grow fast and lose the gene activity typical of plasma cells, including BCMA.</dd><dt>T cell exhaustion:</dt> <dd>A state in which T cells, after long stimulation, become less able to kill cancer cells.</dd></dl>
+    <h5>Why it was picked</h5><p>Whole-genome sequencing of 102 patients links plasma cell identity escape to resistance to anti-BCMA T cell therapy in myeloma.</p>
+    </aside></div>
+    <div class="src">Maura, F., Freeman, C. L., Maclachlan, K. H., Ilundain, M. L., Chesi, M., Ziccheddu, B., Meermeier, E. W., Garces, J., Durante, M., Lee, H., Firestone, R., Menges, M., Reid, K., Diamond, B., Papadimitriou, M., Silva, A. S., Sudalagunta, P. R., Leblay, N., Ahn, S., ... Shain, K. H. (2026). Plasma cell identity escape is associated with resistance to anti-BCMA T cell-redirecting therapy in multiple myeloma. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02869-4<br><a href="https://doi.org/10.1038/s41588-026-02869-4" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41588-026-02869-4" target="_blank" rel="noopener">Free to read: Published version</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p12" data-topic="ecology" data-editors="0" data-rank="12" data-score="7"
+  data-key="https://doi.org/10.1038/s41586-026-11383-w" data-headline="Ancient DNA shows some European dog breeds split into distinct lines centuries before official recognition" data-url="https://doi.org/10.1038/s41586-026-11383-w" data-cite="Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. Nature. https://doi.org/10.1038/s41586-026-11383-w"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Dog_Skull_Roman.JPG/960px-Dog_Skull_Roman.JPG">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Ecology &amp; Biodiversity</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Dog_Skull_Roman.JPG/960px-Dog_Skull_Roman.JPG" alt="Dog Skull Roman" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Ecology &amp; Biodiversity</span>
+        
+        
+        </div>
+      <h3 class="ct">Ancient DNA shows some European dog breeds split into distinct lines centuries before official recognition</h3>
+      <p class="lede">Modern dog breeds are often thought of as recent inventions, with formal breed standards and kennel clubs only appearing in recent centuries.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Dog Skull Roman · Thorvaldsson, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Lineages leading to European dog breeds diverged by the high Middle Ages”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Modern dog breeds are often thought of as recent inventions, with formal breed standards and kennel clubs only appearing in recent centuries. The researchers asked when the family lines that led to today&#39;s European breeds actually began to separate from one another.</p><p>They analysed the full genetic material (genomes) of 51 ancient dogs and traced the genetic history leading to modern European breeds. They found that the lineages behind European breeds had diverged by the high Middle Ages, and that some breeds were already well established hundreds of years before they were officially recognized.<sup><a href="#ref12">[12]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The work suggests that the roots of many dog breeds go back much further than the formal breed registries of recent times. It shows how ancient DNA can help reconstruct the history of animals that people shaped through breeding.</p>
+    <h5>Caveats</h5><p>The abstract does not say which breeds were covered or how complete the sample is, and 51 ancient genomes may not represent every breed or region.</p>
+    <h5>Key terms</h5><dl><dt>Palaeogenomics:</dt> <dd>The study of whole genomes recovered from ancient remains, used to reconstruct the past.</dd><dt>Lineage:</dt> <dd>A line of descent connecting ancestors to their later descendants.</dd><dt>High Middle Ages:</dt> <dd>A period of European history, roughly the 11th to 13th centuries.</dd></dl>
+    <h5>Why it was picked</h5><p>Analysis of 51 ancient dog genomes shows that European breed lineages diverged by the high Middle Ages.</p>
+    </aside></div>
+    <div class="src">Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11383-w<br><a href="https://doi.org/10.1038/s41586-026-11383-w" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p11" data-topic="therapeutics" data-editors="0" data-rank="11" data-score="7"
+  data-key="https://doi.org/10.1038/s41591-026-04804-w" data-headline="Half of high-risk breast cancer patients skipped chemotherapy after drug treatment before surgery, based on tumor tests" data-url="https://doi.org/10.1038/s41591-026-04804-w" data-cite="Sirvén, M. B., Rouge, T. d. L. M., Pascual, T., Tolosa, P., Bofill, F. J. S., Losada, M. V., Ciruelos, E., Blancas, I., Perelló, A., Bellet, M., Felip, E., Ribeiro, J., Bachelot, T., Ladoire, S., Dalenc, F., Grenier, J., Roux, E., Wu, J., Connolly, R. M., ... Arsène, O. (2026). Neoadjuvant endocrine therapy and ribociclib in high-risk HR + /HER2 − early breast cancer: the phase 2 RIBOLARIS trial. Nature Medicine. https://doi.org/10.1038/s41591-026-04804-w"
+  data-topicname="Therapeutics &amp; Care" data-journal="Nature Medicine" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png/960px-Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Therapeutics &amp; Care</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png/960px-Whole_slide_image_of_H%26E_stained_breast_tumour_tissue.png" alt="Whole slide image of H&amp;E stained breast tumour tissue" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Therapeutics &amp; Care</span>
+        
+        
+        </div>
+      <h3 class="ct">Half of high-risk breast cancer patients skipped chemotherapy after drug treatment before surgery, based on tumor tests</h3>
+      <p class="lede">Many women with early breast cancer that is fueled by hormones (and lacks the HER2 protein) are judged high-risk and then get chemotherapy after surgery, even though not everyone benefits.</p>
+      <div class="meta"><span>Nature Medicine · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Whole slide image of H&amp;E stained breast tumour tissue · KajsaMollersen, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Neoadjuvant endocrine therapy and ribociclib in high-risk HR + /HER2 − early breast cancer: the phase 2 RIBOLARIS trial”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Many women with early breast cancer that is fueled by hormones (and lacks the HER2 protein) are judged high-risk and then get chemotherapy after surgery, even though not everyone benefits. This phase 2 trial, called RIBOLARIS, asked whether tumor testing after treatment could help sort out who can safely skip it. 1,100 patients got six months of ribociclib (a drug that slows cell division) plus hormone-blocking therapy before surgery. After surgery, a combined genomic and clinical score estimated each person&#39;s risk of the cancer coming back.</p><p>Of 1,055 patients who could be evaluated, 547 (51.8%) had a low-risk result and did not get chemotherapy. Tumors rarely grew during treatment (1.9%). Severe side effects (grade 3 or worse) occurred in 57.6% of patients, most often a drop in a type of white blood cell (47.3%) and raised liver enzymes (13.5%), with no new safety concerns. Tumors became less fast-growing and more like typical hormone-driven cells. Two planned interim checks of cancer-free survival were passed, so the trial continues.<sup><a href="#ref11">[11]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Chemotherapy has heavy side effects, so finding out who can safely avoid it would spare many patients. This trial shows that using a tumor test after pre-surgery treatment to guide that choice is workable in practice.</p>
+    <h5>Caveats</h5><p>The key question, whether skipping chemotherapy is safe, cannot be answered yet because long-term survival data are not mature. There was no comparison group in this report, so it shows feasibility rather than proof of benefit.</p>
+    <h5>Key terms</h5><dl><dt>Neoadjuvant therapy:</dt> <dd>Treatment given before surgery, often to shrink the tumor and learn how it responds.</dd><dt>Ribociclib:</dt> <dd>A drug that blocks proteins driving cell division, slowing cancer growth.</dd><dt>Distant metastasis-free survival (DMFS):</dt> <dd>How long patients live without the cancer spreading to other parts of the body.</dd><dt>Adjuvant chemotherapy:</dt> <dd>Chemotherapy given after surgery to lower the chance of the cancer returning.</dd><dt>Futility analysis:</dt> <dd>A planned mid-trial check on whether the trial is unlikely to succeed and should stop.</dd></dl>
+    <h5>Why it was picked</h5><p>A phase 2 trial of neoadjuvant ribociclib in high-risk early breast cancer showed substantial downstaging and let about half of evaluable patients omit chemotherapy.</p>
+    </aside></div>
+    <div class="src">Sirvén, M. B., Rouge, T. d. L. M., Pascual, T., Tolosa, P., Bofill, F. J. S., Losada, M. V., Ciruelos, E., Blancas, I., Perelló, A., Bellet, M., Felip, E., Ribeiro, J., Bachelot, T., Ladoire, S., Dalenc, F., Grenier, J., Roux, E., Wu, J., Connolly, R. M., ... Arsène, O. (2026). Neoadjuvant endocrine therapy and ribociclib in high-risk HR + /HER2 − early breast cancer: the phase 2 RIBOLARIS trial. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04804-w<br><a href="https://doi.org/10.1038/s41591-026-04804-w" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41591-026-04804-w" target="_blank" rel="noopener">Free to read: Published version</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p16" data-topic="behavioral" data-editors="0" data-rank="16" data-score="6"
+  data-key="https://doi.org/10.1001/jama.2026.21764" data-headline="US newborns who skip the vitamin K shot face more bleeding, and skipping is rising" data-url="https://doi.org/10.1001/jama.2026.21764" data-cite="Scott, K., Handley, S. C., Lo, J. Y., Culhane, J. F., Greenspan, J., Knake, L. A., Loyal, J., McKenney, K. M., Miller, E., Nelin, T. D., Son, M., Burris, H. H., &amp; Dysart, K. (2026). Nonreceipt of Newborn Vitamin K and Risk of Bleeding. JAMA, 336(22), 2078. https://doi.org/10.1001/jama.2026.21764"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="JAMA" data-date="Dec 8, 2026"
+  data-report="reports/2026-12-10.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Postpartum_baby2.jpg/960px-Postpartum_baby2.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="health"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 8.5c0 5-8.5 11-8.5 11s-8.5-6-8.5-11a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2z"/><path d="M9 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span>Behavioral &amp; Mental Health</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Postpartum_baby2.jpg/960px-Postpartum_baby2.jpg" alt="Baby on mother&#39;s belly right after birth, skin covered in vernix and some blood." loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Behavioral &amp; Mental Health</span>
+        
+        
+        </div>
+      <h3 class="ct">US newborns who skip the vitamin K shot face more bleeding, and skipping is rising</h3>
+      <p class="lede">Newborns are normally given a vitamin K shot because they are born with low levels of this vitamin, which the blood needs to clot.</p>
+      <div class="meta"><span>JAMA · Dec 8, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Baby on mother&#39;s belly right after birth, skin covered in vernix and some blood. · Tom Adriaenssen, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “Nonreceipt of Newborn Vitamin K and Risk of Bleeding”<br>Published Dec 8, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Newborns are normally given a vitamin K shot because they are born with low levels of this vitamin, which the blood needs to clot. More US parents have been refusing the shot, so researchers looked at how common refusal has become and whether babies who skip it bleed more often.</p><p>They analysed health records of about 5.2 million babies born at 35 to 43 weeks between 2017 and 2025 at hospitals across all 50 states. Refusal rose from 3.1% of babies in 2017 to 6.8% in 2025. Bleeding in the first 6 months, identified from diagnosis codes, also rose in both groups. Babies without the shot had about 288 bleeds per 10,000 births, versus about 186 per 10,000 for those who got it, roughly 47% higher after adjusting for other factors. Brain bleeding was about 2.4 times as likely, and death with bleeding during the birth hospital stay was about 2.7 times as likely, though that outcome was rare (2.9 vs 1.1 per 10,000).<sup><a href="#ref16">[16]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Vitamin K deficiency bleeding is preventable, and this large study suggests the rising refusal of the shot is linked to real harm, including serious brain bleeding. The results can help doctors and parents weigh the choice with actual numbers.</p>
+    <h5>Caveats</h5><p>This is an observational study based on diagnosis codes in health records, so it shows an association rather than proof of cause, and coding errors or differences between families could affect the results. Bleeding was also common in babies who did get the shot, so not all of it is related to vitamin K.</p>
+    <h5>Key terms</h5><dl><dt>Vitamin K deficiency bleeding:</dt> <dd>Bleeding in young infants because they lack enough vitamin K to make blood clot properly.</dd><dt>Intramuscular (IM) injection:</dt> <dd>A shot given into a muscle, which is how newborns receive vitamin K.</dd><dt>Retrospective cohort study:</dt> <dd>A study that looks back at existing records of groups of people to compare outcomes.</dd><dt>Adjusted risk ratio:</dt> <dd>How many times more likely an outcome is in one group than another, after accounting for other differences between the groups.</dd></dl>
+    <h5>Why it was picked</h5><p>A large retrospective cohort of US infants quantifies rising vitamin K refusal and the resulting bleeding risk, which is relevant to current public health debate.</p>
+    </aside></div>
+    <div class="src">Scott, K., Handley, S. C., Lo, J. Y., Culhane, J. F., Greenspan, J., Knake, L. A., Loyal, J., McKenney, K. M., Miller, E., Nelin, T. D., Son, M., Burris, H. H., &amp; Dysart, K. (2026). Nonreceipt of Newborn Vitamin K and Risk of Bleeding. <em>JAMA</em>, 336(22), 2078. https://doi.org/10.1001/jama.2026.21764<br><a href="https://doi.org/10.1001/jama.2026.21764" target="_blank" rel="noopener">Read the original</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13741190/" target="_blank" rel="noopener">Free to read: Author&#39;s accepted manuscript (peer reviewed)</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p17" data-topic="earth_water" data-editors="0" data-rank="17" data-score="6"
+  data-key="https://doi.org/10.1038/s41561-026-02131-w" data-headline="Warm, moist air over Greenland now speeds up ice loss instead of slowing it" data-url="https://doi.org/10.1038/s41561-026-02131-w" data-cite="Topál, D. (2026). A wet turn for Greenland. Nature Geoscience, 19(12), 1389-1390. https://doi.org/10.1038/s41561-026-02131-w"
+  data-topicname="Earth &amp; Water" data-journal="Nature Geoscience" data-date="Dec 3, 2026"
+  data-report="reports/2026-12-10.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Helicopter_is_taking_off_Greenland_ice_sheet_1.jpg/960px-Helicopter_is_taking_off_Greenland_ice_sheet_1.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="earth"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Earth &amp; Water</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Helicopter_is_taking_off_Greenland_ice_sheet_1.jpg/960px-Helicopter_is_taking_off_Greenland_ice_sheet_1.jpg" alt="A w:helicopter is taking off Greenland Ice Sheet" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Earth &amp; Water</span>
+        
+        
+        </div>
+      <h3 class="ct">Warm, moist air over Greenland now speeds up ice loss instead of slowing it</h3>
+      <p class="lede">The question is how warm spells that bring moist air affect the Greenland ice sheet.</p>
+      <div class="meta"><span>Nature Geoscience · Dec 3, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. A w:helicopter is taking off Greenland Ice Sheet · Brocken Inaglory, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “A wet turn for Greenland”<br>Published Dec 3, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The question is how warm spells that bring moist air affect the Greenland ice sheet. In the past, these events brought extra snowfall, and the new snow outweighed the ice that melted, so they helped offset the damage from warm extremes.</p><p>According to the short description, that balance flipped around the year 2000. Since then, warm events carrying moist air have been speeding up ice loss rather than reducing it. The text gives no details on the methods, data or size of the change, so those are unclear here.<sup><a href="#ref17">[17]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>Greenland&#39;s ice loss is a major contributor to sea level rise. If wet, warm events now add to melting instead of cushioning it, projections of future ice loss may need to account for this shift.</p>
+    <h5>Caveats</h5><p>The description gives no details on how the shift was measured, how large it is, or what causes it, so those points need the full paper.</p>
+    <h5>Key terms</h5><dl><dt>Warm extreme:</dt> <dd>A short period when temperatures are unusually high for the region.</dd><dt>Snowfall vs. ice loss balance:</dt> <dd>Whether the snow added to an ice sheet is greater or smaller than the ice lost by melting, which decides if it grows or shrinks.</dd></dl>
+    <h5>Why it was picked</h5><p>Greenland&#39;s moisture-rich warm events have switched from offsetting ice loss to accelerating it since about 2000.</p>
+    </aside></div>
+    <div class="src">Topál, D. (2026). A wet turn for Greenland. <em>Nature Geoscience</em>, 19(12), 1389-1390. https://doi.org/10.1038/s41561-026-02131-w<br><a href="https://doi.org/10.1038/s41561-026-02131-w" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p7" data-topic="climate" data-editors="0" data-rank="7" data-score="8"
+  data-key="https://doi.org/10.1038/s41586-026-11361-2" data-headline="Slower Atlantic currents probably won&#39;t make most of Europe colder than before industrial times" data-url="https://doi.org/10.1038/s41586-026-11361-2" data-cite="Asenjo, E. A. d., &amp; Schaumann, F. (2026). AMOC weakening unlikely to cool large parts of Europe in a warming climate. Nature, 660(8144), 435-441. https://doi.org/10.1038/s41586-026-11361-2"
+  data-topicname="Climate &amp; Environment" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Atlantic_Ocean_off_the_coast_of_Nantucket.jpg/960px-Atlantic_Ocean_off_the_coast_of_Nantucket.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="earth"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Climate &amp; Environment</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Atlantic_Ocean_off_the_coast_of_Nantucket.jpg/960px-Atlantic_Ocean_off_the_coast_of_Nantucket.jpg" alt="Atlantic Ocean off the coast of Nantucket" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Climate &amp; Environment</span>
+        
+        
+        </div>
+      <h3 class="ct">Slower Atlantic currents probably won&#39;t make most of Europe colder than before industrial times</h3>
+      <p class="lede">The Atlantic Meridional Overturning Circulation (AMOC) is a system of ocean currents that carries heat northward, and it is expected to weaken as the planet warms. Many people worry this could cool Europe.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Atlantic Ocean off the coast of Nantucket · Andywallxyz, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “AMOC weakening unlikely to cool large parts of Europe in a warming climate”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>The Atlantic Meridional Overturning Circulation (AMOC) is a system of ocean currents that carries heat northward, and it is expected to weaken as the planet warms. Many people worry this could cool Europe. But earlier work rarely looked at what happens when this cooling is combined with global warming at the same time.</p><p>The researchers ran 72 new climate simulations with an Earth system model. They added fresh water to the North Atlantic to weaken the AMOC, and ran this under different levels of human greenhouse gas emissions. They found that each extra bit of AMOC weakening changed European temperatures in a steady, nearly straight-line way, whatever the emissions scenario. Using this, they worked out how much weakening would be needed to push each region below preindustrial temperatures. For most of Europe, that only happens with low emissions and an AMOC weakening larger than current models project. Ireland and Britain are the exception, and could cool on net with medium weakening (35-50%).<sup><a href="#ref7">[7]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The idea that a weaker AMOC could plunge Europe into cold is widely discussed. This work gives a more concrete way to judge when cooling could actually outweigh global warming, and where. It could help focus talk about impacts on specific regions rather than general fears.</p>
+    <h5>Caveats</h5><p>Most results come from one climate model, and the multi-model extension shows models differ in how strongly the AMOC cools Europe. These are simulations, not observations.</p>
+    <h5>Key terms</h5><dl><dt>AMOC:</dt> <dd>The Atlantic Meridional Overturning Circulation, a large system of ocean currents that moves warm water north and cold water south in the Atlantic.</dd><dt>Freshwater hosing:</dt> <dd>A model technique where fresh water is added to the ocean surface, usually in the North Atlantic, to slow the AMOC on purpose.</dd><dt>Preindustrial temperatures:</dt> <dd>Typical temperatures before large-scale human greenhouse gas emissions, used as a baseline for comparison.</dd><dt>CMIP6:</dt> <dd>A coordinated set of climate model experiments from many research groups, used to compare projections.</dd></dl>
+    <h5>Why it was picked</h5><p>Constrains the effect of AMOC weakening on European temperatures, finding that most regions are unlikely to cool below preindustrial levels, which bears on a widely debated climate risk.</p>
+    </aside></div>
+    <div class="src">Asenjo, E. A. d., &amp; Schaumann, F. (2026). AMOC weakening unlikely to cool large parts of Europe in a warming climate. <em>Nature</em>, 660(8144), 435-441. https://doi.org/10.1038/s41586-026-11361-2<br><a href="https://doi.org/10.1038/s41586-026-11361-2" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+
+<article class="card tap" id="p14" data-topic="resources" data-editors="0" data-rank="14" data-score="7"
+  data-key="https://doi.org/10.1038/s41586-026-11389-4" data-headline="Animal pollinators boost yield or quality in nearly 90% of crops studied" data-url="https://doi.org/10.1038/s41586-026-11389-4" data-cite="Obregon, D., Davis, J. K., Deutsch, K. R., Figueroa, L. L., Pederson, G., Morris-Knower, J., Urban-Mead, K. R., &amp; Grab, H. (2026). The contribution of animal pollinators to world crops. Nature. https://doi.org/10.1038/s41586-026-11389-4"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Nature" data-date="Dec 9, 2026"
+  data-report="reports/2026-12-10.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Crab_spider_with_bee_prey_%28Andrena_sp.%29%2C_Romania_%2834641704253%29_%28cropped%29.jpg/960px-Crab_spider_with_bee_prey_%28Andrena_sp.%29%2C_Romania_%2834641704253%29_%28cropped%29.jpg">
+ <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+ <details class="cd">
+  <summary>
+    <div class="thumb" data-group="society"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M15 14.4c2.6-.4 4.8 1.1 5.5 4.6"/></svg><span>Resource &amp; Applied Fields</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Crab_spider_with_bee_prey_%28Andrena_sp.%29%2C_Romania_%2834641704253%29_%28cropped%29.jpg/960px-Crab_spider_with_bee_prey_%28Andrena_sp.%29%2C_Romania_%2834641704253%29_%28cropped%29.jpg" alt="Crab spider with bee prey (Andrena sp.), Romania (34641704253)" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
+    <div class="body">
+      <div class="kicker"><span class="topic">Resource &amp; Applied Fields</span>
+        
+        
+        </div>
+      <h3 class="ct">Animal pollinators boost yield or quality in nearly 90% of crops studied</h3>
+      <p class="lede">Many crops need animals such as bees to carry pollen between flowers, yet pollinator numbers are falling while farmers plant more pollinator-dependent crops.</p>
+      <div class="meta"><span>Nature · Dec 9, 2026</span>
+        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="more">Read more</div>
+    </div>
+  </summary>
+  <div class="credit">Illustration, not from the paper. Crab spider with bee prey (Andrena sp.), Romania (34641704253) · Frank Vassen from Brussels, Belgium, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></div>
+  <div class="full">
+    <div class="actions">
+      <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+    </div>
+    <p class="orig">Original title: “The contribution of animal pollinators to world crops”<br>Published Dec 9, 2026</p>
+    <div class="cols"><div class="main">
+    <p>Many crops need animals such as bees to carry pollen between flowers, yet pollinator numbers are falling while farmers plant more pollinator-dependent crops. Most earlier research looked at well-known worldwide crops like coffee and apples. This study also covered regional crops that matter locally, such as açaí and niger seed.</p><p>The researchers pooled results from 893 earlier studies across 80 countries, covering 436 crops (182 global, 254 regional). They also looked at 55 managed pollinator species and 1,041 species that visit flowers. Nearly 90% of crops gained in yield or quality from animal pollination, and pollinators were responsible for 13.4% of total annual crop production worldwide. Without pollinators, yield fell by 55% and quality by 30% on average. Regional crops benefited more than global crops.<sup><a href="#ref14">[14]</a></sup></p>
+    </div><aside class="side">
+    <h5>Why it matters</h5><p>The results suggest farming depends on animal pollination more than earlier estimates thought. Losing pollinators could therefore threaten food supplies and local livelihoods, especially for regional crops that get less research attention. This supports protecting a variety of pollinators, not only managed honeybees.</p>
+    <h5>Caveats</h5><p>The abstract does not say how evenly the studies cover different crops and regions, so the averages may fit some crops better than others. Pooled results from many studies also vary in how they were done.</p>
+    <h5>Key terms</h5><dl><dt>Meta-analysis:</dt> <dd>A method that combines the results of many separate studies to find overall patterns.</dd><dt>Pollinator-dependent crop:</dt> <dd>A crop whose yield or quality improves when animals carry pollen between its flowers.</dd><dt>Regional crops:</dt> <dd>Crops grown and used mainly in particular areas, rather than traded worldwide in large amounts.</dd><dt>Crop quality:</dt> <dd>Features of the harvested product beyond amount, such as its size, shape or nutritional value.</dd></dl>
+    <h5>Why it was picked</h5><p>Quantifies animal pollinators&#39; contribution to world crops, including overlooked regional crops, which bears on food security.</p>
+    </aside></div>
+    <div class="src">Obregon, D., Davis, J. K., Deutsch, K. R., Figueroa, L. L., Pederson, G., Morris-Knower, J., Urban-Mead, K. R., &amp; Grab, H. (2026). The contribution of animal pollinators to world crops. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11389-4<br><a href="https://doi.org/10.1038/s41586-026-11389-4" target="_blank" rel="noopener">Read the original</a></div>
+  </div>
+</details>
+</article>
+</div></section>
+
+</div>
+<section>
+  <h2>References</h2>
+  <div class="flat refs-wrap">
+  <ol class="refs"><li id="ref1" value="1">Henke, J., Jeng, H., Sivis, M., &amp; Ropers, C. (2026). Observation of quantum entanglement between free electrons and photons. <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03508-9</li><li id="ref2" value="2">Braun, D. R., Baraki, N. G., Reeves, J. S., Aldeias, V., McPherron, S. P., Thompson, J. C., Campisano, C. J., Abrha, T. A., Arrowsmith, J. R., Assefa, E., Bender, S. A., Coster, P., Chupik, D., DiMaggio, E. N., Dupont-Nivet, G., Feary, D. A., Habtu, T. K., Jukar, A. M., Mann, N. J., ... Reed, K. E. (2026). The oldest known elephant butchery event. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11386-7</li><li id="ref3" value="3">Lim, A., Joshi, K., Lakshminarayanan, P., Susong, K. M., Clarke, J., Poongavanan, J., Quandelacy, T. M., Cousin, E., Tegally, H., Lim, J. T., Mosser, J. F., Johansson, M. A., Hay, S. I., &amp; Brady, O. J. (2026). Rapid global growth and intensification of dengue since 1990. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11419-1</li><li id="ref4" value="4">Xu, Z., Liu, X., Zhang, Z., Liang, K., Li, Y., Ren, Y., Li, Z., Xu, J., Hou, S., Tian, H., Xu, X., Yang, H., Zhao, H., Hua, J., Guo, T., Ren, D., Chen, Y., Chang, G., Bi, E., ... Ouyang, M. (2026). Perovskite/silicon tandem solar modules for automotive photovoltaics. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11296-8</li><li id="ref5" value="5">Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11362-1</li><li id="ref6" value="6">Xie, W. H., Negahban, M., Goktas, S., Wen, X., Nyberg, W. A., Ding, B., Oberhauser, J., Pennacchio, A. J., Steele, M., Schneider, A. M., Wang, C. H., Kortleve, D., Khan, S. H., Kono, E., Akula, A. V., Jung, H., Dinh, L., Domke, L., Lo, I., ... Yang, A. C. (2026). Engineered T cells extensively populate the healthy brain via calibrated signaling. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.019</li><li id="ref7" value="7">Asenjo, E. A. d., &amp; Schaumann, F. (2026). AMOC weakening unlikely to cool large parts of Europe in a warming climate. <em>Nature</em>, 660(8144), 435-441. https://doi.org/10.1038/s41586-026-11361-2</li><li id="ref8" value="8">Moynier, F., Chen, J., Savage, P. S., Siebert, J., Shi, Z., &amp; Day, J. M. D. (2026). Origin of Earth’s volatiles from mercury isotopes in Ryugu and Bennu. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11444-0</li><li id="ref9" value="9">Patel, V., Lutucuta, S., Paxi, A., Direito, F., Palmer, K., Corder, C., Marquinez, J., Carnegie, P., Dhanji, T., Luís, B., Barani, G., Matos, A., Saikali, S., Rogers, T., Harvey, T., Dohler, M., Kalaa, M. O. A., Neves, O. C., Parra-Davila, E., ... Moschovas, M. C. (2026). Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11441-3</li><li id="ref10" value="10">Maura, F., Freeman, C. L., Maclachlan, K. H., Ilundain, M. L., Chesi, M., Ziccheddu, B., Meermeier, E. W., Garces, J., Durante, M., Lee, H., Firestone, R., Menges, M., Reid, K., Diamond, B., Papadimitriou, M., Silva, A. S., Sudalagunta, P. R., Leblay, N., Ahn, S., ... Shain, K. H. (2026). Plasma cell identity escape is associated with resistance to anti-BCMA T cell-redirecting therapy in multiple myeloma. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02869-4</li><li id="ref11" value="11">Sirvén, M. B., Rouge, T. d. L. M., Pascual, T., Tolosa, P., Bofill, F. J. S., Losada, M. V., Ciruelos, E., Blancas, I., Perelló, A., Bellet, M., Felip, E., Ribeiro, J., Bachelot, T., Ladoire, S., Dalenc, F., Grenier, J., Roux, E., Wu, J., Connolly, R. M., ... Arsène, O. (2026). Neoadjuvant endocrine therapy and ribociclib in high-risk HR + /HER2 − early breast cancer: the phase 2 RIBOLARIS trial. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04804-w</li><li id="ref12" value="12">Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11383-w</li><li id="ref13" value="13">Adesso, G. (2026). Optimality of Gaussian Entanglement of Formation. <em>Physical Review Letters</em>, 137(24), 240203. https://doi.org/10.1103/5jfn-ms77</li><li id="ref14" value="14">Obregon, D., Davis, J. K., Deutsch, K. R., Figueroa, L. L., Pederson, G., Morris-Knower, J., Urban-Mead, K. R., &amp; Grab, H. (2026). The contribution of animal pollinators to world crops. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11389-4</li><li id="ref15" value="15">Soydan, A. K., Isaac, N. A., Kambala, G. A., Baumer, C., Freiberg, K., Arif, M. S. B., Biswas, S., Mukherjee, A., Lippmann, S., Bund, A., &amp; Jacobs, H. O. (2026). Microscopic light-emitting diode integration by fluidic self-assembly. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11402-w</li><li id="ref16" value="16">Scott, K., Handley, S. C., Lo, J. Y., Culhane, J. F., Greenspan, J., Knake, L. A., Loyal, J., McKenney, K. M., Miller, E., Nelin, T. D., Son, M., Burris, H. H., &amp; Dysart, K. (2026). Nonreceipt of Newborn Vitamin K and Risk of Bleeding. <em>JAMA</em>, 336(22), 2078. https://doi.org/10.1001/jama.2026.21764</li><li id="ref17" value="17">Topál, D. (2026). A wet turn for Greenland. <em>Nature Geoscience</em>, 19(12), 1389-1390. https://doi.org/10.1038/s41561-026-02131-w</li><li id="ref18" value="18">Soret, A., Dridi, N., Wein, S. C., Giesz, V., Mansfield, S., &amp; Emeriau, P. (2026). Quantum Energetic Advantage before Computational Advantage in Boson Sampling. <em>Physical Review Letters</em>, 137(23), 230602. https://doi.org/10.1103/8jyg-m72v</li></ol>
+  </div>
+</section>
+<p class="ainote">Summaries are paraphrased by AI from each paper's abstract, plus its full text when a free, legal copy was available. Preprints have not been peer reviewed. Images are open-access figures from the paper or free-licensed illustrations, credited on each card. Check the original paper before citing it in your own work.</p>
+</main>
+<footer class="sitefoot" role="contentinfo">
+  <nav aria-label="Legal and information">
+    <a href="../privacy.html">Privacy</a>
+    <a href="../terms.html">Terms</a>
+    <a href="../cookies.html">Cookies &amp; storage</a>
+    <a href="../credits.html">Credits &amp; licenses</a>
+    <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact</a>
+  </nav>
+  <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
+</footer>
+</div>
+
+<dialog class="settings" id="settings" aria-labelledby="settings-title">
+  <div class="sheet">
+    <header><h2 id="settings-title">Settings</h2><button type="button" class="close" data-close aria-label="Close">×</button></header>
+    <div class="content">
+
+      <section aria-labelledby="s-account">
+        <h3 id="s-account">Account</h3>
+        <div id="account-box"></div>
+      </section>
+
+      <section aria-labelledby="s-topics">
+        <h3 id="s-topics">Your topics</h3>
+        <p class="help" style="margin-top:0">Choose the fields you want to read about. Every daily digest and every weekly and monthly review will show these first. Changing topics costs nothing: papers are re-sorted on your device.</p>
+        <label class="opt" style="margin-top:12px"><input type="checkbox" id="all-topics"><span><span class="n">All topics</span><br><span class="c">The editor's picks across every field</span></span></label>
+        
+        <h4 class="grp"><span>Physical Sciences, Math &amp; Computing</span><button type="button" class="selgroup" data-group="physical">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="physics" data-group="physical"><span><span class="n">Physics</span><br><span class="c">Classical mechanics, quantum science, optics and photonics, condensed matter, mathematical physics, space physics</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="chemistry" data-group="physical"><span><span class="n">Chemistry</span><br><span class="c">Organic, inorganic, physical and analytical chemistry, chemical biology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="math_stats" data-group="physical"><span><span class="n">Mathematics &amp; Statistics</span><br><span class="c">Algebra, geometry, topology, differential equations, probability, numerical analysis, optimization, statistics theory</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="computing" data-group="physical"><span><span class="n">Computer Science &amp; IT</span><br><span class="c">Artificial intelligence and machine learning, cybersecurity, data science, information theory, computational systems</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="astronomy" data-group="physical"><span><span class="n">Astronomy &amp; Planetary Science</span><br><span class="c">Astrophysics, observational astronomy, planetary geology, cosmology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="materials" data-group="physical"><span><span class="n">Materials &amp; Nanoscience</span><br><span class="c">Nanomaterials, polymers, metallurgy, semiconductors, energy materials</span></span></label>
+        
+        <h4 class="grp"><span>Engineering &amp; Technology</span><button type="button" class="selgroup" data-group="engineering">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="core_engineering" data-group="engineering"><span><span class="n">Core Engineering</span><br><span class="c">Mechanical, electrical, civil, chemical and aerospace engineering</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="applied_tech" data-group="engineering"><span><span class="n">Applied &amp; Emerging Tech</span><br><span class="c">Biomedical engineering, robotics, automation and control systems, energy science, biotechnology</span></span></label>
+        
+        <h4 class="grp"><span>Biological &amp; Life Sciences</span><button type="button" class="selgroup" data-group="life">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="cell_molecular" data-group="life"><span><span class="n">Cellular &amp; Molecular</span><br><span class="c">Cell biology, molecular biology, genetics, genomics, biochemistry, structural biology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="organismal" data-group="life"><span><span class="n">Organismal &amp; Systems</span><br><span class="c">Microbiology, immunology, neuroscience, physiology, developmental biology, evolutionary biology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="ecology" data-group="life"><span><span class="n">Ecology &amp; Biodiversity</span><br><span class="c">Ecology, conservation biology, zoology, plant sciences, entomology, computational biology and bioinformatics</span></span></label>
+        
+        <h4 class="grp"><span>Health &amp; Medical Sciences</span><button type="button" class="selgroup" data-group="health">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="clinical" data-group="health"><span><span class="n">Clinical &amp; Disease Research</span><br><span class="c">Oncology, cardiology, neurology, infectious diseases, clinical immunology</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="therapeutics" data-group="health"><span><span class="n">Therapeutics &amp; Care</span><br><span class="c">Pharmacology, drug discovery, nursing, dentistry, medical informatics, public and occupational health</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="behavioral" data-group="health"><span><span class="n">Behavioral &amp; Mental Health</span><br><span class="c">Clinical, cognitive, experimental and social psychology, behavioral sciences</span></span></label>
+        
+        <h4 class="grp"><span>Earth &amp; Environmental Sciences</span><button type="button" class="selgroup" data-group="earth">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="earth_water" data-group="earth"><span><span class="n">Earth &amp; Water</span><br><span class="c">Geology (solid earth), hydrology, ocean sciences, limnology, natural hazards</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="climate" data-group="earth"><span><span class="n">Climate &amp; Environment</span><br><span class="c">Climate science, atmospheric science, environmental science, biogeochemistry, sustainability</span></span></label>
+        
+        <h4 class="grp"><span>Society, Policy &amp; Interdisciplinary Studies</span><button type="button" class="selgroup" data-group="society">Select all</button></h4>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="social_economic" data-group="society"><span><span class="n">Social &amp; Economic Sciences</span><br><span class="c">Economics, finance, sociology, political science, public policy, education, geography</span></span></label>
+        
+        <label class="opt"><input type="checkbox" name="topic" value="resources" data-group="society"><span><span class="n">Resource &amp; Applied Fields</span><br><span class="c">Agriculture, forestry, water resources, food science, veterinary science, science communication and ethics</span></span></label>
+        
+      </section>
+
+      <section aria-labelledby="s-reading">
+        <h3 id="s-reading">Reading</h3>
+        <div class="setrow"><span class="n">Text size</span>
+          <div class="seg small" role="radiogroup" aria-label="Text size">
+            <label><input type="radio" name="size" value="s"><span style="font-size:.8em">A</span></label>
+            <label><input type="radio" name="size" value="m">A</label>
+            <label><input type="radio" name="size" value="l"><span style="font-size:1.15em">A</span></label>
+            <label><input type="radio" name="size" value="xl"><span style="font-size:1.3em">A</span></label>
+          </div></div>
+        <div class="setrow"><span><span class="n">Papers per report</span><br><span class="c">The best ones first; the rest are one tap away</span></span>
+          <div class="seg small" role="radiogroup" aria-label="Papers per report">
+            <label><input type="radio" name="count" value="6">6</label>
+            <label><input type="radio" name="count" value="12">12</label>
+            <label><input type="radio" name="count" value="20">20</label>
+            <label><input type="radio" name="count" value="0">All</label>
+          </div></div>
+        <label class="setrow switch"><span><span class="n">Data saver</span><br><span class="c">Don't load images</span></span><input type="checkbox" id="opt-saver" role="switch"></label>
+        <label class="setrow switch"><span><span class="n">Reduce motion</span><br><span class="c">Turn off animations</span></span><input type="checkbox" id="opt-motion" role="switch"></label>
+        <label class="setrow switch"><span><span class="n">Dim papers I've read</span><br><span class="c">Papers you opened fade slightly</span></span><input type="checkbox" id="opt-dimread" role="switch"></label>
+      </section>
+
+      <section aria-labelledby="s-look">
+        <h3 id="s-look">Appearance</h3>
+        <div class="seg" role="radiogroup" aria-label="Appearance">
+          <label><input type="radio" name="theme" value="">System</label>
+          <label><input type="radio" name="theme" value="light">Light</label>
+          <label><input type="radio" name="theme" value="dark">Dark</label>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-idea">
+        <h3 id="s-idea">Server for Idea Check and accounts</h3>
+        <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
+        <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
+        <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
+      </section>
+
+      <section aria-labelledby="s-data">
+        <h3 id="s-data">Data and privacy</h3>
+        <div class="btnlist">
+          <button type="button" class="listbtn" id="export-data">Export my data<small>Settings, saved papers and idea checks as a file</small></button>
+          <button type="button" class="listbtn" id="clear-history">Clear reading history and saved papers</button>
+          <button type="button" class="listbtn danger" id="reset-all">Reset everything on this device</button>
+          <a class="listbtn" href="../privacy.html">Privacy policy</a>
+          <a class="listbtn" href="../terms.html">Terms of service</a>
+          <a class="listbtn" href="../cookies.html">Cookies and storage</a>
+          <a class="listbtn" href="../credits.html">Credits and licenses</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="s-about">
+        <h3 id="s-about">About</h3>
+        <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
+        <p class="help">Version 1.4 · Updated Dec 09, 2026</p>
+        <div class="btnlist" style="margin-top:12px">
+          <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
+          <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
+        </div>
+      </section>
+    </div>
+    <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
+  </div>
+</dialog>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 09, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script src="../app.js" defer></script>
+<script>
+document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});
+(function(){var KEY="scidigest-topic",btns=[].slice.call(document.querySelectorAll(".chips button"));if(!btns.length)return;
+function apply(t){btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.topic===t))});
+var rb=document.getElementById("report-body");if(rb)rb.classList.toggle("filtering",!!t);var mb=document.querySelector(".morebox");if(mb)mb.classList.toggle("hidden",!!t);
+document.querySelectorAll("article.card").forEach(function(c){c.classList.toggle("hidden",!!t&&c.dataset.topic!==t)});
+document.querySelectorAll(".topic-section").forEach(function(s){s.classList.toggle("hidden",!s.querySelector("article.card:not(.hidden)"))});
+document.querySelectorAll("h2.by-topic").forEach(function(h){h.classList.toggle("hidden",!document.querySelector(".topic-section:not(.hidden)"))});
+try{localStorage.setItem(KEY,t)}catch(e){}}
+btns.forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.topic)})});
+var saved="";try{saved=localStorage.getItem(KEY)||""}catch(e){}
+if(saved&&btns.some(function(b){return b.dataset.topic===saved}))apply(saved);})();
+</script>
+</body></html>

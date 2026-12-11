@@ -41,6 +41,25 @@
         <label class="setrow switch"><span><span class="n">Dim papers I've read</span><br><span class="c">Papers you opened fade slightly</span></span><input type="checkbox" id="opt-dimread" role="switch"></label>
       </section>
 
+      <section aria-labelledby="s-study">
+        <h3 id="s-study">Studying and research</h3>
+        <label class="setrow"><span><span class="n">Citation style</span><br><span class="c">Used first when you tap Cite</span></span>
+          <select id="opt-cite" class="pick-select">
+            <option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="harvard">Harvard</option>
+            <option value="vancouver">Vancouver</option><option value="chicago">Chicago</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">My level</span><br><span class="c">Idea Check sizes project plans to this</span></span>
+          <select id="opt-level" class="pick-select">
+            <option value="school">School</option><option value="undergraduate">Undergraduate</option>
+            <option value="masters">Master's</option><option value="phd">PhD</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">Time for a project</span><br><span class="c">The default for Idea Check</span></span>
+          <select id="opt-time" class="pick-select">
+            <option value="weeks">A few weeks</option><option value="term">About a term</option><option value="year">About a year</option>
+          </select></label>
+        <label class="setrow switch"><span><span class="n">Watch my ideas</span><br><span class="c">Tag new papers that match ideas you checked</span></span><input type="checkbox" id="opt-watch" role="switch"></label>
+      </section>
+
       <section aria-labelledby="s-look">
         <h3 id="s-look">Appearance</h3>
         <div class="seg" role="radiogroup" aria-label="Appearance">
@@ -50,12 +69,14 @@
         </div>
       </section>
 
+      <details class="advanced">
+        <summary><h3 id="s-idea">Advanced: server for Idea Check and accounts</h3></summary>
       <section aria-labelledby="s-idea">
-        <h3 id="s-idea">Server for Idea Check and accounts</h3>
         <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="{{ idea_url or 'https://scidigest-idea-checker.yourname.workers.dev' }}"></label>
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">{% if idea_url %}Leave the address empty to use this site's server.{% else %}Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.{% endif %}</p>
       </section>
+      </details>
 
       <section aria-labelledby="s-data">
         <h3 id="s-data">Data and privacy</h3>
@@ -73,7 +94,7 @@
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated {{ build }}</p>
+        <p class="help">Version 1.5 · Updated {{ build }}</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="{{ contact_url }}" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>

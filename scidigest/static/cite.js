@@ -137,8 +137,9 @@
     } catch (e) {}
     return window.SciDigestApp.copy(c.text);
   }
-  function remembered() { try { return localStorage.getItem("scidigest-cite-style") || "apa"; } catch (e) { return "apa"; } }
-  function remember(s) { try { localStorage.setItem("scidigest-cite-style", s); } catch (e) {} }
+  // The style lives in Settings (Studying and research), so it syncs with an account.
+  function remembered() { var a = window.SciDigestApp; return (a && a.state && STYLES[a.state.citeStyle]) ? a.state.citeStyle : "apa"; }
+  function remember(s) { var a = window.SciDigestApp; if (a && a.state) { a.state.citeStyle = s; a.commit(); } }
   function fileName(infos, ext) { return (infos.length === 1 ? key(infos[0]) : "scidigest-references") + "." + ext; }
 
   // The pop-up: pick a style, see the reference, copy it, or download it for a reference manager.

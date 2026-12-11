@@ -16,7 +16,9 @@ from .fulltext import europe_pmc_abstract, find_free_copy
 from concurrent.futures import ThreadPoolExecutor
 from .fulltext import FreeCopy
 from .images import figure_image, image_key, wikimedia_image
-from .backfill import audit_images, backfill_images, backfill_topics, dedupe_images, retitle_recent, used_images
+from .audit import fix_grammar_site
+from .backfill import (audit_images, backfill_images, backfill_topics, dedupe_images, fix_flagged_headlines,
+                       retitle_recent, used_images)
 from .publish import day_json, featured_history, paper_key, publish, rebuild_site
 from .report import build_entries, render
 from .reviews import build_review, due_reviews
@@ -153,6 +155,8 @@ def main(argv=None):
             print(f"Today's digest ({today}) already exists; skipping to avoid paying twice. Use --force to rebuild it.")
             if use_ai and not args.feed_file:
                 retitle_recent(args.site)    # one-time, cheap: clearer headlines for recent days
+                fix_flagged_headlines(args.site)   # cheap: headlines the accuracy audit flags, once each
+            fix_grammar_site(args.site)      # no AI: "a effect" -> "an effect"
             if not args.no_images and not args.feed_file:
                 audit_images(args.site)      # no AI: drop photos that break the content rules
                 dedupe_images(args.site)     # no AI: one photo per paper within two weeks
@@ -296,6 +300,8 @@ def main(argv=None):
         changed = backfill_topics(args.site, use_ai)
         if use_ai and not args.feed_file:
             changed = retitle_recent(args.site) or changed
+            changed = fix_flagged_headlines(args.site) or changed
+        changed = fix_grammar_site(args.site) or changed
         if not args.no_images and not args.feed_file:     # feed files = offline test runs
             changed = audit_images(args.site) or changed
             changed = dedupe_images(args.site) or changed

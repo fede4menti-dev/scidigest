@@ -75,7 +75,7 @@ a{color:var(--accent)}
 .iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
 .iconbtn svg{width:16px;height:16px}
 @media (min-width:760px){.topbar .iconbtn{display:none}}
-.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 10px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 6px -6px;min-height:40px;padding:0 10px 0 6px;border-radius:10px}
 .back:hover{color:var(--ink)}
 /* "your topics" bar */
 .mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
@@ -95,6 +95,11 @@ a{color:var(--accent)}
 .tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
 .flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
 /* settings panel */
+.pick-select{flex:none;max-width:52%;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:9px 10px;font:inherit;font-size:.92rem;min-height:40px}
+details.advanced{margin-top:6px}details.advanced>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px}
+details.advanced>summary::-webkit-details-marker{display:none}
+details.advanced>summary h3{margin:0;flex:1}details.advanced>summary::after{content:"›";font-size:1.3rem;color:var(--muted);transition:transform .2s}
+details.advanced[open]>summary::after{transform:rotate(90deg)}
 dialog.settings{overflow:hidden;border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
 dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:600px){dialog.settings{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);border-radius:22px 22px 0 0;margin:0;border:0;overflow:hidden}
@@ -123,7 +128,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overflow:auto;padding:4px 20px 20px;flex:1}
 .sheet section{padding-bottom:6px}
 .sheet h4.grp{font-size:.82rem;color:var(--soft);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
-.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:40px;padding:0 10px;margin-right:-10px;border-radius:10px}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px}
 .setrow .n{font-weight:600;font-size:.93rem}.setrow .c{color:var(--muted);font-size:.8rem}
 .seg.small{flex:none;width:190px}.seg.small label{padding:5px}
@@ -136,6 +141,8 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
 .listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
+html[data-theme=dark] .listbtn.danger{color:#f87171}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .listbtn.danger{color:#f87171}}
 .acct{display:grid;gap:10px}
 .acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
 .acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -144,7 +151,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .acct .msg{font-size:.86rem;border-radius:12px;padding:10px 12px}
 .acct .msg.err{background:var(--warn-bg);color:var(--warn)}.acct .msg.ok{background:var(--ok-bg);color:var(--ok)}
 .acct .code{font:600 1.15rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:12px;border-radius:12px;background:var(--ph)}
-.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left;min-height:40px}
 .sheet h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:24px 0 8px;display:flex;justify-content:space-between;align-items:center}
 .sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
@@ -173,8 +180,8 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
 .skip:focus{top:10px}
 .sitefoot{margin-top:40px;color:var(--muted);font-size:.82rem}
-.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
-.sitefoot a{color:var(--soft);text-decoration:none}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 8px -8px}
+.sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
@@ -216,12 +223,12 @@ h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
 .sub{color:var(--soft);font-size:.95rem}
 .intro{max-width:760px;font-size:1.05rem;margin:14px 0 0}
 .note{display:inline-block;margin-top:12px;background:var(--warn-bg);color:var(--warn);padding:6px 10px;border-radius:10px;font-size:.85rem}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;max-width:100%;min-width:0;overscroll-behavior-x:contain}
 .chips button{flex:none;border:1px solid var(--glass-border);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--soft);padding:8px 14px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
 h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .topic-section>h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px;align-items:start}
 #report-body:not(.showall):not(.filtering) .over{display:none}
 .morebox{margin-top:22px;max-width:420px}.morebox .small{color:var(--muted);font-size:.85rem;margin:0 0 8px}
 .card{border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -261,9 +268,9 @@ div.full{padding:0 18px 20px;max-width:780px}
 @media (min-width:980px){.card.open div.full{max-width:none}
   .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
-  .cols .side h5:first-child{margin-top:0}}
+  .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
-div.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
+div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
 .credit{color:var(--muted);font-size:.75rem;padding:8px 18px 0}
@@ -380,12 +387,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Surface-code logical operations on a superconducting quantum processor”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Quantum computers are fragile, so information is spread across many physical qubits to form a protected &#39;logical qubit&#39;. Earlier experiments showed that such protected qubits can store information. The harder step is to compute with them while the protection stays on. The team used a 107-qubit superconducting chip to build small protected qubits called surface-code patches, and then to move, join, split, resize and twist them in ways that act as logic operations.</p><p>Using these building blocks, they moved an encoded state across the chip, and performed three logic gates: CNOT, Hadamard and phase. Together these generate the full set of so-called Clifford gates. They used the smallest code size (distance three), repeated error checks, and a neural-network decoder, and they kept all runs rather than discarding bad ones. Average gate fidelities were about 0.64 for CNOT, 0.85 for Hadamard and 0.85 for phase. Moved states had fidelities of roughly 0.84 to 0.91, and the CNOT&#39;s output states passed a test showing entanglement.<sup><a href="#ref1">[1]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>A useful quantum computer needs to run logic on protected qubits, not just store them. This work shows the main pieces of that kind of processing working together on real hardware. It is a step toward larger machines, though many steps remain.</p>
-    <h5>Caveats</h5><p>This is a preprint that has not been peer reviewed, so numbers in the final published paper may differ. The code is the smallest size, gate fidelities are well below 1 (CNOT about 0.64), and the extra &#39;magic states&#39; needed for full universal computing were not demonstrated.</p>
-    <h5>Key terms</h5><dl><dt>Logical qubit:</dt> <dd>A qubit whose information is spread over many physical qubits so that errors can be detected and corrected.</dd><dt>Surface code:</dt> <dd>An error-correcting scheme that arranges qubits in a flat grid and repeatedly checks neighbouring qubits for errors.</dd><dt>Lattice surgery:</dt> <dd>Joining and separating neighbouring code patches to measure shared properties and so carry out logic operations.</dd><dt>Clifford gates:</dt> <dd>A family of quantum operations (including CNOT, Hadamard and phase) that is useful but not enough alone for any quantum computation.</dd><dt>Post-selection:</dt> <dd>Throwing away runs where errors were detected; avoiding it makes a test more demanding and realistic.</dd><dt>Fidelity:</dt> <dd>A score from 0 to 1 for how closely the result matches the ideal one.</dd></dl>
-    <h5>Why it was picked</h5><p>Demonstrates surface-code logical operations such as lattice surgery and code deformation on a 107-qubit superconducting processor, a key step toward fault-tolerant quantum computing.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>A useful quantum computer needs to run logic on protected qubits, not just store them. This work shows the main pieces of that kind of processing working together on real hardware. It is a step toward larger machines, though many steps remain.</p>
+    <h4>Caveats</h4><p>This is a preprint that has not been peer reviewed, so numbers in the final published paper may differ. The code is the smallest size, gate fidelities are well below 1 (CNOT about 0.64), and the extra &#39;magic states&#39; needed for full universal computing were not demonstrated.</p>
+    <h4>Key terms</h4><dl><dt>Logical qubit:</dt> <dd>A qubit whose information is spread over many physical qubits so that errors can be detected and corrected.</dd><dt>Surface code:</dt> <dd>An error-correcting scheme that arranges qubits in a flat grid and repeatedly checks neighbouring qubits for errors.</dd><dt>Lattice surgery:</dt> <dd>Joining and separating neighbouring code patches to measure shared properties and so carry out logic operations.</dd><dt>Clifford gates:</dt> <dd>A family of quantum operations (including CNOT, Hadamard and phase) that is useful but not enough alone for any quantum computation.</dd><dt>Post-selection:</dt> <dd>Throwing away runs where errors were detected; avoiding it makes a test more demanding and realistic.</dd><dt>Fidelity:</dt> <dd>A score from 0 to 1 for how closely the result matches the ideal one.</dd></dl>
+    <h4>Why it was picked</h4><p>Demonstrates surface-code logical operations such as lattice surgery and code deformation on a 107-qubit superconducting processor, a key step toward fault-tolerant quantum computing.</p>
+    </div></div>
     <div class="src">Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. <em>Science</em>, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102<br><a href="https://doi.org/10.1126/science.aek2102" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2607.01473" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -424,12 +431,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Young squid and octopus brains can grow more than a thousandfold within weeks after hatching. The researchers asked where all the new nerve cells come from. They looked for neural progenitors, which are cells that can turn into neurons, and found them in specialized tissues outside the brain. The most prominent of these sit next to the eyes.</p><p>Using a method that reads which genes are active in specific tissue regions (spatial transcriptomics), they found a mixed population of neural stem cells and progenitors in these tissues. They traced routes along which young neurons (neuroblasts) travel into brain lobes next to the neuropil, the dense mesh of nerve fibers. This produces layers of cell bodies with the oldest cells farthest out. When they manipulated these tissues, they found them both required and sufficient for normal neuron production after hatching.<sup><a href="#ref2">[2]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Most animals make new brain cells inside the nervous system itself, so building neurons in separate outside tissue is an unusual strategy. It helps explain how cephalopods, which have the largest nervous systems among invertebrates, build such a big brain so fast. It also offers a new model for studying how newborn neurons fit into a complex, already working brain.</p>
-    <h5>Caveats</h5><p>The abstract does not say how many species were studied or detail the experiments, so how widely this applies across cephalopods is unclear. How the arriving neurons wire into existing circuits remains an open question.</p>
-    <h5>Key terms</h5><dl><dt>Neurogenesis:</dt> <dd>The creation of new neurons from precursor cells.</dd><dt>Neural progenitors:</dt> <dd>Immature cells that can divide and develop into neurons.</dd><dt>Spatial transcriptomics:</dt> <dd>A technique that maps which genes are active in different locations within a tissue.</dd><dt>Neuroblasts:</dt> <dd>Young, developing nerve cells that are on their way to becoming mature neurons.</dd><dt>Neuropil:</dt> <dd>The dense network of nerve fibers and connections in the brain, with few cell bodies.</dd></dl>
-    <h5>Why it was picked</h5><p>Finds that cephalopod brains grow through neurogenic organs outside the CNS, a surprising mechanism that answers how their brains expand more than a thousandfold.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Most animals make new brain cells inside the nervous system itself, so building neurons in separate outside tissue is an unusual strategy. It helps explain how cephalopods, which have the largest nervous systems among invertebrates, build such a big brain so fast. It also offers a new model for studying how newborn neurons fit into a complex, already working brain.</p>
+    <h4>Caveats</h4><p>The abstract does not say how many species were studied or detail the experiments, so how widely this applies across cephalopods is unclear. How the arriving neurons wire into existing circuits remains an open question.</p>
+    <h4>Key terms</h4><dl><dt>Neurogenesis:</dt> <dd>The creation of new neurons from precursor cells.</dd><dt>Neural progenitors:</dt> <dd>Immature cells that can divide and develop into neurons.</dd><dt>Spatial transcriptomics:</dt> <dd>A technique that maps which genes are active in different locations within a tissue.</dd><dt>Neuroblasts:</dt> <dd>Young, developing nerve cells that are on their way to becoming mature neurons.</dd><dt>Neuropil:</dt> <dd>The dense network of nerve fibers and connections in the brain, with few cell bodies.</dd></dl>
+    <h4>Why it was picked</h4><p>Finds that cephalopod brains grow through neurogenic organs outside the CNS, a surprising mechanism that answers how their brains expand more than a thousandfold.</p>
+    </div></div>
     <div class="src">Stock, J., Hally, A. M., Sriworarat, C., Palaganas, R., Lucey, J., Dolen, G., Stein-O’Brien, G., Albertin, C. B., &amp; Goff, L. A. (2026). Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system. <em>Science</em>, 394(6828), eaee8374. https://doi.org/10.1126/science.aee8374<br><a href="https://doi.org/10.1126/science.aee8374" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -468,12 +475,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “A trove of antiviral TRIM family E3 ligases in reptiles”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Some reptiles regularly meet viruses related to dengue, and some resist them well. The researchers wanted to find the genes behind that defense. They took a library of gene copies from the green iguana and tested them in human cells to see which ones could block dengue virus. One gene, a member of the TRIM family of proteins that tag other proteins with a molecular label (an E3 ubiquitin ligase), stood out. They named it harbingerTRIM, and it lowered dengue replication about 10,000-fold.</p><p>The team then let the virus evolve in the presence of this protein to see how it escapes. The changes pointed to the capsid, the protein shell around the virus&#39;s genetic material, as the main target. Other TRIM proteins also target capsids in other viruses. In reptile genomes, the gene sits next to a leftover piece of a transposon (a jumping DNA element) called Harbinger, and the number of copies varies between species. Variants from several reptiles had different antiviral properties.<sup><a href="#ref3">[3]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Most antiviral research focuses on mammals, so animals like reptiles may hold many unexplored immune tools. Finding how these proteins recognize viral capsids could eventually inspire new ways to fight dengue and related viruses.</p>
-    <h5>Caveats</h5><p>The antiviral effect was shown in human cells grown in the lab, so it is not yet clear how the protein works in the reptiles themselves or whether it could help treat disease in people.</p>
-    <h5>Key terms</h5><dl><dt>TRIM E3 ubiquitin ligase:</dt> <dd>A protein that attaches a small tag called ubiquitin to other proteins, which can mark them for destruction or change what they do.</dd><dt>Orthoflavivirus:</dt> <dd>A group of viruses that includes dengue, Zika and yellow fever viruses.</dd><dt>Capsid:</dt> <dd>The protein shell that packages a virus&#39;s genetic material.</dd><dt>Transposon:</dt> <dd>A stretch of DNA that can copy or move itself within a genome; many are now inactive leftovers.</dd><dt>Squamates:</dt> <dd>The scaled reptile group that includes lizards and snakes.</dd></dl>
-    <h5>Why it was picked</h5><p>A reptile TRIM ligase cuts dengue replication about 10,000-fold in human cells and reveals capsid targeting as an antiviral strategy.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Most antiviral research focuses on mammals, so animals like reptiles may hold many unexplored immune tools. Finding how these proteins recognize viral capsids could eventually inspire new ways to fight dengue and related viruses.</p>
+    <h4>Caveats</h4><p>The antiviral effect was shown in human cells grown in the lab, so it is not yet clear how the protein works in the reptiles themselves or whether it could help treat disease in people.</p>
+    <h4>Key terms</h4><dl><dt>TRIM E3 ubiquitin ligase:</dt> <dd>A protein that attaches a small tag called ubiquitin to other proteins, which can mark them for destruction or change what they do.</dd><dt>Orthoflavivirus:</dt> <dd>A group of viruses that includes dengue, Zika and yellow fever viruses.</dd><dt>Capsid:</dt> <dd>The protein shell that packages a virus&#39;s genetic material.</dd><dt>Transposon:</dt> <dd>A stretch of DNA that can copy or move itself within a genome; many are now inactive leftovers.</dd><dt>Squamates:</dt> <dd>The scaled reptile group that includes lizards and snakes.</dd></dl>
+    <h4>Why it was picked</h4><p>A reptile TRIM ligase cuts dengue replication about 10,000-fold in human cells and reveals capsid targeting as an antiviral strategy.</p>
+    </div></div>
     <div class="src">Boys, I. N., Quinlan, M. R., &amp; Elde, N. C. (2026). A trove of antiviral TRIM family E3 ligases in reptiles. <em>Science</em>, 394(6828), 1090-1095. https://doi.org/10.1126/science.adz8341<br><a href="https://doi.org/10.1126/science.adz8341" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/science.adz8341" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -512,12 +519,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Mitochondria, the cell&#39;s energy-making parts, carry their own small DNA (mtDNA). In nearly all complex organisms it is passed down only from the mother. In fruit flies and humans, sperm get rid of their mtDNA as they mature, but how this happens was unclear. The researchers set out to find the molecular machinery responsible.</p><p>They identified a previously unstudied enzyme in fruit flies, which they named Hotaru. It is made in late-stage developing sperm and sits inside the mitochondria. In flies lacking a working hotaru gene, mature sperm kept their mtDNA and passed paternal mtDNA on to embryos. Hotaru cuts DNA at cross-shaped folded structures (cruciforms) in the mtDNA&#39;s control region. Because it recognizes shape rather than a specific DNA sequence, it should still work even when mtDNA sequences change often.<sup><a href="#ref4">[4]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>This work gives a concrete molecular explanation for why mtDNA is inherited from only one parent, a long-standing puzzle in biology. Strictly maternal inheritance may help keep mtDNA from mixing and accumulating harmful changes. Recognizing DNA shape rather than sequence also explains how the system keeps working despite mtDNA&#39;s high mutation rate.</p>
-    <h5>Caveats</h5><p>The abstract describes the direct genetic evidence in fruit flies; it does not show that the same enzyme does this job in humans, though both species remove sperm mtDNA.</p>
-    <h5>Key terms</h5><dl><dt>Mitochondrial DNA (mtDNA):</dt> <dd>A small circle of DNA inside mitochondria, separate from the DNA in the cell&#39;s nucleus.</dd><dt>Endonuclease:</dt> <dd>An enzyme that cuts DNA strands somewhere within the molecule.</dd><dt>Cruciform:</dt> <dd>A cross-shaped structure formed when a stretch of DNA folds back and pairs with itself.</dd><dt>Spermatid:</dt> <dd>An immature sperm cell that is still developing into a mature sperm.</dd><dt>Control region:</dt> <dd>A section of mtDNA that helps regulate how the molecule is copied and read.</dd></dl>
-    <h5>Why it was picked</h5><p>Identifies the endonuclease Hotaru that eliminates paternal mtDNA, answering a long-standing question about maternal inheritance.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>This work gives a concrete molecular explanation for why mtDNA is inherited from only one parent, a long-standing puzzle in biology. Strictly maternal inheritance may help keep mtDNA from mixing and accumulating harmful changes. Recognizing DNA shape rather than sequence also explains how the system keeps working despite mtDNA&#39;s high mutation rate.</p>
+    <h4>Caveats</h4><p>The abstract describes the direct genetic evidence in fruit flies; it does not show that the same enzyme does this job in humans, though both species remove sperm mtDNA.</p>
+    <h4>Key terms</h4><dl><dt>Mitochondrial DNA (mtDNA):</dt> <dd>A small circle of DNA inside mitochondria, separate from the DNA in the cell&#39;s nucleus.</dd><dt>Endonuclease:</dt> <dd>An enzyme that cuts DNA strands somewhere within the molecule.</dd><dt>Cruciform:</dt> <dd>A cross-shaped structure formed when a stretch of DNA folds back and pairs with itself.</dd><dt>Spermatid:</dt> <dd>An immature sperm cell that is still developing into a mature sperm.</dd><dt>Control region:</dt> <dd>A section of mtDNA that helps regulate how the molecule is copied and read.</dd></dl>
+    <h4>Why it was picked</h4><p>Identifies the endonuclease Hotaru that eliminates paternal mtDNA, answering a long-standing question about maternal inheritance.</p>
+    </div></div>
     <div class="src">Shimomura, M., Yun, H. Y., Zuzarte, P. C., Simpson, J. T., Wyatt, H. D. M., &amp; Hurd, T. R. (2026). A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance. <em>Science</em>, 394(6828), 1140-1145. https://doi.org/10.1126/science.aei0263<br><a href="https://doi.org/10.1126/science.aei0263" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2026.03.19.713005" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -556,12 +563,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Deliberate translocation of two wallaby species to Wallacea 42,000 years ago”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce. They studied a rock-shelter called Elivavan on Fordata Island, in the Tanimbar group, and looked at the animal remains found there.</p><p>They found many bones from two wallaby species (small kangaroo relatives), dated to about 42,000 years ago, the same time as the first signs of people living on the island. These wallabies come from the Australia-New Guinea landmass (Sahul) and are poor at crossing water, so they are unlikely to have arrived on their own. The authors conclude that people probably carried several wallabies across more than 100 kilometers of open sea on purpose.<sup><a href="#ref5">[5]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>If correct, this shows that early Homo sapiens did more than just reach new islands. They planned ahead and moved animals to shape the ecology of places they settled, possibly to secure food. It adds to our picture of how humans spread through Island Southeast Asia.</p>
-    <h5>Caveats</h5><p>The conclusion is an inference: the bones show the wallabies were there, but not directly how they got there, so deliberate transport is the most likely explanation rather than something directly observed.</p>
-    <h5>Key terms</h5><dl><dt>Wallacea:</dt> <dd>A region of islands between mainland Asia and Australia-New Guinea, separated by deep water that animals and people could only cross by sea.</dd><dt>Sahul:</dt> <dd>The ancient landmass joining Australia and New Guinea, home to wallabies and their relatives.</dd><dt>Translocation:</dt> <dd>Moving animals from one place to another, here done by people rather than by natural spread.</dd><dt>Endemic:</dt> <dd>Naturally found only in a particular region.</dd></dl>
-    <h5>Why it was picked</h5><p>Shows wallabies were deliberately translocated to Wallacea 42,000 years ago, which is striking evidence of early human seafaring and animal management.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>If correct, this shows that early Homo sapiens did more than just reach new islands. They planned ahead and moved animals to shape the ecology of places they settled, possibly to secure food. It adds to our picture of how humans spread through Island Southeast Asia.</p>
+    <h4>Caveats</h4><p>The conclusion is an inference: the bones show the wallabies were there, but not directly how they got there, so deliberate transport is the most likely explanation rather than something directly observed.</p>
+    <h4>Key terms</h4><dl><dt>Wallacea:</dt> <dd>A region of islands between mainland Asia and Australia-New Guinea, separated by deep water that animals and people could only cross by sea.</dd><dt>Sahul:</dt> <dd>The ancient landmass joining Australia and New Guinea, home to wallabies and their relatives.</dd><dt>Translocation:</dt> <dd>Moving animals from one place to another, here done by people rather than by natural spread.</dd><dt>Endemic:</dt> <dd>Naturally found only in a particular region.</dd></dl>
+    <h4>Why it was picked</h4><p>Shows wallabies were deliberately translocated to Wallacea 42,000 years ago, which is striking evidence of early human seafaring and animal management.</p>
+    </div></div>
     <div class="src">Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. <em>Science</em>, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214<br><a href="https://doi.org/10.1126/science.aeh5214" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -600,12 +607,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Solid-state batteries replace the flowing liquid inside a battery with a solid material, but it has been hard to find a solid that carries lithium ions quickly, stays stable at high voltage, is soft enough to press against electrodes, and is cheap. The researchers made a layered crystal built from a metal–organic framework (a crystal of metal atoms linked by carbon-based molecules), held together by links involving lithium. They went beyond the very high salt concentrations usually used for this kind of material.</p><p>The perfectly ordered crystal let ions move poorly. Guided by computer calculations of atomic behavior, the team added local disorder to the structure, which made ions move quickly. The disordered material worked across 0 to 5.1 volts, allowed lithium metal to be deposited and removed smoothly for over 3000 hours, and could be melted and soaked into electrodes for close contact. Lithium–LiCoO2 cells using it kept about 80% of their capacity after 5900 cycles at 4.6 volts under 0.8 megapascals of pressure.<sup><a href="#ref6">[6]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Solid electrolytes that conduct well, last long, and are easy to make could lead to safer, longer-lasting batteries. Being able to melt the material into electrodes avoids a common manufacturing problem of poor contact between solid layers.</p>
-    <h5>Caveats</h5><p>The abstract describes lab test cells, so performance at larger scale, other electrode types, and in real-world conditions is not yet shown. Cost claims are not backed with numbers in the abstract.</p>
-    <h5>Key terms</h5><dl><dt>Solid electrolyte:</dt> <dd>A solid material that carries ions between a battery&#39;s two electrodes in place of a liquid.</dd><dt>Metal–organic framework:</dt> <dd>A crystal made of metal atoms joined by carbon-based molecules into a repeating, often porous, structure.</dd><dt>Lithium plating and stripping:</dt> <dd>Depositing lithium metal onto an electrode when charging and removing it when discharging.</dd><dt>Electrochemical window:</dt> <dd>The range of voltages over which a material stays stable without breaking down.</dd><dt>Melt infiltration:</dt> <dd>Melting a material so it flows into the gaps of an electrode and makes close contact.</dd></dl>
-    <h5>Why it was picked</h5><p>A crystalline lithium–organic-framework solid electrolyte that addresses several barriers to all-solid-state batteries at once.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Solid electrolytes that conduct well, last long, and are easy to make could lead to safer, longer-lasting batteries. Being able to melt the material into electrodes avoids a common manufacturing problem of poor contact between solid layers.</p>
+    <h4>Caveats</h4><p>The abstract describes lab test cells, so performance at larger scale, other electrode types, and in real-world conditions is not yet shown. Cost claims are not backed with numbers in the abstract.</p>
+    <h4>Key terms</h4><dl><dt>Solid electrolyte:</dt> <dd>A solid material that carries ions between a battery&#39;s two electrodes in place of a liquid.</dd><dt>Metal–organic framework:</dt> <dd>A crystal made of metal atoms joined by carbon-based molecules into a repeating, often porous, structure.</dd><dt>Lithium plating and stripping:</dt> <dd>Depositing lithium metal onto an electrode when charging and removing it when discharging.</dd><dt>Electrochemical window:</dt> <dd>The range of voltages over which a material stays stable without breaking down.</dd><dt>Melt infiltration:</dt> <dd>Melting a material so it flows into the gaps of an electrode and makes close contact.</dd></dl>
+    <h4>Why it was picked</h4><p>A crystalline lithium–organic-framework solid electrolyte that addresses several barriers to all-solid-state batteries at once.</p>
+    </div></div>
     <div class="src">Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. <em>Science</em>, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355<br><a href="https://doi.org/10.1126/science.aei8355" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -646,12 +653,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Practical synthesis of chetomin-type alkaloids”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Chetomin is a complex molecule made by fungi that has been studied as a possible cancer drug. It belongs to a family of sulfur-containing compounds called ETPs, and the chetomin type is among the most intricate of them. Chemists had long been unable to build these molecules in the lab, so it was hard to make modified versions to test.</p><p>The authors report a way to make (+)-chetomin in 11 steps, with 19% of the starting material ending up as product, at a scale of grams. The key step adds all the needed sulfur atoms in one operation by attaching sulfur to carbon-hydrogen bonds in a precursor ring structure. This step gets around a built-in tendency of the molecule&#39;s shape to favor the wrong 3D arrangement. The route also gave access to chetomin analogs with altered skeletons and enhanced potency, and to three related natural products, chaetocochins A to C.<sup><a href="#ref7">[7]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Until now, researchers depended on the fungus or on very long lab routes, which made it hard to design and test improved versions of these molecules. A practical synthesis lets chemists change the structure in a systematic way and see how each change affects activity. That could help in developing better drug candidates or drug conjugates, though this paper is about making the molecules, not about treating patients.</p>
-    <h5>Caveats</h5><p>The abstract only says the analogs have enhanced potency and gives no details on how they were tested or how much better they are. Whether any analog would work as a medicine is not addressed.</p>
-    <h5>Key terms</h5><dl><dt>ETP (epidithiodiketopiperazine):</dt> <dd>A class of natural products built around a ring containing a sulfur-sulfur bridge, often biologically active.</dd><dt>Total synthesis:</dt> <dd>Building a complex natural molecule in the lab from simple starting chemicals.</dd><dt>Overall yield:</dt> <dd>The share of starting material that ends up as final product after all steps; here 19%.</dd><dt>Analog:</dt> <dd>A modified version of a molecule, made to test how structure affects activity.</dd><dt>Stereochemical bias:</dt> <dd>A built-in preference of a molecule to form one 3D arrangement of atoms over another.</dd></dl>
-    <h5>Why it was picked</h5><p>A gram-scale, 11-step synthesis of chetomin, a class of complex alkaloids that long resisted synthesis.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Until now, researchers depended on the fungus or on very long lab routes, which made it hard to design and test improved versions of these molecules. A practical synthesis lets chemists change the structure in a systematic way and see how each change affects activity. That could help in developing better drug candidates or drug conjugates, though this paper is about making the molecules, not about treating patients.</p>
+    <h4>Caveats</h4><p>The abstract only says the analogs have enhanced potency and gives no details on how they were tested or how much better they are. Whether any analog would work as a medicine is not addressed.</p>
+    <h4>Key terms</h4><dl><dt>ETP (epidithiodiketopiperazine):</dt> <dd>A class of natural products built around a ring containing a sulfur-sulfur bridge, often biologically active.</dd><dt>Total synthesis:</dt> <dd>Building a complex natural molecule in the lab from simple starting chemicals.</dd><dt>Overall yield:</dt> <dd>The share of starting material that ends up as final product after all steps; here 19%.</dd><dt>Analog:</dt> <dd>A modified version of a molecule, made to test how structure affects activity.</dd><dt>Stereochemical bias:</dt> <dd>A built-in preference of a molecule to form one 3D arrangement of atoms over another.</dd></dl>
+    <h4>Why it was picked</h4><p>A gram-scale, 11-step synthesis of chetomin, a class of complex alkaloids that long resisted synthesis.</p>
+    </div></div>
     <div class="src">Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. <em>Science</em>, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385<br><a href="https://doi.org/10.1126/science.aei2385" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.15005235/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -690,12 +697,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>The question is about finite abelian groups, which are sets of elements that can be added in any order, like the integers modulo n. Take k different elements a1 to ak, and any list of k elements b1 to bk, where repeats are allowed. Can the b&#39;s always be reordered so that every sum a plus b comes out different? In 2001, Dasgupta, Károlyi, Serra and Szegedy conjectured yes, as long as k is smaller than the smallest prime dividing the size of the group.</p><p>The authors say they prove this conjecture. The abstract gives no details of the method. Earlier work covered related cases: Alon&#39;s 2000 theorem, and Snevily&#39;s 1999 conjecture, which this result strengthens in the range k below that prime. This is a preprint, so it has not yet been peer reviewed.<sup><a href="#ref17">[17]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Questions about rearranging elements so the sums stay distinct are classic problems in combinatorics and additive number theory. Settling a conjecture that has stood for over twenty years completes a line of results that began with Alon&#39;s theorem and Snevily&#39;s conjecture. It also gives a clear, general guarantee that other mathematicians can use.</p>
-    <h5>Caveats</h5><p>This is a preprint that has not been peer reviewed, so the proof still needs checking by other experts. The result holds only when k is smaller than the group&#39;s least prime divisor.</p>
-    <h5>Key terms</h5><dl><dt>finite abelian group:</dt> <dd>A finite set with an addition operation where the order of adding does not matter, such as the integers modulo 12.</dd><dt>permutation:</dt> <dd>A rearrangement of a list of items into a different order.</dd><dt>least prime divisor:</dt> <dd>The smallest prime number that divides the size of the group evenly.</dd><dt>conjecture:</dt> <dd>A mathematical statement believed to be true but not yet proven.</dd></dl>
-    <h5>Why it was picked</h5><p>Preprint proving the Dasgupta–Károlyi–Serra–Szegedy conjecture from 2001, which strengthens Alon&#39;s theorem and Snevily&#39;s conjecture.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Questions about rearranging elements so the sums stay distinct are classic problems in combinatorics and additive number theory. Settling a conjecture that has stood for over twenty years completes a line of results that began with Alon&#39;s theorem and Snevily&#39;s conjecture. It also gives a clear, general guarantee that other mathematicians can use.</p>
+    <h4>Caveats</h4><p>This is a preprint that has not been peer reviewed, so the proof still needs checking by other experts. The result holds only when k is smaller than the group&#39;s least prime divisor.</p>
+    <h4>Key terms</h4><dl><dt>finite abelian group:</dt> <dd>A finite set with an addition operation where the order of adding does not matter, such as the integers modulo 12.</dd><dt>permutation:</dt> <dd>A rearrangement of a list of items into a different order.</dd><dt>least prime divisor:</dt> <dd>The smallest prime number that divides the size of the group evenly.</dd><dt>conjecture:</dt> <dd>A mathematical statement believed to be true but not yet proven.</dd></dl>
+    <h4>Why it was picked</h4><p>Preprint proving the Dasgupta–Károlyi–Serra–Szegedy conjecture from 2001, which strengthens Alon&#39;s theorem and Snevily&#39;s conjecture.</p>
+    </div></div>
     <div class="src">Hao, Y., &amp; Ning, B. (2026). A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.04436<br><a href="https://doi.org/10.48550/arXiv.2612.04436" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -734,12 +741,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Compute-in-physics with a memristor dynamic system for combinatorial optimization”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Many real-world planning problems, called NP-hard optimization problems, get exponentially harder as they grow, which strains ordinary digital computers. Ising machines, devices whose physical behavior settles toward a good answer, are one alternative. But existing ones often need extreme cold, work in discrete steps, or mix digital and analog parts. The authors asked whether a compact chip could do the whole job in analog hardware.</p><p>They built a circuit from memristors (electronic components whose resistance changes with the current that has passed through them) that can be added on top of standard chip wiring. The problem is encoded in the circuit&#39;s continuous physical dynamics, so no repeated digital updates or data conversion are needed. A fully integrated 96-spin chip with all-to-all connections solved Max-Cut problems on its own. A quantum-inspired annealing protocol (a gradual tuning procedure that helps the system escape poor answers) improved solution quality. A layered, multilevel scheme let the system handle problems larger than the physical chip could hold.<sup><a href="#ref14">[14]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Hard optimization problems appear in logistics, chip design and scheduling, and digital computers use a lot of time and energy on them. A small, room-temperature analog chip that makes the computation part of its own physics could make this faster and more energy-efficient, especially on small devices at the edge of a network.</p>
-    <h5>Caveats</h5><p>The chip demonstrated here has only 96 spins, so larger problems depend on the multilevel workaround. The abstract does not say how close the answers come to the best possible ones, or how speed and energy use compare with other approaches.</p>
-    <h5>Key terms</h5><dl><dt>Max-Cut:</dt> <dd>A problem of splitting the points of a network into two groups so that as many connections as possible run between the groups.</dd><dt>NP-hard:</dt> <dd>A class of problems for which the effort to find the best answer is believed to grow explosively as the problem gets bigger.</dd><dt>Ising machine:</dt> <dd>A device whose physical state settles toward a low-energy configuration that represents a solution to an optimization problem.</dd><dt>Memristor:</dt> <dd>A tiny electronic element whose resistance depends on its past electrical history.</dd><dt>Annealing:</dt> <dd>Gradually adjusting a system so it avoids getting stuck in mediocre solutions and settles into a better one.</dd></dl>
-    <h5>Why it was picked</h5><p>A BEOL-compatible memristor analog system that solves NP-hard optimization problems entirely in hardware.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Hard optimization problems appear in logistics, chip design and scheduling, and digital computers use a lot of time and energy on them. A small, room-temperature analog chip that makes the computation part of its own physics could make this faster and more energy-efficient, especially on small devices at the edge of a network.</p>
+    <h4>Caveats</h4><p>The chip demonstrated here has only 96 spins, so larger problems depend on the multilevel workaround. The abstract does not say how close the answers come to the best possible ones, or how speed and energy use compare with other approaches.</p>
+    <h4>Key terms</h4><dl><dt>Max-Cut:</dt> <dd>A problem of splitting the points of a network into two groups so that as many connections as possible run between the groups.</dd><dt>NP-hard:</dt> <dd>A class of problems for which the effort to find the best answer is believed to grow explosively as the problem gets bigger.</dd><dt>Ising machine:</dt> <dd>A device whose physical state settles toward a low-energy configuration that represents a solution to an optimization problem.</dd><dt>Memristor:</dt> <dd>A tiny electronic element whose resistance depends on its past electrical history.</dd><dt>Annealing:</dt> <dd>Gradually adjusting a system so it avoids getting stuck in mediocre solutions and settles into a better one.</dd></dl>
+    <h4>Why it was picked</h4><p>A BEOL-compatible memristor analog system that solves NP-hard optimization problems entirely in hardware.</p>
+    </div></div>
     <div class="src">Jiang, M., Shan, K., Du, Z., Yang, B., Qiu, R., Tong, Y., He, C., Li, Z., Xiao, Y., Mao, R., He, P., Lin, P., &amp; Li, C. (2026). Compute-in-physics with a memristor dynamic system for combinatorial optimization. <em>Science</em>, 394(6828), 1101-1109. https://doi.org/10.1126/science.aec3435<br><a href="https://doi.org/10.1126/science.aec3435" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -778,12 +785,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Extreme eccentricity in double neutron stars without exotic physics”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>Some pairs of neutron stars (the dense leftover cores of exploded stars) circle each other. One such pair has an extremely elongated, non-circular orbit, which made researchers wonder whether it formed in an unusual way.</p><p>The publisher&#39;s summary says this orbit can be explained by ordinary supernova physics, without exotic formation scenarios. It also says future measurements of the pair&#39;s motion should reveal the kick the supernova gave it. The abstract gives no further details on methods or numbers.<sup><a href="#ref11">[11]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Knowing how double neutron stars form helps astronomers understand how massive stars die and how these pairs end up in the Universe. If standard supernova physics is enough, there is less need for unusual explanations. Measuring the kick would test the explanation directly.</p>
-    <h5>Caveats</h5><p>The abstract only says the kick will be revealed by future measurements, so the explanation is not yet confirmed by them. It gives no details on how the conclusion was reached.</p>
-    <h5>Key terms</h5><dl><dt>Double neutron star:</dt> <dd>Two neutron stars, the ultra-dense remnants of massive stars, orbiting each other.</dd><dt>Eccentricity:</dt> <dd>How stretched an orbit is: 0 is a perfect circle, and values near 1 are very elongated.</dd><dt>Supernova kick:</dt> <dd>A sudden push a newborn neutron star receives from the asymmetric explosion that creates it.</dd></dl>
-    <h5>Why it was picked</h5><p>Explains an extremely eccentric double neutron star with standard supernova physics, avoiding exotic formation scenarios.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Knowing how double neutron stars form helps astronomers understand how massive stars die and how these pairs end up in the Universe. If standard supernova physics is enough, there is less need for unusual explanations. Measuring the kick would test the explanation directly.</p>
+    <h4>Caveats</h4><p>The abstract only says the kick will be revealed by future measurements, so the explanation is not yet confirmed by them. It gives no details on how the conclusion was reached.</p>
+    <h4>Key terms</h4><dl><dt>Double neutron star:</dt> <dd>Two neutron stars, the ultra-dense remnants of massive stars, orbiting each other.</dd><dt>Eccentricity:</dt> <dd>How stretched an orbit is: 0 is a perfect circle, and values near 1 are very elongated.</dd><dt>Supernova kick:</dt> <dd>A sudden push a newborn neutron star receives from the asymmetric explosion that creates it.</dd></dl>
+    <h4>Why it was picked</h4><p>Explains an extremely eccentric double neutron star with standard supernova physics, avoiding exotic formation scenarios.</p>
+    </div></div>
     <div class="src">Tauris, T. M. (2026). Extreme eccentricity in double neutron stars without exotic physics. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-02978-4<br><a href="https://doi.org/10.1038/s41550-026-02978-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -822,12 +829,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Topologically selective deconstruction of polymers”<br>Published Dec 2, 2026</p>
     <div class="cols"><div class="main">
     <p>Plastics and gels are made of long chains linked into networks. Chemists knew little about whether the shape of the connections, called topology, changes how fast the chemical bonds break. The authors asked whether ester bonds (a common link in polyesters) break at different speeds depending on whether they sit in a primary loop, where a chain loops back and bonds to itself, or in other parts of the network.</p><p>They tested linear polyesters, water-rich gels (hydrogels) and hard water-repelling thermosets, and used small model compounds and computer simulations with simplified, coarse-grained polymer models. Esters in primary loops were cleaved much faster than chemically identical esters elsewhere, whether the cutting agent was an enzyme, methoxide or hydroxide. The simulations and model studies suggest that primary-loop junctions are less crowded, so the cutting agent reaches them more easily. How strong the effect was depended on the mesh size of the network, the size of the cutting agent, whether the material broke down from the surface or throughout, and the material&#39;s composition. In hydrogels, enzyme attack on loops let the gels keep more of their stiffness early on than random base-driven breakdown did.<sup><a href="#ref18">[18]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>The work shows that the arrangement of bonds, not just their chemistry, can control which ones break first. This could help in designing materials that degrade in a planned way, such as gels in the body that are remodelled while staying strong. It may also help in designing polyesters that are easier to recycle.</p>
-    <h5>Caveats</h5><p>The abstract describes lab experiments and simplified simulations, so how well the effect carries over to real recycling or living tissue is not yet clear.</p>
-    <h5>Key terms</h5><dl><dt>Topology:</dt> <dd>How the parts of a polymer network are connected to each other, such as chains, loops and branches.</dd><dt>Primary loop:</dt> <dd>A loop where a polymer chain connects back to itself through a single link point, instead of joining other chains.</dd><dt>Ester hydrolysis:</dt> <dd>A reaction where water, helped by a base or an enzyme, breaks an ester bond.</dd><dt>Hydrogel:</dt> <dd>A soft network of polymer chains that holds a lot of water.</dd><dt>Mesh size:</dt> <dd>The typical size of the gaps between the connected chains in a network.</dd></dl>
-    <h5>Why it was picked</h5><p>Shows topologically selective ester hydrolysis in loops, a general principle for designing degradable polymers.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>The work shows that the arrangement of bonds, not just their chemistry, can control which ones break first. This could help in designing materials that degrade in a planned way, such as gels in the body that are remodelled while staying strong. It may also help in designing polyesters that are easier to recycle.</p>
+    <h4>Caveats</h4><p>The abstract describes lab experiments and simplified simulations, so how well the effect carries over to real recycling or living tissue is not yet clear.</p>
+    <h4>Key terms</h4><dl><dt>Topology:</dt> <dd>How the parts of a polymer network are connected to each other, such as chains, loops and branches.</dd><dt>Primary loop:</dt> <dd>A loop where a polymer chain connects back to itself through a single link point, instead of joining other chains.</dd><dt>Ester hydrolysis:</dt> <dd>A reaction where water, helped by a base or an enzyme, breaks an ester bond.</dd><dt>Hydrogel:</dt> <dd>A soft network of polymer chains that holds a lot of water.</dd><dt>Mesh size:</dt> <dd>The typical size of the gaps between the connected chains in a network.</dd></dl>
+    <h4>Why it was picked</h4><p>Shows topologically selective ester hydrolysis in loops, a general principle for designing degradable polymers.</p>
+    </div></div>
     <div class="src">Davis, A. G., Cintron-Cruz, J. A., Fitz, S., Kim, M., Ko, K., Bobylev, E. O., Worthington, S., Cruz, M. O. d. l., Craig, S. L., &amp; Johnson, J. A. (2026). Topologically selective deconstruction of polymers. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11343-4<br><a href="https://doi.org/10.1038/s41586-026-11343-4" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.10001693/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -866,12 +873,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Photopolymerization-based in vivo printing of organic bioelectronics”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>The question is whether electronic sensors can be made right inside the body instead of being built outside and surgically implanted. The researchers report a method that uses near-infrared light, which can pass through tissue, to trigger photopolymerization. That is a process where light causes small molecules to link into a solid material. In this way they printed organic (carbon-based) electronic devices in place.</p><p>According to the short description available, the printed devices are biodegradable and can sense and monitor physiological signals in real time directly in the body. The description does not give details such as which animals or tissues were used, how well the devices perform, or how long they last, so those points are not covered here.<sup><a href="#ref16">[16]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Implanted electronics usually need surgery, which carries risks and can be hard on patients. Printing a sensor in place with light could one day make monitoring less invasive, and biodegradable devices would not need to be removed later. This is an early-stage materials report, so clinical use is still far off.</p>
-    <h5>Caveats</h5><p>The description gives no details on the test subjects, device performance or safety, so it is unclear how well this works beyond the reported demonstration.</p>
-    <h5>Key terms</h5><dl><dt>Photopolymerization:</dt> <dd>A reaction in which light makes small molecules join into a larger solid network, as in some 3D printing and dental fillings.</dd><dt>Bioelectronics:</dt> <dd>Electronic devices that interact with living tissue, for example to sense signals such as electrical activity.</dd><dt>Biodegradable:</dt> <dd>Able to break down safely in the body over time, so the device does not have to be surgically removed.</dd><dt>Near-infrared light:</dt> <dd>Light just beyond visible red, which penetrates body tissue better than visible light.</dd></dl>
-    <h5>Why it was picked</h5><p>Near-infrared in vivo printing of biodegradable bioelectronics enables sensing without surgical implantation.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Implanted electronics usually need surgery, which carries risks and can be hard on patients. Printing a sensor in place with light could one day make monitoring less invasive, and biodegradable devices would not need to be removed later. This is an early-stage materials report, so clinical use is still far off.</p>
+    <h4>Caveats</h4><p>The description gives no details on the test subjects, device performance or safety, so it is unclear how well this works beyond the reported demonstration.</p>
+    <h4>Key terms</h4><dl><dt>Photopolymerization:</dt> <dd>A reaction in which light makes small molecules join into a larger solid network, as in some 3D printing and dental fillings.</dd><dt>Bioelectronics:</dt> <dd>Electronic devices that interact with living tissue, for example to sense signals such as electrical activity.</dd><dt>Biodegradable:</dt> <dd>Able to break down safely in the body over time, so the device does not have to be surgically removed.</dd><dt>Near-infrared light:</dt> <dd>Light just beyond visible red, which penetrates body tissue better than visible light.</dd></dl>
+    <h4>Why it was picked</h4><p>Near-infrared in vivo printing of biodegradable bioelectronics enables sensing without surgical implantation.</p>
+    </div></div>
     <div class="src">Ge, Z., Tsang, C. Y., Lv, S., Liang, Q., Jin, Y., Wu, Z., Fan, S., Wang, Z., Li, Z., Pan, S., Wu, J., Zhang, C., Liu, Y., Zhao, J., Gao, B., Zhang, Y., Yu, H., Liu, L., Wang, Z., &amp; Lim, C. T. (2026). Photopolymerization-based in vivo printing of organic bioelectronics. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02809-x<br><a href="https://doi.org/10.1038/s41563-026-02809-x" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -910,12 +917,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “PSTK governs redox-sensitive forms of cell death”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>Some proteins need a rare amino acid, selenocysteine, to work. The enzyme PSTK helps build it into proteins. The researchers asked how this process affects cell death that is driven by oxidative stress, meaning damage from reactive oxygen-related chemistry inside cells.</p><p>They report that selenocysteine use, supported by PSTK, links two separate death routes. One is ferroptosis, an iron-related form of death controlled by the protein GPX4. The other appears when the cell&#39;s main antioxidant, glutathione (GSH), runs low: a different protein, TXNRD1, is tied to a form of oxidative death in which many proteins get an extra cysteine molecule attached. Combining PSTK targeting with GSH depletion exposed a weakness in cancer cells that goes beyond ferroptosis.<sup><a href="#ref8">[8]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Many cancer treatments aim to push tumour cells toward ferroptosis, but cells can sometimes escape. Finding a second, linked death route suggests a way to attack cancer from two angles at once. It also shows that one gene controls more than one safety system in the cell.</p>
-    <h5>Caveats</h5><p>The abstract does not say which cell types or models were tested, so it is unclear how well the result applies to tumours in patients. The anticancer vulnerability is a proposed weakness, not a tested treatment.</p>
-    <h5>Key terms</h5><dl><dt>Selenocysteine:</dt> <dd>A rare amino acid containing selenium, needed by certain antioxidant proteins to work.</dd><dt>PSTK:</dt> <dd>An enzyme that helps make selenocysteine so it can be placed into proteins.</dd><dt>Ferroptosis:</dt> <dd>A form of cell death driven by iron-dependent damage to fats in cell membranes.</dd><dt>GPX4:</dt> <dd>A selenocysteine-containing protein that protects membranes and holds ferroptosis in check.</dd><dt>GSH (glutathione):</dt> <dd>A small molecule that is one of the cell&#39;s main defenses against oxidative damage.</dd><dt>TXNRD1:</dt> <dd>A selenocysteine-containing enzyme in the thioredoxin antioxidant system.</dd><dt>S-cysteinylation:</dt> <dd>A chemical change in which a cysteine molecule is attached to a protein&#39;s cysteine part.</dd></dl>
-    <h5>Why it was picked</h5><p>Shows PSTK coordinates two redox-sensitive cell-death pathways and exposes an anticancer vulnerability beyond ferroptosis.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Many cancer treatments aim to push tumour cells toward ferroptosis, but cells can sometimes escape. Finding a second, linked death route suggests a way to attack cancer from two angles at once. It also shows that one gene controls more than one safety system in the cell.</p>
+    <h4>Caveats</h4><p>The abstract does not say which cell types or models were tested, so it is unclear how well the result applies to tumours in patients. The anticancer vulnerability is a proposed weakness, not a tested treatment.</p>
+    <h4>Key terms</h4><dl><dt>Selenocysteine:</dt> <dd>A rare amino acid containing selenium, needed by certain antioxidant proteins to work.</dd><dt>PSTK:</dt> <dd>An enzyme that helps make selenocysteine so it can be placed into proteins.</dd><dt>Ferroptosis:</dt> <dd>A form of cell death driven by iron-dependent damage to fats in cell membranes.</dd><dt>GPX4:</dt> <dd>A selenocysteine-containing protein that protects membranes and holds ferroptosis in check.</dd><dt>GSH (glutathione):</dt> <dd>A small molecule that is one of the cell&#39;s main defenses against oxidative damage.</dd><dt>TXNRD1:</dt> <dd>A selenocysteine-containing enzyme in the thioredoxin antioxidant system.</dd><dt>S-cysteinylation:</dt> <dd>A chemical change in which a cysteine molecule is attached to a protein&#39;s cysteine part.</dd></dl>
+    <h4>Why it was picked</h4><p>Shows PSTK coordinates two redox-sensitive cell-death pathways and exposes an anticancer vulnerability beyond ferroptosis.</p>
+    </div></div>
     <div class="src">Mishima, E., Chen, D., Zheng, J., Wu, Z., Zhang, W., Poschmann, G., Ito, J., Nakamura, T., Henkelmann, B., Aldrovandi, M., Trümbach, D., Özşahan, Z., Sixt, C., Becker, J., Chatterjee, S., Taguchi, H., Toyama, T., Ono, K., Yamada, G., ... Conrad, M. (2026). PSTK governs redox-sensitive forms of cell death. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.013<br><a href="https://doi.org/10.1016/j.cell.2026.11.013" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -954,12 +961,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>Apomixis is a way for plants to make seeds that are exact genetic copies of the parent. It could help farmers keep the benefits of hybrid crops, which normally get lost in the next generation. In rice, researchers made it work by combining two steps. First, they mutated three genes so that meiosis, the cell division that makes eggs and pollen, behaves like ordinary cell division (a setup called MiMe). Second, they switched on a gene called BBM1 in the egg cell so it develops into an embryo without fertilization. This had not been done in the wheat and barley group of grasses.</p><p>The authors tested five candidate genes in barley: SPO11-1, REC8, OSD1, TDM1 and TAM. They showed that mutating SPO11-1, REC8 and TAM together produces the MiMe effect in barley. Separately, they found that expressing BBM1 in the egg cell can trigger parthenogenesis (an egg developing without sperm), giving haploid offspring that carry one set of chromosomes. So both main parts of the toolkit now work in barley.<sup><a href="#ref15">[15]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Hybrid crops often yield more, but farmers must buy new hybrid seed each season because the hybrid traits break up in later generations. Clonal seeds could let growers save seed and keep those traits. Showing the building blocks work in barley is a step toward doing the same in related cereals such as wheat.</p>
-    <h5>Caveats</h5><p>The two parts were shown separately, and it is not yet known whether combining them gives clonal seeds. That still has to be tested in F1 hybrid barley.</p>
-    <h5>Key terms</h5><dl><dt>Apomixis:</dt> <dd>A form of reproduction in which a plant makes seeds that are genetic clones of the mother plant.</dd><dt>MiMe (Mitosis instead of Meiosis):</dt> <dd>A set of gene mutations that makes the cell division producing eggs and pollen act like ordinary cell division, so the cells keep the full set of chromosomes.</dd><dt>Parthenogenesis:</dt> <dd>Development of an embryo from an egg cell without it being fertilized by sperm.</dd><dt>Haploid:</dt> <dd>Having only one set of chromosomes, instead of the usual two.</dd><dt>F1 hybrid:</dt> <dd>The first-generation offspring from crossing two different parent lines.</dd></dl>
-    <h5>Why it was picked</h5><p>Engineers key components of synthetic apomixis in barley, a crop where it was missing and which could transform hybrid breeding.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Hybrid crops often yield more, but farmers must buy new hybrid seed each season because the hybrid traits break up in later generations. Clonal seeds could let growers save seed and keep those traits. Showing the building blocks work in barley is a step toward doing the same in related cereals such as wheat.</p>
+    <h4>Caveats</h4><p>The two parts were shown separately, and it is not yet known whether combining them gives clonal seeds. That still has to be tested in F1 hybrid barley.</p>
+    <h4>Key terms</h4><dl><dt>Apomixis:</dt> <dd>A form of reproduction in which a plant makes seeds that are genetic clones of the mother plant.</dd><dt>MiMe (Mitosis instead of Meiosis):</dt> <dd>A set of gene mutations that makes the cell division producing eggs and pollen act like ordinary cell division, so the cells keep the full set of chromosomes.</dd><dt>Parthenogenesis:</dt> <dd>Development of an embryo from an egg cell without it being fertilized by sperm.</dd><dt>Haploid:</dt> <dd>Having only one set of chromosomes, instead of the usual two.</dd><dt>F1 hybrid:</dt> <dd>The first-generation offspring from crossing two different parent lines.</dd></dl>
+    <h4>Why it was picked</h4><p>Engineers key components of synthetic apomixis in barley, a crop where it was missing and which could transform hybrid breeding.</p>
+    </div></div>
     <div class="src">Mahlandt, A., Singh, D. K., Kalde, A., Khanday, I., Acosta, I. F., López, H., &amp; Mercier, R. (2026). Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02468-5<br><a href="https://doi.org/10.1038/s41477-026-02468-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -998,12 +1005,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>In ALS and frontotemporal dementia (FTD), a protein called TDP-43 leaves the cell nucleus and clumps up in the main body of nerve cells. TDP-43 is known to bind proteins that help cells build other proteins (translation), but it was unclear whether this contact matters for disease. The researchers first checked human spinal cord tissue from people with ALS and FTD, and cells carrying disease-linked TDP-43 mutations. They found this contact was weaker in both.</p><p>Then they engineered mice whose TDP-43 lacks the short stretch that binds the translation machinery. Mice with one altered copy gradually developed memory and movement problems, lost neurons, and showed inflammation in the brain and spinal cord. Before these signs appeared, TDP-43 was already in the wrong place, chemically over-modified and clumped, in neurons and support cells. Gene activity and protein patterns in the mice, and in human stem-cell-derived neurons, resembled those seen in human TDP-43 diseases. The authors conclude that losing this interaction is enough to drive progressive TDP-43 disease.<sup><a href="#ref13">[13]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>The work points to a specific molecular step, TDP-43&#39;s contact with protein-making machinery, as a possible root cause of ALS and FTD rather than only a side effect. It also gives researchers a new mouse model that develops the disease gradually, which could be useful for testing treatments.</p>
-    <h5>Caveats</h5><p>The findings come mainly from mice and cultured cells, so it remains to be shown how well they apply to people. The mice carry an engineered change, and it is unclear how closely it matches how the disease starts in patients.</p>
-    <h5>Key terms</h5><dl><dt>TDP-43 proteinopathy:</dt> <dd>A disease in which the TDP-43 protein builds up abnormally in clumps inside cells.</dd><dt>Translation:</dt> <dd>The process by which cells read genetic instructions to build proteins.</dd><dt>Cytoplasmic mislocalization:</dt> <dd>A protein ending up in the cell&#39;s main body when it normally works in the nucleus.</dd><dt>Hyperphosphorylation:</dt> <dd>Excess chemical tagging of a protein with phosphate groups, often seen on clumped proteins.</dd><dt>iPSC-derived neurons:</dt> <dd>Nerve cells grown from adult cells that were reprogrammed into stem cells.</dd></dl>
-    <h5>Why it was picked</h5><p>Disrupting the TDP-43–translation machinery interaction causes progressive ALS/FTD-like proteinopathy in mice and is supported by patient tissue data.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>The work points to a specific molecular step, TDP-43&#39;s contact with protein-making machinery, as a possible root cause of ALS and FTD rather than only a side effect. It also gives researchers a new mouse model that develops the disease gradually, which could be useful for testing treatments.</p>
+    <h4>Caveats</h4><p>The findings come mainly from mice and cultured cells, so it remains to be shown how well they apply to people. The mice carry an engineered change, and it is unclear how closely it matches how the disease starts in patients.</p>
+    <h4>Key terms</h4><dl><dt>TDP-43 proteinopathy:</dt> <dd>A disease in which the TDP-43 protein builds up abnormally in clumps inside cells.</dd><dt>Translation:</dt> <dd>The process by which cells read genetic instructions to build proteins.</dd><dt>Cytoplasmic mislocalization:</dt> <dd>A protein ending up in the cell&#39;s main body when it normally works in the nucleus.</dd><dt>Hyperphosphorylation:</dt> <dd>Excess chemical tagging of a protein with phosphate groups, often seen on clumped proteins.</dd><dt>iPSC-derived neurons:</dt> <dd>Nerve cells grown from adult cells that were reprogrammed into stem cells.</dd></dl>
+    <h4>Why it was picked</h4><p>Disrupting the TDP-43–translation machinery interaction causes progressive ALS/FTD-like proteinopathy in mice and is supported by patient tissue data.</p>
+    </div></div>
     <div class="src">Gao, J., Qin, S., Tang, F., Ding, M., Xu, J., Wang, E. J., Li, H., Shukla, D., Vicuna, L., Guerrero, E., Deng, L., Miyagi, M., Liang, J., Li, P. P., &amp; Wang, X. (2026). Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD. <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02516-5<br><a href="https://doi.org/10.1038/s41593-026-02516-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1042,12 +1049,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models”<br>Published Dec 2, 2026</p>
     <div class="cols"><div class="main">
     <p>Preeclampsia is a pregnancy disorder with high blood pressure and damage to blood vessels. A key driver is weakened VEGF signaling, the body&#39;s signal for growing and maintaining blood vessels. VEGF acts through two receptors. Switching on receptor 2 builds vessels, but switching on receptor 1 as well can cause inflammation and leaky vessels. So the researchers wanted a drug that triggers only receptor 2.</p><p>They engineered a hybrid protein, called VEC, from two natural growth factors so that it activates only receptor 2. In human cells, it activated the receptor even when a blocking molecule that is high in preeclampsia (sFlt-1) was present, and it restored the function of placental cells. In two rat models of preeclampsia, one driven by sFlt-1 and one by inflammation, very low doses reduced key features of the disease. A drug that blocks receptor 2 cancelled the blood-pressure benefit, which shows the effect works through that receptor. VEC was not detected crossing the placenta, either in rats or in a human placental barrier model, and no obvious harm was seen in mothers or offspring.<sup><a href="#ref19">[19]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Preeclampsia is dangerous for mothers and babies, and there are few treatments besides delivering the baby. A drug that restores vessel-supporting signals without crossing to the fetus could, if it holds up, offer a more targeted option.</p>
-    <h5>Caveats</h5><p>The work was done in human cells, a lab placenta model and rats, so it is not yet known whether VEC is safe or effective in pregnant women. Human trials would be needed.</p>
-    <h5>Key terms</h5><dl><dt>VEGF receptor 2 (VEGFR-2):</dt> <dd>A docking site on blood vessel cells that, when activated, drives new vessel growth and repair.</dd><dt>sFlt-1:</dt> <dd>A free-floating protein that soaks up VEGF; it is elevated in preeclampsia and weakens VEGF signaling.</dd><dt>Chimeric protein:</dt> <dd>A protein built by combining parts of different natural proteins, here VEGF-E and placental growth factor.</dd><dt>Trophoblast:</dt> <dd>A placental cell type that helps the placenta form and attach to the uterus.</dd></dl>
-    <h5>Why it was picked</h5><p>A selective VEGFR-2 agonist chimeric protein ameliorates preeclampsia in rat models, a novel therapeutic strategy.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Preeclampsia is dangerous for mothers and babies, and there are few treatments besides delivering the baby. A drug that restores vessel-supporting signals without crossing to the fetus could, if it holds up, offer a more targeted option.</p>
+    <h4>Caveats</h4><p>The work was done in human cells, a lab placenta model and rats, so it is not yet known whether VEC is safe or effective in pregnant women. Human trials would be needed.</p>
+    <h4>Key terms</h4><dl><dt>VEGF receptor 2 (VEGFR-2):</dt> <dd>A docking site on blood vessel cells that, when activated, drives new vessel growth and repair.</dd><dt>sFlt-1:</dt> <dd>A free-floating protein that soaks up VEGF; it is elevated in preeclampsia and weakens VEGF signaling.</dd><dt>Chimeric protein:</dt> <dd>A protein built by combining parts of different natural proteins, here VEGF-E and placental growth factor.</dd><dt>Trophoblast:</dt> <dd>A placental cell type that helps the placenta form and attach to the uterus.</dd></dl>
+    <h4>Why it was picked</h4><p>A selective VEGFR-2 agonist chimeric protein ameliorates preeclampsia in rat models, a novel therapeutic strategy.</p>
+    </div></div>
     <div class="src">Yoshida, Y., Iriyama, T., Shibuya, M., Ariyoshi, Y., Ida, Y., Yano, E., Suzuki, K., Ichinose, M., Sayama, S., Sone, K., Hiraike, O., Kumasawa, K., Sasagawa, T., Seike, N., Kojima, R., Suzuki, T., Ueta, T., Gonçalves, I. M., Hori, T., ... Hirota, Y. (2026). Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models. <em>Science Translational Medicine</em>, 18(878), eaeg0420. https://doi.org/10.1126/scitranslmed.aeg0420<br><a href="https://doi.org/10.1126/scitranslmed.aeg0420" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1086,12 +1093,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>Pain has a physical side (the sensation of hurt) and an emotional side (the distress and unpleasantness). Scientists know less about how the brain controls emotional pain, or how the two sides interact. This study asked how oxytocin, a brain chemical best known for social bonding, shapes each side of pain in the insular cortex, a brain region involved in pain and feeling.</p><p>Working in mice, the researchers found that oxytocin acts in opposite directions in the same region. It strengthens signaling from the medial prefrontal cortex, a front brain area, into the insular cortex, which increases emotional pain. It also weakens signals arriving from the parabrachial nucleus, a brainstem area, which reduces physical pain. So two separate input pathways carry the two dimensions of pain, and oxytocin tilts them in opposite ways.<sup><a href="#ref9">[9]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>The work suggests the brain handles the feeling of hurt and the distress of pain through separate wiring, and that one chemical can push them in different directions. This could help explain why physical and emotional pain do not always move together. It also hints that treatments might one day target each dimension separately.</p>
-    <h5>Caveats</h5><p>This was done in mice, so it is not yet known whether the same effects occur in people. The abstract does not describe how strong the effects were or whether they could be exploited as treatments.</p>
-    <h5>Key terms</h5><dl><dt>Oxytocin (OXT):</dt> <dd>A brain chemical and hormone, best known for its role in social bonding, that also changes how neurons communicate.</dd><dt>Insular cortex:</dt> <dd>A fold of cortex deep in the brain that helps process bodily sensations, emotions and pain.</dd><dt>Synaptic transmission:</dt> <dd>The passing of signals from one neuron to the next across a connection called a synapse.</dd><dt>Parabrachial nucleus:</dt> <dd>A brainstem region that relays pain-related signals to higher brain areas.</dd></dl>
-    <h5>Why it was picked</h5><p>Oxytocin has opposing effects on emotional and physical pain in the insular cortex, which separates the neural pathways of the two dimensions.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>The work suggests the brain handles the feeling of hurt and the distress of pain through separate wiring, and that one chemical can push them in different directions. This could help explain why physical and emotional pain do not always move together. It also hints that treatments might one day target each dimension separately.</p>
+    <h4>Caveats</h4><p>This was done in mice, so it is not yet known whether the same effects occur in people. The abstract does not describe how strong the effects were or whether they could be exploited as treatments.</p>
+    <h4>Key terms</h4><dl><dt>Oxytocin (OXT):</dt> <dd>A brain chemical and hormone, best known for its role in social bonding, that also changes how neurons communicate.</dd><dt>Insular cortex:</dt> <dd>A fold of cortex deep in the brain that helps process bodily sensations, emotions and pain.</dd><dt>Synaptic transmission:</dt> <dd>The passing of signals from one neuron to the next across a connection called a synapse.</dd><dt>Parabrachial nucleus:</dt> <dd>A brainstem region that relays pain-related signals to higher brain areas.</dd></dl>
+    <h4>Why it was picked</h4><p>Oxytocin has opposing effects on emotional and physical pain in the insular cortex, which separates the neural pathways of the two dimensions.</p>
+    </div></div>
     <div class="src">Xing, K., Gu, J., Tang, X., Zhao, K., Li, X., Gong, H., Tan, C., Zheng, L., Li, F., Zhang, M., Li, Y., &amp; Chen, T. (2026). Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex. <em>Science</em>, 394(6828), eaee5904. https://doi.org/10.1126/science.aee5904<br><a href="https://doi.org/10.1126/science.aee5904" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1130,12 +1137,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Under-ice habitat enables survival of Arctic zooplankton during the polar night”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>The Central Arctic Ocean is losing sea ice, but it is unclear how small drifting animals (zooplankton) live under the ice through the months of polar night, or how much they depend on carbon from the ice. During a year-long drifting expedition called MOSAiC, researchers sampled zooplankton under the ice along the Transpolar Drift, a current that carries ice across the Arctic. They used a remotely operated underwater vehicle fitted with a net, then compared animal numbers, total weight and species mix across seasons.</p><p>The statistical analysis showed three distinct community states, matching autumn, winter and spring. The under-ice zone acted as a place to feed and shelter in autumn and winter, then as a nursery in spring. In the polar night, the carbon (food) arriving, probably from the ice, covered only a small part of what the animals needed. The authors think the gap was filled by animals eating each other and by microbes recycling carbon, which would mean food energy passes up the food chain more efficiently than expected. Size patterns of the animals&#39; biomass also pointed this way. The animals seem to live right at their energy limit.<sup><a href="#ref21">[21]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Sea ice is shrinking, and these small animals are a link in the Arctic food web. Knowing that they depend on the under-ice habitat to get through winter helps in judging how resilient the ecosystem may be. What happens as the ice declines is still unknown.</p>
-    <h5>Caveats</h5><p>The explanation that predation and microbial recycling filled the food gap is described as probable, not directly shown. How the community will respond to future ice loss has not yet been studied.</p>
-    <h5>Key terms</h5><dl><dt>Zooplankton:</dt> <dd>Small animals that drift in water and cannot swim against currents.</dd><dt>Polar night:</dt> <dd>The winter period when the sun stays below the horizon and there is no sunlight.</dd><dt>Trophic transfer efficiency:</dt> <dd>The share of energy or carbon that moves from one level of a food chain to the next.</dd><dt>Biomass size spectrum:</dt> <dd>A way of showing how total living mass is spread across organisms of different sizes.</dd><dt>Transpolar Drift:</dt> <dd>An ocean and ice current that carries sea ice across the Arctic.</dd></dl>
-    <h5>Why it was picked</h5><p>Year-round drifting expedition data show how Arctic zooplankton survive the polar night.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Sea ice is shrinking, and these small animals are a link in the Arctic food web. Knowing that they depend on the under-ice habitat to get through winter helps in judging how resilient the ecosystem may be. What happens as the ice declines is still unknown.</p>
+    <h4>Caveats</h4><p>The explanation that predation and microbial recycling filled the food gap is described as probable, not directly shown. How the community will respond to future ice loss has not yet been studied.</p>
+    <h4>Key terms</h4><dl><dt>Zooplankton:</dt> <dd>Small animals that drift in water and cannot swim against currents.</dd><dt>Polar night:</dt> <dd>The winter period when the sun stays below the horizon and there is no sunlight.</dd><dt>Trophic transfer efficiency:</dt> <dd>The share of energy or carbon that moves from one level of a food chain to the next.</dd><dt>Biomass size spectrum:</dt> <dd>A way of showing how total living mass is spread across organisms of different sizes.</dd><dt>Transpolar Drift:</dt> <dd>An ocean and ice current that carries sea ice across the Arctic.</dd></dl>
+    <h4>Why it was picked</h4><p>Year-round drifting expedition data show how Arctic zooplankton survive the polar night.</p>
+    </div></div>
     <div class="src">Cornils, A., Flores, H., Wermeyer, K. J., Anhaus, P., Ashjian, C. J., Campbell, R. G., Castellani, G., Gelfman, C., Hildebrandt, N., Hoppe, C. J. M., Katlein, C., Knüppel, N., Sakinan, S., Schaafsma, F. L., Schmidt, K., Shoemaker, K. M., Vortkamp, M., &amp; Niehoff, B. (2026). Under-ice habitat enables survival of Arctic zooplankton during the polar night. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03220-0<br><a href="https://doi.org/10.1038/s41559-026-03220-0" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1174,12 +1181,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>Plants depend on soil moisture, and it can change quickly, for example when a dry spell is followed by heavy rain. The authors asked how these rapid changes affect how much carbon ecosystems take up through photosynthesis, a measure called gross primary productivity.</p><p>They found that fast swings between drought and very wet (pluvial) conditions become more common as the climate warms. When a swing goes from one extreme to the other, the loss in gross primary productivity is larger than the loss from a single rapid change in one direction. The abstract does not say which data or models were used, so the scale and certainty of the result are unclear.<sup><a href="#ref12">[12]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Studies of climate risk to ecosystems often look at droughts or floods separately. This work suggests that quick switches between the two may add extra harm to plant growth, and that warming makes them more frequent. That could matter for how much carbon land ecosystems can absorb and for planning around crops and forests.</p>
-    <h5>Caveats</h5><p>The abstract does not describe the data, regions or methods, so it is unclear how widely the result applies or how large the losses are.</p>
-    <h5>Key terms</h5><dl><dt>Gross primary productivity:</dt> <dd>The total amount of carbon dioxide plants take in and turn into sugars through photosynthesis, a measure of how productive an ecosystem is.</dd><dt>Pluvial:</dt> <dd>A period that is unusually wet, the opposite of a drought.</dd><dt>Soil moisture swing:</dt> <dd>A fast change in how much water the soil holds, such as going from very dry to very wet.</dd></dl>
-    <h5>Why it was picked</h5><p>Shows rapid drought-to-pluvial soil moisture swings increase with warming and cause larger productivity losses.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Studies of climate risk to ecosystems often look at droughts or floods separately. This work suggests that quick switches between the two may add extra harm to plant growth, and that warming makes them more frequent. That could matter for how much carbon land ecosystems can absorb and for planning around crops and forests.</p>
+    <h4>Caveats</h4><p>The abstract does not describe the data, regions or methods, so it is unclear how widely the result applies or how large the losses are.</p>
+    <h4>Key terms</h4><dl><dt>Gross primary productivity:</dt> <dd>The total amount of carbon dioxide plants take in and turn into sugars through photosynthesis, a measure of how productive an ecosystem is.</dd><dt>Pluvial:</dt> <dd>A period that is unusually wet, the opposite of a drought.</dd><dt>Soil moisture swing:</dt> <dd>A fast change in how much water the soil holds, such as going from very dry to very wet.</dd></dl>
+    <h4>Why it was picked</h4><p>Shows rapid drought-to-pluvial soil moisture swings increase with warming and cause larger productivity losses.</p>
+    </div></div>
     <div class="src">Yang, Y., &amp; Zhao, R. (2026). Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity. <em>Nature Climate Change</em>. https://doi.org/10.1038/s41558-026-02819-2<br><a href="https://doi.org/10.1038/s41558-026-02819-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1218,12 +1225,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
     <p>The Gansu-Qinghai region in northwest China sat where mobile herders and settled farmers met. The researchers wanted to know how the people there were related and how their ancestry changed over time. They generated genome-wide DNA data from 369 ancient individuals spanning about 3,000 years and compared them with other populations.</p><p>Bronze Age people there were genetically varied, with ancestry from three sources: farmers of the middle Yellow River, highlanders of the Tibetan Plateau, and a group called Ancient Northeast Asians. In the Iron Age, the paths split. Nomadic groups gained more ancestry from the eastern steppe (the grasslands to the north) while keeping their local Bronze Age ancestry. Farming communities stayed strongly tied to the middle Yellow River farming tradition. In later historical periods, populations became more connected to each other, yet still kept traces of local ancestry.<sup><a href="#ref10">[10]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>The results show how lifestyle and environment shaped who mixed with whom in a major crossroads of East Eurasia. Farmers and herders lived side by side but followed different genetic histories, even while staying in contact. This helps archaeologists and historians interpret how people and cultures moved across this region.</p>
-    <h5>Caveats</h5><p>The abstract describes results from ancient individuals who were sampled, so it may not capture every community in the region. It does not say how much ancestry change came from migration versus other causes.</p>
-    <h5>Key terms</h5><dl><dt>Genome-wide data:</dt> <dd>DNA information collected from many positions across the whole genome, rather than from one small region.</dd><dt>Ancestry:</dt> <dd>The genetic contribution a group inherited from earlier populations.</dd><dt>Agropastoral:</dt> <dd>Relating to both farming (crops) and pastoralism (herding animals).</dd><dt>Eastern steppe:</dt> <dd>The vast grassland belt of Mongolia and nearby regions, historically home to nomadic herders.</dd></dl>
-    <h5>Why it was picked</h5><p>Genome-wide data from 369 ancient individuals reconstruct 3000 years of population history at an agropastoral crossroads.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>The results show how lifestyle and environment shaped who mixed with whom in a major crossroads of East Eurasia. Farmers and herders lived side by side but followed different genetic histories, even while staying in contact. This helps archaeologists and historians interpret how people and cultures moved across this region.</p>
+    <h4>Caveats</h4><p>The abstract describes results from ancient individuals who were sampled, so it may not capture every community in the region. It does not say how much ancestry change came from migration versus other causes.</p>
+    <h4>Key terms</h4><dl><dt>Genome-wide data:</dt> <dd>DNA information collected from many positions across the whole genome, rather than from one small region.</dd><dt>Ancestry:</dt> <dd>The genetic contribution a group inherited from earlier populations.</dd><dt>Agropastoral:</dt> <dd>Relating to both farming (crops) and pastoralism (herding animals).</dd><dt>Eastern steppe:</dt> <dd>The vast grassland belt of Mongolia and nearby regions, historically home to nomadic herders.</dd></dl>
+    <h4>Why it was picked</h4><p>Genome-wide data from 369 ancient individuals reconstruct 3000 years of population history at an agropastoral crossroads.</p>
+    </div></div>
     <div class="src">Mao, X., Yang, X., Hou, H., Liang, Y., Mao, R., Chen, L., Xie, Y., Wu, H., Pei, J., Xu, Y., Wang, R., Zhu, K., He, H., Ma, H., Tao, L., Wang, Y., Bai, T., Yang, Y., Zheng, J., ... Wang, C. (2026). Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia. <em>Science</em>, 394(6828), eaeb5120. https://doi.org/10.1126/science.aeb5120<br><a href="https://doi.org/10.1126/science.aeb5120" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1262,12 +1269,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Soil degradation leads to agricultural and economic costs in a major global breadbasket”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>The South American Pampas is one of the world&#39;s major crop-growing regions. For decades, farmers there have not put back enough nutrients to replace what harvests remove, so the soil&#39;s stored nutrients have slowly run down. The researchers asked what this soil degradation has cost in crop production and in money.</p><p>The abstract says the study puts numbers on the agricultural and economic costs of this decline. It reports that the costs are real and argues that better soil management is needed to keep yields up and protect soil health over the long term. The abstract does not give the methods or the specific figures, so the size of the losses is not stated here.<sup><a href="#ref20">[20]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>The Pampas supplies a lot of the world&#39;s food, so falling soil fertility there could affect farm incomes and food supplies beyond the region. Showing the economic cost of neglecting nutrients may give farmers and policymakers a stronger reason to replenish soils.</p>
-    <h5>Caveats</h5><p>The abstract does not describe the methods or give the size of the losses, so how large or certain the estimated costs are cannot be judged from it.</p>
-    <h5>Key terms</h5><dl><dt>Pampas:</dt> <dd>A large, fertile grassland region of South America that is now heavily farmed.</dd><dt>Nutrient replenishment:</dt> <dd>Adding nutrients, such as through fertilizer, to replace those that crops take out of the soil.</dd><dt>Soil degradation:</dt> <dd>A decline in soil quality that reduces its ability to support healthy crops.</dd></dl>
-    <h5>Why it was picked</h5><p>Quantifies agricultural and economic costs of nutrient depletion in the Pampas, a major global breadbasket.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>The Pampas supplies a lot of the world&#39;s food, so falling soil fertility there could affect farm incomes and food supplies beyond the region. Showing the economic cost of neglecting nutrients may give farmers and policymakers a stronger reason to replenish soils.</p>
+    <h4>Caveats</h4><p>The abstract does not describe the methods or give the size of the losses, so how large or certain the estimated costs are cannot be judged from it.</p>
+    <h4>Key terms</h4><dl><dt>Pampas:</dt> <dd>A large, fertile grassland region of South America that is now heavily farmed.</dd><dt>Nutrient replenishment:</dt> <dd>Adding nutrients, such as through fertilizer, to replace those that crops take out of the soil.</dd><dt>Soil degradation:</dt> <dd>A decline in soil quality that reduces its ability to support healthy crops.</dd></dl>
+    <h4>Why it was picked</h4><p>Quantifies agricultural and economic costs of nutrient depletion in the Pampas, a major global breadbasket.</p>
+    </div></div>
     <div class="src">Monzon, J. P., Andrade, J. F., Rozas, H. S., Wyngaard, N., Tenorio, F. A. M., Andrade, F. H., Bert, F. E., Brihet, J., Calviño, P. A., Cassman, K. G., Dobermann, A., Ferraris, G. N., Ferreyra, J. M., Garcia, F. O., Gayo, S., Juan, M. F. G. S., Mercau, J. L., Regeiro, D., Calvo, N. R., ... Grassini, P. (2026). Soil degradation leads to agricultural and economic costs in a major global breadbasket. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01475-1<br><a href="https://doi.org/10.1038/s43016-026-01475-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1381,6 +1388,25 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <label class="setrow switch"><span><span class="n">Dim papers I've read</span><br><span class="c">Papers you opened fade slightly</span></span><input type="checkbox" id="opt-dimread" role="switch"></label>
       </section>
 
+      <section aria-labelledby="s-study">
+        <h3 id="s-study">Studying and research</h3>
+        <label class="setrow"><span><span class="n">Citation style</span><br><span class="c">Used first when you tap Cite</span></span>
+          <select id="opt-cite" class="pick-select">
+            <option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="harvard">Harvard</option>
+            <option value="vancouver">Vancouver</option><option value="chicago">Chicago</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">My level</span><br><span class="c">Idea Check sizes project plans to this</span></span>
+          <select id="opt-level" class="pick-select">
+            <option value="school">School</option><option value="undergraduate">Undergraduate</option>
+            <option value="masters">Master's</option><option value="phd">PhD</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">Time for a project</span><br><span class="c">The default for Idea Check</span></span>
+          <select id="opt-time" class="pick-select">
+            <option value="weeks">A few weeks</option><option value="term">About a term</option><option value="year">About a year</option>
+          </select></label>
+        <label class="setrow switch"><span><span class="n">Watch my ideas</span><br><span class="c">Tag new papers that match ideas you checked</span></span><input type="checkbox" id="opt-watch" role="switch"></label>
+      </section>
+
       <section aria-labelledby="s-look">
         <h3 id="s-look">Appearance</h3>
         <div class="seg" role="radiogroup" aria-label="Appearance">
@@ -1390,12 +1416,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       </section>
 
+      <details class="advanced">
+        <summary><h3 id="s-idea">Advanced: server for Idea Check and accounts</h3></summary>
       <section aria-labelledby="s-idea">
-        <h3 id="s-idea">Server for Idea Check and accounts</h3>
         <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
       </section>
+      </details>
 
       <section aria-labelledby="s-data">
         <h3 id="s-data">Data and privacy</h3>
@@ -1413,7 +1441,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated Dec 11, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 11, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>

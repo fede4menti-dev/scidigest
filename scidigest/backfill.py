@@ -312,3 +312,69 @@ def retitle_recent(site: Path, days: int = 10, log=print) -> int:
         f.write_text(json.dumps(files[f], ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"  rewrote {len(new_titles)} headline(s) in a clearer style")
     return count
+
+
+# ------------------------------------------------------------------ accuracy fixes
+
+FIX_SYSTEM = HEADLINE_SYSTEM + """
+
+These headlines were flagged by an automatic accuracy check. Each paper lists what was flagged.
+Fix exactly those problems: put back a caveat that was dropped (for example "in mice", "in cells",
+"models suggest"), use only numbers that appear in the summary or original title, say "linked to"
+instead of a cause when the study only found a link, fix grammar, and keep it to 15 words or fewer.
+If a flag is wrong because the headline is already accurate, return the headline unchanged."""
+
+
+def fix_flagged_headlines(site: Path, days: int = 14, log=print) -> int:
+    """Sends headlines the accuracy audit flags back to the AI once, then keeps a fix only if it passes
+    the audit. Applies the new headline to the same paper in every file. Returns papers changed."""
+    from datetime import date, timedelta
+    from . import ai
+    from .audit import audit_paper, digest_files, needs_headline_fix
+    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    files = {f: json.loads(f.read_text(encoding="utf-8")) for f in digest_files(site)}
+    todo = {}
+    for f, d in files.items():
+        if str(d.get("date", "")) < cutoff or not d.get("ai_summaries", True):
+            continue
+        for p in d.get("papers", []):
+            probs = audit_paper(p)
+            if p.get("url") and not p.get("audit_checked") and needs_headline_fix(probs):
+                todo.setdefault(p["url"], (p, probs))
+    if not todo:
+        return 0
+    items = list(todo.values())
+    schema = {"type": "object", "properties": {"headlines": {"type": "array", "items": {"type": "string"}}},
+              "required": ["headlines"], "additionalProperties": False}
+    listing = "\n\n".join(
+        f"[{i}] Current: {p['headline']}\nFlagged: {'; '.join(probs)}\nOriginal title: {p.get('original_title', '')}\n"
+        f"Summary: {p.get('summary', '')[:1200]}\nLimitations: {p.get('limitations', '')[:400]}"
+        for i, (p, probs) in enumerate(items))
+    try:
+        heads = ai.ask_json_cheap(FIX_SYSTEM, f"Return exactly {len(items)} headlines, in order.\n\n{listing}",
+                                  schema, effort="low", max_tokens=4000).get("headlines", [])
+    except Exception as exc:
+        log(f"  ! accuracy fix failed ({exc}); keeping the old headlines")
+        return 0
+    fixes = {}
+    for (p, _), h in zip(items, heads):
+        h = " ".join(str(h).split()).strip().strip('"')
+        trial = {**p, "headline": h}
+        if 3 <= len(h.split()) <= 16 and not needs_headline_fix(audit_paper(trial)):
+            fixes[p["url"]] = h
+    count = 0
+    for f, d in files.items():
+        dirty = False
+        for p in d.get("papers", []):
+            if p.get("url") in todo:
+                p["audit_checked"] = 1          # one attempt per paper, so it never costs twice
+                dirty = True
+                h = fixes.get(p["url"])
+                if h and h != p["headline"]:
+                    p.setdefault("previous_headline", p["headline"])
+                    p["headline"] = h
+                    count += 1
+        if dirty:
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"  accuracy check: {len(todo)} headline(s) flagged, {len(fixes)} fixed")
+    return count

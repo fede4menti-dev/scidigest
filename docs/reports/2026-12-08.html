@@ -75,7 +75,7 @@ a{color:var(--accent)}
 .iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
 .iconbtn svg{width:16px;height:16px}
 @media (min-width:760px){.topbar .iconbtn{display:none}}
-.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 10px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 6px -6px;min-height:40px;padding:0 10px 0 6px;border-radius:10px}
 .back:hover{color:var(--ink)}
 /* "your topics" bar */
 .mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
@@ -95,6 +95,11 @@ a{color:var(--accent)}
 .tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
 .flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
 /* settings panel */
+.pick-select{flex:none;max-width:52%;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:9px 10px;font:inherit;font-size:.92rem;min-height:40px}
+details.advanced{margin-top:6px}details.advanced>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px}
+details.advanced>summary::-webkit-details-marker{display:none}
+details.advanced>summary h3{margin:0;flex:1}details.advanced>summary::after{content:"›";font-size:1.3rem;color:var(--muted);transition:transform .2s}
+details.advanced[open]>summary::after{transform:rotate(90deg)}
 dialog.settings{overflow:hidden;border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
 dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:600px){dialog.settings{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);border-radius:22px 22px 0 0;margin:0;border:0;overflow:hidden}
@@ -123,7 +128,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overflow:auto;padding:4px 20px 20px;flex:1}
 .sheet section{padding-bottom:6px}
 .sheet h4.grp{font-size:.82rem;color:var(--soft);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
-.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:40px;padding:0 10px;margin-right:-10px;border-radius:10px}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px}
 .setrow .n{font-weight:600;font-size:.93rem}.setrow .c{color:var(--muted);font-size:.8rem}
 .seg.small{flex:none;width:190px}.seg.small label{padding:5px}
@@ -136,6 +141,8 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
 .listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
+html[data-theme=dark] .listbtn.danger{color:#f87171}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .listbtn.danger{color:#f87171}}
 .acct{display:grid;gap:10px}
 .acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
 .acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -144,7 +151,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .acct .msg{font-size:.86rem;border-radius:12px;padding:10px 12px}
 .acct .msg.err{background:var(--warn-bg);color:var(--warn)}.acct .msg.ok{background:var(--ok-bg);color:var(--ok)}
 .acct .code{font:600 1.15rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:12px;border-radius:12px;background:var(--ph)}
-.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left;min-height:40px}
 .sheet h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:24px 0 8px;display:flex;justify-content:space-between;align-items:center}
 .sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
@@ -173,8 +180,8 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
 .skip:focus{top:10px}
 .sitefoot{margin-top:40px;color:var(--muted);font-size:.82rem}
-.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
-.sitefoot a{color:var(--soft);text-decoration:none}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 8px -8px}
+.sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
@@ -216,12 +223,12 @@ h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
 .sub{color:var(--soft);font-size:.95rem}
 .intro{max-width:760px;font-size:1.05rem;margin:14px 0 0}
 .note{display:inline-block;margin-top:12px;background:var(--warn-bg);color:var(--warn);padding:6px 10px;border-radius:10px;font-size:.85rem}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;max-width:100%;min-width:0;overscroll-behavior-x:contain}
 .chips button{flex:none;border:1px solid var(--glass-border);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--soft);padding:8px 14px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
 h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .topic-section>h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:18px;align-items:start}
 #report-body:not(.showall):not(.filtering) .over{display:none}
 .morebox{margin-top:22px;max-width:420px}.morebox .small{color:var(--muted);font-size:.85rem;margin:0 0 8px}
 .card{border-radius:24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -261,9 +268,9 @@ div.full{padding:0 18px 20px;max-width:780px}
 @media (min-width:980px){.card.open div.full{max-width:none}
   .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
-  .cols .side h5:first-child{margin-top:0}}
+  .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
-div.full h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
+div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
 .credit{color:var(--muted);font-size:.75rem;padding:8px 18px 0}
@@ -380,12 +387,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Rare variant analyses identify coronary artery disease susceptibility genes and suggest HEATR5A and IFIH1 as therapeutic targets”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Coronary artery disease happens when the arteries feeding the heart narrow. Most earlier genetic work looked at common DNA differences. This study looked at rare variants, which are DNA changes found in very few people, to find more genes that affect risk.</p><p>The researchers tested two kinds of rare changes. Three genes carried more predicted loss-of-function variants (changes expected to switch a gene off) in people with the disease. Six other genes had individual rare missense variants (single-letter changes that alter a protein) linked to disease risk. The title suggests that two of these genes, HEATR5A and IFIH1, could be targets for new drugs.<sup><a href="#ref1">[1]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Finding genes that clearly influence heart disease risk can reveal biology that common-variant studies miss. Genes where rare changes alter risk are also promising places to look for new treatments. The drug-target idea is a suggestion, not a tested treatment.</p>
-    <h5>Caveats</h5><p>The abstract gives no study size or details, and it does not say whether changing HEATR5A or IFIH1 would actually lower disease risk. Their value as drug targets still needs testing.</p>
-    <h5>Key terms</h5><dl><dt>Rare variant:</dt> <dd>A DNA change found in only a small fraction of people.</dd><dt>Loss-of-function variant:</dt> <dd>A DNA change predicted to stop a gene from making a working protein.</dd><dt>Missense variant:</dt> <dd>A single-letter DNA change that swaps one building block in a protein for another.</dd><dt>Burden analysis:</dt> <dd>A test that checks whether people with a disease carry more damaging rare variants in a gene than others do.</dd><dt>Coronary artery disease:</dt> <dd>Narrowing of the arteries that supply blood to the heart muscle.</dd></dl>
-    <h5>Why it was picked</h5><p>A large rare-variant analysis finds new coronary artery disease genes and nominates HEATR5A and IFIH1 as therapeutic targets, and it was published yesterday.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Finding genes that clearly influence heart disease risk can reveal biology that common-variant studies miss. Genes where rare changes alter risk are also promising places to look for new treatments. The drug-target idea is a suggestion, not a tested treatment.</p>
+    <h4>Caveats</h4><p>The abstract gives no study size or details, and it does not say whether changing HEATR5A or IFIH1 would actually lower disease risk. Their value as drug targets still needs testing.</p>
+    <h4>Key terms</h4><dl><dt>Rare variant:</dt> <dd>A DNA change found in only a small fraction of people.</dd><dt>Loss-of-function variant:</dt> <dd>A DNA change predicted to stop a gene from making a working protein.</dd><dt>Missense variant:</dt> <dd>A single-letter DNA change that swaps one building block in a protein for another.</dd><dt>Burden analysis:</dt> <dd>A test that checks whether people with a disease carry more damaging rare variants in a gene than others do.</dd><dt>Coronary artery disease:</dt> <dd>Narrowing of the arteries that supply blood to the heart muscle.</dd></dl>
+    <h4>Why it was picked</h4><p>A large rare-variant analysis finds new coronary artery disease genes and nominates HEATR5A and IFIH1 as therapeutic targets, and it was published yesterday.</p>
+    </div></div>
     <div class="src">Helgadottir, A., Tragante, V., Sveinbjornsson, G., Ivarsdottir, E., Gretarsdottir, S., Thorleifsson, G., Steinthorsdottir, V., Snaebjarnarson, A. S., Thorolfsdottir, R. B., Aegisdottir, H. M., Jonsdottir, I., Saevarsdottir, S., Olafsdottir, T., Jensson, B. O., Stefansdottir, L., Oddsson, A., Helgason, H., Skuladottir, A., Bjornsdottir, G., ... Stefansson, K. (2026). Rare variant analyses identify coronary artery disease susceptibility genes and suggest HEATR5A and IFIH1 as therapeutic targets. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02840-3<br><a href="https://doi.org/10.1038/s41588-026-02840-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -424,12 +431,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Targeting the methionine salvage pathway remodels the cardiac epigenome, rescues metabolism, and attenuates HFpEF”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Heart failure with preserved ejection fraction (HFpEF) is a form of heart failure where the heart pumps out a normal share of its blood but is stiff and works poorly. The researchers asked whether the methionine salvage pathway, a cell route that recycles parts of the amino acid methionine, plays a role in this disease.</p><p>They found that this pathway contributes to HFpEF. In preclinical models (not human patients), they dampened it in three ways: by editing genes, by restricting methionine in the diet, and by giving a compound called methylthioadenosine. Each approach changed how genes are switched on and off in heart cells, improved the heart&#39;s energy metabolism, and prevented HFpEF from developing.<sup><a href="#ref2">[2]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>HFpEF is common and has few good treatments, so finding a new cell pathway that drives it points to possible new targets. The fact that a diet change and a single compound had protective effects suggests several routes to explore. These are early results, so benefits for people remain unproven.</p>
-    <h5>Caveats</h5><p>The evidence comes from preclinical models, so it is not yet known whether these approaches would work or be safe in people with HFpEF.</p>
-    <h5>Key terms</h5><dl><dt>HFpEF:</dt> <dd>Heart failure with preserved ejection fraction: the heart squeezes out a normal fraction of blood but is stiff and fills poorly.</dd><dt>Methionine salvage pathway:</dt> <dd>A series of cell reactions that recycles byproducts back into the amino acid methionine.</dd><dt>Epigenome:</dt> <dd>Chemical marks on DNA and its packaging proteins that control which genes are active, without changing the DNA sequence.</dd><dt>Methylthioadenosine:</dt> <dd>A small molecule made in the methionine salvage pathway, given here as a treatment.</dd><dt>Preclinical model:</dt> <dd>A study in animals or cells done before testing in people.</dd></dl>
-    <h5>Why it was picked</h5><p>Three independent routes of blocking the methionine salvage pathway prevent HFpEF in preclinical models, pointing to a mechanism and treatment for a common disease with few options.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>HFpEF is common and has few good treatments, so finding a new cell pathway that drives it points to possible new targets. The fact that a diet change and a single compound had protective effects suggests several routes to explore. These are early results, so benefits for people remain unproven.</p>
+    <h4>Caveats</h4><p>The evidence comes from preclinical models, so it is not yet known whether these approaches would work or be safe in people with HFpEF.</p>
+    <h4>Key terms</h4><dl><dt>HFpEF:</dt> <dd>Heart failure with preserved ejection fraction: the heart squeezes out a normal fraction of blood but is stiff and fills poorly.</dd><dt>Methionine salvage pathway:</dt> <dd>A series of cell reactions that recycles byproducts back into the amino acid methionine.</dd><dt>Epigenome:</dt> <dd>Chemical marks on DNA and its packaging proteins that control which genes are active, without changing the DNA sequence.</dd><dt>Methylthioadenosine:</dt> <dd>A small molecule made in the methionine salvage pathway, given here as a treatment.</dd><dt>Preclinical model:</dt> <dd>A study in animals or cells done before testing in people.</dd></dl>
+    <h4>Why it was picked</h4><p>Three independent routes of blocking the methionine salvage pathway prevent HFpEF in preclinical models, pointing to a mechanism and treatment for a common disease with few options.</p>
+    </div></div>
     <div class="src">Sun, Q., Su, L., Zhou, Z., Wang, Z., Li, X. S., Elbatreek, M. H., Zhao, Y., Hoeve, J. t., Tao, B., Wan, J., Das, K., Kapelczak, E. D., Espinoza, A., Wang, Y., Liu, Z., Sun, B., Alvarez, J. F., Hilser, J. R., Li, S., ... Deb, A. (2026). Targeting the methionine salvage pathway remodels the cardiac epigenome, rescues metabolism, and attenuates HFpEF. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.021<br><a href="https://doi.org/10.1016/j.cell.2026.11.021" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -468,12 +475,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Molecular signature and functional properties of human pluripotent stem cell-derived brain pericytes”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Pericytes are cells wrapped around tiny brain blood vessels. They help keep the blood-brain barrier (the tight seal that protects the brain from the blood) intact, release growth-supporting factors and clear harmful proteins. When they are lost in brain disease, the barrier leaks and neurons suffer. The researchers asked whether pericytes made from human induced pluripotent stem cells (iPSCs, adult cells reprogrammed to act like early stem cells) are really like the real thing, and whether they could replace lost pericytes.</p><p>They measured thousands of proteins and protein modifications and found the lab-made cells shared 96% of proteins and 98% of phosphorylation sites (small chemical tags that switch proteins on or off) with pericytes taken from human brains. When transplanted into mice that lacked pericytes, the cells moved to brain capillaries and formed mixed human-mouse vessels. They sealed blood-barrier leaks and protected against neuron loss, and this relied on two molecules, PDGFRB and pleiotrophin. In slices of brain tissue from two Alzheimer&#39;s-type mouse models, the cells also cleared amyloid-β plaques and tau, two proteins that build up in disease.<sup><a href="#ref3">[3]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Many brain disorders involve damaged blood vessels and a leaky barrier, but there is no way to replace the lost cells. This work suggests stem cell-derived pericytes could one day fill that gap. It also gives a detailed molecular profile of these cells to guide future work.</p>
-    <h5>Caveats</h5><p>The vessel repair was shown in mice, and the plaque and tau clearing was seen only in brain slices outside the body, so safety and benefit in people remain untested.</p>
-    <h5>Key terms</h5><dl><dt>Pericyte:</dt> <dd>A cell wrapped around small blood vessels that helps support and control them.</dd><dt>Blood–brain barrier (BBB):</dt> <dd>A tightly sealed lining of brain blood vessels that controls what passes from blood into the brain.</dd><dt>Induced pluripotent stem cell (iPSC):</dt> <dd>An adult cell reprogrammed so it can turn into many other cell types.</dd><dt>Phosphorylation:</dt> <dd>Adding a phosphate tag to a protein, which often changes its activity.</dd><dt>Amyloid-β and tau:</dt> <dd>Proteins that clump in the brain in Alzheimer&#39;s disease.</dd></dl>
-    <h5>Why it was picked</h5><p>Human iPSC-derived pericytes transplanted into mice repair blood–brain barrier leaks and clear amyloid-β and tau, a promising cell-therapy route for Alzheimer&#39;s disease.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Many brain disorders involve damaged blood vessels and a leaky barrier, but there is no way to replace the lost cells. This work suggests stem cell-derived pericytes could one day fill that gap. It also gives a detailed molecular profile of these cells to guide future work.</p>
+    <h4>Caveats</h4><p>The vessel repair was shown in mice, and the plaque and tau clearing was seen only in brain slices outside the body, so safety and benefit in people remain untested.</p>
+    <h4>Key terms</h4><dl><dt>Pericyte:</dt> <dd>A cell wrapped around small blood vessels that helps support and control them.</dd><dt>Blood–brain barrier (BBB):</dt> <dd>A tightly sealed lining of brain blood vessels that controls what passes from blood into the brain.</dd><dt>Induced pluripotent stem cell (iPSC):</dt> <dd>An adult cell reprogrammed so it can turn into many other cell types.</dd><dt>Phosphorylation:</dt> <dd>Adding a phosphate tag to a protein, which often changes its activity.</dd><dt>Amyloid-β and tau:</dt> <dd>Proteins that clump in the brain in Alzheimer&#39;s disease.</dd></dl>
+    <h4>Why it was picked</h4><p>Human iPSC-derived pericytes transplanted into mice repair blood–brain barrier leaks and clear amyloid-β and tau, a promising cell-therapy route for Alzheimer&#39;s disease.</p>
+    </div></div>
     <div class="src">Rust, R., Sagare, A. P., Kisler, K., Kim, Y., Zhang, M., Griffin, C., Wang, Y., Clementel, V., Shwartz, A., Fraser, S. E., Torres-Sepulveda, C., Spillard, G., TCW, J., Zlokovic, B. V., &amp; Coba, M. P. (2026). Molecular signature and functional properties of human pluripotent stem cell-derived brain pericytes. <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02518-3<br><a href="https://doi.org/10.1038/s41593-026-02518-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -512,12 +519,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Many high-energy battery cathodes (the electrode that holds lithium during discharge) are layered materials that rely on costly nickel and cobalt. The researchers asked whether very cheap lithium salts, lithium carbonate and lithium sulfate, could serve as cathodes instead. Normally these salts are not useful for this job.</p><p>They implanted copper ions into the two salts, which activated anionic redox. That means the charge-storing reactions happen on the negatively charged part of the compound (the carbonate or sulfate) rather than on a metal. The abstract reports that this reaction became reversible, and that the cathodes could be cycled for an extended period while offering high energy. It does not give specific numbers.<sup><a href="#ref4">[4]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>If cheap lithium salts can work as cathodes, batteries might depend less on expensive nickel and cobalt. This could lower cost while keeping high energy storage. It also suggests a new way to make materials that were thought to be inactive useful.</p>
-    <h5>Caveats</h5><p>The abstract gives no performance numbers, so it is unclear how the capacity and lifetime compare with today&#39;s cathodes. It also does not say whether the method can be scaled up for real batteries.</p>
-    <h5>Key terms</h5><dl><dt>Cathode:</dt> <dd>The battery electrode that takes up lithium ions and electrons when the battery discharges.</dd><dt>Anionic redox:</dt> <dd>Charge storage that happens on negatively charged ions in the material, rather than on a metal such as nickel or cobalt.</dd><dt>Ion implantation:</dt> <dd>Firing ions of an element, here copper, into a material so they become embedded and change its behavior.</dd><dt>Layered cathode:</dt> <dd>A common type of cathode with stacked sheets of metal oxide that lithium moves between.</dd></dl>
-    <h5>Why it was picked</h5><p>Cu-ion implantation makes cheap Li2CO3 and Li2SO4 reversible high-energy cathode materials, which could remove the need for expensive Ni and Co.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>If cheap lithium salts can work as cathodes, batteries might depend less on expensive nickel and cobalt. This could lower cost while keeping high energy storage. It also suggests a new way to make materials that were thought to be inactive useful.</p>
+    <h4>Caveats</h4><p>The abstract gives no performance numbers, so it is unclear how the capacity and lifetime compare with today&#39;s cathodes. It also does not say whether the method can be scaled up for real batteries.</p>
+    <h4>Key terms</h4><dl><dt>Cathode:</dt> <dd>The battery electrode that takes up lithium ions and electrons when the battery discharges.</dd><dt>Anionic redox:</dt> <dd>Charge storage that happens on negatively charged ions in the material, rather than on a metal such as nickel or cobalt.</dd><dt>Ion implantation:</dt> <dd>Firing ions of an element, here copper, into a material so they become embedded and change its behavior.</dd><dt>Layered cathode:</dt> <dd>A common type of cathode with stacked sheets of metal oxide that lithium moves between.</dd></dl>
+    <h4>Why it was picked</h4><p>Cu-ion implantation makes cheap Li2CO3 and Li2SO4 reversible high-energy cathode materials, which could remove the need for expensive Ni and Co.</p>
+    </div></div>
     <div class="src">Yu, M., Wang, J., Liu, X., Li, B., Hao, H., Kao, H., Huang, J., Yadav, A. K., Zhang, N., Zhang, W., Zhang, Q., Wang, T., Li, M., Lu, M., Jung, M. S., Xue, Z., Cho, Y., Kim, M., Feng, G., ... Ji, X. (2026). Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02818-w<br><a href="https://doi.org/10.1038/s41563-026-02818-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -556,12 +563,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Conditional squeezing of a mechanical oscillator approaching the quantum regime”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Squeezed states are states in which the noise in one aspect of an object&#39;s motion is pushed below the usual level, while the noise in the complementary aspect rises. This makes them a useful resource for very precise measurements. The question here was whether a mechanical oscillator, a tiny object that vibrates back and forth, could be put into such a state with its uncertainty close to the smallest possible level.</p><p>The source text says the team prepared a mechanical oscillator in a squeezed state, and describes the squeezing as conditional. The uncertainty in the squeezed motion came close to the zero-point fluctuation level, the unavoidable jitter that remains even in the lowest-energy quantum state. The text gives no further detail on the method or exact numbers, so it is a result approaching the quantum regime rather than clearly inside it.<sup><a href="#ref5">[5]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Squeezed mechanical motion could help make measurements more sensitive than ordinary noise levels allow. Getting a visibly mechanical object close to quantum-limited noise also helps researchers study quantum behaviour in larger, more tangible systems.</p>
-    <h5>Caveats</h5><p>The uncertainty only approaches the zero-point level rather than reaching or beating it, and the provided text gives no details on how it was done or how well it would work for real sensing.</p>
-    <h5>Key terms</h5><dl><dt>Squeezed state:</dt> <dd>A state where the noise in one property, such as position, is reduced below normal, at the cost of more noise in a paired property, such as momentum.</dd><dt>Mechanical oscillator:</dt> <dd>A small object that vibrates back and forth, like a tiny spring or membrane.</dd><dt>Zero-point fluctuations:</dt> <dd>The minimum jitter that quantum physics says remains in an object&#39;s motion even at its lowest energy.</dd><dt>Conditional squeezing:</dt> <dd>Squeezing that is established based on information gained from measurements, rather than being produced regardless of outcomes.</dd></dl>
-    <h5>Why it was picked</h5><p>A mechanical oscillator is squeezed to uncertainty near the zero-point level, a step toward quantum-enhanced precision sensing.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Squeezed mechanical motion could help make measurements more sensitive than ordinary noise levels allow. Getting a visibly mechanical object close to quantum-limited noise also helps researchers study quantum behaviour in larger, more tangible systems.</p>
+    <h4>Caveats</h4><p>The uncertainty only approaches the zero-point level rather than reaching or beating it, and the provided text gives no details on how it was done or how well it would work for real sensing.</p>
+    <h4>Key terms</h4><dl><dt>Squeezed state:</dt> <dd>A state where the noise in one property, such as position, is reduced below normal, at the cost of more noise in a paired property, such as momentum.</dd><dt>Mechanical oscillator:</dt> <dd>A small object that vibrates back and forth, like a tiny spring or membrane.</dd><dt>Zero-point fluctuations:</dt> <dd>The minimum jitter that quantum physics says remains in an object&#39;s motion even at its lowest energy.</dd><dt>Conditional squeezing:</dt> <dd>Squeezing that is established based on information gained from measurements, rather than being produced regardless of outcomes.</dd></dl>
+    <h4>Why it was picked</h4><p>A mechanical oscillator is squeezed to uncertainty near the zero-point level, a step toward quantum-enhanced precision sensing.</p>
+    </div></div>
     <div class="src">Lane, B. B., Chen, J., Pagano, R. E., Aronson, S., Cole, G. D., Yin, X., Sudhir, V., Corbitt, T. R., &amp; Mavalvala, N. (2026). Conditional squeezing of a mechanical oscillator approaching the quantum regime. <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03537-4<br><a href="https://doi.org/10.1038/s41567-026-03537-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -600,12 +607,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Discovery of electrophilic degraders that exploit S N Ar chemistry”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Many drugs work by blocking a protein. A newer idea is to destroy the protein instead, by steering it to the cell&#39;s disposal system. Another approach is to use molecules that form a permanent chemical bond with their target. This work asks whether these two ideas can be combined so that more proteins can be targeted.</p><p>The summary describes a method based on nucleophilic aromatic substitution (SNAr), a reaction in which a reactive ring-shaped group on a molecule is swapped out when it meets a suitable atom on a protein. The researchers showed that this reaction can turn existing inhibitors into degraders by recruiting E3 ligases, the cell enzymes that tag proteins for destruction. The platform is reported to give strong and selective protein degradation, and it does not depend on the usual approach of using a separate ligand that binds the E3 ligase.<sup><a href="#ref6">[6]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Many disease-related proteins are hard to drug with standard methods. A way to turn existing inhibitors into degraders could widen the set of proteins that can be targeted. It could also give chemists a new way to recruit the cell&#39;s disposal machinery.</p>
-    <h5>Caveats</h5><p>The description is brief and gives no details on which proteins were tested, how selective the degraders are in cells, or whether they work in animals or patients.</p>
-    <h5>Key terms</h5><dl><dt>Targeted protein degradation:</dt> <dd>A strategy that makes the cell destroy a chosen protein instead of just blocking it.</dd><dt>E3 ligase:</dt> <dd>A cell enzyme that attaches a tag to proteins, marking them for breakdown.</dd><dt>Covalent inhibitor:</dt> <dd>A drug that forms a lasting chemical bond with its protein target.</dd><dt>Nucleophilic aromatic substitution (SNAr):</dt> <dd>A reaction where an electron-rich atom replaces a leaving group on an electron-poor ring.</dd><dt>Druggable proteome:</dt> <dd>The portion of the cell&#39;s proteins that can be affected by drugs.</dd></dl>
-    <h5>Why it was picked</h5><p>SNAr chemistry converts covalent inhibitors into selective protein degraders, widening the druggable proteome beyond conventional E3-ligand strategies.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Many disease-related proteins are hard to drug with standard methods. A way to turn existing inhibitors into degraders could widen the set of proteins that can be targeted. It could also give chemists a new way to recruit the cell&#39;s disposal machinery.</p>
+    <h4>Caveats</h4><p>The description is brief and gives no details on which proteins were tested, how selective the degraders are in cells, or whether they work in animals or patients.</p>
+    <h4>Key terms</h4><dl><dt>Targeted protein degradation:</dt> <dd>A strategy that makes the cell destroy a chosen protein instead of just blocking it.</dd><dt>E3 ligase:</dt> <dd>A cell enzyme that attaches a tag to proteins, marking them for breakdown.</dd><dt>Covalent inhibitor:</dt> <dd>A drug that forms a lasting chemical bond with its protein target.</dd><dt>Nucleophilic aromatic substitution (SNAr):</dt> <dd>A reaction where an electron-rich atom replaces a leaving group on an electron-poor ring.</dd><dt>Druggable proteome:</dt> <dd>The portion of the cell&#39;s proteins that can be affected by drugs.</dd></dl>
+    <h4>Why it was picked</h4><p>SNAr chemistry converts covalent inhibitors into selective protein degraders, widening the druggable proteome beyond conventional E3-ligand strategies.</p>
+    </div></div>
     <div class="src">Zhuang, Z., Byun, W. S., Kozicka, Z., Shin, S., Ficarro, S. B., Dwyer, B. G., Donovan, K. A., Jiang, Z., Jones, H. M., Abeja, D. M., Nix, M. N., Zhong, J., Słabicki, M., Fischer, E. S., Marto, J. A., Chouchani, E. T., Ebert, B. L., &amp; Gray, N. S. (2026). Discovery of electrophilic degraders that exploit S N Ar chemistry. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02278-4<br><a href="https://doi.org/10.1038/s41557-026-02278-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -646,12 +653,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Local spectroscopy of loop current order in a kagome metal”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
     <p>Some kagome metals, like CsV3Sb5, seem to turn weakly magnetic below about 30 K even though they have no magnetic atoms. One idea is that electrons flow in tiny loops, called loop current order, but it has been hard to test because the loops are too small to image directly and other measurements disagree. The authors placed single cobalt atoms, which carry a magnetic moment, on the cleaved surface at 4 K. They then used a scanning tunneling microscope to measure how the material&#39;s electrons respond near each atom.</p><p>Each cobalt atom produced a localized peak in the electronic signal inside the material&#39;s energy gap, in more than 50 atoms on three samples. The peak faded out around 30 K, the same temperature where the magnetic state is reported to appear. Non-magnetic adsorbates did not produce it, and a titanium-doped sample without the charge density wave showed only an ordinary Kondo effect (a cloud of electrons screening a magnetic atom). Computer simulations of a cobalt spin coupled to loop currents gave a local defect in the loop pattern, which the authors say matches the peak.<sup><a href="#ref12">[12]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Hidden electronic orders are hard to identify because they leave little trace in standard measurements. Using single magnetic atoms as local probes offers a new way to test for them. If the loop-current picture holds, it would explain the odd magnetic and transport behavior seen in this material.</p>
-    <h5>Caveats</h5><p>The match with loop current order is an interpretation backed by simulations, not direct imaging, and other explanations remain debated. This is a preprint that was not yet peer reviewed, so details and numbers in the final published paper may differ.</p>
-    <h5>Key terms</h5><dl><dt>Loop current order:</dt> <dd>A pattern of tiny circulating electron currents in the crystal that produces magnetism at the atomic scale but nearly cancels overall.</dd><dt>Kagome metal:</dt> <dd>A metal whose atoms form a lattice of interlaced triangles and hexagons, like a traditional basket weave.</dd><dt>Charge density wave:</dt> <dd>A repeating ripple in the electron density that changes the crystal&#39;s electronic structure and opens an energy gap.</dd><dt>Scanning tunneling microscope:</dt> <dd>An instrument with an atom-sharp tip that maps surfaces and measures electron energy levels at atomic scale.</dd><dt>Kondo effect:</dt> <dd>The screening of a magnetic atom&#39;s spin by surrounding conducting electrons, which produces a characteristic peak in the signal.</dd></dl>
-    <h5>Why it was picked</h5><p>Atomic-scale magnetic probes show spectroscopic signatures consistent with loop current order in the kagome metal CsV3Sb5, addressing an open question about its time-reversal-symmetry-breaking state.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Hidden electronic orders are hard to identify because they leave little trace in standard measurements. Using single magnetic atoms as local probes offers a new way to test for them. If the loop-current picture holds, it would explain the odd magnetic and transport behavior seen in this material.</p>
+    <h4>Caveats</h4><p>The match with loop current order is an interpretation backed by simulations, not direct imaging, and other explanations remain debated. This is a preprint that was not yet peer reviewed, so details and numbers in the final published paper may differ.</p>
+    <h4>Key terms</h4><dl><dt>Loop current order:</dt> <dd>A pattern of tiny circulating electron currents in the crystal that produces magnetism at the atomic scale but nearly cancels overall.</dd><dt>Kagome metal:</dt> <dd>A metal whose atoms form a lattice of interlaced triangles and hexagons, like a traditional basket weave.</dd><dt>Charge density wave:</dt> <dd>A repeating ripple in the electron density that changes the crystal&#39;s electronic structure and opens an energy gap.</dd><dt>Scanning tunneling microscope:</dt> <dd>An instrument with an atom-sharp tip that maps surfaces and measures electron energy levels at atomic scale.</dd><dt>Kondo effect:</dt> <dd>The screening of a magnetic atom&#39;s spin by surrounding conducting electrons, which produces a characteristic peak in the signal.</dd></dl>
+    <h4>Why it was picked</h4><p>Atomic-scale magnetic probes show spectroscopic signatures consistent with loop current order in the kagome metal CsV3Sb5, addressing an open question about its time-reversal-symmetry-breaking state.</p>
+    </div></div>
     <div class="src">Zheng, J., Chen, C., Zhang, X., Schultz, D. J., Pan, G., Chen, C., Liao, Y. D., Pokharel, G., Salinas, A. C., Yao, Q., Li, L., Wei, Y., Po, H. C., Pan, D., Wu, H., Wilson, S. D., Schmalian, J., Meng, Z. Y., &amp; Jäck, B. (2026). Local spectroscopy of loop current order in a kagome metal. <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03498-8<br><a href="https://doi.org/10.1038/s41567-026-03498-8" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2503.19032" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -690,12 +697,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Photobiocatalytic three-component radical coupling enables asymmetric assembly of congested contiguous stereocentres”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Enzymes rarely bring three separate molecules together in one reaction, and it is even rarer for them to do so while controlling the 3D shape at several neighbouring carbon atoms. These neighbouring, crowded spots are called contiguous stereocentres, and they are hard to make selectively.</p><p>The researchers used a photobiocatalytic approach, meaning an enzyme works together with light to generate reactive radical intermediates. They used it to couple three components in one step. According to the description, the method gave densely substituted amino acids and lactams (ring-shaped amides) with controlled stereochemistry, and it can be applied to a variety of building blocks.<sup><a href="#ref8">[8]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Amino acids and lactams are common building blocks in medicines and natural products, and crowded, well-defined 3D shapes are hard to make by conventional methods. An enzyme-based route that assembles them from three simple parts could give chemists a more selective way to make such molecules.</p>
-    <h5>Caveats</h5><p>The description gives no details on yields, how many building blocks work, or how well the method scales, so its practical range is unclear.</p>
-    <h5>Key terms</h5><dl><dt>Stereocentre:</dt> <dd>An atom, usually carbon, whose four attached groups can be arranged in two mirror-image ways, giving molecules with different 3D shapes.</dd><dt>Photobiocatalysis:</dt> <dd>Using an enzyme together with light to drive a chemical reaction.</dd><dt>Radical:</dt> <dd>A highly reactive molecule fragment with an unpaired electron, which can form new bonds quickly.</dd><dt>Lactam:</dt> <dd>A ring-shaped molecule containing an amide group, found in many drugs.</dd></dl>
-    <h5>Why it was picked</h5><p>A three-component photobiocatalytic radical coupling builds congested contiguous stereocentres in amino acids and lactams, which trimolecular enzymatic reactions rarely achieve.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Amino acids and lactams are common building blocks in medicines and natural products, and crowded, well-defined 3D shapes are hard to make by conventional methods. An enzyme-based route that assembles them from three simple parts could give chemists a more selective way to make such molecules.</p>
+    <h4>Caveats</h4><p>The description gives no details on yields, how many building blocks work, or how well the method scales, so its practical range is unclear.</p>
+    <h4>Key terms</h4><dl><dt>Stereocentre:</dt> <dd>An atom, usually carbon, whose four attached groups can be arranged in two mirror-image ways, giving molecules with different 3D shapes.</dd><dt>Photobiocatalysis:</dt> <dd>Using an enzyme together with light to drive a chemical reaction.</dd><dt>Radical:</dt> <dd>A highly reactive molecule fragment with an unpaired electron, which can form new bonds quickly.</dd><dt>Lactam:</dt> <dd>A ring-shaped molecule containing an amide group, found in many drugs.</dd></dl>
+    <h4>Why it was picked</h4><p>A three-component photobiocatalytic radical coupling builds congested contiguous stereocentres in amino acids and lactams, which trimolecular enzymatic reactions rarely achieve.</p>
+    </div></div>
     <div class="src">Hu, Q., Zheng, C., Mai, B. K., Wang, T., Liu, P., &amp; Yang, Y. (2026). Photobiocatalytic three-component radical coupling enables asymmetric assembly of congested contiguous stereocentres. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02279-3<br><a href="https://doi.org/10.1038/s41557-026-02279-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -734,12 +741,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “A proof and some consequences of the spherical cap conjecture”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>In 1968 Farber conjectured that when you place equal-sized circular caps on a sphere of any dimension, the caps cover the most total area when their centers form a regular simplex. A regular simplex is the higher-dimensional version of an equilateral triangle or a regular tetrahedron, where all points are equally far apart. This holds for D+1 caps on a sphere in D dimensions. This paper proves that claim for every cap size. It also covers cases with fewer caps, from 3 up to D+1, and says exactly when the best arrangement is the only one.</p><p>The proof for fewer caps compares neighboring pieces of the arrangement using a known inequality about volumes (the Borell-Brascamp-Lieb inequality). The cases where that inequality becomes an equality are used to pin down the regular simplex. The authors then draw several consequences. The simplex arrangement gives the largest maximum among Gaussian (bell-curve) variables with standard marginals. This yields sharp cutoffs for multiple testing with any correlations, and valid global tests in linear regression. It also recovers a result about arranging signals on Gaussian communication channels. This is a preprint and has not yet been peer reviewed.<sup><a href="#ref7">[7]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>It settles a problem that stayed open for over 50 years, and shows a pure geometry result can have practical uses. The sharp cutoffs let researchers control false positives when running many tests at once, without needing to know how the tests are correlated. It also gives a firm basis for a question Shannon raised about arranging signals for communication.</p>
-    <h5>Caveats</h5><p>This is a preprint that has not been peer reviewed yet, so the proof still needs expert checking. The statistical and communication applications apply to Gaussian settings, plus noise with a radially nonincreasing density in the decoding case.</p>
-    <h5>Key terms</h5><dl><dt>Regular simplex:</dt> <dd>A set of points that are all the same distance apart, like the corners of an equilateral triangle or regular tetrahedron, extended to higher dimensions.</dd><dt>Spherical cap:</dt> <dd>The region of a sphere&#39;s surface within a fixed angular distance of a chosen center point.</dd><dt>Family-wise error rate (FWER):</dt> <dd>The probability of making at least one false discovery when many hypotheses are tested together.</dd><dt>Borell-Brascamp-Lieb inequality:</dt> <dd>A result from analysis that relates the volumes of sets and functions when they are combined, used here to compare adjacent pieces of the cap arrangement.</dd></dl>
-    <h5>Why it was picked</h5><p>A preprint claims a proof of Farber&#39;s 1968 spherical cap conjecture, with consequences for probability, statistics and information theory.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>It settles a problem that stayed open for over 50 years, and shows a pure geometry result can have practical uses. The sharp cutoffs let researchers control false positives when running many tests at once, without needing to know how the tests are correlated. It also gives a firm basis for a question Shannon raised about arranging signals for communication.</p>
+    <h4>Caveats</h4><p>This is a preprint that has not been peer reviewed yet, so the proof still needs expert checking. The statistical and communication applications apply to Gaussian settings, plus noise with a radially nonincreasing density in the decoding case.</p>
+    <h4>Key terms</h4><dl><dt>Regular simplex:</dt> <dd>A set of points that are all the same distance apart, like the corners of an equilateral triangle or regular tetrahedron, extended to higher dimensions.</dd><dt>Spherical cap:</dt> <dd>The region of a sphere&#39;s surface within a fixed angular distance of a chosen center point.</dd><dt>Family-wise error rate (FWER):</dt> <dd>The probability of making at least one false discovery when many hypotheses are tested together.</dd><dt>Borell-Brascamp-Lieb inequality:</dt> <dd>A result from analysis that relates the volumes of sets and functions when they are combined, used here to compare adjacent pieces of the cap arrangement.</dd></dl>
+    <h4>Why it was picked</h4><p>A preprint claims a proof of Farber&#39;s 1968 spherical cap conjecture, with consequences for probability, statistics and information theory.</p>
+    </div></div>
     <div class="src">Jin, J., Li, J., Tan, H., &amp; Wang, J. (2026). A proof and some consequences of the spherical cap conjecture. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.06442<br><a href="https://doi.org/10.48550/arXiv.2612.06442" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -778,12 +785,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Enhancing non-local interaction modelling for ab initio biomolecular calculations and simulations with ViSNet-PIMA”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Simulating proteins at the accuracy of quantum physics is very costly, because every atom interacts with others, including ones far away. AI models can stand in for these costly calculations, but many handle only nearby atoms well. Cui and colleagues built ViSNet-PIMA, a model designed to learn these long-range interactions between atoms, so it can predict the energy of a molecule and the forces on its atoms.</p><p>The team plugged the model into an advanced simulation framework and tested it on a range of protein structures. According to the abstract, it cut errors in predicted energies and forces by more than 50% compared with existing approaches. The authors say this brings quantum-level accuracy in biomolecular simulation closer to routine use.<sup><a href="#ref13">[13]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Accurate simulations of proteins help researchers study how biological molecules behave and interact, without running every experiment in the lab. If AI can deliver quantum-level accuracy at lower cost, such simulations could become a more everyday tool in biochemistry.</p>
-    <h5>Caveats</h5><p>The abstract gives no details on the size of the proteins tested, the computing cost, or how well the model works on molecules unlike those it was tested on.</p>
-    <h5>Key terms</h5><dl><dt>Ab initio calculation:</dt> <dd>A calculation based on the basic laws of quantum physics, without relying on fitted shortcuts. It is very accurate but computationally expensive.</dd><dt>Long-range (non-local) interactions:</dt> <dd>Forces between atoms that are far apart in a molecule, which are hard for simple models to capture.</dd><dt>Molecular forces:</dt> <dd>The pushes and pulls on each atom, which determine how a molecule moves in a simulation.</dd></dl>
-    <h5>Why it was picked</h5><p>ViSNet-PIMA learns long-range interactions and cuts energy and force errors by more than 50% across diverse proteins, moving quantum-level simulation toward routine use.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Accurate simulations of proteins help researchers study how biological molecules behave and interact, without running every experiment in the lab. If AI can deliver quantum-level accuracy at lower cost, such simulations could become a more everyday tool in biochemistry.</p>
+    <h4>Caveats</h4><p>The abstract gives no details on the size of the proteins tested, the computing cost, or how well the model works on molecules unlike those it was tested on.</p>
+    <h4>Key terms</h4><dl><dt>Ab initio calculation:</dt> <dd>A calculation based on the basic laws of quantum physics, without relying on fitted shortcuts. It is very accurate but computationally expensive.</dd><dt>Long-range (non-local) interactions:</dt> <dd>Forces between atoms that are far apart in a molecule, which are hard for simple models to capture.</dd><dt>Molecular forces:</dt> <dd>The pushes and pulls on each atom, which determine how a molecule moves in a simulation.</dd></dl>
+    <h4>Why it was picked</h4><p>ViSNet-PIMA learns long-range interactions and cuts energy and force errors by more than 50% across diverse proteins, moving quantum-level simulation toward routine use.</p>
+    </div></div>
     <div class="src">Cui, T., Wang, Z., Wang, Z., Sun, X., &amp; Wang, T. (2026). Enhancing non-local interaction modelling for ab initio biomolecular calculations and simulations with ViSNet-PIMA. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01367-w<br><a href="https://doi.org/10.1038/s42256-026-01367-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -822,12 +829,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “A sliding ferroelectric resonant tunnel junction”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Researchers are interested in ferroelectric materials, which hold an internal electric polarization that can be flipped, for building memory that keeps its data without power. One way to read such a memory is to measure the current of electrons that tunnel (pass through a very thin barrier despite lacking the energy to go over it). This paper asks whether a barrier based on sliding ferroelectricity could be used in a better kind of tunnel device.</p><p>The team built a stack of atom-thin layers held together by weak van der Waals forces, known as a van der Waals heterostructure. They report a device called a sliding ferroelectric resonant tunnel junction. In it, electrons tunnel through in a resonant way, meaning current is strongest at particular conditions, and the electrons keep their momentum while doing so. The resonance can be tuned with a gate, an electrode that applies an electric field. The abstract gives no numbers or performance details.<sup><a href="#ref14">[14]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Memory and computing parts that store information without constant power, and can be read through tunnelling currents, are of interest for future electronics. A device whose tunnelling can be tuned by a gate is a step toward such designs. This is a demonstration of the device concept, not a finished technology.</p>
-    <h5>Caveats</h5><p>The abstract gives no measurements, so it is unclear how well the device works, how stable it is, or whether it could be scaled up for real memory chips.</p>
-    <h5>Key terms</h5><dl><dt>Ferroelectric:</dt> <dd>A material with a built-in electric polarization that can be switched by an applied field, which lets it store a bit of information.</dd><dt>Sliding ferroelectricity:</dt> <dd>Polarization that arises and switches when one atomic layer slides slightly relative to its neighbour.</dd><dt>Quantum tunnelling:</dt> <dd>Electrons crossing a thin barrier they would not be able to cross by classical physics.</dd><dt>Resonant tunnelling:</dt> <dd>Tunnelling that is greatly enhanced when the electron&#39;s energy matches an allowed level in the device.</dd><dt>Van der Waals heterostructure:</dt> <dd>A stack of different atom-thin layers held together by weak forces rather than chemical bonds.</dd></dl>
-    <h5>Why it was picked</h5><p>A gate-tunable sliding ferroelectric resonant tunnel junction shows momentum-conserving tunnelling relevant to non-volatile memory.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Memory and computing parts that store information without constant power, and can be read through tunnelling currents, are of interest for future electronics. A device whose tunnelling can be tuned by a gate is a step toward such designs. This is a demonstration of the device concept, not a finished technology.</p>
+    <h4>Caveats</h4><p>The abstract gives no measurements, so it is unclear how well the device works, how stable it is, or whether it could be scaled up for real memory chips.</p>
+    <h4>Key terms</h4><dl><dt>Ferroelectric:</dt> <dd>A material with a built-in electric polarization that can be switched by an applied field, which lets it store a bit of information.</dd><dt>Sliding ferroelectricity:</dt> <dd>Polarization that arises and switches when one atomic layer slides slightly relative to its neighbour.</dd><dt>Quantum tunnelling:</dt> <dd>Electrons crossing a thin barrier they would not be able to cross by classical physics.</dd><dt>Resonant tunnelling:</dt> <dd>Tunnelling that is greatly enhanced when the electron&#39;s energy matches an allowed level in the device.</dd><dt>Van der Waals heterostructure:</dt> <dd>A stack of different atom-thin layers held together by weak forces rather than chemical bonds.</dd></dl>
+    <h4>Why it was picked</h4><p>A gate-tunable sliding ferroelectric resonant tunnel junction shows momentum-conserving tunnelling relevant to non-volatile memory.</p>
+    </div></div>
     <div class="src">Raab, N., Yadav, R., Bloch, Y., Yeo, Y., Maoz, C. V., Sharaby, Y., Plutnarová, I., Sofer, Z., Watanabe, K., Taniguchi, T., &amp; Shalom, M. B. (2026). A sliding ferroelectric resonant tunnel junction. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02826-w<br><a href="https://doi.org/10.1038/s41563-026-02826-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -866,12 +873,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “In situ optical monitoring reveals non-self-limiting growth of polyamide films governing nanofiltration performance”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Water-filtering membranes called nanofiltration membranes are made by a fast reaction at the boundary between two liquids, forming a thin polyamide plastic film. This reaction is so quick that it has been hard to watch as it happens. The researchers used the fact that the film is partly see-through: how much light it absorbs can serve as a gentle, non-damaging probe of how much film has formed.</p><p>They found that absorbance rose in a straight-line relationship with the film&#39;s mass per area and its thickness. This let them work out a reaction rate constant for the piperazine and trimesoyl chloride chemicals they used. Against the common belief that the reaction slows as the film thickens, they found it ran at roughly constant speed over the time range useful for making these membranes. Linking the reaction rates to how well the membranes filtered, they found that performance depends on the balance between the polymerization rate and how much polyamide is produced.<sup><a href="#ref15">[15]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Membranes for cleaning water are often made by trial and error. Being able to watch the film grow and tie its growth to filtering performance could make membrane design more predictable. That may help produce better membranes to ease water shortages.</p>
-    <h5>Caveats</h5><p>The abstract describes results for one chemical pair, piperazine and trimesoyl chloride, so it is unclear how far the findings apply to other membrane chemistries. The constant growth rate was found only within the practical fabrication window, not for all times.</p>
-    <h5>Key terms</h5><dl><dt>Nanofiltration membrane:</dt> <dd>A very thin filter that lets water through while holding back small particles and many dissolved salts.</dd><dt>Interfacial polymerization:</dt> <dd>A reaction where two chemicals dissolved in liquids that don&#39;t mix meet at their boundary and join into a plastic film.</dd><dt>Polyamide:</dt> <dd>A plastic made of repeating units linked by amide bonds, used here as the filtering layer.</dd><dt>Absorbance:</dt> <dd>A measure of how much light a material soaks up as light passes through it.</dd><dt>Self-limiting growth:</dt> <dd>Growth that slows down as the film gets thicker, because the film itself hinders further reaction.</dd></dl>
-    <h5>Why it was picked</h5><p>In situ optical monitoring shows that polyamide film growth is not self-limiting, which gives design rules for nanofiltration membranes used in water purification.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Membranes for cleaning water are often made by trial and error. Being able to watch the film grow and tie its growth to filtering performance could make membrane design more predictable. That may help produce better membranes to ease water shortages.</p>
+    <h4>Caveats</h4><p>The abstract describes results for one chemical pair, piperazine and trimesoyl chloride, so it is unclear how far the findings apply to other membrane chemistries. The constant growth rate was found only within the practical fabrication window, not for all times.</p>
+    <h4>Key terms</h4><dl><dt>Nanofiltration membrane:</dt> <dd>A very thin filter that lets water through while holding back small particles and many dissolved salts.</dd><dt>Interfacial polymerization:</dt> <dd>A reaction where two chemicals dissolved in liquids that don&#39;t mix meet at their boundary and join into a plastic film.</dd><dt>Polyamide:</dt> <dd>A plastic made of repeating units linked by amide bonds, used here as the filtering layer.</dd><dt>Absorbance:</dt> <dd>A measure of how much light a material soaks up as light passes through it.</dd><dt>Self-limiting growth:</dt> <dd>Growth that slows down as the film gets thicker, because the film itself hinders further reaction.</dd></dl>
+    <h4>Why it was picked</h4><p>In situ optical monitoring shows that polyamide film growth is not self-limiting, which gives design rules for nanofiltration membranes used in water purification.</p>
+    </div></div>
     <div class="src">Xing, J., Shao, S., Mi, B., Liu, X., Lu, J., Zhou, S., Qu, F., &amp; Tang, C. Y. (2026). In situ optical monitoring reveals non-self-limiting growth of polyamide films governing nanofiltration performance. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80355-5<br><a href="https://doi.org/10.1038/s41467-026-80355-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -910,12 +917,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Self-assembled nanoparticles inside mitochondria induce pyroptosis, stimulating antitumour immunity”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>The question: can tumour cells be killed, and the immune system alerted, without toxic drugs, radiation or added immune boosters? The researchers designed short peptide derivatives (small chains of amino acids) that link up with each other, or self-assemble, into nanoparticles inside the mitochondria of tumour cells. Mitochondria are the cell&#39;s energy-producing compartments.</p><p>According to the abstract, the growing particles physically disrupt the mitochondria. This sets off pyroptosis, an inflammatory form of cell death that depends on a protein called gasdermin E (GSDME). The approach suppressed primary tumours, stimulated an immune response across the body, and created long-term immune memory that helped prevent the tumour from coming back. The abstract does not say which models were used, but this appears to be preclinical work rather than a human trial.<sup><a href="#ref9">[9]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Many cancer treatments rely on toxic drugs or radiation, or need extra substances to wake up the immune system. Here the physical damage from the particles themselves both kills tumour cells and draws in the immune system. If this holds up, it points to a simpler way of turning a tumour into its own trigger for immune protection.</p>
-    <h5>Caveats</h5><p>The abstract does not describe which tumour types or models were tested, or how well this would translate to people. Results at this stage need confirming in more settings before clinical use is considered.</p>
-    <h5>Key terms</h5><dl><dt>Self-assembly:</dt> <dd>Small molecules spontaneously joining together into larger ordered structures, here nanoparticles.</dd><dt>Mitochondria:</dt> <dd>Compartments inside cells that produce most of the cell&#39;s energy.</dd><dt>Pyroptosis:</dt> <dd>A fiery, inflammatory type of programmed cell death that alerts the immune system.</dd><dt>Gasdermin E (GSDME):</dt> <dd>A protein that, when activated, makes holes in the cell membrane and drives pyroptosis.</dd><dt>Immune memory:</dt> <dd>The immune system&#39;s ability to remember a target and respond quickly if it returns.</dd></dl>
-    <h5>Why it was picked</h5><p>Peptide nanoparticles that self-assemble inside tumour mitochondria trigger pyroptosis and long-lasting antitumour immune memory without cytotoxic payloads, adjuvants or irradiation.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Many cancer treatments rely on toxic drugs or radiation, or need extra substances to wake up the immune system. Here the physical damage from the particles themselves both kills tumour cells and draws in the immune system. If this holds up, it points to a simpler way of turning a tumour into its own trigger for immune protection.</p>
+    <h4>Caveats</h4><p>The abstract does not describe which tumour types or models were tested, or how well this would translate to people. Results at this stage need confirming in more settings before clinical use is considered.</p>
+    <h4>Key terms</h4><dl><dt>Self-assembly:</dt> <dd>Small molecules spontaneously joining together into larger ordered structures, here nanoparticles.</dd><dt>Mitochondria:</dt> <dd>Compartments inside cells that produce most of the cell&#39;s energy.</dd><dt>Pyroptosis:</dt> <dd>A fiery, inflammatory type of programmed cell death that alerts the immune system.</dd><dt>Gasdermin E (GSDME):</dt> <dd>A protein that, when activated, makes holes in the cell membrane and drives pyroptosis.</dd><dt>Immune memory:</dt> <dd>The immune system&#39;s ability to remember a target and respond quickly if it returns.</dd></dl>
+    <h4>Why it was picked</h4><p>Peptide nanoparticles that self-assemble inside tumour mitochondria trigger pyroptosis and long-lasting antitumour immune memory without cytotoxic payloads, adjuvants or irradiation.</p>
+    </div></div>
     <div class="src">Self-assembled nanoparticles inside mitochondria induce pyroptosis, stimulating antitumour immunity. (2026). <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02305-y<br><a href="https://doi.org/10.1038/s41565-026-02305-y" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -954,12 +961,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Structural basis of translation in transcription-translation coupling”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>In bacteria, the enzyme that copies DNA into RNA (RNA polymerase) and the ribosome, which reads that RNA to build proteins, work at the same time on the same RNA strand. This linking, called transcription-translation coupling, helps cells make proteins efficiently. The question here is how the two machines stay connected while the ribosome moves along the RNA through the different steps of building a protein.</p><p>The authors used cryo-EM, a method that freezes molecules and images them in 3D, to capture structures of these paired complexes at each stage of translation. They saw three kinds of arrangements: loosely coupled, tightly coupled, and collided, where the two machines run into each other. Their structures show how these states can switch from one to another and how the pairing copes with the ribosome&#39;s movements.<sup><a href="#ref10">[10]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Making proteins from genes is central to how all cells live, and bacteria do it in a distinctive, tightly linked way. Seeing the actual shapes of these machines at different steps helps explain how bacteria keep the process running smoothly. This is basic knowledge that could inform later work on bacterial biology.</p>
-    <h5>Caveats</h5><p>The abstract describes structural snapshots, which show what shapes are possible but not directly how often each state occurs inside living cells.</p>
-    <h5>Key terms</h5><dl><dt>Transcription:</dt> <dd>Copying a gene&#39;s DNA sequence into an RNA molecule.</dd><dt>Translation:</dt> <dd>Reading an RNA message to build a protein, done by the ribosome.</dd><dt>Ribosome:</dt> <dd>A molecular machine that assembles proteins by reading RNA.</dd><dt>RNA polymerase:</dt> <dd>The enzyme that makes RNA by copying DNA.</dd><dt>Cryo-EM:</dt> <dd>Cryo-electron microscopy, a technique that images frozen molecules to reveal their 3D structure.</dd></dl>
-    <h5>Why it was picked</h5><p>Cryo-EM structures at each stage of translation show how loosely coupled, tightly coupled and collided transcription–translation states interconvert.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Making proteins from genes is central to how all cells live, and bacteria do it in a distinctive, tightly linked way. Seeing the actual shapes of these machines at different steps helps explain how bacteria keep the process running smoothly. This is basic knowledge that could inform later work on bacterial biology.</p>
+    <h4>Caveats</h4><p>The abstract describes structural snapshots, which show what shapes are possible but not directly how often each state occurs inside living cells.</p>
+    <h4>Key terms</h4><dl><dt>Transcription:</dt> <dd>Copying a gene&#39;s DNA sequence into an RNA molecule.</dd><dt>Translation:</dt> <dd>Reading an RNA message to build a protein, done by the ribosome.</dd><dt>Ribosome:</dt> <dd>A molecular machine that assembles proteins by reading RNA.</dd><dt>RNA polymerase:</dt> <dd>The enzyme that makes RNA by copying DNA.</dd><dt>Cryo-EM:</dt> <dd>Cryo-electron microscopy, a technique that images frozen molecules to reveal their 3D structure.</dd></dl>
+    <h4>Why it was picked</h4><p>Cryo-EM structures at each stage of translation show how loosely coupled, tightly coupled and collided transcription–translation states interconvert.</p>
+    </div></div>
     <div class="src">Zhang, J., Lu, G., Zhou, W., Molodtsov, V., Cheng, Z., Zhang, Y., Li, R., Jiang, Z., Yang, M., Li, L., Shao, H., Lin, W., Zhou, X., Ebright, R. H., Lin, J., &amp; Wang, C. (2026). Structural basis of translation in transcription-translation coupling. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80040-7<br><a href="https://doi.org/10.1038/s41467-026-80040-7" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -998,12 +1005,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Tracking maternal proteins reveals organelle recycling through the residual body in Toxoplasma gondii”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Toxoplasma gondii, a single-celled parasite, multiplies by building two daughter cells inside a mother cell, a process called endodyogeny. The daughters need a full set of organelles (small functional compartments), but it was unclear which ones come from the mother and which are made from scratch. The researchers used a two-colour labelling method with a tag called HaloTag, which let them tell old maternal proteins from newly made ones as the parasites divided.</p><p>They found three patterns. Rhoptries and micronemes, which are organelles involved in invading host cells, are handed down intact. The Golgi apparatus and the apicoplast are stretched and split, with new material added. The inner membrane complex, a structural layer under the surface, is broken down and rebuilt from new proteins. They also found that a motor protein, Myosin F, helps move maternal micronemes and rhoptries to the daughters. Without it, these organelles pile up in the residual body, a leftover compartment, and restoring Myosin F lets the stuck micronemes move on to the daughters.<sup><a href="#ref16">[16]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>This shows how a parasite divides and equips its offspring, a process that must work for the infection to spread. It suggests the residual body is an active recycling site rather than a waste bin. Understanding these steps could point to parasite-specific weak spots.</p>
-    <h5>Caveats</h5><p>The abstract describes work in cultured Toxoplasma parasites, so it is unclear how closely this matches what happens during infection in animals. It also does not say whether the recycling is essential for parasite survival.</p>
-    <h5>Key terms</h5><dl><dt>Endodyogeny:</dt> <dd>A way of dividing in which two daughter cells form inside a mother cell, which is then used up.</dd><dt>Residual body:</dt> <dd>A compartment left behind after division that the study shows can hold and redistribute maternal material.</dd><dt>Pulse-chase labelling:</dt> <dd>Marking proteins at one time point with one colour and later ones with another, so old and new proteins can be told apart.</dd><dt>Myosin F (MyoF):</dt> <dd>A motor protein that helps move maternal micronemes and rhoptries to the daughter parasites.</dd><dt>Micronemes and rhoptries:</dt> <dd>Secretory organelles the parasite uses to invade host cells.</dd></dl>
-    <h5>Why it was picked</h5><p>Tracking maternal proteins reveals organelle recycling through the residual body during Toxoplasma replication.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>This shows how a parasite divides and equips its offspring, a process that must work for the infection to spread. It suggests the residual body is an active recycling site rather than a waste bin. Understanding these steps could point to parasite-specific weak spots.</p>
+    <h4>Caveats</h4><p>The abstract describes work in cultured Toxoplasma parasites, so it is unclear how closely this matches what happens during infection in animals. It also does not say whether the recycling is essential for parasite survival.</p>
+    <h4>Key terms</h4><dl><dt>Endodyogeny:</dt> <dd>A way of dividing in which two daughter cells form inside a mother cell, which is then used up.</dd><dt>Residual body:</dt> <dd>A compartment left behind after division that the study shows can hold and redistribute maternal material.</dd><dt>Pulse-chase labelling:</dt> <dd>Marking proteins at one time point with one colour and later ones with another, so old and new proteins can be told apart.</dd><dt>Myosin F (MyoF):</dt> <dd>A motor protein that helps move maternal micronemes and rhoptries to the daughter parasites.</dd><dt>Micronemes and rhoptries:</dt> <dd>Secretory organelles the parasite uses to invade host cells.</dd></dl>
+    <h4>Why it was picked</h4><p>Tracking maternal proteins reveals organelle recycling through the residual body during Toxoplasma replication.</p>
+    </div></div>
     <div class="src">Knoerzer-Suckow, J. v., Sazegar, P., Periz, J., Gras, S., &amp; Meissner, M. (2026). Tracking maternal proteins reveals organelle recycling through the residual body in Toxoplasma gondii. eLife. https://doi.org/10.7554/<em>eLife</em>.108685<br><a href="https://doi.org/10.7554/eLife.108685" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.7554/elife.108685.3" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -1042,12 +1049,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Similar trophic levels in dinosaur and modern ecosystems”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Scientists wanted to know how dinosaur food webs were built, since this is debated. Nitrogen comes in two forms with different weights, and the ratio of the two (δ15N) rises as you move up the food chain, so it can reveal what an animal ate. This is hard to use on fossils because the organic material that carries the signal usually rots away.</p><p>The team showed that small amounts of organic matter trapped inside tooth enamel can survive for hundreds of millions of years and keep their original nitrogen signal. They measured it in teeth from three North American dinosaur communities: two from the Late Cretaceous (Dinosaur Park and Hell Creek) and one from the Late Jurassic (Morrison). The gap between meat-eaters and plant-eaters matched the gap seen in modern and Pliocene mammals. This suggests dinosaur ecosystems had three levels: plants, plant-eaters and meat-eaters that eat plant-eaters.<sup><a href="#ref11">[11]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>It gives researchers a new way to study the diets of extinct animals from chemistry rather than guesswork. It also suggests that the three-level limit on land food webs has held for well over 100 million years, despite very different animals.</p>
-    <h5>Caveats</h5><p>The study covers three North American dinosaur communities, so other times and regions may differ. The abstract does not say how many teeth were sampled.</p>
-    <h5>Key terms</h5><dl><dt>δ15N (nitrogen isotope ratio):</dt> <dd>The ratio of heavy to light nitrogen in a tissue, which tends to go up at each step up the food chain.</dd><dt>Trophic level:</dt> <dd>An organism&#39;s position in a food chain, such as producer, plant-eater or meat-eater.</dd><dt>Enamel-bound organic matter:</dt> <dd>Tiny amounts of organic material locked inside tooth enamel that can be protected from decay.</dd><dt>Proxy:</dt> <dd>A measurable trace used to infer something that cannot be observed directly, like ancient diet.</dd></dl>
-    <h5>Why it was picked</h5><p>Nitrogen isotopes in dinosaur tooth enamel show trophic structure similar to modern and Pliocene mammal communities, a novel window into dinosaur ecosystems.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>It gives researchers a new way to study the diets of extinct animals from chemistry rather than guesswork. It also suggests that the three-level limit on land food webs has held for well over 100 million years, despite very different animals.</p>
+    <h4>Caveats</h4><p>The study covers three North American dinosaur communities, so other times and regions may differ. The abstract does not say how many teeth were sampled.</p>
+    <h4>Key terms</h4><dl><dt>δ15N (nitrogen isotope ratio):</dt> <dd>The ratio of heavy to light nitrogen in a tissue, which tends to go up at each step up the food chain.</dd><dt>Trophic level:</dt> <dd>An organism&#39;s position in a food chain, such as producer, plant-eater or meat-eater.</dd><dt>Enamel-bound organic matter:</dt> <dd>Tiny amounts of organic material locked inside tooth enamel that can be protected from decay.</dd><dt>Proxy:</dt> <dd>A measurable trace used to infer something that cannot be observed directly, like ancient diet.</dd></dl>
+    <h4>Why it was picked</h4><p>Nitrogen isotopes in dinosaur tooth enamel show trophic structure similar to modern and Pliocene mammal communities, a novel window into dinosaur ecosystems.</p>
+    </div></div>
     <div class="src">Scher, M. A., Leichliter, J. N., Tütken, T., Fricke, H. C., Lüdecke, T., Lyson, T. R., Higgins, J. A., Haug, G. H., Sigman, D. M., &amp; Martínez-García, A. (2026). Similar trophic levels in dinosaur and modern ecosystems. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03248-2<br><a href="https://doi.org/10.1038/s41559-026-03248-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1086,12 +1093,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Nitrogen and iron redox coupling altered iron formation composition in a cooling Precambrian ocean”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Banded iron formations are layered rocks laid down in Precambrian oceans, the seas of Earth&#39;s early history. Early ones were rich in magnetite, an iron oxide, while later ones were mostly haematite, another iron oxide. The question is why the dominant mineral changed as the ocean cooled.</p><p>The authors studied a hot spring as a stand-in for the ancient ocean. Their results suggest that coupled electron-transfer (redox) reactions between iron and nitrogen could have driven the switch from magnetite at high temperature to haematite at low temperature. The abstract gives few further details, so this is an interpretation based on a modern analogue, not a direct look at the ancient ocean.<sup><a href="#ref17">[17]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Banded iron formations record how Earth&#39;s oceans and chemistry changed over billions of years. Knowing why their minerals changed helps scientists read that record, and it points to nitrogen as a possible player in ancient iron cycling.</p>
-    <h5>Caveats</h5><p>A hot spring is only a stand-in for the ancient ocean, so the conclusion is a suggestion, not proof. The abstract uses the word &#39;may&#39;, so the mechanism is still a hypothesis.</p>
-    <h5>Key terms</h5><dl><dt>Banded iron formation:</dt> <dd>A layered sedimentary rock made of alternating iron-rich and silica-rich bands, formed mostly in ancient oceans.</dd><dt>Redox coupling:</dt> <dd>Linked chemical reactions in which one substance gives up electrons and another takes them, so both change together.</dd><dt>Magnetite:</dt> <dd>A black, magnetic iron oxide that contains both Fe(II) and Fe(III) iron.</dd><dt>Haematite:</dt> <dd>A reddish iron oxide containing only Fe(III) iron.</dd><dt>Analogue study:</dt> <dd>Research on a modern place or system that resembles an ancient one, used to infer how the past worked.</dd></dl>
-    <h5>Why it was picked</h5><p>A hot spring analogue study links iron–nitrogen redox coupling to the shift in banded iron formation mineralogy as the Precambrian ocean cooled.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Banded iron formations record how Earth&#39;s oceans and chemistry changed over billions of years. Knowing why their minerals changed helps scientists read that record, and it points to nitrogen as a possible player in ancient iron cycling.</p>
+    <h4>Caveats</h4><p>A hot spring is only a stand-in for the ancient ocean, so the conclusion is a suggestion, not proof. The abstract uses the word &#39;may&#39;, so the mechanism is still a hypothesis.</p>
+    <h4>Key terms</h4><dl><dt>Banded iron formation:</dt> <dd>A layered sedimentary rock made of alternating iron-rich and silica-rich bands, formed mostly in ancient oceans.</dd><dt>Redox coupling:</dt> <dd>Linked chemical reactions in which one substance gives up electrons and another takes them, so both change together.</dd><dt>Magnetite:</dt> <dd>A black, magnetic iron oxide that contains both Fe(II) and Fe(III) iron.</dd><dt>Haematite:</dt> <dd>A reddish iron oxide containing only Fe(III) iron.</dd><dt>Analogue study:</dt> <dd>Research on a modern place or system that resembles an ancient one, used to infer how the past worked.</dd></dl>
+    <h4>Why it was picked</h4><p>A hot spring analogue study links iron–nitrogen redox coupling to the shift in banded iron formation mineralogy as the Precambrian ocean cooled.</p>
+    </div></div>
     <div class="src">Huang, L., Dong, Y., Ma, L., Li, L., Nie, N. X., Wu, G., Jiang, H., &amp; Dong, H. (2026). Nitrogen and iron redox coupling altered iron formation composition in a cooling Precambrian ocean. <em>Nature Geoscience</em>. https://doi.org/10.1038/s41561-026-02146-3<br><a href="https://doi.org/10.1038/s41561-026-02146-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1130,12 +1137,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “Attention–emotion signatures of urban heat perception”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Most research on how people see urban heat does not capture their emotions or the context in which they talk about it. The authors built a framework that links what people pay attention to with the emotions they express. They applied it to social media data from four countries.</p><p>They found that certain pairings of attention and emotion appear consistently across the data, forming stable signatures. Other pairings changed depending on context. The abstract gives no further detail on which emotions or places were involved.<sup><a href="#ref18">[18]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Cities plan heat responses partly around how people experience hot weather. Knowing which concerns and feelings stay constant, and which depend on local context, could help officials communicate and plan more suitably for different places.</p>
-    <h5>Caveats</h5><p>The abstract does not say how many posts were analyzed or which countries were included. Social media users may not represent everyone, so the patterns may not hold for the wider population.</p>
-    <h5>Key terms</h5><dl><dt>Urban heat:</dt> <dd>Extra warmth in cities, where buildings and paved surfaces hold and release heat.</dd><dt>Attention–emotion framework:</dt> <dd>A method that pairs what people focus on in their posts with the emotions they express about it.</dd><dt>Signature:</dt> <dd>A repeated pattern in the data, here a typical pairing of attention and emotion.</dd></dl>
-    <h5>Why it was picked</h5><p>A social-media analysis across four countries maps emotional and attention responses to urban heat, adding a human dimension to heat exposure.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Cities plan heat responses partly around how people experience hot weather. Knowing which concerns and feelings stay constant, and which depend on local context, could help officials communicate and plan more suitably for different places.</p>
+    <h4>Caveats</h4><p>The abstract does not say how many posts were analyzed or which countries were included. Social media users may not represent everyone, so the patterns may not hold for the wider population.</p>
+    <h4>Key terms</h4><dl><dt>Urban heat:</dt> <dd>Extra warmth in cities, where buildings and paved surfaces hold and release heat.</dd><dt>Attention–emotion framework:</dt> <dd>A method that pairs what people focus on in their posts with the emotions they express about it.</dd><dt>Signature:</dt> <dd>A repeated pattern in the data, here a typical pairing of attention and emotion.</dd></dl>
+    <h4>Why it was picked</h4><p>A social-media analysis across four countries maps emotional and attention responses to urban heat, adding a human dimension to heat exposure.</p>
+    </div></div>
     <div class="src">You, M., Yang, T., Huang, J., Qiu, W., Yang, Z., Guan, C., Guo, Y., &amp; Ji, J. S. (2026). Attention–emotion signatures of urban heat perception. <em>Nature Climate Change</em>. https://doi.org/10.1038/s41558-026-02799-3<br><a href="https://doi.org/10.1038/s41558-026-02799-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1174,12 +1181,12 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “β-ketoacyl-CoA synthase encoding gene SEQ6 coordinates rice storage and eating quality”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
     <p>Stored rice goes stale because its fats break down and oxidize, which spoils flavor and nutrition. Scientists often judge how well rice stores by measuring free fatty acids (FFAs), fats released from larger molecules, in brown rice. The researchers looked for genes that control FFA levels in rice grains.</p><p>They found a gene, SEQ6, that makes an enzyme called β-ketoacyl-CoA synthase, which helps build very long fatty acids. A small DNA change in the gene&#39;s promoter (the switch region that controls how active the gene is) alters the mix of these fats in the grain and changes how fats break down during storage. A protein called OsNF-YB1 turns SEQ6 down, and it does so more strongly for one version of the gene than the other. SEQ6 also affects eating quality: it influences how starch and fats bind into complexes, which changes how the starch gels when cooked, its heat stability and its texture. The storage-friendly version is not yet common in japonica rice (a major rice type), so editing the gene could improve both traits.<sup><a href="#ref19">[19]</a></sup></p>
-    </div><aside class="side">
-    <h5>Why it matters</h5><p>Rice that spoils in storage wastes food and limits how far and how long it can be shipped. Finding one gene that influences both shelf life and cooked texture could help breeders improve both at once, instead of trading one against the other.</p>
-    <h5>Caveats</h5><p>The abstract does not describe field tests or how edited rice would perform in practice, so the benefit of genome editing for storage and eating quality is still a prospect rather than a demonstrated result.</p>
-    <h5>Key terms</h5><dl><dt>Free fatty acids (FFAs):</dt> <dd>Fats that have broken off from larger fat molecules; higher levels in brown rice signal poorer storage quality.</dd><dt>β-ketoacyl-CoA synthase (KCS):</dt> <dd>An enzyme that takes part in building very long fatty acids.</dd><dt>VLCFA:</dt> <dd>Very long-chain fatty acids, fats with unusually long carbon chains.</dd><dt>Promoter:</dt> <dd>A stretch of DNA next to a gene that helps control how active the gene is.</dd><dt>Starch-lipid complex:</dt> <dd>A structure formed when fats become bound to starch, which changes how the starch behaves when cooked.</dd><dt>Haplotype:</dt> <dd>A set of DNA variants that are inherited together.</dd></dl>
-    <h5>Why it was picked</h5><p>The SEQ6 gene improves rice storage stability and eating quality together, two traits that are usually negatively correlated.</p>
-    </aside></div>
+    </div><div class="side">
+    <h4>Why it matters</h4><p>Rice that spoils in storage wastes food and limits how far and how long it can be shipped. Finding one gene that influences both shelf life and cooked texture could help breeders improve both at once, instead of trading one against the other.</p>
+    <h4>Caveats</h4><p>The abstract does not describe field tests or how edited rice would perform in practice, so the benefit of genome editing for storage and eating quality is still a prospect rather than a demonstrated result.</p>
+    <h4>Key terms</h4><dl><dt>Free fatty acids (FFAs):</dt> <dd>Fats that have broken off from larger fat molecules; higher levels in brown rice signal poorer storage quality.</dd><dt>β-ketoacyl-CoA synthase (KCS):</dt> <dd>An enzyme that takes part in building very long fatty acids.</dd><dt>VLCFA:</dt> <dd>Very long-chain fatty acids, fats with unusually long carbon chains.</dd><dt>Promoter:</dt> <dd>A stretch of DNA next to a gene that helps control how active the gene is.</dd><dt>Starch-lipid complex:</dt> <dd>A structure formed when fats become bound to starch, which changes how the starch behaves when cooked.</dd><dt>Haplotype:</dt> <dd>A set of DNA variants that are inherited together.</dd></dl>
+    <h4>Why it was picked</h4><p>The SEQ6 gene improves rice storage stability and eating quality together, two traits that are usually negatively correlated.</p>
+    </div></div>
     <div class="src">Cui, J., Kong, X., Tang, L., Yu, X., Yu, Y., Liang, C., Zhao, X., Fei, C., Jing, Y., Sun, J., &amp; Chen, W. (2026). β-ketoacyl-CoA synthase encoding gene SEQ6 coordinates rice storage and eating quality. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79851-5<br><a href="https://doi.org/10.1038/s41467-026-79851-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1293,6 +1300,25 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <label class="setrow switch"><span><span class="n">Dim papers I've read</span><br><span class="c">Papers you opened fade slightly</span></span><input type="checkbox" id="opt-dimread" role="switch"></label>
       </section>
 
+      <section aria-labelledby="s-study">
+        <h3 id="s-study">Studying and research</h3>
+        <label class="setrow"><span><span class="n">Citation style</span><br><span class="c">Used first when you tap Cite</span></span>
+          <select id="opt-cite" class="pick-select">
+            <option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="harvard">Harvard</option>
+            <option value="vancouver">Vancouver</option><option value="chicago">Chicago</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">My level</span><br><span class="c">Idea Check sizes project plans to this</span></span>
+          <select id="opt-level" class="pick-select">
+            <option value="school">School</option><option value="undergraduate">Undergraduate</option>
+            <option value="masters">Master's</option><option value="phd">PhD</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">Time for a project</span><br><span class="c">The default for Idea Check</span></span>
+          <select id="opt-time" class="pick-select">
+            <option value="weeks">A few weeks</option><option value="term">About a term</option><option value="year">About a year</option>
+          </select></label>
+        <label class="setrow switch"><span><span class="n">Watch my ideas</span><br><span class="c">Tag new papers that match ideas you checked</span></span><input type="checkbox" id="opt-watch" role="switch"></label>
+      </section>
+
       <section aria-labelledby="s-look">
         <h3 id="s-look">Appearance</h3>
         <div class="seg" role="radiogroup" aria-label="Appearance">
@@ -1302,12 +1328,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       </section>
 
+      <details class="advanced">
+        <summary><h3 id="s-idea">Advanced: server for Idea Check and accounts</h3></summary>
       <section aria-labelledby="s-idea">
-        <h3 id="s-idea">Server for Idea Check and accounts</h3>
         <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
       </section>
+      </details>
 
       <section aria-labelledby="s-data">
         <h3 id="s-data">Data and privacy</h3>
@@ -1325,7 +1353,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated Dec 11, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 11, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>

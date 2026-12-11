@@ -75,7 +75,7 @@ a{color:var(--accent)}
 .iconbtn{display:inline-flex;align-items:center;gap:6px;color:var(--ink);padding:8px 13px;border-radius:999px;font:inherit;font-size:.88rem;cursor:pointer}
 .iconbtn svg{width:16px;height:16px}
 @media (min-width:760px){.topbar .iconbtn{display:none}}
-.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 10px}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--soft);text-decoration:none;font-size:.9rem;font-weight:500;margin:0 0 6px -6px;min-height:40px;padding:0 10px 0 6px;border-radius:10px}
 .back:hover{color:var(--ink)}
 /* "your topics" bar */
 .mytopics{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:18px 0 4px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
@@ -95,6 +95,11 @@ a{color:var(--accent)}
 .tap:hover .chev,.tap:focus-visible .chev{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
 .flat{background:color-mix(in srgb,var(--ink) 3.5%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
 /* settings panel */
+.pick-select{flex:none;max-width:52%;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:9px 10px;font:inherit;font-size:.92rem;min-height:40px}
+details.advanced{margin-top:6px}details.advanced>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px}
+details.advanced>summary::-webkit-details-marker{display:none}
+details.advanced>summary h3{margin:0;flex:1}details.advanced>summary::after{content:"›";font-size:1.3rem;color:var(--muted);transition:transform .2s}
+details.advanced[open]>summary::after{transform:rotate(90deg)}
 dialog.settings{overflow:hidden;border:1px solid var(--glass-border);padding:0;border-radius:26px;width:min(640px,100vw - 24px);max-height:min(860px,100vh - 24px);background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:var(--shadow)}
 dialog.settings::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (max-width:600px){dialog.settings{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;height:calc(100vh - 44px);height:calc(100dvh - 44px);max-height:calc(100dvh - 44px);border-radius:22px 22px 0 0;margin:0;border:0;overflow:hidden}
@@ -123,7 +128,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overflow:auto;padding:4px 20px 20px;flex:1}
 .sheet section{padding-bottom:6px}
 .sheet h4.grp{font-size:.82rem;color:var(--soft);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center}
-.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
+.sheet h4.grp button{border:0;background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:40px;padding:0 10px;margin-right:-10px;border-radius:10px}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:8px}
 .setrow .n{font-weight:600;font-size:.93rem}.setrow .c{color:var(--muted);font-size:.8rem}
 .seg.small{flex:none;width:190px}.seg.small label{padding:5px}
@@ -136,6 +141,8 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .listbtn small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .listbtn{position:relative;padding-right:36px;transition:border-color .2s,transform .08s}.listbtn::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-52%);color:var(--muted);font-size:1.25rem;line-height:1;transition:right .2s,color .2s}.listbtn:hover::after{right:10px;color:var(--accent)}.listbtn:active{transform:scale(.985)}
 .listbtn:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.listbtn.danger{color:#dc2626}
+html[data-theme=dark] .listbtn.danger{color:#f87171}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .listbtn.danger{color:#f87171}}
 .acct{display:grid;gap:10px}
 .acct .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3.5%,transparent);border-radius:14px}
 .acct .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:700}
@@ -144,7 +151,7 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .acct .msg{font-size:.86rem;border-radius:12px;padding:10px 12px}
 .acct .msg.err{background:var(--warn-bg);color:var(--warn)}.acct .msg.ok{background:var(--ok-bg);color:var(--ok)}
 .acct .code{font:600 1.15rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:12px;border-radius:12px;background:var(--ph)}
-.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;cursor:pointer;padding:4px 0;text-align:left;min-height:40px}
 .sheet h3{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:24px 0 8px;display:flex;justify-content:space-between;align-items:center}
 .sheet h3 button{border:0;background:none;color:var(--accent);font:inherit;font-size:.75rem;font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
 .sheet .help{color:var(--soft);font-size:.9rem;margin:14px 0 0}
@@ -173,8 +180,8 @@ dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
 .skip:focus{top:10px}
 .sitefoot{margin-top:40px;color:var(--muted);font-size:.82rem}
-.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
-.sitefoot a{color:var(--soft);text-decoration:none}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 8px -8px}
+.sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
@@ -218,7 +225,9 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
 .doc h2{font-size:1.15rem;margin:28px 0 8px}
 .doc p,.doc li{color:var(--soft);font-size:.97rem}
 .doc li{margin-bottom:6px}
-.doc table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0;table-layout:fixed}
+.doc th,.doc td{overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:420px){.doc table{font-size:.82rem}.doc th,.doc td{padding:8px 6px}}
 .doc th,.doc td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
 .doc th{color:var(--ink);font-weight:600}
 .doc .box{background:var(--accent-bg);border-radius:14px;padding:12px 14px;color:var(--ink)}
@@ -394,6 +403,25 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
         <label class="setrow switch"><span><span class="n">Dim papers I've read</span><br><span class="c">Papers you opened fade slightly</span></span><input type="checkbox" id="opt-dimread" role="switch"></label>
       </section>
 
+      <section aria-labelledby="s-study">
+        <h3 id="s-study">Studying and research</h3>
+        <label class="setrow"><span><span class="n">Citation style</span><br><span class="c">Used first when you tap Cite</span></span>
+          <select id="opt-cite" class="pick-select">
+            <option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="harvard">Harvard</option>
+            <option value="vancouver">Vancouver</option><option value="chicago">Chicago</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">My level</span><br><span class="c">Idea Check sizes project plans to this</span></span>
+          <select id="opt-level" class="pick-select">
+            <option value="school">School</option><option value="undergraduate">Undergraduate</option>
+            <option value="masters">Master's</option><option value="phd">PhD</option>
+          </select></label>
+        <label class="setrow"><span><span class="n">Time for a project</span><br><span class="c">The default for Idea Check</span></span>
+          <select id="opt-time" class="pick-select">
+            <option value="weeks">A few weeks</option><option value="term">About a term</option><option value="year">About a year</option>
+          </select></label>
+        <label class="setrow switch"><span><span class="n">Watch my ideas</span><br><span class="c">Tag new papers that match ideas you checked</span></span><input type="checkbox" id="opt-watch" role="switch"></label>
+      </section>
+
       <section aria-labelledby="s-look">
         <h3 id="s-look">Appearance</h3>
         <div class="seg" role="radiogroup" aria-label="Appearance">
@@ -403,12 +431,14 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
         </div>
       </section>
 
+      <details class="advanced">
+        <summary><h3 id="s-idea">Advanced: server for Idea Check and accounts</h3></summary>
       <section aria-labelledby="s-idea">
-        <h3 id="s-idea">Server for Idea Check and accounts</h3>
         <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
       </section>
+      </details>
 
       <section aria-labelledby="s-data">
         <h3 id="s-data">Data and privacy</h3>
@@ -426,7 +456,7 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.4 · Updated Dec 11, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 11, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>

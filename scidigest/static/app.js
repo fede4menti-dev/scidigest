@@ -19,6 +19,7 @@
 
   function defaults() {
     return { topics: [], theme: "", size: "m", count: 6, saver: false, motion: false, dimread: true,
+             citeStyle: "apa", ideaLevel: "undergraduate", ideaTime: "term", ideaWatch: true,
              ideaUrl: "", ideaToken: "", saved: {}, read: {}, ideas: [], updated: 0 };
   }
 
@@ -120,6 +121,7 @@
   // ------------------------------------------------------------- sync
   function syncable() {
     return { topics: S.topics, theme: S.theme, size: S.size, count: S.count, saver: S.saver, motion: S.motion, dimread: S.dimread,
+             citeStyle: S.citeStyle, ideaLevel: S.ideaLevel, ideaTime: S.ideaTime, ideaWatch: S.ideaWatch,
              saved: S.saved, read: S.read, ideas: S.ideas, updated: S.updated };
   }
 
@@ -142,7 +144,7 @@
   function merge(remote) {
     remote = remote || {};
     var newer = (remote.updated || 0) > (S.updated || 0);
-    if (newer) ["topics", "theme", "size", "count", "saver", "motion", "dimread"].forEach(function (k) { if (k in remote) S[k] = remote[k]; });
+    if (newer) ["topics", "theme", "size", "count", "saver", "motion", "dimread", "citeStyle", "ideaLevel", "ideaTime", "ideaWatch"].forEach(function (k) { if (k in remote) S[k] = remote[k]; });
     S.saved = Object.assign({}, remote.saved || {}, S.saved);
     S.read = Object.assign({}, remote.read || {}, S.read);
     var seen = {}, ideas = [];
@@ -352,6 +354,8 @@
       $$("input[name=count]", dlg).forEach(function (r) { r.checked = +r.value === paperLimit(); });
       $("#opt-saver").checked = !!S.saver; $("#opt-motion").checked = !!S.motion; $("#opt-dimread").checked = !!S.dimread;
       $("#idea-url").value = S.ideaUrl || ""; $("#idea-token").value = S.ideaToken || "";
+      $("#opt-cite").value = S.citeStyle || "apa"; $("#opt-level").value = S.ideaLevel || "undergraduate";
+      $("#opt-time").value = S.ideaTime || "term"; $("#opt-watch").checked = S.ideaWatch !== false;
       syncAll(); acctMode = "signin"; renderAccount();
       dlg.showModal();
       var c = $(".content", dlg); if (c) c.scrollTop = 0;
@@ -389,6 +393,8 @@
       S.topics = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
       readLook();
       S.ideaUrl = $("#idea-url").value.trim(); S.ideaToken = $("#idea-token").value.trim();
+      S.citeStyle = $("#opt-cite").value; S.ideaLevel = $("#opt-level").value; S.ideaTime = $("#opt-time").value;
+      S.ideaWatch = $("#opt-watch").checked;
       commit();
       var msg = S.topics.join(",") !== before
         ? (S.topics.length ? "Saved. Every day and review now shows your topics first." : "Saved. Showing all topics.")
@@ -477,7 +483,7 @@
     return null;
   }
   if (main) {
-    var watched = (S.ideas || []).filter(function (i) { return i.kw && i.kw.length; });
+    var watched = S.ideaWatch === false ? [] : (S.ideas || []).filter(function (i) { return i.kw && i.kw.length; });
     var ideaHits = 0;
     if (watched.length) $$("article.card", main).forEach(function (c) {
       var idea = ideaFor(c, watched); if (!idea) return;

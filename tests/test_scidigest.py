@@ -447,3 +447,31 @@ def test_idea_samples_match_worker():
     page = (root / "scidigest/templates/idea.html.j2").read_text()
     shown = re.findall(r'<button type="button">([^<]+)</button>', page[page.index('class="examples"'):])
     assert worker and shown == worker
+
+
+def test_accuracy_audit_flags_and_fixes():
+    from scidigest.audit import audit_paper, fix_articles, needs_headline_fix
+    base = {"summary": "Researchers gave mice a drug and found tumours shrank by 40%.", "why_it_matters": "Could lead to treatments.",
+            "limitations": "Only tested in mice.", "url": "https://doi.org/10.1234/x", "doi": "10.1234/x", "journal": "Nature",
+            "citation": "A, B. (2026). T. Nature.", "published": "2026-12-01", "original_title": "T"}
+    bad = audit_paper({**base, "headline": "New drug shrinks tumours by 60%, a effect seen before"})
+    assert any("animal study" in x for x in bad)
+    assert any("60" in x for x in bad)
+    assert any("grammar in headline" in x for x in bad)
+    assert needs_headline_fix(bad)
+    good = audit_paper({**base, "headline": "A drug shrank tumours by 40% in mice"})
+    assert good == []
+    linked = {**base, "summary": "In 2 million adults, coffee was linked to fewer strokes.", "limitations": "Observational."}
+    assert any("cause" in x for x in audit_paper({**linked, "headline": "Coffee prevents strokes in adults"}))
+    assert not any("cause" in x for x in audit_paper({**linked, "headline": "Coffee linked to fewer strokes in adults"}))
+    pre = audit_paper({**base, "headline": "A drug shrank tumours by 40% in mice", "preprint": True})
+    assert any("preprint" in x for x in pre)
+    assert fix_articles("a effect, a unique case, A immune cell, a one-off") == "an effect, a unique case, An immune cell, a one-off"
+
+
+def test_published_site_passes_grammar_and_metadata_checks():
+    from scidigest.audit import audit_site
+    r = audit_site(Path(__file__).parents[1] / "docs")
+    bad = [x for rows in r["files"].values() for _, _, ps in rows for x in ps
+           if x.startswith(("grammar", "malformed DOI", "missing", "citation", "image without", "doubled"))]
+    assert bad == [], bad[:5]

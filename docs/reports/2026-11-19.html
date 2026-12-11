@@ -106,6 +106,14 @@ dialog.mini{border:1px solid var(--glass-border);padding:0;border-radius:22px;wi
 dialog.mini::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 dialog.mini .mb{padding:20px 20px 8px}dialog.mini h2{margin:0 0 6px;font-size:1.1rem}dialog.mini p{margin:0;color:var(--soft);font-size:.93rem;white-space:pre-line}
 dialog.mini .mf{display:flex;gap:10px;padding:14px 20px 18px}dialog.mini .mf button{flex:1}
+dialog.cite{width:min(560px,calc(100vw - 24px))}
+.cstyles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.cstyles button{border:1px solid var(--line);background:var(--glass);color:var(--soft);font:inherit;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.cstyles button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cbox{max-height:min(46vh,340px);overflow:auto;border-radius:14px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);font-size:.9rem;line-height:1.5;user-select:text;-webkit-user-select:text}
+.cbox p{margin:0 0 10px;color:var(--ink);white-space:normal;padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}.cbox p:last-child{margin:0}
+.cfiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px}.cfiles .small{color:var(--muted);font-size:.8rem}
+.cfiles .linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;font-weight:600;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet{display:flex;flex-direction:column;max-height:inherit;height:100%}
@@ -234,6 +242,10 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;font-weight:700;margin-bottom:7px}
 .topic{color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
 .pill{padding:2px 8px;border-radius:999px;font-weight:600}
+.pill.idea{background:color-mix(in srgb,#f59e0b 18%,transparent);color:#b45309}
+html[data-theme=dark] .pill.idea{color:#fbbf24}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .pill.idea{color:#fbbf24}}
+a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .pill.pre{background:var(--warn-bg);color:var(--warn)}.pill.full{background:var(--ok-bg);color:var(--ok)}.pill.rep{background:var(--accent-bg);color:var(--accent)}
 .card .ct{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0 0 6px;letter-spacing:-.015em;text-transform:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card.open .ct{display:block;font-size:1.35rem}
@@ -338,7 +350,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p1" data-topic="organismal" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1126/science.ael0508" data-headline="Molecular recorder traces family tree of over a million mouse embryo cells" data-url="https://doi.org/10.1126/science.ael0508" data-cite="Yu, Q., Kim, H., Seidel, S., Acosta-Clark, J. F., Martin, B. K., O’Connor, K., Daza, R. M., Gasperini, M., Nathans, J. F., Lam, M., Gamo, E., VijayKumar, S., Kuo, L., Lalanne, J., Simeonov, K. P., Pepper, M., Trapnell, C., Gray, J. M., Choi, J., ... Shendure, J. (2026). A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis. Science, 394(6826), eael0508. https://doi.org/10.1126/science.ael0508"
   data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/MIT_7.22_-_7.72_Developmental_Biology%2C_Fall_2005_-_Developmental_BiologyLung_Mesenchyme.jpg/500px-MIT_7.22_-_7.72_Developmental_Biology%2C_Fall_2005_-_Developmental_BiologyLung_Mesenchyme.jpg">
+  data-report="reports/2026-11-19.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/MIT_7.22_-_7.72_Developmental_Biology%2C_Fall_2005_-_Developmental_BiologyLung_Mesenchyme.jpg/500px-MIT_7.22_-_7.72_Developmental_Biology%2C_Fall_2005_-_Developmental_BiologyLung_Mesenchyme.jpg"
+  data-title="A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis" data-year="2026" data-doi="10.1126/science.ael0508" data-acount="21"
+  data-authors="Qi Yu|Haedong Kim|Sophie Seidel|James F. Acosta-Clark|Beth K. Martin|Kyle O’Connor|Riza M. Daza|Molly Gasperini|Jenny F. Nathans|Maggie Lam|Elena Gamo|Shruthi VijayKumar|Lauren Kuo|Jean-Benoît Lalanne|Kamen P. Simeonov|Marion Pepper|Cole Trapnell|Jesse M. Gray|Junhong Choi|Chengxiang Qiu" data-alast="Jay Shendure">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -360,7 +374,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -379,7 +394,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="9"
   data-key="https://doi.org/10.1126/science.aef8963" data-headline="A small patch of the brain&#39;s &#39;listening&#39; area helps plan spoken words" data-url="https://doi.org/10.1126/science.aef8963" data-cite="Silva, A. B., Leonard, M. K., Hullett, P. W., Levy, D. F., Wang, C., Xu, D., Bhaya-Grossman, I., &amp; Chang, E. F. (2026). A neural code for generative speech production in human Wernicke’s area. Science, 394(6826), eaef8963. https://doi.org/10.1126/science.aef8963"
   data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/The_neuroscience_imaging_lab.JPG/960px-The_neuroscience_imaging_lab.JPG">
+  data-report="reports/2026-11-19.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/The_neuroscience_imaging_lab.JPG/960px-The_neuroscience_imaging_lab.JPG"
+  data-title="A neural code for generative speech production in human Wernicke’s area" data-year="2026" data-doi="10.1126/science.aef8963" data-acount="8"
+  data-authors="Alexander B. Silva|Matthew K. Leonard|Patrick W. Hullett|Deborah F. Levy|Catherine Wang|Duo Xu|Ilina Bhaya-Grossman|Edward F. Chang" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -401,7 +418,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A neural code for generative speech production in human Wernicke’s area”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -420,7 +438,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p3" data-topic="climate" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1126/science.aeg4265" data-headline="Organic nitrogen falling from the air feeds the oceans more than thought" data-url="https://doi.org/10.1126/science.aeg4265" data-cite="Yu, X., Li, Y., Shi, G., Yu, L., Wang, Y., Lai, S., Zhou, Y., Zhang, Y., Sun, N., Zhang, B., Hu, Y., Li, Z., Jiang, Y., Li, W., Fu, T., &amp; Yu, J. Z. (2026). Atmospheric organic nitrogen is a major nutrient source to global oceans. Science, 394(6826), 901-906. https://doi.org/10.1126/science.aeg4265"
   data-topicname="Climate &amp; Environment" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg/960px-ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg">
+  data-report="reports/2026-11-19.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg/960px-ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg"
+  data-title="Atmospheric organic nitrogen is a major nutrient source to global oceans" data-year="2026" data-doi="10.1126/science.aeg4265" data-acount="16"
+  data-authors="Xu Yu|Yumin Li|Guitao Shi|Liuqian Yu|Yujue Wang|Senchao Lai|Yang Zhou|Yingyi Zhang|Ningning Sun|Bo Zhang|Ye Hu|Zhe Li|Yue Jiang|Wenshuai Li|Tzung-May Fu|Jian Zhen Yu" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -442,7 +462,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Atmospheric organic nitrogen is a major nutrient source to global oceans”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -461,7 +482,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p4" data-topic="materials" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1126/science.aej5001" data-headline="A molecular &#39;glue&#39; layer helps large perovskite solar panels hold together" data-url="https://doi.org/10.1126/science.aej5001" data-cite="Yang, C., Hou, T., Xu, Y., Robinson, C., Stein, J. S., Guo, Y., Chang, Q., Li, H., Yu, L., Qin, Y., Mohammed, O. F., Huang, Y., You, S., &amp; Zheng, X. (2026). Molecular adhesion for durable metal halide perovskite modules. Science, 394(6826), eaej5001. https://doi.org/10.1126/science.aej5001"
   data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/U.S._Department_of_Energy_-_Science_-_395_056_001_%2815023674023%29.jpg/960px-U.S._Department_of_Energy_-_Science_-_395_056_001_%2815023674023%29.jpg">
+  data-report="reports/2026-11-19.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/U.S._Department_of_Energy_-_Science_-_395_056_001_%2815023674023%29.jpg/960px-U.S._Department_of_Energy_-_Science_-_395_056_001_%2815023674023%29.jpg"
+  data-title="Molecular adhesion for durable metal halide perovskite modules" data-year="2026" data-doi="10.1126/science.aej5001" data-acount="14"
+  data-authors="Chenglin Yang|Tian Hou|Yafeng Xu|Charles Robinson|Joshua S. Stein|Yingtong Guo|Qingchao Chang|Hong Li|Lang Yu|Yuanyuan Qin|Omar F. Mohammed|Yuelong Huang|Shuai You|Xiaopeng Zheng" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -483,7 +506,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Molecular adhesion for durable metal halide perovskite modules”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -502,7 +526,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p5" data-topic="physics" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1126/science.aeh0182" data-headline="Twisted laser light makes a trapped ion spin in measurable steps" data-url="https://doi.org/10.1126/science.aeh0182" data-cite="Tang, Y., Tollefsen, R., Yadav, N., Zuerch, M. W., &amp; Häffner, H. (2026). Angular momentum transfer from an optical vortex to an atomic rotor. Science, 394(6826), 890-894. https://doi.org/10.1126/science.aeh0182"
   data-topicname="Physics" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/CollageFisica.jpg/500px-CollageFisica.jpg">
+  data-report="reports/2026-11-19.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/CollageFisica.jpg/500px-CollageFisica.jpg"
+  data-title="Angular momentum transfer from an optical vortex to an atomic rotor" data-year="2026" data-doi="10.1126/science.aeh0182" data-acount="5"
+  data-authors="Yu-Lung Tang|Ryan Tollefsen|Neha Yadav|Michael W. Zuerch|Hartmut Häffner" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -524,7 +550,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Angular momentum transfer from an optical vortex to an atomic rotor”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -543,7 +570,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p6" data-topic="clinical" data-editors="1" data-rank="6" data-score="7"
   data-key="https://doi.org/10.1038/s41591-026-04783-y" data-headline="Gut inflammation after a myeloma CAR T therapy often persists and can be fatal" data-url="https://doi.org/10.1038/s41591-026-04783-y" data-cite="Mikkilineni, L., Hamilton, M. P., Jensen, A., Lim, K. J., Galarza-Fortuna, G. M., Kumar, A. D., Ferreri, C. J., Portuguese, A. J., Hosoya, H., Dong, S., Abdallah, N. H., Song, J., Gonzalez, R., Shestakova, A., Chowla, N., Chen, Z. E., Godara, A., Mohyuddin, G. R., Brondfield, M. N., ... Wolf, J. L. (2026). Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy. Nature Medicine. https://doi.org/10.1038/s41591-026-04783-y"
   data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Contact_in_Oncology_first_bill.jpg/960px-Contact_in_Oncology_first_bill.jpg">
+  data-report="reports/2026-11-19.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Contact_in_Oncology_first_bill.jpg/960px-Contact_in_Oncology_first_bill.jpg"
+  data-title="Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy" data-year="2026" data-doi="10.1038/s41591-026-04783-y" data-acount="41"
+  data-authors="Lekha Mikkilineni|Mark P. Hamilton|Alexandria Jensen|Kenneth JC Lim|Gliceida M. Galarza-Fortuna|Anupama D. Kumar|Christopher J. Ferreri|Andrew J. Portuguese|Hitomi Hosoya|Sharlene Dong|Nadine H. Abdallah|Jinming Song|Rebecca Gonzalez|Anna Shestakova|Navreet Chowla|Zongming Eric Chen|Amandeep Godara|Ghulam Rehman Mohyuddin|Max N. Brondfield|Dana Balitzer" data-alast="Jeffrey L. Wolf">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -565,7 +594,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -584,7 +614,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p7" data-topic="organismal" data-editors="1" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1126/science.adx5757" data-headline="Early-life stress primes a brain pathway that worsens pain in female mice" data-url="https://doi.org/10.1126/science.adx5757" data-cite="Borruto, A. M., Kohlund, T., Rettig, L., Renesse, M. v., Hammer, C. A., Leonhardt, N., Kurpiers, B., Calpe-López, C., Benn, L., Friederich, H., Kuner, T., Spanagel, R., &amp; Wieland, S. (2026). A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress. Science, 394(6826), 864-869. https://doi.org/10.1126/science.adx5757"
   data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Arc_TY3_HIV_capsid_comparison.png/960px-Arc_TY3_HIV_capsid_comparison.png">
+  data-report="reports/2026-11-19.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Arc_TY3_HIV_capsid_comparison.png/960px-Arc_TY3_HIV_capsid_comparison.png"
+  data-title="A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress" data-year="2026" data-doi="10.1126/science.adx5757" data-acount="13"
+  data-authors="Anna Maria Borruto|Tabea Kohlund|Lukas Rettig|Martin von Renesse|Christian Alexander Hammer|Nikolas Leonhardt|Barbara Kurpiers|Claudia Calpe-López|Luca Benn|Hans-Christoph Friederich|Thomas Kuner|Rainer Spanagel|Sebastian Wieland" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -606,7 +638,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -625,7 +658,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p8" data-topic="physics" data-editors="1" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1126/science.aee9889" data-headline="Hollow shells with one opening use turbulence to sort and trap particles" data-url="https://doi.org/10.1126/science.aee9889" data-cite="Sabato, M., Chong, S., Li, Y., Xu, Z., Gao, D., Falk, M. J., Sacanna, S., &amp; Irvine, W. T. M. (2026). Quiet within, chaos without: Turbulence shelters drive selective particle capture and release. Science, 394(6826), 884-889. https://doi.org/10.1126/science.aee9889"
   data-topicname="Physics" data-journal="Science" data-date="Nov 19, 2026"
-  data-report="reports/2026-11-19.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Thermal_Boundary_Layer_Thickness_formed_by_heated_fluid_flow_along_a_plate.jpg/960px-Thermal_Boundary_Layer_Thickness_formed_by_heated_fluid_flow_along_a_plate.jpg">
+  data-report="reports/2026-11-19.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Thermal_Boundary_Layer_Thickness_formed_by_heated_fluid_flow_along_a_plate.jpg/960px-Thermal_Boundary_Layer_Thickness_formed_by_heated_fluid_flow_along_a_plate.jpg"
+  data-title="Quiet within, chaos without: Turbulence shelters drive selective particle capture and release" data-year="2026" data-doi="10.1126/science.aee9889" data-acount="8"
+  data-authors="Matteo Sabato|Sarah Chong|Yaocheng Li|Zhe Xu|Daqian Gao|Martin J. Falk|Stefano Sacanna|William T. M. Irvine" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -647,7 +682,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-11-19&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Quiet within, chaos without: Turbulence shelters drive selective particle capture and release”<br>Published Nov 19, 2026</p>
     <div class="cols"><div class="main">
@@ -815,6 +851,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   </div>
 </dialog>
 <script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 11, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>
 document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});

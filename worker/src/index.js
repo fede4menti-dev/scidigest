@@ -1,7 +1,7 @@
 // Cloudflare Worker for SciDigest: idea checker + reader accounts.
 //
 //   GET    /health                -> {"ok": true, ...}
-//   POST   /check                 {"question"}            -> idea report (see checker.js)
+//   POST   /check                 {"question", "level"?, "time"?, "paper"?} -> idea report (see checker.js)
 //   POST   /auth/signup           {"email","password","data"?} -> {token, recovery_code, account}
 //   POST   /auth/login            {"email","password"}    -> {token, account}
 //   POST   /auth/reset            {"email","recovery_code","new_password"} -> {token, recovery_code, account}
@@ -14,7 +14,7 @@
 // Bindings: DATA (KV) for accounts, the idea-check cache and the daily counter.
 // Vars: DAILY_CHECK_LIMIT (default 150 idea checks per day for the whole site).
 import Anthropic from "@anthropic-ai/sdk";
-import { checkIdea, IdeaError } from "./checker.js";
+import { checkIdea, cleanContext, isSample, IdeaError } from "./checker.js";
 import { AccountError, deleteAccount, getMe, login, putData, readToken, resetPassword, saveAccount, signup,
          userFromToken } from "./accounts.js";
 import { billingConfig, createCheckout, handleWebhook, priceLabel, publicBillingInfo } from "./billing.js";
@@ -69,10 +69,12 @@ export function makeClaude(client, model = "claude-sonnet-5-5") {
   };
 }
 
-async function questionKey(question) {
-  const norm = String(question || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+async function questionKey(question, ctx) {
+  // The same question with a different level, time or starting paper gets its own report.
+  const extra = ctx ? ` | ${ctx.level} ${ctx.time} ${ctx.paper ? ctx.paper.title : ""}` : "";
+  const norm = (String(question || "") + extra).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(norm));
-  return "idea2:" + [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+  return "idea3:" + [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -86,16 +88,18 @@ async function handleCheck(request, env, deps) {
   if (!body) return json({ error: "Send JSON like {\"question\": \"...\"}." }, 400);
 
   const kv = env.DATA;
-  const cacheKey = kv ? await questionKey(body.question) : null;
+  const ctx = cleanContext(body);
+  const sample = isSample(body.question, ctx);
+  const cacheKey = kv ? await questionKey(body.question, ctx) : null;
   if (kv) {
     const cached = await kv.get(cacheKey, "json");
-    if (cached) return json({ ...cached, cached: true });   // free: no AI call
+    if (cached) return json({ ...cached, cached: true, sample });   // free: no AI call
   }
 
   // Full AI reports for signed-in readers: CHECKS_PER_ACCOUNT_PER_DAY free checks a day (default 2),
   // then checks they bought (see billing.js). REQUIRE_ACCOUNT_FOR_CHECKS = "1" turns this on.
   let quotaKey = null, perUser = 0, usePaid = false, userId = null, token = "";
-  if (env.REQUIRE_ACCOUNT_FOR_CHECKS === "1") {
+  if (env.REQUIRE_ACCOUNT_FOR_CHECKS === "1" && !sample) {   // sample questions are open to everyone
     token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!kv || !token) return json({ error: "Sign in (Settings → Account) to get the full AI report. Without an account you can still see related papers.", needs_account: true }, 401);
     let claims;
@@ -126,7 +130,7 @@ async function handleCheck(request, env, deps) {
   // The site-wide daily cap protects against free use; paid checks are already covered by the buyer.
   const dailyLimit = Number(env.DAILY_CHECK_LIMIT || 150);
   const counterKey = `count:${today()}`;
-  if (kv && !usePaid) {
+  if (kv && !usePaid && !sample) {
     const used = Number((await kv.get(counterKey)) || 0);
     if (used >= dailyLimit) {
       return json({ error: "Idea Check has reached today's limit for the whole site. Please try again tomorrow." }, 429);
@@ -137,16 +141,16 @@ async function handleCheck(request, env, deps) {
     claude: deps.claude || makeClaude(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), env.IDEA_CHECK_MODEL || "claude-sonnet-5-5"),
     fetch: deps.fetch || fetch,
     openAlexKey: env.OPENALEX_API_KEY,
-  });
+  }, ctx);
   let quota = null;
   if (kv) {
-    await kv.put(cacheKey, JSON.stringify(report), { expirationTtl: CACHE_DAYS * 86_400 });
+    await kv.put(cacheKey, JSON.stringify(report), { expirationTtl: (sample ? 365 : CACHE_DAYS) * 86_400 });
     if (usePaid) {
       const user = await userFromToken(kv, token);        // charge only after a successful report
       user.credits = Math.max(0, (user.credits || 0) - 1);
       await saveAccount(kv, user);
       quota = { free_left: 0, credits: user.credits };
-    } else {
+    } else if (!sample) {
       const used = Number((await kv.get(counterKey)) || 0);
       await kv.put(counterKey, String(used + 1), { expirationTtl: 3 * 86_400 });
       if (quotaKey) {
@@ -157,7 +161,7 @@ async function handleCheck(request, env, deps) {
       }
     }
   }
-  return json(quota ? { ...report, quota } : report);
+  return json(quota ? { ...report, quota, sample } : { ...report, sample });
 }
 
 async function handleAccount(request, env, url, deps) {

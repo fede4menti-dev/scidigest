@@ -136,6 +136,7 @@ def entries_from_json(digest: dict) -> list[dict]:
             "topic_name": p.get("category_name") or p["field"],
             "editors_pick": p.get("editors_pick", True),
             "preprint": p.get("preprint", False),
+            "cite": {"authors": p.get("authors") or [], "doi": p.get("doi") or "", "year": pub.year if pub else ""},
         })
     return out
 

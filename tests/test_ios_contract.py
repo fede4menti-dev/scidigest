@@ -59,7 +59,10 @@ def test_models_match_published_json(tmp_path):
 def test_idea_report_models_match_worker_output():
     """tests/fixtures/idea_report.json is written by the worker's own test (worker/test)."""
     rep = json.loads((FIX.parent / "idea_report.json").read_text())
-    check(rep, "IdeaReport")
+    check(rep, "IdeaReport", nullable={"starter_plan", "builds_on", "context"})
+    check(rep["starter_plan"], "StarterPlan")
+    check(rep["context"], "IdeaContext", nullable={"paper"})
+    check({"title": "", "url": ""}, "IdeaPaperRef")
     check(rep["quality"], "QualityScores")
     check(rep["quality"]["clarity"], "Scored")
     check(rep["related"][0], "RelatedPaper", nullable={"year", "doi"})

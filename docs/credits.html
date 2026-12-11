@@ -106,6 +106,14 @@ dialog.mini{border:1px solid var(--glass-border);padding:0;border-radius:22px;wi
 dialog.mini::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 dialog.mini .mb{padding:20px 20px 8px}dialog.mini h2{margin:0 0 6px;font-size:1.1rem}dialog.mini p{margin:0;color:var(--soft);font-size:.93rem;white-space:pre-line}
 dialog.mini .mf{display:flex;gap:10px;padding:14px 20px 18px}dialog.mini .mf button{flex:1}
+dialog.cite{width:min(560px,calc(100vw - 24px))}
+.cstyles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.cstyles button{border:1px solid var(--line);background:var(--glass);color:var(--soft);font:inherit;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.cstyles button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cbox{max-height:min(46vh,340px);overflow:auto;border-radius:14px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);font-size:.9rem;line-height:1.5;user-select:text;-webkit-user-select:text}
+.cbox p{margin:0 0 10px;color:var(--ink);white-space:normal;padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}.cbox p:last-child{margin:0}
+.cfiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px}.cfiles .small{color:var(--muted);font-size:.8rem}
+.cfiles .linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;font-weight:600;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet{display:flex;flex-direction:column;max-height:inherit;height:100%}
@@ -408,5 +416,6 @@ function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.sr
   </div>
 </dialog>
 <script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 11, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "legal", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script src="cite.js" defer></script>
 <script src="app.js" defer></script>
 </body></html>

@@ -178,6 +178,7 @@
   // ------------------------------------------------------------- account UI
   var acctMode = "signin";
   function renderAccount() {
+    document.dispatchEvent(new Event("scidigest:account"));
     var box = $("#account-box"); if (!box) return;
     box.innerHTML = "";
     var wrap = el("div", "acct"); box.appendChild(wrap);
@@ -458,12 +459,44 @@
     var chips = $(".chips"); if (chips) chips.classList.add("hidden");
   }
 
+  // Idea watch: papers in today's digest that match one of your Idea Check ideas get a "Your idea" tag
+  // and come first. Matching is done on this device with the search terms each check used (no AI).
+  function ideaStem(w) { return w.length > 6 ? w.slice(0, w.length - 2) : w.length > 4 ? w.slice(0, w.length - 1) : w; }
+  var IDEA_STOP = " with from into about over under between among their there these those which while than using based study effect effects role does".split(" ");
+  function ideaFor(card, ideas) {
+    var text = (card.textContent || "").toLowerCase();
+    for (var i = 0; i < ideas.length; i++) {
+      var kw = ideas[i].kw || [];
+      for (var j = 0; j < kw.length; j++) {
+        var words = String(kw[j]).toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 4 && IDEA_STOP.indexOf(" " + w) < 0 && IDEA_STOP.indexOf(w) < 0; });
+        if (words.length < 2) continue;
+        var hit = words.filter(function (w) { return text.indexOf(ideaStem(w)) >= 0; }).length;
+        if (hit === words.length || (words.length >= 4 && hit >= words.length - 1)) return ideas[i];
+      }
+    }
+    return null;
+  }
+  if (main) {
+    var watched = (S.ideas || []).filter(function (i) { return i.kw && i.kw.length; });
+    var ideaHits = 0;
+    if (watched.length) $$("article.card", main).forEach(function (c) {
+      var idea = ideaFor(c, watched); if (!idea) return;
+      c.dataset.idea = "1"; ideaHits++;
+      var k = $(".kicker", c), tag = el("span", "pill idea", "Your idea");
+      tag.title = "Related to your idea: " + idea.q;
+      if (k) k.appendChild(tag);
+    });
+    if (ideaHits) setTimeout(function () {
+      toast(ideaHits === 1 ? "1 paper here relates to one of your ideas." : ideaHits + " papers here relate to your ideas.");
+    }, 1200);
+  }
+
   // Papers per report: show the N best (your topics first, then editor's picks, then by significance);
   // the rest stay one tap away. Picking a topic chip shows every paper in that topic.
   if (main) {
     var limit = paperLimit(), allCards = $$("article.card", main);
     if (limit && allCards.length > limit) {
-      var isMine = function (c) { return S.topics.indexOf(c.dataset.topic) >= 0; };
+      var isMine = function (c) { return c.dataset.idea === "1" || S.topics.indexOf(c.dataset.topic) >= 0; };
       var order = allCards.slice().sort(function (a, b) {
         var ma = isMine(a), mb = isMine(b);
         if (ma !== mb) return ma ? -1 : 1;
@@ -541,7 +574,8 @@
   // quick Save button that works without opening the card.
   function cardInfo(c) {
     return { h: c.dataset.headline, u: c.dataset.url, c: c.dataset.cite, t: c.dataset.topicname, j: c.dataset.journal,
-             d: c.dataset.date, r: c.dataset.report, i: c.dataset.image, at: Date.now() };
+             d: c.dataset.date, r: c.dataset.report, i: c.dataset.image, at: Date.now(),
+             m: window.SciDigestCite ? window.SciDigestCite.fromCard(c) : undefined };
   }
   function markCards() {
     $$("article.card").forEach(function (c) {
@@ -568,7 +602,8 @@
       if (S.saved[k]) { delete S.saved[k]; toast("Removed from Saved"); } else { S.saved[k] = cardInfo(c); toast("Saved. Find it in the Saved tab."); }
       commit(); markCards();
     } else if (act === "cite") {
-      copy(c.dataset.cite).then(function () { toast("Citation copied (APA)"); });
+      if (window.SciDigestCite) window.SciDigestCite.open(window.SciDigestCite.fromCard(c));
+      else copy(c.dataset.cite).then(function () { toast("Citation copied (APA)"); });
     } else if (act === "share") {
       var link = new URL(ROOT + c.dataset.report, location.href).href;
       if (navigator.share) navigator.share({ title: c.dataset.headline, text: c.dataset.headline, url: link }).catch(function () {});

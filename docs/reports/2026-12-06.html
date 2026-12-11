@@ -106,6 +106,14 @@ dialog.mini{border:1px solid var(--glass-border);padding:0;border-radius:22px;wi
 dialog.mini::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 dialog.mini .mb{padding:20px 20px 8px}dialog.mini h2{margin:0 0 6px;font-size:1.1rem}dialog.mini p{margin:0;color:var(--soft);font-size:.93rem;white-space:pre-line}
 dialog.mini .mf{display:flex;gap:10px;padding:14px 20px 18px}dialog.mini .mf button{flex:1}
+dialog.cite{width:min(560px,calc(100vw - 24px))}
+.cstyles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.cstyles button{border:1px solid var(--line);background:var(--glass);color:var(--soft);font:inherit;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.cstyles button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cbox{max-height:min(46vh,340px);overflow:auto;border-radius:14px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);font-size:.9rem;line-height:1.5;user-select:text;-webkit-user-select:text}
+.cbox p{margin:0 0 10px;color:var(--ink);white-space:normal;padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}.cbox p:last-child{margin:0}
+.cfiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px}.cfiles .small{color:var(--muted);font-size:.8rem}
+.cfiles .linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;font-weight:600;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet{display:flex;flex-direction:column;max-height:inherit;height:100%}
@@ -234,6 +242,10 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;font-weight:700;margin-bottom:7px}
 .topic{color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
 .pill{padding:2px 8px;border-radius:999px;font-weight:600}
+.pill.idea{background:color-mix(in srgb,#f59e0b 18%,transparent);color:#b45309}
+html[data-theme=dark] .pill.idea{color:#fbbf24}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .pill.idea{color:#fbbf24}}
+a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .pill.pre{background:var(--warn-bg);color:var(--warn)}.pill.full{background:var(--ok-bg);color:var(--ok)}.pill.rep{background:var(--accent-bg);color:var(--accent)}
 .card .ct{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0 0 6px;letter-spacing:-.015em;text-transform:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card.open .ct{display:block;font-size:1.35rem}
@@ -338,7 +350,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1016/S0140-6736(26)02337-8" data-headline="New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects" data-url="https://doi.org/10.1016/S0140-6736(26)02337-8" data-cite="Li, Z., Huang, Z., Liu, Y., Xie, S., Wang, H., Wu, J., Huang, S., Ji, Y., Liu, Y., Cui, W., Luo, H., Wang, Y., Liu, H., Su, X., Guo, W., Li, Q., Fang, Y., Chu, Q., Hu, J., ... Lu, S. (2026). SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China. The Lancet. https://doi.org/10.1016/S0140-6736(26)02337-8"
   data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Lung_abscess_-_CT_scan_%287471756882%29.jpg/500px-Lung_abscess_-_CT_scan_%287471756882%29.jpg">
+  data-report="reports/2026-12-06.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Lung_abscess_-_CT_scan_%287471756882%29.jpg/500px-Lung_abscess_-_CT_scan_%287471756882%29.jpg"
+  data-title="SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China" data-year="2026" data-doi="10.1016/S0140-6736(26)02337-8" data-acount="53"
+  data-authors="Ziming Li|Zhangzhou Huang|Yutao Liu|Shaonan Xie|Haiyong Wang|Jingxun Wu|Siyuan Huang|Yinghua Ji|Yu Liu|Wei Cui|Hui Luo|Yongsheng Wang|Haifeng Liu|Xiaomei Su|Wei Guo|Qingfeng Li|Yong Fang|Qian Chu|Jinlong Hu|Zhongmin Zhang" data-alast="Shun Lu">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -360,7 +374,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -379,7 +394,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p2" data-topic="cell_molecular" data-editors="1" data-rank="2" data-score="9"
   data-key="https://doi.org/10.1016/j.cell.2026.11.010" data-headline="Human centromeres stay in place across generations but change their chemical tags when cells are reprogrammed" data-url="https://doi.org/10.1016/j.cell.2026.11.010" data-cite="Dong, S., Xing, X., Cechova, M., Loucks, H., Vijayalingam, S., Neilson, A., Sentmanat, M., Zhang, L., Tufan, T., Markovic, C., Macias-Velasco, J. F., Seng, C., Liu, T., Dong, Z., Miao, B., Zhang, W., Tomlinson, C., Schmidt, H., Shang, R., ... Wang, T. (2026). Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres. Cell. https://doi.org/10.1016/j.cell.2026.11.010"
   data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Philadelphia_chromosome_detection.jpg/500px-Philadelphia_chromosome_detection.jpg">
+  data-report="reports/2026-12-06.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Philadelphia_chromosome_detection.jpg/500px-Philadelphia_chromosome_detection.jpg"
+  data-title="Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres" data-year="2026" data-doi="10.1016/j.cell.2026.11.010" data-acount="30"
+  data-authors="Shihua Dong|Xiaoyun Xing|Monika Cechova|Hailey Loucks|Selvamani Vijayalingam|Amber Neilson|Monica Sentmanat|Ling Zhang|Turan Tufan|Christopher Markovic|Juan F. Macias-Velasco|Chanrung Seng|Tianjie Liu|Zheng Dong|Benpeng Miao|Wenjin Zhang|Chad Tomlinson|Heather Schmidt|Renjie Shang|Edward A. Belter Jr" data-alast="Ting Wang">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -401,7 +418,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -420,7 +438,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p3" data-topic="cell_molecular" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1016/j.cell.2026.11.016" data-headline="Nine parallel gene-knockout screens reveal many new human genes that flu viruses need" data-url="https://doi.org/10.1016/j.cell.2026.11.016" data-cite="Rao, V. N., Trimarco, J. D., Leonard, R. A., Spurrier, M. A., Skavicus, S., Beruvides, S. L., Luo, Z., Yousefi, M., Ooi, Y. S., Wang, L., Ko, D. C., &amp; Heaton, N. S. (2026). A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening. Cell. https://doi.org/10.1016/j.cell.2026.11.016"
   data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Influenza_Virus.jpg/960px-Influenza_Virus.jpg">
+  data-report="reports/2026-12-06.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Influenza_Virus.jpg/960px-Influenza_Virus.jpg"
+  data-title="A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening" data-year="2026" data-doi="10.1016/j.cell.2026.11.016" data-acount="12"
+  data-authors="Vishwas N. Rao|Joseph D. Trimarco|Rebecca A. Leonard|M. Ariel Spurrier|Samantha Skavicus|Steven L. Beruvides|Zhaochen Luo|Meisam Yousefi|Yaw Shin Ooi|Liuyang Wang|Dennis C. Ko|Nicholas S. Heaton" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -442,7 +462,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -461,7 +482,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p4" data-topic="chemistry" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11500-9" data-headline="Light can move a pyridine&#39;s nitrogen atom, rearranging its ring substituents" data-url="https://doi.org/10.1038/s41586-026-11500-9" data-cite="Regli, C. C., Pinard, C., Arpa, E., Grimm, J. A. A., &amp; Leonori, D. (2026). Photochemical isomerization of alkyl pyridines. Nature. https://doi.org/10.1038/s41586-026-11500-9"
   data-topicname="Chemistry" data-journal="Nature" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-06.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Graduated_chemical_glassware_%28Alessandri_1895.2%29.png/500px-Graduated_chemical_glassware_%28Alessandri_1895.2%29.png">
+  data-report="reports/2026-12-06.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Graduated_chemical_glassware_%28Alessandri_1895.2%29.png/500px-Graduated_chemical_glassware_%28Alessandri_1895.2%29.png"
+  data-title="Photochemical isomerization of alkyl pyridines" data-year="2026" data-doi="10.1038/s41586-026-11500-9" data-acount="5"
+  data-authors="Colin C. Regli|Camille Pinard|Enrique Arpa|Joyce A. A. Grimm|Daniele Leonori" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -483,7 +506,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Photochemical isomerization of alkyl pyridines”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -502,7 +526,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p5" data-topic="therapeutics" data-editors="1" data-rank="5" data-score="8"
   data-key="https://doi.org/10.1016/S0140-6736(26)01764-2" data-headline="Ketamine during surgery did not clearly prevent long-lasting pain, and it caused more side-effects" data-url="https://doi.org/10.1016/S0140-6736(26)01764-2" data-cite="Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S. A., Evered, L., Sidiropoulos, S., Phillips, N., Silva, A. D., Braat, S., Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S., Evered, L., Sidiropoulos, S., ... Olliff, S. (2026). Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)01764-2"
   data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-06.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Operating_theatre.jpg/960px-Operating_theatre.jpg">
+  data-report="reports/2026-12-06.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Operating_theatre.jpg/960px-Operating_theatre.jpg"
+  data-title="Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial" data-year="2026" data-doi="10.1016/S0140-6736(26)01764-2" data-acount="137"
+  data-authors="Philip J Peyton|Kate Leslie|David A Story|Paul S Myles|Matthew T V Chan|Stephan A Schug|Lisbeth Evered|Sofia Sidiropoulos|Nadine Phillips|Anurika De Silva|Sabine Braat|Philip J Peyton|Kate Leslie|David A Story|Paul S Myles|Matthew T V Chan|Stephan Schug|Lisbeth Evered|Sofia Sidiropoulos|Nadine Phillips" data-alast="Sue Olliff">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -524,7 +550,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -543,7 +570,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p6" data-topic="organismal" data-editors="1" data-rank="6" data-score="8"
   data-key="https://doi.org/10.1126/science.aeh1762" data-headline="A brain pathway in rats helps them update guesses about hidden reward states" data-url="https://doi.org/10.1126/science.aeh1762" data-cite="DeMaegd, M. L., Hocker, D., Gurnani, H., Adler-Wachter, M., Schindler, J., Schiereck, S. S., Savin, C., &amp; Constantinople, C. M. (2026). A corticostriatal circuit updates subjective beliefs about latent task states. Science, 394(6828), eaeh1762. https://doi.org/10.1126/science.aeh1762"
   data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-06.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Arc_%28Activity-regulated_cytoskeleton-associated_protein%29_5%E2%80%99_UTR_mRNA_01.jpg/500px-Arc_%28Activity-regulated_cytoskeleton-associated_protein%29_5%E2%80%99_UTR_mRNA_01.jpg">
+  data-report="reports/2026-12-06.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Arc_%28Activity-regulated_cytoskeleton-associated_protein%29_5%E2%80%99_UTR_mRNA_01.jpg/500px-Arc_%28Activity-regulated_cytoskeleton-associated_protein%29_5%E2%80%99_UTR_mRNA_01.jpg"
+  data-title="A corticostriatal circuit updates subjective beliefs about latent task states" data-year="2026" data-doi="10.1126/science.aeh1762" data-acount="8"
+  data-authors="Margaret L. DeMaegd|David Hocker|Harsha Gurnani|Mitzi Adler-Wachter|Jonathan Schindler|Shannon S. Schiereck|Cristina Savin|Christine M. Constantinople" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -565,7 +594,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A corticostriatal circuit updates subjective beliefs about latent task states”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -586,7 +616,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p9" data-topic="physics" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1103/gl6b-2lbg" data-headline="Quarks and gluons in a lead nucleus&#39;s outer nucleons look less altered than those deeper inside" data-url="https://doi.org/10.1103/gl6b-2lbg" data-cite="Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector. Physical Review Letters, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg"
   data-topicname="Physics" data-journal="Physical Review Letters" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-06.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Particle_detector_in_revision.jpg/960px-Particle_detector_in_revision.jpg">
+  data-report="reports/2026-12-06.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Particle_detector_in_revision.jpg/960px-Particle_detector_in_revision.jpg"
+  data-title="Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector" data-year="2026" data-doi="10.1103/gl6b-2lbg" data-acount="2928"
+  data-authors="G. Aad|E. Aakvaag|B. Abbott|S. Abdelhameed|K. Abeling|N. J. Abicht|S. H. Abidi|M. Aboelela|A. Aboulhorma|H. Abramowicz|Y. Abulaiti|B. S. Acharya|A. Ackermann|C. Adam Bourdarios|L. Adamczyk|S. V. Addepalli|M. J. Addison|J. Adelman|A. Adiguzel|T. Adye" data-alast="ATLAS Publications Committee">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -608,7 +640,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -627,7 +660,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p10" data-topic="chemistry" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1038/s41557-026-02313-4" data-headline="Engineered cells build proteins with rigid, unnatural amino acids that resist enzymes and heat" data-url="https://doi.org/10.1038/s41557-026-02313-4" data-cite="Ding, W., Wei, L., Chen, Y., Lao, L., Ma, S., Miao, D., Hu, L., Yan, Z., Liu, C., &amp; Lin, S. (2026). Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape. Nature Chemistry. https://doi.org/10.1038/s41557-026-02313-4"
   data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/1K6F_Crystal_Structure_Of_The_Collagen_Triple_Helix_Model_Pro-_Pro-Gly103_02.png/960px-1K6F_Crystal_Structure_Of_The_Collagen_Triple_Helix_Model_Pro-_Pro-Gly103_02.png">
+  data-report="reports/2026-12-06.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/1K6F_Crystal_Structure_Of_The_Collagen_Triple_Helix_Model_Pro-_Pro-Gly103_02.png/960px-1K6F_Crystal_Structure_Of_The_Collagen_Triple_Helix_Model_Pro-_Pro-Gly103_02.png"
+  data-title="Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape" data-year="2026" data-doi="10.1038/s41557-026-02313-4" data-acount="10"
+  data-authors="Wenlong Ding|Leiting Wei|Yulin Chen|Lihui Lao|Suze Ma|Dan Miao|Linzhen Hu|Zhijian Yan|Chao Liu|Shixian Lin" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -649,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -668,7 +704,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p18" data-topic="computing" data-editors="0" data-rank="18" data-score="6"
   data-key="https://doi.org/10.1038/s42256-026-01338-1" data-headline="AI models that handle images and text organize emotions in a human-like way" data-url="https://doi.org/10.1038/s42256-026-01338-1" data-cite="Du, C., Lu, Y., Huang, Z., Sun, Y., Zhou, Z., Qin, S., &amp; He, H. (2026). Multimodal large language models converge towards the human-like geometry of abstract emotion. Nature Machine Intelligence. https://doi.org/10.1038/s42256-026-01338-1"
   data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/MRI_Scan_General_Illustration.jpg/500px-MRI_Scan_General_Illustration.jpg">
+  data-report="reports/2026-12-06.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/MRI_Scan_General_Illustration.jpg/500px-MRI_Scan_General_Illustration.jpg"
+  data-title="Multimodal large language models converge towards the human-like geometry of abstract emotion" data-year="2026" data-doi="10.1038/s42256-026-01338-1" data-acount="7"
+  data-authors="Changde Du|Yizhuo Lu|Zhongyu Huang|Yi Sun|Zisen Zhou|Shaozheng Qin|Huiguang He" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -690,7 +728,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Multimodal large language models converge towards the human-like geometry of abstract emotion”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -709,7 +748,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p11" data-topic="astronomy" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.1126/science.adp0865" data-headline="Mars had on-and-off habitable conditions for billions of years, and some may remain underground" data-url="https://doi.org/10.1126/science.adp0865" data-cite="Ehlmann, B. L., &amp; Wordsworth, R. D. (2026). Mars’ dynamic habitability, past and present. Science, 394(6828), 1072-1081. https://doi.org/10.1126/science.adp0865"
   data-topicname="Astronomy &amp; Planetary Science" data-journal="Science" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-06.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Mars_Rover_Opportunity_Mission_Status.jpg/500px-Mars_Rover_Opportunity_Mission_Status.jpg">
+  data-report="reports/2026-12-06.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Mars_Rover_Opportunity_Mission_Status.jpg/500px-Mars_Rover_Opportunity_Mission_Status.jpg"
+  data-title="Mars’ dynamic habitability, past and present" data-year="2026" data-doi="10.1126/science.adp0865" data-acount="2"
+  data-authors="B. L. Ehlmann|R. D. Wordsworth" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -731,7 +772,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Mars’ dynamic habitability, past and present”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -750,7 +792,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p12" data-topic="materials" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1038/s41563-026-02805-1" data-headline="Two linked spins in an ultrathin crystal become entangled at room temperature" data-url="https://doi.org/10.1038/s41563-026-02805-1" data-cite="Gao, X., Dikshit, S., Ge, Z., Vaidya, S., Xie, Z., Ju, P., &amp; Li, T. (2026). Room-temperature quantum entanglement in a van der Waals material. Nature Materials. https://doi.org/10.1038/s41563-026-02805-1"
   data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Boron-nitride-%28hexagonal%29-side-3D-balls.png/960px-Boron-nitride-%28hexagonal%29-side-3D-balls.png">
+  data-report="reports/2026-12-06.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Boron-nitride-%28hexagonal%29-side-3D-balls.png/960px-Boron-nitride-%28hexagonal%29-side-3D-balls.png"
+  data-title="Room-temperature quantum entanglement in a van der Waals material" data-year="2026" data-doi="10.1038/s41563-026-02805-1" data-acount="7"
+  data-authors="Xingyu Gao|Saakshi Dikshit|Zhun Ge|Sumukh Vaidya|Zhiyan Xie|Peng Ju|Tongcang Li" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -772,7 +816,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Room-temperature quantum entanglement in a van der Waals material”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -791,7 +836,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p19" data-topic="core_engineering" data-editors="0" data-rank="19" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aek4545" data-headline="A 16.7-kg folding-wing aircraft flies stably while changing shape, far heavier than earlier morphing drones" data-url="https://doi.org/10.1126/sciadv.aek4545" data-cite="Zhou, X., Huang, R., Fan, Z., &amp; Hu, H. (2026). Morphing flight beyond miniature drones. Science Advances, 12(49), eaek4545. https://doi.org/10.1126/sciadv.aek4545"
   data-topicname="Core Engineering" data-journal="Science Advances" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/E-2_Folding_Wing_4.JPG/960px-E-2_Folding_Wing_4.JPG">
+  data-report="reports/2026-12-06.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/E-2_Folding_Wing_4.JPG/960px-E-2_Folding_Wing_4.JPG"
+  data-title="Morphing flight beyond miniature drones" data-year="2026" data-doi="10.1126/sciadv.aek4545" data-acount="4"
+  data-authors="Xinghua Zhou|Rui Huang|Zimin Fan|Haiyan Hu" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -813,7 +860,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Morphing flight beyond miniature drones”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -832,7 +880,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p20" data-topic="applied_tech" data-editors="0" data-rank="20" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aeh4545" data-headline="Thin fiber steered by focused ultrasound bends, releases drugs and sends out tiny robots" data-url="https://doi.org/10.1126/sciadv.aeh4545" data-cite="Chen, Z., Wang, W., Tian, M., Luo, Y., Chen, K., Ma, Z., &amp; Yang, G. (2026). Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy. Science Advances, 12(49), eaeh4545. https://doi.org/10.1126/sciadv.aeh4545"
   data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/A_medical_ultrasound_linear_array_probe%2C_scan_head%2C_transducer.jpg/960px-A_medical_ultrasound_linear_array_probe%2C_scan_head%2C_transducer.jpg">
+  data-report="reports/2026-12-06.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/A_medical_ultrasound_linear_array_probe%2C_scan_head%2C_transducer.jpg/960px-A_medical_ultrasound_linear_array_probe%2C_scan_head%2C_transducer.jpg"
+  data-title="Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy" data-year="2026" data-doi="10.1126/sciadv.aeh4545" data-acount="7"
+  data-authors="Zhengkun Chen|Weiquan Wang|Mingzhen Tian|Yucheng Luo|Keke Chen|Zhichao Ma|Guang-Zhong Yang" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -854,7 +904,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -873,7 +924,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p13" data-topic="cell_molecular" data-editors="0" data-rank="13" data-score="7"
   data-key="https://doi.org/10.1126/sciadv.aef2120" data-headline="3D structure of a cancer-linked DNA-shifting protein complex reveals a possible weak spot" data-url="https://doi.org/10.1126/sciadv.aef2120" data-cite="Pinto, C. A., Guan, Y., Brion, A., Werderer, M., Forciniti, C., Schnitzler, C., Eberling, P., Crucifix, C., Poterszman, A., Schultz, P., Concordet, J., Papai, G., &amp; Ben-Shem, A. (2026). Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome. Science Advances, 12(49), eaef2120. https://doi.org/10.1126/sciadv.aef2120"
   data-topicname="Cellular &amp; Molecular" data-journal="Science Advances" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/DNA_Helix_CPK.jpg/960px-DNA_Helix_CPK.jpg">
+  data-report="reports/2026-12-06.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/DNA_Helix_CPK.jpg/960px-DNA_Helix_CPK.jpg"
+  data-title="Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome" data-year="2026" data-doi="10.1126/sciadv.aef2120" data-acount="13"
+  data-authors="Cindy Arias Pinto|Yongsheng Guan|Alice Brion|Maximilien Werderer|Camilla Forciniti|Charlotte Schnitzler|Pascal Eberling|Corinne Crucifix|Arnaud Poterszman|Patrick Schultz|Jean-Paul Concordet|Gabor Papai|Adam Ben-Shem" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -895,7 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -914,7 +968,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p14" data-topic="organismal" data-editors="0" data-rank="14" data-score="7"
   data-key="https://doi.org/10.1016/j.cell.2026.11.009" data-headline="Brain nerve cells guide young mouse guts to mature when solid food begins" data-url="https://doi.org/10.1016/j.cell.2026.11.009" data-cite="Zhao, X., Liu, S., Yang, R., Xi, H., Lu, W., Wang, J., Li, H., Wang, Y., Xu, H., &amp; He, D. (2026). A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk. Cell. https://doi.org/10.1016/j.cell.2026.11.009"
   data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="Dec 2, 2026"
-  data-report="reports/2026-12-06.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/1931-01-05_Mickey_Mouse_Comic.jpg/960px-1931-01-05_Mickey_Mouse_Comic.jpg">
+  data-report="reports/2026-12-06.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/1931-01-05_Mickey_Mouse_Comic.jpg/960px-1931-01-05_Mickey_Mouse_Comic.jpg"
+  data-title="A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk" data-year="2026" data-doi="10.1016/j.cell.2026.11.009" data-acount="10"
+  data-authors="Xiaoran Zhao|Shaorui Liu|Ruodi Yang|Huiting Xi|Wenjun Lu|Jiawei Wang|Hui Li|Yinsheng Wang|Heping Xu|Danyang He" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -936,7 +992,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk”<br>Published Dec 2, 2026</p>
     <div class="cols"><div class="main">
@@ -955,7 +1012,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p15" data-topic="ecology" data-editors="0" data-rank="15" data-score="7"
   data-key="https://doi.org/10.1038/s41559-026-03234-8" data-headline="Arctic algae held steady through deep winter darkness, probably by cutting losses and eating a little" data-url="https://doi.org/10.1038/s41559-026-03234-8" data-cite="Hoppe, C. J. M., Toseland, A., Müller, O., Kraberg, A., Schulz, K., Lebreton, B., Fong, A. A., Olsen, L. M., Torstensson, A., Leijonmalm, P. S., Chamberlain, E., Droste, E. S., Balmonte, J. P., Eggers, S. L., Schmidt, K., Boulton, W., Koch, B. P., Zeppenfeld, S., Gradinger, R., ... Rost, B. (2026). Phytoplankton overwintering strategies in the central Arctic Ocean. Nature Ecology &amp; Evolution. https://doi.org/10.1038/s41559-026-03234-8"
   data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Sampling_Melt_Ponds_%287163119505%29.jpg/960px-Sampling_Melt_Ponds_%287163119505%29.jpg">
+  data-report="reports/2026-12-06.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Sampling_Melt_Ponds_%287163119505%29.jpg/960px-Sampling_Melt_Ponds_%287163119505%29.jpg"
+  data-title="Phytoplankton overwintering strategies in the central Arctic Ocean" data-year="2026" data-doi="10.1038/s41559-026-03234-8" data-acount="22"
+  data-authors="Clara J. M. Hoppe|Andrew Toseland|Oliver Müller|Alexandra Kraberg|Kirstin Schulz|Benoit Lebreton|Allison A. Fong|Lasse M. Olsen|Anders Torstensson|Pauline Snoeijs Leijonmalm|Emelia Chamberlain|Elise S. Droste|John Paul Balmonte|Sarah Lena Eggers|Katrin Schmidt|William Boulton|Boris P. Koch|Sebastian Zeppenfeld|Rolf Gradinger|Katja Metfies" data-alast="Björn Rost">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -977,7 +1036,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Phytoplankton overwintering strategies in the central Arctic Ocean”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -996,7 +1056,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p7" data-topic="clinical" data-editors="0" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1016/S0140-6736(26)02024-6" data-headline="Higher oxytocin doses did not lower caesarean rates in first-time mothers having labour induced" data-url="https://doi.org/10.1016/S0140-6736(26)02024-6" data-cite="Parry-Smith, W., Elsmore, A., Summers, H., Cheed, V., Duncan, D., Ewer, A., Hinshaw, K., Middleton, L., Jackson, L., Johnston, T. A., Russell, S., Sanders, J., Siddall, K., Stubbs, C., Toland, J., Watkins, K., Kenyon, S., Ahmed, A., Akinro, O., ... Zaher, S. (2026). High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)02024-6"
   data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-06.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Lincoln_Prison_and_Hospital_Maternity_Ward_-_geograph.org.uk_-_3253563.jpg/500px-Lincoln_Prison_and_Hospital_Maternity_Ward_-_geograph.org.uk_-_3253563.jpg">
+  data-report="reports/2026-12-06.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Lincoln_Prison_and_Hospital_Maternity_Ward_-_geograph.org.uk_-_3253563.jpg/500px-Lincoln_Prison_and_Hospital_Maternity_Ward_-_geograph.org.uk_-_3253563.jpg"
+  data-title="High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial" data-year="2026" data-doi="10.1016/S0140-6736(26)02024-6" data-acount="100"
+  data-authors="William Parry-Smith|Amy Elsmore|Hannah Summers|Versha Cheed|Daisy Duncan|Andrew Ewer|Kim Hinshaw|Lee Middleton|Louise Jackson|Tracey A Johnston|Samatha Russell|Julia Sanders|Kate Siddall|Clive Stubbs|Jack Toland|Karen Watkins|Sara Kenyon|Amna Ahmed|Omotayo Akinro|Maha Albarri" data-alast="Summia Zaher">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -1018,7 +1080,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial”<br>Published Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -1037,7 +1100,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p8" data-topic="therapeutics" data-editors="0" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1001/jama.2026.17871" data-headline="RSV shots and antibodies cut hospital stays in older adults and infants, though protection may fade" data-url="https://doi.org/10.1001/jama.2026.17871" data-cite="Senerth, E., Sheikholeslamian, S. M., Babatunde, I., Falk, J., Watson, M. A., Saini, H., Tangri, N., Lipson, R. A., Sivakumaran, K., Wharton, M., Ulrich, A. K., Moat, L. E., Stoddart, C. J., Walensky, R. P., Basta, N. E., &amp; Morgan, R. L. (2026). RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season. JAMA, 336(21), 1943. https://doi.org/10.1001/jama.2026.17871"
   data-topicname="Therapeutics &amp; Care" data-journal="JAMA" data-date="Dec 1, 2026"
-  data-report="reports/2026-12-06.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Vero_Cell_COVID-19_vaccine_vial%2C_cotton_swab_and_syringe.jpg/960px-Vero_Cell_COVID-19_vaccine_vial%2C_cotton_swab_and_syringe.jpg">
+  data-report="reports/2026-12-06.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Vero_Cell_COVID-19_vaccine_vial%2C_cotton_swab_and_syringe.jpg/960px-Vero_Cell_COVID-19_vaccine_vial%2C_cotton_swab_and_syringe.jpg"
+  data-title="RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season" data-year="2026" data-doi="10.1001/jama.2026.17871" data-acount="16"
+  data-authors="Emily Senerth|Seyyedeh Mahsa Sheikholeslamian|Ifeoluwa Babatunde|Jordan Falk|Michelle A. Watson|Harseerat Saini|Neha Tangri|Rachel A. Lipson|Kapeena Sivakumaran|Melinda Wharton|Angela K. Ulrich|Leah E. Moat|Clare J. Stoddart|Rochelle P. Walensky|Nicole E. Basta|Rebecca L. Morgan" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -1059,7 +1124,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season”<br>Published Dec 1, 2026</p>
     <div class="cols"><div class="main">
@@ -1078,7 +1144,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p21" data-topic="earth_water" data-editors="0" data-rank="21" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aee1203" data-headline="Steeper seafloor slopes make coastal bays lose more sediment as seas rise, models suggest" data-url="https://doi.org/10.1126/sciadv.aee1203" data-cite="Zhang, X., Xu, Y., Donatelli, C., &amp; Fagherazzi, S. (2026). Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise. Science Advances, 12(49), eaee1203. https://doi.org/10.1126/sciadv.aee1203"
   data-topicname="Earth &amp; Water" data-journal="Science Advances" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/The_Wash_coast_in_winter_-_Tidal_creek_in_the_frozen_salt_marsh_-_geograph.org.uk_-_2804699.jpg/960px-The_Wash_coast_in_winter_-_Tidal_creek_in_the_frozen_salt_marsh_-_geograph.org.uk_-_2804699.jpg">
+  data-report="reports/2026-12-06.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/The_Wash_coast_in_winter_-_Tidal_creek_in_the_frozen_salt_marsh_-_geograph.org.uk_-_2804699.jpg/960px-The_Wash_coast_in_winter_-_Tidal_creek_in_the_frozen_salt_marsh_-_geograph.org.uk_-_2804699.jpg"
+  data-title="Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise" data-year="2026" data-doi="10.1126/sciadv.aee1203" data-acount="4"
+  data-authors="Xiaohe Zhang|Yiyang Xu|Carmine Donatelli|Sergio Fagherazzi" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -1100,7 +1168,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -1119,7 +1188,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p16" data-topic="climate" data-editors="0" data-rank="16" data-score="7"
   data-key="https://doi.org/10.1038/s41467-026-79786-x" data-headline="Swings from wet to dry hurt US corn and soybeans more than dry-to-wet swings help" data-url="https://doi.org/10.1038/s41467-026-79786-x" data-cite="Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. Nature Communications. https://doi.org/10.1038/s41467-026-79786-x"
   data-topicname="Climate &amp; Environment" data-journal="Nature Communications" data-date="Dec 5, 2026"
-  data-report="reports/2026-12-06.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Corn_shows_the_effect_of_drought.jpg/960px-Corn_shows_the_effect_of_drought.jpg">
+  data-report="reports/2026-12-06.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Corn_shows_the_effect_of_drought.jpg/960px-Corn_shows_the_effect_of_drought.jpg"
+  data-title="Crop yield response to drought-pluvial volatility over the contiguous United States" data-year="2026" data-doi="10.1038/s41467-026-79786-x" data-acount="6"
+  data-authors="Yichan Li|Linyin Cheng|Yaqian He|Brad G. Peter|Di Yang|Song Feng" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -1141,7 +1212,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Crop yield response to drought-pluvial volatility over the contiguous United States”<br>Published Dec 5, 2026</p>
     <div class="cols"><div class="main">
@@ -1160,7 +1232,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p17" data-topic="resources" data-editors="0" data-rank="17" data-score="7"
   data-key="https://doi.org/10.1038/s41477-026-02498-z" data-headline="Researchers take both key steps toward clonal seed production in barley" data-url="https://doi.org/10.1038/s41477-026-02498-z" data-cite="Advances in achieving synthetic apomixis in barley. (2026). Nature Plants. https://doi.org/10.1038/s41477-026-02498-z"
   data-topicname="Resource &amp; Applied Fields" data-journal="Nature Plants" data-date="Dec 4, 2026"
-  data-report="reports/2026-12-06.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Barley_field_1.jpg/960px-Barley_field_1.jpg">
+  data-report="reports/2026-12-06.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Barley_field_1.jpg/960px-Barley_field_1.jpg"
+  data-title="Advances in achieving synthetic apomixis in barley" data-year="2026" data-doi="10.1038/s41477-026-02498-z" data-acount="0"
+  data-authors="" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -1182,7 +1256,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-06&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Advances in achieving synthetic apomixis in barley”<br>Published Dec 4, 2026</p>
     <div class="cols"><div class="main">
@@ -1349,6 +1424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   </div>
 </dialog>
 <script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 11, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>
 document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});

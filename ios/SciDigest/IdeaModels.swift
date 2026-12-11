@@ -18,6 +18,30 @@ struct IdeaReport: Codable, Hashable {
     let related: [RelatedPaper]
     let search: SearchInfo
     let generatedAt: String
+    let starterPlan: StarterPlan?     // added later: older cached reports don't have these
+    let buildsOn: String?
+    let context: IdeaContext?
+}
+
+struct StarterPlan: Codable, Hashable {
+    let hypothesis: String
+    let design: String
+    let steps: [String]
+    let dataAndTools: String
+    let skills: String
+    let firstStep: String
+    let whoToAsk: String
+}
+
+struct IdeaContext: Codable, Hashable {
+    let level: String
+    let time: String
+    let paper: IdeaPaperRef?
+}
+
+struct IdeaPaperRef: Codable, Hashable {
+    let title: String
+    let url: String
 }
 
 struct QualityScores: Codable, Hashable {

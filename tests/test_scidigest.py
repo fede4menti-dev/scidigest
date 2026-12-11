@@ -435,3 +435,15 @@ def test_edition_date_next(monkeypatch):
     assert edition_date() == today + timedelta(days=1)
     monkeypatch.setenv("SCIDIGEST_EDITION", "today")
     assert edition_date() == today
+
+
+def test_idea_samples_match_worker():
+    """The sample questions shown to signed-out readers must be the ones the worker opens without an account."""
+    import re
+    root = Path(__file__).parents[1]
+    js = (root / "worker/src/checker.js").read_text()
+    block = js[js.index("SAMPLE_QUESTIONS = ["):js.index("];", js.index("SAMPLE_QUESTIONS = ["))]
+    worker = re.findall(r'"([^"]+)"', block)
+    page = (root / "scidigest/templates/idea.html.j2").read_text()
+    shown = re.findall(r'<button type="button">([^<]+)</button>', page[page.index('class="examples"'):])
+    assert worker and shown == worker

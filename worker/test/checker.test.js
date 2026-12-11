@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
-import { abstractFromInverted, checkIdea, mergeResults, IdeaError } from "../src/checker.js";
+import { abstractFromInverted, checkIdea, cleanContext, mergeResults, IdeaError, SAMPLE_QUESTIONS } from "../src/checker.js";
 import { handle } from "../src/index.js";
 
 const OPENALEX = {
@@ -53,6 +53,12 @@ function fakeClaude(log) {
         .map((k) => [k, { score: 6, comment: `${k} ok` }])),
       ethics: "None stand out.", gaps: ["Dose of exercise"], suggestions: ["Name the age range"],
       improved_question: "Does 30 minutes of daily walking improve recall in adults over 65?",
+      starter_plan: {
+        hypothesis: "Walking 30 minutes a day improves delayed recall.", design: "Reanalysis of a public cohort.",
+        steps: ["Read the 3 closest papers", "Get the data", "Run a regression"], data_and_tools: "UK Biobank, R",
+        skills: "Basic statistics", first_step: "Read the top paper", who_to_ask: "A cognitive ageing lab",
+      },
+      builds_on: "The paper showed X; this adds Y.",
     };
   };
 }
@@ -129,4 +135,65 @@ test("HTTP handler: routes, token, rate limit, errors", async () => {
   const limited = await handle(post(JSON.stringify({ question: "x" })), env, { ...deps, rateLimited: () => true });
   assert.equal(limited.status, 429);
   assert.equal((await handle(post("{}"), { APP_TOKEN: "t" }, deps)).status, 503, "no API key configured");
+});
+
+test("context: level, time and a starting paper reach the prompts; bad values fall back", async () => {
+  const log = [];
+  const r = await checkIdea("Does regular aerobic exercise improve memory in older adults?",
+    { claude: fakeClaude(log), fetch: fakeFetch([]) },
+    { level: "masters", time: "weeks", paper: { title: "Walking and memory", url: "https://doi.org/10.1/x", summary: "Walking helped." } });
+  assert.match(log[0].prompt, /started from this paper: Walking and memory/);
+  assert.match(log[1].prompt, /a master's student with a few weeks/);
+  assert.match(log[1].prompt, /Starting paper: Walking and memory\nWhat it found: Walking helped\./);
+  assert.ok(log[1].schema.includes("starter_plan"));
+  assert.equal(r.starter_plan.steps.length, 3);
+  assert.equal(r.builds_on, "The paper showed X; this adds Y.");
+  assert.deepEqual(r.context, { level: "masters", time: "weeks", paper: { title: "Walking and memory", url: "https://doi.org/10.1/x" } });
+
+  const plain = await checkIdea("Does regular aerobic exercise improve memory in older adults?", { claude: fakeClaude([]), fetch: fakeFetch([]) });
+  assert.equal(plain.builds_on, "", "no starting paper, no builds_on");
+  assert.deepEqual(plain.context, { level: "undergraduate", time: "term", paper: null });
+
+  const bad = cleanContext({ level: "wizard", time: 5, paper: { title: "  ", url: "javascript:alert(1)" } });
+  assert.deepEqual(bad, { level: "undergraduate", time: "term", paper: null });
+  assert.equal(cleanContext({ paper: { title: "T", url: "javascript:alert(1)" } }).paper.url, "");
+});
+
+test("HTTP handler: a different level gets its own cached report", async () => {
+  const store = new Map();
+  const kv = { get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
+               put: async (k, v) => { store.set(k, v); } };
+  const env = { ANTHROPIC_API_KEY: "k", DATA: kv };
+  const log = [];
+  const deps = { claude: fakeClaude(log), fetch: fakeFetch([]), rateLimited: () => false };
+  const post = (body) => new Request("https://w.dev/check", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
+  const q = "Does exercise improve memory in older adults?";
+  await handle(post({ question: q, level: "phd" }), env, deps);
+  const again = await (await handle(post({ question: q, level: "phd" }), env, deps)).json();
+  assert.equal(again.cached, true);
+  const other = await (await handle(post({ question: q, level: "school" }), env, deps)).json();
+  assert.ok(!other.cached, "different level is not served from the cache");
+  assert.equal(other.context.level, "school");
+});
+
+test("HTTP handler: sample questions work without an account; other questions need one", async () => {
+  const store = new Map();
+  const kv = { get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
+               put: async (k, v) => { store.set(k, v); } };
+  const env = { ANTHROPIC_API_KEY: "k", DATA: kv, REQUIRE_ACCOUNT_FOR_CHECKS: "1" };
+  const deps = { claude: fakeClaude([]), fetch: fakeFetch([]), rateLimited: () => false };
+  const post = (body) => new Request("https://w.dev/check", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
+  const sample = SAMPLE_QUESTIONS[0];
+  const r1 = await handle(post({ question: sample }), env, deps);
+  assert.equal(r1.status, 200);
+  assert.equal((await r1.json()).sample, true);
+  const r2 = await (await handle(post({ question: sample }), env, deps)).json();
+  assert.equal(r2.cached, true);
+  assert.equal(r2.sample, true);
+  assert.ok(![...store.keys()].some((k) => k.startsWith("count:")), "samples don't use the daily allowance");
+  const own = await handle(post({ question: "Does exercise improve memory in older adults?" }), env, deps);
+  assert.equal(own.status, 401);
+  assert.equal((await own.json()).needs_account, true);
+  const tweaked = await handle(post({ question: sample, level: "phd" }), env, deps);
+  assert.equal(tweaked.status, 401, "a sample with a different level is a real check");
 });

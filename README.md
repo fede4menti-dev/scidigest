@@ -16,7 +16,7 @@ Readers never trigger AI costs by browsing: topics, sorting, saving, searching a
 | Where | How cost behaves | Built-in savings and limits |
 |---|---|---|
 | **Daily run** | Fixed per day, the same for 1 reader or 100,000 | Ranking, summaries and reviews go through the **Batches API at half price** (falls back to normal requests for anything refused, failed or unfinished). Full text is sent results-and-conclusions first and capped at 30,000 characters. Reviews only rank the strongest papers. Repeats reuse earlier summaries. Hard cap per run (`SCIDIGEST_MAX_RUN_USD`, default $4): editor's picks first, extra topic picks dropped when reached. Same-day re-runs skipped. The log ends with tokens used and the estimated cost. |
-| **Idea Check** | Grows with how many *new* questions people ask | Identical questions answered from a 30-day cache for free; 10 per person per hour; site-wide daily limit (`IDEA_CHECKS_PER_DAY`, default 150); smaller requests (22 papers, short abstracts). Full AI reports need an account (`REQUIRE_ACCOUNT_FOR_CHECKS`, default 1): `CHECKS_PER_ACCOUNT_PER_DAY` free a day (default 2), then readers can buy packs (`CHECK_PACK_SIZE` default 10, `CHECK_PACK_PRICE_CENTS` default 199, `CHECK_PACK_CURRENCY` default usd) through Stripe once `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are set. Bought checks skip the site-wide cap. Signed-out readers still get the free search-only results. |
+| **Idea Check** | Grows with how many *new* questions people ask | Identical questions answered from a 30-day cache for free; 10 per person per hour; site-wide daily limit (`IDEA_CHECKS_PER_DAY`, default 150); smaller requests (22 papers, short abstracts). Full AI reports need an account (`REQUIRE_ACCOUNT_FOR_CHECKS`, default 1): `CHECKS_PER_ACCOUNT_PER_DAY` free a day (default 2), then readers can buy packs (`CHECK_PACK_SIZE` default 10, `CHECK_PACK_PRICE_CENTS` default 199, `CHECK_PACK_CURRENCY` default usd) through Stripe once `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are set. Bought checks skip the site-wide cap. Signed-out readers can only open the sample reports (4 fixed questions, made once and cached for a year; they do not use the daily limit). |
 
 **Always also set a monthly spend limit on your key:** console.anthropic.com → Billing → Limits.
 
@@ -68,7 +68,7 @@ Images under non-commercial or no-derivatives licences are never used, and every
 
 ## Idea checker
 
-The app's **Idea Check** tab tells you whether a research question has already been studied, lists the most important related papers, and reviews the question's clarity, specificity, feasibility, significance and testability. It runs on a free Cloudflare Worker (`worker/`) deployed by GitHub Actions. See **[IDEA-CHECKER-SETUP.md](IDEA-CHECKER-SETUP.md)**.
+The app's **Idea Check** tab tells you whether a research question has already been studied, lists the most important related papers, reviews the question's clarity, specificity, feasibility, significance and testability, and writes a starter project plan sized to the reader's level and time. Readers can start from any digest paper ("Build on this"), and later digests tag new papers that match their past ideas (matched on the device, no AI). Every paper can be cited in APA, MLA, Harvard, Vancouver or Chicago, or downloaded as .ris/.bib for Zotero, Mendeley and EndNote. It runs on a free Cloudflare Worker (`worker/`) deployed by GitHub Actions. See **[IDEA-CHECKER-SETUP.md](IDEA-CHECKER-SETUP.md)**.
 
 ## iPhone app
 

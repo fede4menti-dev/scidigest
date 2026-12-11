@@ -21,6 +21,8 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var app = window.SciDigestApp, list = document.getElementById("items"), root = (window.SCIDIGEST || {}).root || "";
+  // Papers saved before citations were added only have the APA text; newer ones have the details.
+  function info(p) { return p.m && p.m.title ? p.m : { apa: p.c, url: p.u }; }
   function render() {
     var S = app.state, el = app.el, keys = Object.keys(S.saved).sort(function (a, b) { return (S.saved[b].at || 0) - (S.saved[a].at || 0); });
     list.innerHTML = "";
@@ -29,6 +31,9 @@ document.addEventListener("DOMContentLoaded", function () {
       e.appendChild(document.createTextNode("Open a paper in any digest and tap Save."));
       list.appendChild(e); return;
     }
+    var all = el("button", "secondary citeall", "Cite all " + keys.length + " saved papers"); all.type = "button";
+    all.onclick = function () { window.SciDigestCite.open(keys.map(function (k) { return info(S.saved[k]); }), "Your reference list"); };
+    list.appendChild(all);
     keys.forEach(function (k) {
       var p = S.saved[k], row = el("div", "glass item");
       var im = el("div", "im", p.t ? p.t[0] : ""); im.setAttribute("aria-hidden", "true"); if (p.i) im.style.backgroundImage = "url(\"" + p.i.replace(/"/g, "") + "\")";
@@ -38,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var acts = el("div", "acts");
       var read = el("a", null, "Read summary"); read.href = root + p.r;
       var orig = el("a", null, "Original paper"); orig.href = p.u; orig.target = "_blank"; orig.rel = "noopener";
-      var cite = el("button", null, "Copy citation"); cite.type = "button"; cite.onclick = function () { app.copy(p.c).then(function () { app.toast("Citation copied (APA)"); }); };
+      var cite = el("button", null, "Cite"); cite.type = "button"; cite.onclick = function () { window.SciDigestCite.open(info(p)); };
       var del = el("button", null, "Remove"); del.type = "button"; del.onclick = function () { delete S.saved[k]; app.commit(); render(); app.toast("Removed"); };
       [read, orig, cite, del].forEach(function (b) { acts.appendChild(b); });
       tx.appendChild(acts); row.appendChild(im); row.appendChild(tx); list.appendChild(row);

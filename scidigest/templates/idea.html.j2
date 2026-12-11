@@ -16,6 +16,13 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .ask .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 .ask .hint{color:var(--muted);font-size:.82rem}
 .ask .primary{flex:none;min-width:190px}
+.samples .sh{margin:16px 0 0;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.samples .sh b{color:var(--accent)}
+.signed-out .examples button{border-color:color-mix(in srgb,var(--accent) 40%,var(--glass-border));color:var(--ink);font-weight:600;padding:9px 14px}
+.signed-out .examples button::after{content:"  View sample report ›";color:var(--accent);font-weight:600;white-space:nowrap}
+.lock{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-radius:16px;padding:12px 14px;background:var(--accent-bg);margin-top:12px}
+.lock p{margin:0;flex:1 1 260px;font-size:.92rem}.lock .primary{flex:none}
+.samplechip{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.78rem;background:var(--accent-bg);color:var(--accent);margin-bottom:10px}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .examples button{border:1px solid var(--glass-border);background:var(--glass);color:var(--soft);padding:7px 12px;border-radius:999px;font:inherit;font-size:.82rem;cursor:pointer;text-align:left}
 .status{display:flex;gap:12px;align-items:center;margin-top:18px}
@@ -36,12 +43,25 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .paper .mt{color:var(--accent);font-size:.75rem;font-weight:600;margin-top:4px}
 .paper a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px;text-decoration-thickness:1.5px}.paper a::after{content:" ↗";color:var(--accent);font-size:.85em}.paper a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .paper .m{color:var(--muted);font-size:.8rem;margin-top:2px}.paper .h{font-size:.9rem;margin-top:4px;color:var(--soft)}
+.citebtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;padding:6px 0 0;cursor:pointer}
 .rel{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:2px}
 ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
 .improved{font-size:1.05rem;font-style:italic;margin:0 0 12px}
 .small{color:var(--muted);font-size:.8rem}
 .mode{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);margin-top:10px}
 .mode i{width:8px;height:8px;border-radius:50%;background:var(--muted)}.mode.on i{background:var(--ok)}
+.ctx{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px}
+.ctx label{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--soft)}
+.ctx select{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:7px 10px;font:inherit;font-size:.9rem}
+.from{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:12px 14px;margin-bottom:12px;background:var(--accent-bg)}
+.from .ft{flex:1;min-width:0}.from .fl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.from .fh{font-weight:650;margin-top:2px}.from .fm{color:var(--muted);font-size:.8rem;margin-top:2px}
+.from button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-size:1.2rem;line-height:1;cursor:pointer;padding:4px}
+ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
+.plan dl{margin:12px 0 0;display:grid;gap:10px}.plan dt{font-weight:650;font-size:.9rem}.plan dd{margin:2px 0 0;color:var(--soft);font-size:.92rem}
+.plan .hyp{font-size:1.02rem;margin:0 0 12px}
+.first{margin-top:14px;border-radius:14px;padding:12px 14px;background:var(--ok-bg)}.first b{color:var(--ok)}
+.watch{color:var(--muted);font-size:.82rem;margin:0 0 6px}
 .hist{display:block;width:100%;text-align:left;border:1px solid var(--glass-border);background:var(--glass);box-shadow:var(--glass-shadow);color:var(--ink);padding:10px 14px;margin-top:8px;border-radius:14px;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}.hist:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--glass-border));transform:translateX(3px)}.hist:active{transform:scale(.985)}
 .hist:first-of-type{border-top:0}.hist .hq{display:block;font-weight:600;font-size:.93rem}.hist .hm{display:block;color:var(--muted);font-size:.78rem;text-transform:none}
 </style>
@@ -50,23 +70,33 @@ ul.b{margin:0;padding-left:18px}ul.b li{margin-bottom:6px}
 {% include "_topbar.html.j2" %}
 <main id="main">
 <h1>Idea Check</h1>
-<p class="lead">Has your research question already been studied? See the most important related papers and get an honest review of the question itself.</p>
+<p class="lead">Turn a question into a research project. See what's already known, get an honest review of your question, and a starter plan sized to your level and time. Start from any paper in the digest with <strong>Build on this</strong>, and new papers that match your ideas get tagged in future digests.</p>
 
 <form class="panel ask" id="ask">
+  <div class="from hidden" id="from"><div class="ft"><div class="fl">Building on this paper</div><div class="fh" id="from-h"></div><div class="fm" id="from-m"></div></div><button type="button" id="from-x" aria-label="Don't use this paper">×</button></div>
   <label for="question" class="hidden">Your research question</label>
   <textarea id="question" maxlength="1500" placeholder="e.g. Does 30 minutes of daily walking improve memory in adults over 65?"></textarea>
-  <div class="row2">
+  <div class="row2" id="row2">
     <span class="hint" id="count">At least one full sentence</span>
     <button class="primary" id="go" type="submit">Check my idea</button>
   </div>
-  <div class="examples" aria-label="Examples">
-    <button type="button">Can microplastics in soil reduce earthworm populations?</button>
-    <button type="button">Does social media use before bed affect sleep quality in teenagers?</button>
-    <button type="button">Could machine learning predict solar flares from magnetogram images?</button>
+  <div class="lock hidden" id="lock"><p><strong>Check your own idea with a free account.</strong> Accounts get 2 Idea Checks a day. Without one, you can open the sample reports below, which were checked in advance.</p><button type="button" class="primary" id="signin">Sign in or create account</button></div>
+  <div class="ctx">
+    <label>I'm <select id="level"><option value="school">at school</option><option value="undergraduate" selected>an undergraduate</option><option value="masters">a master's student</option><option value="phd">a PhD student</option></select></label>
+    <label>Time I have <select id="time"><option value="weeks">a few weeks</option><option value="term" selected>about a term</option><option value="year">about a year</option></select></label>
+  </div>
+  <div class="samples">
+    <p class="sh" id="samples-h">Examples</p>
+    <div class="examples" aria-labelledby="samples-h">
+      <button type="button">Could blocking bacterial efflux pumps make old antibiotics work again against resistant E. coli?</button>
+      <button type="button">Does social media use before bed affect sleep quality in teenagers?</button>
+      <button type="button">Can microplastics in soil reduce earthworm populations?</button>
+      <button type="button">Could machine learning predict solar flares from magnetogram images?</button>
+    </div>
   </div>
   <div class="mode" id="mode"><i></i><span></span></div>
   <p class="small hidden" id="quota" style="margin:8px 0 0"></p>
-  <p class="small" style="margin:10px 0 0">Signed-in readers get 2 free AI reports a day{% if payments %}, and can buy more{% endif %}. Your question is sent to the SciDigest server, to the OpenAlex and Europe PMC paper databases, and to Anthropic's Claude to write the report. Don't include personal or confidential information. <a href="privacy.html">Privacy</a></p>
+  <p class="small" style="margin:10px 0 0">Without an account: the sample reports only. With a free account: 2 Idea Checks a day on your own questions{% if payments %}, and you can buy more{% endif %}. Your question is sent to the SciDigest server, to the OpenAlex and Europe PMC paper databases, and to Anthropic's Claude to write the report. Don't include personal or confidential information. <a href="privacy.html">Privacy</a></p>
 </form>
 
 <div class="status hidden" id="status" role="status"><div class="spinner"></div><span id="status-text"></span></div>
@@ -86,12 +116,43 @@ document.addEventListener("DOMContentLoaded",function(){
       statusEl=document.getElementById("status"),statusText=document.getElementById("status-text"),
       errEl=document.getElementById("error"),out=document.getElementById("result"),count=document.getElementById("count");
 
+  var levelEl=document.getElementById("level"),timeEl=document.getElementById("time"),fromBox=document.getElementById("from"),fromPaper=null;
+  try{var saved=JSON.parse(localStorage.getItem("scidigest-idea-ctx")||"{}");if(saved.level)levelEl.value=saved.level;if(saved.time)timeEl.value=saved.time}catch(e){}
+  function saveCtx(){try{localStorage.setItem("scidigest-idea-ctx",JSON.stringify({level:levelEl.value,time:timeEl.value}))}catch(e){}}
+  levelEl.addEventListener("change",saveCtx);timeEl.addEventListener("change",saveCtx);
+  var fp=new URLSearchParams(location.search),fromId=fp.get("from"),fromN=+fp.get("n");
+  if(fromId&&/^[\w-]+$/.test(fromId)&&fromN){
+    fetch("data/"+fromId+".json").then(function(r){return r.json()}).then(function(d){
+      var p=(d.papers||[]).filter(function(x){return x.rank===fromN})[0];if(!p)return;
+      fromPaper={title:p.original_title||p.headline,url:p.url||"",summary:String(p.summary||"").slice(0,900),headline:p.headline};
+      document.getElementById("from-h").textContent=p.headline;
+      document.getElementById("from-m").textContent=[p.journal,(p.published||"").slice(0,10)].filter(Boolean).join(" · ");
+      fromBox.classList.remove("hidden");
+      q.placeholder="What would you study next, building on this paper? e.g. Would the same effect hold in a different group, or could you test why it happens?";
+      document.querySelector(".examples").classList.add("hidden");q.focus();
+    }).catch(function(){})}
+  document.getElementById("from-x").addEventListener("click",function(){fromPaper=null;fromBox.classList.add("hidden");
+    document.querySelector(".examples").classList.remove("hidden");try{history.replaceState(null,"",location.pathname)}catch(e){}});
+
+  // Without an account only the sample questions can be opened (their reports were made in advance);
+  // a free account gets 2 checks a day on your own questions.
+  var lock=document.getElementById("lock"),row2=document.getElementById("row2"),ctxRow=document.querySelector(".ctx"),samplesH=document.getElementById("samples-h");
+  document.getElementById("signin").addEventListener("click",function(){app.openSettings()});
+  function signedOutMode(){return !!server()&&!app.signedIn()}
+  function applyAccess(){var off=signedOutMode();form.classList.toggle("signed-out",off);
+    lock.classList.toggle("hidden",!off);row2.classList.toggle("hidden",off);ctxRow.classList.toggle("hidden",off);
+    q.disabled=off;q.classList.toggle("hidden",off);
+    samplesH.innerHTML=off?"Try a sample report <b>· no account needed</b>":"Examples";
+    if(off)document.querySelector(".examples").classList.remove("hidden")}
+  applyAccess();document.addEventListener("scidigest:account",function(){applyAccess();if(app.signedIn())app.api("/me").then(function(me){if(me.checks)showQuota(me.checks)},function(){})});
+
   var mode=document.getElementById("mode");
   if(server()){mode.classList.add("on");mode.querySelector("span").textContent="Full report: searches OpenAlex and Europe PMC, then reviews your question"}
   else{mode.querySelector("span").textContent="Search-only mode: related papers from Europe PMC. Add an idea checker in Settings for the full report"}
 
   q.addEventListener("input",function(){var n=q.value.trim().length;count.textContent=n<15?"At least one full sentence":n+" / 1500"});
-  [].forEach.call(document.querySelectorAll(".examples button"),function(b){b.addEventListener("click",function(){q.value=b.textContent;q.dispatchEvent(new Event("input"));q.focus()})});
+  [].forEach.call(document.querySelectorAll(".examples button"),function(b){b.addEventListener("click",function(){q.value=b.textContent;q.dispatchEvent(new Event("input"));
+    if(signedOutMode()){runCheck(b.textContent,true)}else q.focus()})});
 
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function panel(title){var p=el("section","panel flat");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
@@ -110,6 +171,7 @@ document.addEventListener("DOMContentLoaded",function(){
     d.appendChild(el("div","m",meta));
     if(p.how_it_relates)d.appendChild(el("div","h",p.how_it_relates));
     if(p.match)d.appendChild(el("div","mt",p.match));
+    if(window.SciDigestCite&&p.title){var cb=el("button","citebtn","Cite");cb.type="button";cb.onclick=function(){window.SciDigestCite.open(window.SciDigestCite.fromAuthorLine(p))};d.appendChild(cb)}
     parent.appendChild(d)}
 
   function renderReport(r){
@@ -117,7 +179,18 @@ document.addEventListener("DOMContentLoaded",function(){
     var top=panel(),v=el("div","verdict"),cls=r.verdict==="already well researched"?"v-well":r.verdict==="partly researched"?"v-partly":"v-new";
     v.appendChild(el("span","vchip "+cls,r.verdict));
     [["Novelty",r.novelty_score],["Question quality",r.overall_score]].forEach(function(x){var s=el("div","score");s.appendChild(el("span","l",x[0]));s.appendChild(el("span","v",x[1]+"/10"));v.appendChild(s)});
+    if(r.sample&&!app.signedIn()){top.appendChild(el("span","samplechip","Sample report · checked in advance"))}
     top.appendChild(v);if(r.cached){var cn=el("p","small","Answered from a recent identical check, so it was instant and free.");cn.style.margin="8px 0 0";top.appendChild(cn)}var sm=el("p",null,r.summary);sm.style.margin="12px 0 0";top.appendChild(sm);
+
+    if(r.builds_on){var bp=panel("How your idea builds on the paper");var bpt=el("p",null,r.builds_on);bpt.style.margin="0";bp.appendChild(bpt)}
+    var sp0=r.starter_plan;
+    if(sp0&&sp0.hypothesis){var lv={school:"school students",undergraduate:"undergraduates",masters:"master's students",phd:"PhD students"},tm={weeks:"a few weeks",term:"about a term",year:"about a year"};
+      var c=r.context||{},pp=panel("Your starter project"+(c.level?" ("+(lv[c.level]||"")+", "+(tm[c.time]||"")+")":""));pp.classList.add("plan");
+      var hy=el("p","hyp");hy.appendChild(el("strong",null,"Hypothesis: "));hy.appendChild(document.createTextNode(sp0.hypothesis));pp.appendChild(hy);
+      var de=el("p",null,sp0.design);de.style.margin="0 0 12px";pp.appendChild(de);
+      var ol=el("ol","steps");(sp0.steps||[]).forEach(function(x){ol.appendChild(el("li",null,x))});pp.appendChild(ol);
+      var dl=el("dl");[["Data and tools",sp0.data_and_tools],["Skills to learn",sp0.skills],["Who to ask",sp0.who_to_ask]].forEach(function(x){if(!x[1])return;dl.appendChild(el("dt",null,x[0]));dl.appendChild(el("dd",null,x[1]))});pp.appendChild(dl);
+      if(sp0.first_step){var fs=el("div","first");fs.appendChild(el("b",null,"This week: "));fs.appendChild(document.createTextNode(sp0.first_step));pp.appendChild(fs)}}
 
     var qp=panel("Quality of your question"),qg=el("div","q");
     [["Clarity","clarity"],["Specificity","specificity"],["Feasibility","feasibility"],["Significance","significance"],["Testability","testability"]].forEach(function(k){
@@ -129,6 +202,8 @@ document.addEventListener("DOMContentLoaded",function(){
     if(r.related&&r.related.length){var rp=panel("Most important related research");r.related.forEach(function(p){paperRow(p,rp)})}
     if(r.gaps&&r.gaps.length){var gp=panel("What's still open"),ul=el("ul","b");r.gaps.forEach(function(g){ul.appendChild(el("li",null,g))});gp.appendChild(ul)}
     if(r.suggestions&&r.suggestions.length){var sp=panel("How to make it stronger"),ul2=el("ul","b");r.suggestions.forEach(function(g){ul2.appendChild(el("li",null,g))});sp.appendChild(ul2)}
+    if(r.sample&&!app.signedIn()){var lp=panel();lp.classList.add("lock");lp.appendChild(el("p",null,"This was a sample. Create a free account to check your own idea: 2 Idea Checks a day, with a starter plan for your level."));
+      var sb=el("button","primary","Sign in or create account");sb.type="button";sb.onclick=function(){app.openSettings()};lp.appendChild(sb)}
     var ip=panel("Suggested version");ip.appendChild(el("p","improved",r.improved_question));
     var again=el("button","secondary","Check this version");again.type="button";
     again.addEventListener("click",function(){q.value=r.improved_question;window.scrollTo({top:0,behavior:"smooth"});q.dispatchEvent(new Event("input"))});ip.appendChild(again);
@@ -176,20 +251,30 @@ document.addEventListener("DOMContentLoaded",function(){
   var hist=document.getElementById("history");
   function renderHistory(){hist.innerHTML="";var ideas=(app.state.ideas||[]);if(!ideas.length){hist.classList.add("hidden");return}
     hist.classList.remove("hidden");hist.appendChild(el("h2",null,"Your recent checks"));
+    if(ideas.some(function(i){return i.kw&&i.kw.length}))hist.appendChild(el("p","watch","Watching: new papers in the daily digest that match these ideas get a \u201cYour idea\u201d tag."));
     ideas.slice(0,8).forEach(function(i){var b=el("button","hist");b.type="button";
       b.appendChild(el("span","hq",i.q));b.appendChild(el("span","hm",(i.verdict||"")+" · novelty "+i.novelty+"/10 · quality "+i.overall+"/10 · "+new Date(i.at).toLocaleDateString()));
       b.onclick=function(){q.value=i.q;q.dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:"smooth"})};hist.appendChild(b)})}
   renderHistory();
-  form.addEventListener("submit",function(ev){ev.preventDefault();
-    var question=q.value.trim();errEl.classList.add("hidden");
+  form.addEventListener("submit",function(ev){ev.preventDefault();if(signedOutMode()){app.openSettings();return}runCheck(q.value.trim(),false)});
+  function runCheck(question,sample){
+    errEl.classList.add("hidden");
     if(question.length<15){fail("Please write your research question as a full sentence.");return}
     var url=server();
     if(!url){busy(true,["Searching Europe PMC…"]);searchOnly(question).catch(function(e){fail("Couldn't reach Europe PMC. Check your connection and try again.")}).then(function(){busy(false)});return}
-    busy(true,steps);var headers={"Content-Type":"application/json"},tok=app.token();if(tok)headers["X-App-Token"]=tok;var at=app.authToken();if(at)headers.Authorization="Bearer "+at;
-    fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify({question:question})})
-      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){if(d.needs_purchase){fail(d.error);var bb=document.createElement("button");bb.className="primary";bb.type="button";bb.textContent="Buy "+d.billing.pack_size+" more checks for "+d.billing.price;bb.style.marginTop="10px";bb.onclick=function(){app.buyChecks(bb)};errEl.appendChild(document.createElement("br"));errEl.appendChild(bb);return null}if(d.needs_account){return searchOnly(question).then(function(){fail(d.error);var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Sign in or create an account";b.style.marginTop="10px";b.onclick=app.openSettings;errEl.appendChild(document.createElement("br"));errEl.appendChild(b);return null})}throw new Error(d.error||("The idea checker answered with an error ("+r.status+")."))}return d})})
-      .then(function(r){if(!r)return;renderReport(r);showQuota(r.quota);app.addIdea({q:question,verdict:r.verdict,novelty:r.novelty_score,overall:r.overall_score,improved:r.improved_question,at:Date.now()});renderHistory()}).catch(function(e){fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check the address in Settings.":e.message)})
-      .then(function(){busy(false);out.scrollIntoView&&out.firstChild&&out.scrollIntoView({behavior:"smooth",block:"start"})})});
+    busy(true,sample?["Opening the sample report…","Still working: this sample is being prepared for the first time…"]:steps);
+    var headers={"Content-Type":"application/json"},tok=app.token();if(tok)headers["X-App-Token"]=tok;var at=app.authToken();if(at)headers.Authorization="Bearer "+at;
+    var payload=sample?{question:question,level:"undergraduate",time:"term"}:
+      {question:question,level:levelEl.value,time:timeEl.value,paper:fromPaper?{title:fromPaper.title,url:fromPaper.url,summary:fromPaper.summary}:undefined};
+    fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){
+        if(d.needs_purchase){fail(d.error);var bb=document.createElement("button");bb.className="primary";bb.type="button";bb.textContent="Buy "+d.billing.pack_size+" more checks for "+d.billing.price;bb.style.marginTop="10px";bb.onclick=function(){app.buyChecks(bb)};errEl.appendChild(document.createElement("br"));errEl.appendChild(bb);return null}
+        if(d.needs_account){fail(d.error);var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Sign in or create an account";b.style.marginTop="10px";b.onclick=app.openSettings;errEl.appendChild(document.createElement("br"));errEl.appendChild(b);applyAccess();return null}
+        throw new Error(d.error||("The idea checker answered with an error ("+r.status+")."))}return d})})
+      .then(function(r){if(!r)return;renderReport(r);showQuota(r.quota);
+        if(!(r.sample&&!app.signedIn())){app.addIdea({q:question,verdict:r.verdict,novelty:r.novelty_score,overall:r.overall_score,improved:r.improved_question,kw:((r.search&&r.search.queries)||[]).slice(0,4),from:fromPaper&&!sample?fromPaper.headline:undefined,at:Date.now()});renderHistory()}})
+      .catch(function(e){fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check the address in Settings.":e.message)})
+      .then(function(){busy(false);out.scrollIntoView&&out.firstChild&&out.scrollIntoView({behavior:"smooth",block:"start"})})}
 });
 </script>
 </body></html>

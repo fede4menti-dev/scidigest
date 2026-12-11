@@ -106,6 +106,14 @@ dialog.mini{border:1px solid var(--glass-border);padding:0;border-radius:22px;wi
 dialog.mini::backdrop{background:rgba(8,12,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 dialog.mini .mb{padding:20px 20px 8px}dialog.mini h2{margin:0 0 6px;font-size:1.1rem}dialog.mini p{margin:0;color:var(--soft);font-size:.93rem;white-space:pre-line}
 dialog.mini .mf{display:flex;gap:10px;padding:14px 20px 18px}dialog.mini .mf button{flex:1}
+dialog.cite{width:min(560px,calc(100vw - 24px))}
+.cstyles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.cstyles button{border:1px solid var(--line);background:var(--glass);color:var(--soft);font:inherit;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.cstyles button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cbox{max-height:min(46vh,340px);overflow:auto;border-radius:14px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);font-size:.9rem;line-height:1.5;user-select:text;-webkit-user-select:text}
+.cbox p{margin:0 0 10px;color:var(--ink);white-space:normal;padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}.cbox p:last-child{margin:0}
+.cfiles{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:10px}.cfiles .small{color:var(--muted);font-size:.8rem}
+.cfiles .linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:.86rem;font-weight:600;padding:6px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 dialog.mini .primary.danger{background:#dc2626;color:#fff;box-shadow:none}
 .sheet .content{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet{display:flex;flex-direction:column;max-height:inherit;height:100%}
@@ -234,6 +242,10 @@ h2{font-size:1.2rem;letter-spacing:-.015em;margin:32px 0 12px}
 .kicker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;font-weight:700;margin-bottom:7px}
 .topic{color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
 .pill{padding:2px 8px;border-radius:999px;font-weight:600}
+.pill.idea{background:color-mix(in srgb,#f59e0b 18%,transparent);color:#b45309}
+html[data-theme=dark] .pill.idea{color:#fbbf24}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .pill.idea{color:#fbbf24}}
+a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .pill.pre{background:var(--warn-bg);color:var(--warn)}.pill.full{background:var(--ok-bg);color:var(--ok)}.pill.rep{background:var(--accent-bg);color:var(--accent)}
 .card .ct{font-size:1.1rem;font-weight:700;line-height:1.3;margin:0 0 6px;letter-spacing:-.015em;text-transform:none;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card.open .ct{display:block;font-size:1.35rem}
@@ -338,7 +350,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p1" data-topic="behavioral" data-editors="1" data-rank="1" data-score="8"
   data-key="https://doi.org/10.1001/jama.2026.18380" data-headline="A single nasal dose of a short-acting psychedelic eased treatment-resistant depression in a mid-sized trial" data-url="https://doi.org/10.1001/jama.2026.18380" data-cite="Feifel, D., Seynaeve, M., Cubała, W. J., Dunbar, F., Gründer, G., Herrero, R. M. D., Hindocha, C., Liknaitzky, P., McGuigan, S. M., Mehta, S., Pierce, M., Repantis, D., Roberts, C., Wiegand, F., &amp; Conley, R. (2026). Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression. JAMA, 336(22), 2065. https://doi.org/10.1001/jama.2026.18380"
   data-topicname="Behavioral &amp; Mental Health" data-journal="JAMA" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/A_teddy_bear_wearing_a_mask_sits_on_a_wooden_table_next_to_a_blue_nasal_spray_bottle.jpg/960px-A_teddy_bear_wearing_a_mask_sits_on_a_wooden_table_next_to_a_blue_nasal_spray_bottle.jpg">
+  data-report="reports/2026-12-09.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/A_teddy_bear_wearing_a_mask_sits_on_a_wooden_table_next_to_a_blue_nasal_spray_bottle.jpg/960px-A_teddy_bear_wearing_a_mask_sits_on_a_wooden_table_next_to_a_blue_nasal_spray_bottle.jpg"
+  data-title="Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression" data-year="2026" data-doi="10.1001/jama.2026.18380" data-acount="15"
+  data-authors="David Feifel|Mathieu Seynaeve|Wiesław Jerzy Cubała|Fiona Dunbar|Gerhard Gründer|Rosa María Dueñas Herrero|Chandni Hindocha|Paul Liknaitzky|Sean M. McGuigan|Sejal Mehta|Mimi Pierce|Dimitris Repantis|Claire Roberts|Frank Wiegand|Robert Conley" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -360,7 +374,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -379,7 +394,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p2" data-topic="cell_molecular" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1038/s41588-026-02870-x" data-headline="A small molecule shrinks Huntington&#39;s DNA repeats in mice and improves their symptoms" data-url="https://doi.org/10.1038/s41588-026-02870-x" data-cite="Gall-Duncan, T., Ko, S. Y., Quick, I. K., Feng, K., Khan, M., Kelley, C. P., Coleman, A., Touze, A., Tang, S., Yoo, S., Kim, D., Mehkary, M., Yokoi, K., Herrington, C. R., You, J., Lambie, S. C., Wang, P., Prasolava, T. K., Panigrahi, G. B., ... Pearson, C. E. (2026). Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington’s disease. Nature Genetics. https://doi.org/10.1038/s41588-026-02870-x"
   data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Dec 7, 2026"
-  data-report="reports/2026-12-09.html#p2" data-image="">
+  data-report="reports/2026-12-09.html#p2" data-image=""
+  data-title="Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington’s disease" data-year="2026" data-doi="10.1038/s41588-026-02870-x" data-acount="29"
+  data-authors="Terence Gall-Duncan|Sangyoon Y. Ko|Isabelle K. Quick|Kristie Feng|Mahreen Khan|Chase P. Kelley|Annabelle Coleman|Alexiane Touze|Shuqian Tang|Sangbin Yoo|Daye Kim|Mustafa Mehkary|Katsuyuki Yokoi|Casey R. Herrington|Justin You|Scott C. Lambie|Peixiang Wang|Tanya K. Prasolava|Gagan B. Panigrahi|Jeehye Park" data-alast="Christopher E. Pearson">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -401,7 +418,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Inducing CAG contractions using a slipped-DNA binding small molecule is disease modifying in a mouse model of Huntington’s disease”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
@@ -420,7 +438,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p3" data-topic="clinical" data-editors="1" data-rank="3" data-score="7"
   data-key="https://doi.org/10.1001/jama.2026.19482" data-headline="Clot-busting drugs and clot removal help stroke patients recover, even many hours after symptoms start" data-url="https://doi.org/10.1001/jama.2026.19482" data-cite="Albers, G. W., &amp; Heit, J. J. (2026). Treatment of Acute Ischemic Stroke: A Review. JAMA, 336(22), 2086. https://doi.org/10.1001/jama.2026.19482"
   data-topicname="Clinical &amp; Disease Research" data-journal="JAMA" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/CT_Brain_Scan.jpg/960px-CT_Brain_Scan.jpg">
+  data-report="reports/2026-12-09.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/CT_Brain_Scan.jpg/960px-CT_Brain_Scan.jpg"
+  data-title="Treatment of Acute Ischemic Stroke: A Review" data-year="2026" data-doi="10.1001/jama.2026.19482" data-acount="2"
+  data-authors="Gregory W. Albers|Jeremy J. Heit" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -442,7 +462,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Treatment of Acute Ischemic Stroke: A Review”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -461,7 +482,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p4" data-topic="astronomy" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1103/9jkn-qhrn" data-headline="Simulation shows merging neutron stars can boost their magnetic field hundreds of times within milliseconds" data-url="https://doi.org/10.1103/9jkn-qhrn" data-cite="Kiuchi, K., Reboul-Salze, A., Sekiguchi, Y., &amp; Shibata, M. (2026). Magnetar Formation in Binary Neutron Star Merger. Physical Review Letters, 137(24), 241402. https://doi.org/10.1103/9jkn-qhrn"
   data-topicname="Astronomy &amp; Planetary Science" data-journal="Physical Review Letters" data-date="Dec 7, 2026"
-  data-report="reports/2026-12-09.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Vlsci_pan_e_small-2.jpg/960px-Vlsci_pan_e_small-2.jpg">
+  data-report="reports/2026-12-09.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Vlsci_pan_e_small-2.jpg/960px-Vlsci_pan_e_small-2.jpg"
+  data-title="Magnetar Formation in Binary Neutron Star Merger" data-year="2026" data-doi="10.1103/9jkn-qhrn" data-acount="4"
+  data-authors="Kenta Kiuchi|Alexis Reboul-Salze|Yuichiro Sekiguchi|Masaru Shibata" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -483,7 +506,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Magnetar Formation in Binary Neutron Star Merger”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
@@ -502,7 +526,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p5" data-topic="astronomy" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1038/s41550-026-03020-3" data-headline="Venus&#39;s thick air would have sped up its spin and ended any long habitable period" data-url="https://doi.org/10.1038/s41550-026-03020-3" data-cite="Salazar, A. M., &amp; Wordsworth, R. (2026). No recent long-lived habitable states on Venus due to spin–climate interaction. Nature Astronomy. https://doi.org/10.1038/s41550-026-03020-3"
   data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="Dec 7, 2026"
-  data-report="reports/2026-12-09.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/PIA00271_Venus_%28Computer_Simulated_Global_View_of_the_Northern_Hemisphere%29.jpg/960px-PIA00271_Venus_%28Computer_Simulated_Global_View_of_the_Northern_Hemisphere%29.jpg">
+  data-report="reports/2026-12-09.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/PIA00271_Venus_%28Computer_Simulated_Global_View_of_the_Northern_Hemisphere%29.jpg/960px-PIA00271_Venus_%28Computer_Simulated_Global_View_of_the_Northern_Hemisphere%29.jpg"
+  data-title="No recent long-lived habitable states on Venus due to spin–climate interaction" data-year="2026" data-doi="10.1038/s41550-026-03020-3" data-acount="2"
+  data-authors="Andrea M. Salazar|Robin Wordsworth" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -524,7 +550,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “No recent long-lived habitable states on Venus due to spin–climate interaction”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
@@ -543,7 +570,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p6" data-topic="organismal" data-editors="1" data-rank="6" data-score="8"
   data-key="https://doi.org/10.1038/s41556-026-02081-w" data-headline="New map shows where cells sit as human embryo organs first form" data-url="https://doi.org/10.1038/s41556-026-02081-w" data-cite="Tam, P. P. L., &amp; Masamsetti, P. (2026). Charting early organogenesis of human embryos. Nature Cell Biology. https://doi.org/10.1038/s41556-026-02081-w"
   data-topicname="Organismal &amp; Systems" data-journal="Nature Cell Biology" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Strigamia_maritima_embryonic_and_post-embryonic_stages.png/960px-Strigamia_maritima_embryonic_and_post-embryonic_stages.png">
+  data-report="reports/2026-12-09.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Strigamia_maritima_embryonic_and_post-embryonic_stages.png/960px-Strigamia_maritima_embryonic_and_post-embryonic_stages.png"
+  data-title="Charting early organogenesis of human embryos" data-year="2026" data-doi="10.1038/s41556-026-02081-w" data-acount="2"
+  data-authors="Patrick P. L. Tam|Pragathi Masamsetti" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -565,7 +594,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Charting early organogenesis of human embryos”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -586,7 +616,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p7" data-topic="physics" data-editors="0" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1038/s41567-026-03457-3" data-headline="Both surfaces of a thick graphene flake host flat electronic states, seen directly" data-url="https://doi.org/10.1038/s41567-026-03457-3" data-cite="Guo, Y., Sheekey, O. I., Arp, T., Kolář, K., Bargas, G., Charpentier, T., Holleis, L., Foutty, B., Keough, A., Kang-Chou, M., Huber, M. E., Taniguchi, T., Watanabe, K., Lewandowski, C., &amp; Young, A. F. (2026). Dual flat-band surface states in thick rhombohedral graphene. Nature Physics. https://doi.org/10.1038/s41567-026-03457-3"
   data-topicname="Physics" data-journal="Nature Physics" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Graphite_%28GeoDIL_number_-_916%29.jpg/960px-Graphite_%28GeoDIL_number_-_916%29.jpg">
+  data-report="reports/2026-12-09.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Graphite_%28GeoDIL_number_-_916%29.jpg/960px-Graphite_%28GeoDIL_number_-_916%29.jpg"
+  data-title="Dual flat-band surface states in thick rhombohedral graphene" data-year="2026" data-doi="10.1038/s41567-026-03457-3" data-acount="15"
+  data-authors="Yi Guo|Owen I. Sheekey|Trevor Arp|Kryštof Kolář|Gabriel Bargas|Thibault Charpentier|Ludwig Holleis|Benjamin Foutty|Aidan Keough|Maya Kang-Chou|Martin E. Huber|Takashi Taniguchi|Kenji Watanabe|Cyprian Lewandowski|Andrea F. Young" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -608,7 +640,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Dual flat-band surface states in thick rhombohedral graphene”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -627,7 +660,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p15" data-topic="chemistry" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1038/s41557-026-02318-z" data-headline="New two-step method adds two carbons to alkenyl boron compounds while keeping their reactive boron group" data-url="https://doi.org/10.1038/s41557-026-02318-z" data-cite="Yu, J., Zhong, K., Yang, Y., Li, Y., Lan, Y., Dong, N., Fu, Y., Wang, Z., Wang, S., Zhang, Z., Liu, Q., &amp; Wang, Y. (2026). Two-carbon homologation of alkenyl boronic esters preserving the C( sp 2 )–B bond. Nature Chemistry. https://doi.org/10.1038/s41557-026-02318-z"
   data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Knopfdeckelglas_hg.jpg/960px-Knopfdeckelglas_hg.jpg">
+  data-report="reports/2026-12-09.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Knopfdeckelglas_hg.jpg/960px-Knopfdeckelglas_hg.jpg"
+  data-title="Two-carbon homologation of alkenyl boronic esters preserving the C( sp 2 )–B bond" data-year="2026" data-doi="10.1038/s41557-026-02318-z" data-acount="12"
+  data-authors="Jiahuan Yu|Kangbao Zhong|Yalin Yang|Yihui Li|Yu Lan|Nana Dong|Yundong Fu|Zeqi Wang|Shujing Wang|Zhiguo Zhang|Qiang Liu|Yujie Wang" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -649,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Two-carbon homologation of alkenyl boronic esters preserving the C( sp 2 )–B bond”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -668,7 +704,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p13" data-topic="math_stats" data-editors="0" data-rank="13" data-score="6"
   data-key="https://doi.org/10.48550/arXiv.2612.08015" data-headline="New method designs road tolls on much larger traffic networks by avoiding costly matrix factorization" data-url="https://doi.org/10.48550/arXiv.2612.08015" data-cite="Livne, O. E. (2026). A Near-Linear-Time Solver for Bilevel Congestion Network Design via Directed Nonlinear Laplacian Flow. arXiv (Mathematics). https://doi.org/10.48550/arXiv.2612.08015"
   data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Traffic_on_Highway_74_near_%E9%AB%98%E9%90%B5%E5%8F%B0%E4%B8%AD_Interchange_01.jpg/960px-Traffic_on_Highway_74_near_%E9%AB%98%E9%90%B5%E5%8F%B0%E4%B8%AD_Interchange_01.jpg">
+  data-report="reports/2026-12-09.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Traffic_on_Highway_74_near_%E9%AB%98%E9%90%B5%E5%8F%B0%E4%B8%AD_Interchange_01.jpg/960px-Traffic_on_Highway_74_near_%E9%AB%98%E9%90%B5%E5%8F%B0%E4%B8%AD_Interchange_01.jpg"
+  data-title="A Near-Linear-Time Solver for Bilevel Congestion Network Design via Directed Nonlinear Laplacian Flow" data-year="2026" data-doi="10.48550/arXiv.2612.08015" data-acount="1"
+  data-authors="Oren E. Livne" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -690,7 +728,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “A Near-Linear-Time Solver for Bilevel Congestion Network Design via Directed Nonlinear Laplacian Flow”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -709,7 +748,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p12" data-topic="computing" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1126/science.aek2102" data-headline="Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs" data-url="https://doi.org/10.1126/science.aek2102" data-cite="Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. Science, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102"
   data-topicname="Computer Science &amp; IT" data-journal="Science" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-09.html#p12" data-image="">
+  data-report="reports/2026-12-09.html#p12" data-image=""
+  data-title="Surface-code logical operations on a superconducting quantum processor" data-year="2026" data-doi="10.1126/science.aek2102" data-acount="147"
+  data-authors="Weiping Lin|Shaojun Guo|Yuwei Ma|Zhengzhong Yi|Kai Zhang|Jiahao Bei|Jianbin Cai|Sirui Cao|Danning Chen|Guoben Chen|Jianguo Chen|Kefu Chen|Xiawei Chen|Zhe Chen|Zhiyuan Chen|Zihua Chen|Wenhao Chu|Hui Deng|Xun Ding|Zhuzhengqi Ding" data-alast="Jian-Wei Pan">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -731,7 +772,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Surface-code logical operations on a superconducting quantum processor”<br>Published Dec 3, 2026 · Also featured on Dec 5, 2026</p>
     <div class="cols"><div class="main">
@@ -750,7 +792,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p8" data-topic="materials" data-editors="0" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1038/s41563-026-02806-0" data-headline="Magnetic fields seem to speed up water splitting because they change electrical resistance in the film" data-url="https://doi.org/10.1038/s41563-026-02806-0" data-cite="Ratovskii, V., Minne, E. v. d., Gossing, F., Ruiters, J. R. H., Bosch, I. C. G. v. d., Verhage, M., Wielens, D. H., McCord, J., Koster, G., &amp; Baeumer, C. (2026). Magnetoresistance governs apparent magnetic-field enhancements in water electrolysis catalysed by model thin-film magnetic oxides. Nature Materials. https://doi.org/10.1038/s41563-026-02806-0"
   data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Water_Electrolysis_Unit_Hydrogen_Fuel_Cell.jpg/960px-Water_Electrolysis_Unit_Hydrogen_Fuel_Cell.jpg">
+  data-report="reports/2026-12-09.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Water_Electrolysis_Unit_Hydrogen_Fuel_Cell.jpg/960px-Water_Electrolysis_Unit_Hydrogen_Fuel_Cell.jpg"
+  data-title="Magnetoresistance governs apparent magnetic-field enhancements in water electrolysis catalysed by model thin-film magnetic oxides" data-year="2026" data-doi="10.1038/s41563-026-02806-0" data-acount="10"
+  data-authors="Vadim Ratovskii|Emma van der Minne|Florian Gossing|Jelle R. H. Ruiters|Iris C. G. van den Bosch|Michael Verhage|Daan H. Wielens|Jeffrey McCord|Gertjan Koster|Christoph Baeumer" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -772,7 +816,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Magnetoresistance governs apparent magnetic-field enhancements in water electrolysis catalysed by model thin-film magnetic oxides”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -791,7 +836,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p17" data-topic="core_engineering" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.1038/s41565-026-02354-3" data-headline="Matching up crystal grain edges boosts ferroelectric strength in hafnia films by about 60%" data-url="https://doi.org/10.1038/s41565-026-02354-3" data-cite="Shi, C., Li, X., He, X., Zhao, K., Schimpf, J., Surampalli, A., Mireles, A., Puebla, S., Jiang, Y., Ramesh, R., Qian, X., Martin, L. W., Rappe, A. M., &amp; Han, Y. (2026). Engineering grain boundary commensurability for ferroelectric stabilization in hafnia-based films. Nature Nanotechnology. https://doi.org/10.1038/s41565-026-02354-3"
   data-topicname="Core Engineering" data-journal="Nature Nanotechnology" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/NIST_Team_Develops_Novel_Method_for_Nanostructured_Polymer_Thin_Films_%285940503429%29.jpg/960px-NIST_Team_Develops_Novel_Method_for_Nanostructured_Polymer_Thin_Films_%285940503429%29.jpg">
+  data-report="reports/2026-12-09.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/NIST_Team_Develops_Novel_Method_for_Nanostructured_Polymer_Thin_Films_%285940503429%29.jpg/960px-NIST_Team_Develops_Novel_Method_for_Nanostructured_Polymer_Thin_Films_%285940503429%29.jpg"
+  data-title="Engineering grain boundary commensurability for ferroelectric stabilization in hafnia-based films" data-year="2026" data-doi="10.1038/s41565-026-02354-3" data-acount="14"
+  data-authors="Chuqiao Shi|Xinyan Li|Xing He|Kaiji Zhao|Jesse Schimpf|Akash Surampalli|Adan Mireles|Sergio Puebla|Yi Jiang|Ramamoorthy Ramesh|Xiaofeng Qian|Lane W. Martin|Andrew M. Rappe|Yimo Han" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -813,7 +860,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Engineering grain boundary commensurability for ferroelectric stabilization in hafnia-based films”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -832,7 +880,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p14" data-topic="applied_tech" data-editors="0" data-rank="14" data-score="6"
   data-key="https://doi.org/10.1038/s41560-026-02166-8" data-headline="Sulfur keeps silver in place, making bismuth telluride heat-to-power material last longer" data-url="https://doi.org/10.1038/s41560-026-02166-8" data-cite="Stabilizing interstitial silver enables scalable bismuth telluride power generation. (2026). Nature Energy. https://doi.org/10.1038/s41560-026-02166-8"
   data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Energy" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Sch%C3%A9ma_module_refroidissement_thermo%C3%A9lectrique.png/500px-Sch%C3%A9ma_module_refroidissement_thermo%C3%A9lectrique.png">
+  data-report="reports/2026-12-09.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Sch%C3%A9ma_module_refroidissement_thermo%C3%A9lectrique.png/500px-Sch%C3%A9ma_module_refroidissement_thermo%C3%A9lectrique.png"
+  data-title="Stabilizing interstitial silver enables scalable bismuth telluride power generation" data-year="2026" data-doi="10.1038/s41560-026-02166-8" data-acount="0"
+  data-authors="" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -854,7 +904,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Stabilizing interstitial silver enables scalable bismuth telluride power generation”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -873,7 +924,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p9" data-topic="organismal" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1038/s41593-026-02524-5" data-headline="Repeat-rich RNA fragments from introns track how fast ALS starts and worsens" data-url="https://doi.org/10.1038/s41593-026-02524-5" data-cite="Pal, K., Tyzack, G., Howe, M. P., Abad-Yang, N., Antonio, M. D., Al-Chalabi, A., &amp; Patani, R. (2026). Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis. Nature Neuroscience. https://doi.org/10.1038/s41593-026-02524-5"
   data-topicname="Organismal &amp; Systems" data-journal="Nature Neuroscience" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Anatomy_and_physiology_of_animals_Motor_neuron_jp.png/500px-Anatomy_and_physiology_of_animals_Motor_neuron_jp.png">
+  data-report="reports/2026-12-09.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Anatomy_and_physiology_of_animals_Motor_neuron_jp.png/500px-Anatomy_and_physiology_of_animals_Motor_neuron_jp.png"
+  data-title="Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis" data-year="2026" data-doi="10.1038/s41593-026-02524-5" data-acount="7"
+  data-authors="Koustav Pal|Giulia Tyzack|Marija Petrić Howe|Nereida Abad-Yang|Marco Di Antonio|Ammar Al-Chalabi|Rickie Patani" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -895,7 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Repeat-containing intron expression links R-loops to disease progression in amyotrophic lateral sclerosis”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -914,7 +968,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p10" data-topic="therapeutics" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1371/journal.pmed.1005127" data-headline="Adding a 9-month pneumococcal booster did not cut germ carriage in Malawian toddlers" data-url="https://doi.org/10.1371/journal.pmed.1005127" data-cite="Kalizang’oma, A., Swarthout, T. D., Chisema, M. N., Kawalazira, G., Nyirenda, R., Bulla, E., Bonomali, F., Brown, C., Kalua, L., Nkhata, C. B., Malisita, K., Mwalukomo, T., Mwansambo, C., Ibarz-Pavon, A., Gordon, S. B., Chirombo, J., Pearce, E., Kwambana-Adams, B., Goldblatt, D., ... Heyderman, R. S. (2026). Pneumococcal vaccine-type carriage and serotype-specific antibody responses after switching from a 3+0 to 2+1 schedule for the PCV13 pneumococcal vaccine in children in Blantyre, Malawi: A cluster randomised clinical trial and substudy. PLOS Medicine, 23(12), e1005127. https://doi.org/10.1371/journal.pmed.1005127"
   data-topicname="Therapeutics &amp; Care" data-journal="PLOS Medicine" data-date="Dec 7, 2026"
-  data-report="reports/2026-12-09.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Moderna_COVID-19_Vaccination_6473801.jpg/960px-Moderna_COVID-19_Vaccination_6473801.jpg">
+  data-report="reports/2026-12-09.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Moderna_COVID-19_Vaccination_6473801.jpg/960px-Moderna_COVID-19_Vaccination_6473801.jpg"
+  data-title="Pneumococcal vaccine-type carriage and serotype-specific antibody responses after switching from a 3+0 to 2+1 schedule for the PCV13 pneumococcal vaccine in children in Blantyre, Malawi: A cluster randomised clinical trial and substudy" data-year="2026" data-doi="10.1371/journal.pmed.1005127" data-acount="22"
+  data-authors="Akuzike Kalizang’oma|Todd D. Swarthout|Mike N. Chisema|Gift Kawalazira|Roseline Nyirenda|Edwin Bulla|Farouck Bonomali|Comfort Brown|Lyona Kalua|Charles B. Nkhata|Ken Malisita|Thandie Mwalukomo|Charles Mwansambo|Ana Ibarz-Pavon|Stephen B. Gordon|James Chirombo|Emma Pearce|Brenda Kwambana-Adams|David Goldblatt|Marc Y. R. Henrion" data-alast="Robert S. Heyderman">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -936,7 +992,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Pneumococcal vaccine-type carriage and serotype-specific antibody responses after switching from a 3+0 to 2+1 schedule for the PCV13 pneumococcal vaccine in children in Blantyre, Malawi: A cluster randomised clinical trial and substudy”<br>Published Dec 7, 2026</p>
     <div class="cols"><div class="main">
@@ -955,7 +1012,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p16" data-topic="earth_water" data-editors="0" data-rank="16" data-score="6"
   data-key="https://doi.org/10.1038/s44221-026-00764-0" data-headline="Banned farm insecticides still used on pets keep turning up in UK rivers" data-url="https://doi.org/10.1038/s44221-026-00764-0" data-cite="Woodward, G., Preston-Allen, R., Albini, D., Boxall, A. B. A., Collins, C. M. T., Dumbrell, A. J., Duncalf-Youngson, H., Egli, M., Hein, W., Jackson, M., Johnson, A. C., O’Kelly, R., Perkins, R., Prentis, A., Richardson, A. K., Shardlow, M. E. A., Spurgeon, D. J., Stasik, N., Wells, C., &amp; Barron, L. P. (2026). Preventing pet parasiticide pollution at national scales. Nature Water. https://doi.org/10.1038/s44221-026-00764-0"
   data-topicname="Earth &amp; Water" data-journal="Nature Water" data-date="Dec 8, 2026"
-  data-report="reports/2026-12-09.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nag_River_reflecting_urban_pollution.jpg/500px-Nag_River_reflecting_urban_pollution.jpg">
+  data-report="reports/2026-12-09.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nag_River_reflecting_urban_pollution.jpg/500px-Nag_River_reflecting_urban_pollution.jpg"
+  data-title="Preventing pet parasiticide pollution at national scales" data-year="2026" data-doi="10.1038/s44221-026-00764-0" data-acount="20"
+  data-authors="Guy Woodward|Rhys Preston-Allen|Dania Albini|Alistair B. A. Boxall|C. M. Tilly Collins|Alex J. Dumbrell|Hamish Duncalf-Youngson|Melanie Egli|Wendy Hein|Michelle Jackson|Andrew C. Johnson|Roseline O’Kelly|Rosemary Perkins|Andrew Prentis|Alexandra K. Richardson|Matthew E. A. Shardlow|David J. Spurgeon|Nicole Stasik|Clodagh Wells|Leon P. Barron" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -977,7 +1036,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Preventing pet parasiticide pollution at national scales”<br>Published Dec 8, 2026</p>
     <div class="cols"><div class="main">
@@ -996,7 +1056,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p11" data-topic="climate" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.1038/s41561-026-02134-7" data-headline="Warm, wet and warm, dry summers drive most of Greenland&#39;s surface ice loss since 1979" data-url="https://doi.org/10.1038/s41561-026-02134-7" data-cite="Li, J., Hu, X., Cai, M., Liu, J., Yang, Q., Ding, M., Li, X., &amp; He, Y. (2026). Warm–wet extremes shift from mitigating to accelerating Greenland surface melt. Nature Geoscience. https://doi.org/10.1038/s41561-026-02134-7"
   data-topicname="Climate &amp; Environment" data-journal="Nature Geoscience" data-date="Dec 3, 2026"
-  data-report="reports/2026-12-09.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Early_Melt_on_the_Greenland_Ice_Sheet_%2833354485670%29.jpg/960px-Early_Melt_on_the_Greenland_Ice_Sheet_%2833354485670%29.jpg">
+  data-report="reports/2026-12-09.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Early_Melt_on_the_Greenland_Ice_Sheet_%2833354485670%29.jpg/960px-Early_Melt_on_the_Greenland_Ice_Sheet_%2833354485670%29.jpg"
+  data-title="Warm–wet extremes shift from mitigating to accelerating Greenland surface melt" data-year="2026" data-doi="10.1038/s41561-026-02134-7" data-acount="8"
+  data-authors="Jingyi Li|Xiaoming Hu|Ming Cai|Jiping Liu|Qinghua Yang|Minghu Ding|Xiaofeng Li|Yilan He" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
@@ -1018,7 +1080,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
-      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy citation</span></button>
+      <a class="act build" href="../idea.html?from=2026-12-09&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
+      <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Warm–wet extremes shift from mitigating to accelerating Greenland surface melt”<br>Published Dec 3, 2026 · Also featured on Dec 3, 2026</p>
     <div class="cols"><div class="main">
@@ -1185,6 +1248,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   </div>
 </dialog>
 <script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 11, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>
 document.querySelectorAll(".card > details").forEach(function(d){d.addEventListener("toggle",function(){d.parentNode.classList.toggle("open",d.open)})});

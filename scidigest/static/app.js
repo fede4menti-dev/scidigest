@@ -496,7 +496,7 @@
     if (!current && eds.length) current = eds[eds.length - 1];
     eds.forEach(function (s) { s.hidden = s !== current; });
     var link = $("[data-today-link]");
-    if (link && current) link.setAttribute("href", current.dataset.report);
+    if (link && current) link.setAttribute("href", current.dataset.report + "#start");
     $$("a.row[data-release]").forEach(function (r) {
       // The edition featured above isn't repeated in "Earlier daily digests".
       var isCurrent = !!current && r.hasAttribute("data-daily") && r.getAttribute("href") === current.dataset.report;
@@ -597,6 +597,45 @@
   if (location.hash && /^#p\d+$/.test(location.hash)) {
     var target = $(location.hash), det = target && $("details", target);
     if (det) { det.open = true; target.classList.add("open"); setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 50); }
+  }
+
+  // Reading mode: "Start reading" on the home page lands on the first paper, already open, and
+  // "Next paper" walks through the whole digest one full explanation at a time.
+  function readable() {
+    return $$("#report-body article.card").filter(function (c) { return c.offsetParent !== null; });
+  }
+  function moreButton() { var b = $(".morebox .listbtn"); return b && b.offsetParent !== null ? b : null; }
+  function updateNext(card) {
+    var bar = $(".nextbar", card); if (!bar) return;
+    var list = readable(), i = list.indexOf(card), last = i === list.length - 1, more = moreButton();
+    $(".pos", bar).textContent = i >= 0 ? "Paper " + (i + 1) + " of " + list.length : "";
+    $(".nextbtn", bar).textContent = !last ? "Next paper" : (more ? "Show more papers" : "Back to all papers");
+  }
+  function openCard(card) {
+    closeCards(card);
+    var d = $("details", card); d.open = true; card.classList.add("open"); updateNext(card);
+    try { history.replaceState(null, "", "#" + card.id); } catch (e) {}
+    setTimeout(function () { card.scrollIntoView({ block: "start", behavior: "smooth" }); }, 30);
+  }
+  if (main) {
+    $$("article.card > details > .full", main).forEach(function (f) {
+      var bar = el("div", "nextbar");
+      bar.appendChild(el("span", "pos"));
+      var b = el("button", "nextbtn"); b.type = "button"; bar.appendChild(b);
+      f.appendChild(bar);
+      var card = f.parentNode.parentNode;
+      f.parentNode.addEventListener("toggle", function () { if (f.parentNode.open) updateNext(card); });
+    });
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest(".nextbtn"); if (!b) return;
+      var card = b.closest("article.card"), list = readable(), i = list.indexOf(card);
+      if (i >= 0 && i < list.length - 1) return openCard(list[i + 1]);
+      var more = moreButton();
+      if (more) { more.click(); list = readable(); i = list.indexOf(card); if (list[i + 1]) return openCard(list[i + 1]); }
+      closeCards(); try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    if (location.hash === "#start") { var first = readable()[0]; if (first) openCard(first); }
   }
 
   // ------------------------------------------------------------- shared API for other pages

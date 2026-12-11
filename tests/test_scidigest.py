@@ -418,7 +418,7 @@ def test_website_share_previews_sitemap_and_install(tmp_path):
     home = (site / "index.html").read_text()
     assert 'property="og:image"' in home and "og-image.png" in home and 'rel="canonical"' in home
     assert "Today&#39;s top picks" in home or "Today's top picks" in home
-    assert home.count("data-install") >= 2 and "Read today&#39;s papers" in home or "Read today's papers" in home
+    assert home.count("data-install") >= 2 and "Start reading" in home and "#start" in home
     rep = (site / "reports" / "2026-11-18.html").read_text()
     assert 'content="Daily Science Digest, Wednesday, November 18, 2026 · SciDigest"' in rep
     sm = (site / "sitemap.xml").read_text()

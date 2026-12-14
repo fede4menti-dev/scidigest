@@ -54,7 +54,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 div.full{padding:0 18px 20px;max-width:780px}
 /* Wide screens: the summary on the left, why it matters / caveats / key terms on the right. */
 @media (min-width:980px){.card.open div.full{max-width:none}
-  .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:34px;align-items:start}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
@@ -144,8 +144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <p class="orig">Original title: “{{ e.article.title }}”<br>{{ e.published_label }}{% if e.featured_label %} · {{ e.featured_label }}{% endif %}</p>
     <div class="cols"><div class="main">
     {% for para in e.s.summary.split("\n") if para.strip() %}<p>{{ para }}{% if loop.last %}<sup><a href="#ref{{ e.n }}">[{{ e.n }}]</a></sup>{% endif %}</p>{% endfor %}
-    </div><div class="side">
     <h4>Why it matters</h4><p>{{ e.s.why_it_matters }}</p>
+    </div><div class="side">
     {% if e.s.limitations %}<h4>Caveats</h4><p>{{ e.s.limitations }}</p>{% endif %}
     {% if e.s.key_terms %}<h4>Key terms</h4><dl>{% for t in e.s.key_terms %}<dt>{{ t.term }}:</dt> <dd>{{ t.meaning }}</dd>{% endfor %}</dl>{% endif %}
     {% if e.pick.reason %}<h4>Why it was picked</h4><p>{{ e.pick.reason }}</p>{% endif %}

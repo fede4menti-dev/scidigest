@@ -6,30 +6,31 @@
 <title>Weekly Review: Nov 30 to Dec 6, 2026</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,7 +344,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
@@ -331,6 +352,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <header class="page-head">
   <h1>Weekly Review: Nov 30 to Dec 6, 2026</h1>
   <div class="sub">The 23 most important papers of the week, from 80 featured in the daily digests</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   <p class="intro">This week combined large medical evidence with advances in tools for designing and observing the natural world. A pooled analysis of 51 trials found that blood-pressure drugs cut heart and stroke risk across risk levels, and a phase 3 trial reported fewer breast cancer recurrences with a new pill. A generative AI model designed enzymes at the atomic level, and a quantum chip ran basic logic on error-protected qubits. In Earth science, rivers and lakes shrank sharply during the record-hot years of 2023 to 2024. In cell biology, a synthetic tether reduced egg chromosome errors in older mice, though that is still far from use in people.</p>
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1056/NEJMoa2607848" data-headline="Lowering blood pressure cuts heart and stroke risk even in lower-risk people" data-url="https://doi.org/10.1056/NEJMoa2607848" data-cite="Bidel, Z., Nazarzadeh, M., Mihaylova, B., Yang, Q., Sundström, J., Conrad, N., Canoy, D., Zeng, G., Kent, D. M., Cushman, W. C., Chalmers, J., Teo, K. K., Pepine, C. J., Davis, B. R., Woodward, M., &amp; Rahimi, K. (2026). Blood-Pressure–Lowering Treatment across the Cardiovascular Risk Spectrum. The New England Journal of Medicine, 395(21), 2121-2132. https://doi.org/10.1056/NEJMoa2607848"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="Nov 25, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="25 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Oscillometric_Blood_Pressure_Waveform.jpg/960px-Oscillometric_Blood_Pressure_Waveform.jpg"
   data-title="Blood-Pressure–Lowering Treatment across the Cardiovascular Risk Spectrum" data-year="2026" data-doi="10.1056/NEJMoa2607848" data-acount="16"
   data-authors="Zeinab Bidel|Milad Nazarzadeh|Borislava Mihaylova|Qianqian Yang|Johan Sundström|Nathalie Conrad|Dexter Canoy|Guyu Zeng|David M. Kent|William C. Cushman|John Chalmers|Koon K. Teo|Carl J. Pepine|Barry R. Davis|Mark Woodward|Kazem Rahimi" data-alast="">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Lowering blood pressure cuts heart and stroke risk even in lower-risk people</h3>
       <p class="lede">Blood-pressure medicines are known to protect people at high risk of heart attacks, strokes and heart failure, but it has been unclear whether people at low risk benefit too.</p>
-      <div class="meta"><span>The New England Journal of Medicine · Nov 25, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The New England Journal of Medicine · 25 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Blood-Pressure–Lowering Treatment across the Cardiovascular Risk Spectrum”<br>Published Nov 25, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Blood-Pressure–Lowering Treatment across the Cardiovascular Risk Spectrum”<br>Published 25 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Blood-pressure medicines are known to protect people at high risk of heart attacks, strokes and heart failure, but it has been unclear whether people at low risk benefit too. To find out, researchers pooled the individual records of 357,440 participants from 51 randomized trials. These trials compared blood-pressure drugs against a dummy pill (placebo), a different drug, or standard care. Participants were split into ten equal groups (deciles) according to their predicted chance of a major cardiovascular event over five years.</p><p>Over about four years of follow-up, 11.4% of treated people had a major event, compared with 13.0% of comparison participants. Each 5 mm Hg drop in systolic (upper-number) pressure lowered the risk by roughly 10%, and this relative benefit was similar in every risk group, including people with a predicted 5-year risk under 4%. Because high-risk people have more events to begin with, the absolute gain was bigger for them: 38 high-risk people needed treatment for five years to prevent one event, versus 255 in the lowest-risk group. Treatment also brought more side effects, such as low blood pressure or slow heartbeat, kidney problems, and dizziness or falls, and the relative increase in these was similar across risk groups.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>Guidelines often reserve blood-pressure drugs for people at high overall risk. This large pooled analysis suggests that the proportional benefit holds for everyone, so treatment decisions for lower-risk people can be framed as weighing a smaller absolute benefit against side effects and cost.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Meta-analysis of individual participant data:</dt> <dd>Combining the raw records of each person from many trials, instead of only each trial&#39;s summary results.</dd><dt>Hazard ratio:</dt> <dd>How fast events happen in the treated group compared with the comparison group. A value of 0.90 means about a 10% lower rate.</dd><dt>Decile:</dt> <dd>One of ten equal-sized groups made by ranking people by their predicted risk.</dd><dt>Number needed to treat:</dt> <dd>How many people must take the treatment for a set period to prevent one bad outcome.</dd><dt>Systolic blood pressure:</dt> <dd>The higher of the two blood-pressure numbers, measured while the heart is contracting.</dd></dl>
     <h4>Why it was picked</h4><p>Pooled data from 357,440 people in 51 randomized trials suggest blood-pressure drugs give proportional benefit at every level of cardiovascular risk, which bears directly on treatment guidelines.</p>
     </div></div>
+    
     <div class="src">Bidel, Z., Nazarzadeh, M., Mihaylova, B., Yang, Q., Sundström, J., Conrad, N., Canoy, D., Zeng, G., Kent, D. M., Cushman, W. C., Chalmers, J., Teo, K. K., Pepine, C. J., Davis, B. R., Woodward, M., &amp; Rahimi, K. (2026). Blood-Pressure–Lowering Treatment across the Cardiovascular Risk Spectrum. <em>The New England Journal of Medicine</em>, 395(21), 2121-2132. https://doi.org/10.1056/NEJMoa2607848<br><a href="https://doi.org/10.1056/NEJMoa2607848" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="clinical" data-editors="1" data-rank="2" data-score="9"
   data-key="https://doi.org/10.1056/NEJMoa2608669" data-headline="A new breast cancer pill cut recurrence risk by 30% compared with standard hormone therapy" data-url="https://doi.org/10.1056/NEJMoa2608669" data-cite="Geyer, C. E., Bardia, A., Hurvitz, S. A., Martín, M., Jung, K. H., Rimawi, M. F., Saji, S., Werutsky, G., Harbeck, N., Loi, S., Ogiya, A., Ruiz-Borrego, M., Alacacıoğlu, A., Wu, J., Díaz, R. I. R., Zagouri, F., Sarti, S., Fasching, P. A., George, M. A., ... Schmid, P. (2026). Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer. The New England Journal of Medicine, NEJMoa2608669. https://doi.org/10.1056/NEJMoa2608669"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="Nov 25, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="25 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Anastrozole_Tablets_Used_for_Breast_Cancer_Treatment_%2829055530058%29.jpg/960px-Anastrozole_Tablets_Used_for_Breast_Cancer_Treatment_%2829055530058%29.jpg"
   data-title="Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer" data-year="2026" data-doi="10.1056/NEJMoa2608669" data-acount="26"
   data-authors="Charles E. Geyer|Aditya Bardia|Sara A. Hurvitz|Miguel Martín|Kyung Hae Jung|Mothaffar F. Rimawi|Shigehira Saji|Gustavo Werutsky|Nadia Harbeck|Sherene Loi|Akiko Ogiya|Manuel Ruiz-Borrego|Ahmet Alacacıoğlu|Jiong Wu|Roberto Iván Romero Díaz|Flora Zagouri|Samanta Sarti|Peter A. Fasching|Mridula A. George|Chenglin Ye" data-alast="Peter Schmid">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A new breast cancer pill cut recurrence risk by 30% compared with standard hormone therapy</h3>
       <p class="lede">Many breast cancers depend on estrogen to grow (called ER-positive). After surgery, patients usually take hormone-blocking pills for years, yet up to a quarter still see the cancer return within 5 years.</p>
-      <div class="meta"><span>The New England Journal of Medicine · Nov 25, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The New England Journal of Medicine · 25 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer”<br>Published Nov 25, 2026 · From the daily digest of Dec 2, 2026</p>
+    <p class="orig">Original title: “Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer”<br>Published 25 Nov 2026 · From the daily digest of 2 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many breast cancers depend on estrogen to grow (called ER-positive). After surgery, patients usually take hormone-blocking pills for years, yet up to a quarter still see the cancer return within 5 years. The researchers asked whether giredestrant, a newer pill that both blocks the estrogen receptor and breaks it down, would prevent recurrence better than the usual hormone therapy.</p><p>In a phase 3 trial, 4170 patients with early-stage ER-positive, HER2-negative breast cancer were randomly split into two equal groups. One group took giredestrant and the other took standard hormone therapy. Patients and doctors knew which drug was given (open-label). At an interim check after a median of about 32 months, the cancer had returned or the patient had died in 6.7% of the giredestrant group versus 9.4% of the standard group, a 30% lower risk (hazard ratio 0.70). Overall deaths were lower with giredestrant (2.7% vs 3.4%), but this gap was small enough to be due to chance. Total side effects were similar (about 95% in both groups). Bradycardia (slow heart rate) was more common with giredestrant (11.3% vs 3.2%), while fewer patients stopped treatment because of side effects (5.3% vs 8.2%).<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>Recurrence after hormone therapy is a major problem for ER-positive breast cancer, the most common type. If confirmed with longer follow-up, an oral drug that lowers recurrence without more overall side effects could become a new option after surgery.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Selective ER degrader:</dt> <dd>A drug that blocks the estrogen receptor and also causes it to be broken down, so cancer cells get less growth signal from estrogen.</dd><dt>Invasive disease-free survival:</dt> <dd>The length of time a patient lives without the cancer returning or spreading, or without a new invasive cancer, or death.</dd><dt>Hazard ratio:</dt> <dd>A measure of relative risk over time; 0.70 means events happened at about 70% of the rate seen in the comparison group.</dd><dt>Interim analysis:</dt> <dd>A planned early look at results before the trial is finished.</dd><dt>Bradycardia:</dt> <dd>An unusually slow heart rate.</dd></dl>
     <h4>Why it was picked</h4><p>A 4170-patient phase 3 trial found an oral drug cut recurrence risk by about 30% in the most common type of breast cancer.</p>
     </div></div>
+    
     <div class="src">Geyer, C. E., Bardia, A., Hurvitz, S. A., Martín, M., Jung, K. H., Rimawi, M. F., Saji, S., Werutsky, G., Harbeck, N., Loi, S., Ogiya, A., Ruiz-Borrego, M., Alacacıoğlu, A., Wu, J., Díaz, R. I. R., Zagouri, F., Sarti, S., Fasching, P. A., George, M. A., ... Schmid, P. (2026). Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer. <em>The New England Journal of Medicine</em>, NEJMoa2608669. https://doi.org/10.1056/NEJMoa2608669<br><a href="https://doi.org/10.1056/NEJMoa2608669" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="computing" data-editors="1" data-rank="3" data-score="9"
   data-key="https://doi.org/10.1126/science.aeh2982" data-headline="AI designs new enzymes from scratch by placing individual atoms exactly where they are needed" data-url="https://doi.org/10.1126/science.aeh2982" data-cite="Butcher, J., Krishna, R., Mitra, R., Woodbury, S. M., Kim, D., Brent, R. I., Li, Y., Corley, N., Favor, A., Chen, A., Kim, P. T., Funk, J., Reinoso, G. B., Wu, K., Muraishi, A., Eisenach, H. E., Salike, S., Mathis, S., Thompson, T. R., ... Baker, D. (2026). Atomic functional site scaffolding in biopolymers with RFdiffusion3. Science, 394(6827), eaeh2982. https://doi.org/10.1126/science.aeh2982"
-  data-topicname="Computer Science &amp; IT" data-journal="Science" data-date="Nov 26, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Science" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Crystal_structure_%2812723900083%29.jpg/960px-Crystal_structure_%2812723900083%29.jpg"
   data-title="Atomic functional site scaffolding in biopolymers with RFdiffusion3" data-year="2026" data-doi="10.1126/science.aeh2982" data-acount="33"
   data-authors="Jasper Butcher|Rohith Krishna|Raktim Mitra|Seth M. Woodbury|Donghyo Kim|Rafael I. Brent|Yanjing Li|Nathaniel Corley|Andrew Favor|Anqi Chen|Paul T. Kim|Jonathan Funk|Gabriela Bastidas Reinoso|Kejia Wu|Aiko Muraishi|Helen E. Eisenach|Saman Salike|Simon Mathis|Tuscan Rock Thompson|Antonia Ruder" data-alast="David Baker">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">AI designs new enzymes from scratch by placing individual atoms exactly where they are needed</h3>
       <p class="lede">Proteins and RNA do chemistry because particular atoms sit in exactly the right spots in 3D. The question here is whether a generative AI model can build whole new biomolecules around such precise atomic requirements.</p>
-      <div class="meta"><span>Science · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Atomic functional site scaffolding in biopolymers with RFdiffusion3”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Atomic functional site scaffolding in biopolymers with RFdiffusion3”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Proteins and RNA do chemistry because particular atoms sit in exactly the right spots in 3D. The question here is whether a generative AI model can build whole new biomolecules around such precise atomic requirements. The authors present RFdiffusion3 (RFD3), a diffusion-based generative model that works directly with individual free atoms rather than coarser building blocks, so it can satisfy complicated sets of atomic constraints. They report it is faster and more accurate than earlier design methods on a range of tasks, from designing enzyme active sites to shaping RNA structures.</p><p>They also tested designs in the lab. Using RFD3, they created from scratch phosphotriesterases (enzymes that cut phosphate-ester bonds) with an intricate active site featuring a chemically modified lysine bridging two metal ions, and zinc-dependent proteases aimed at transthyretin, a protein linked to amyloid diseases. In both cases they made working catalysts on the first try, testing just 96 designed constructs per campaign without iterative optimization.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Designing enzymes from scratch has been hard because catalysis depends on atom-level geometry that earlier design tools struggled to specify. Getting active enzymes from a single small round of testing suggests the design pipeline is becoming practical. That could speed up making custom catalysts for industry, environmental cleanup, or medicine, such as enzymes that chop up disease-related proteins.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Generative diffusion model:</dt> <dd>An AI method that starts from random noise and gradually refines it into a realistic structure, here a molecule.</dd><dt>De novo design:</dt> <dd>Building a molecule from scratch rather than modifying an existing natural one.</dd><dt>Active site:</dt> <dd>The pocket in an enzyme where the chemical reaction happens, lined by precisely positioned atoms.</dd><dt>Phosphotriesterase:</dt> <dd>An enzyme that breaks phosphate-ester bonds, the kind found in some pesticides and nerve agents.</dd><dt>Carbamylated lysine:</dt> <dd>A lysine amino acid chemically modified with a CO2-derived group, used here to hold two metal ions in place.</dd><dt>Transthyretin:</dt> <dd>A blood protein that can misfold and clump into amyloid deposits, causing disease.</dd><dt>Zero-shot:</dt> <dd>Designs tested directly without rounds of trial-and-error improvement.</dd></dl>
     <h4>Why it was picked</h4><p>A generative model that places individual atoms to design new enzymes from scratch moves protein design toward practical custom catalysts.</p>
     </div></div>
+    
     <div class="src">Butcher, J., Krishna, R., Mitra, R., Woodbury, S. M., Kim, D., Brent, R. I., Li, Y., Corley, N., Favor, A., Chen, A., Kim, P. T., Funk, J., Reinoso, G. B., Wu, K., Muraishi, A., Eisenach, H. E., Salike, S., Mathis, S., Thompson, T. R., ... Baker, D. (2026). Atomic functional site scaffolding in biopolymers with RFdiffusion3. <em>Science</em>, 394(6827), eaeh2982. https://doi.org/10.1126/science.aeh2982<br><a href="https://doi.org/10.1126/science.aeh2982" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/science.aeh2982" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="earth_water" data-editors="1" data-rank="4" data-score="9"
   data-key="https://doi.org/10.1126/science.aei2575" data-headline="Rivers and lakes worldwide shrank sharply during the record-hot years of 2023–2024" data-url="https://doi.org/10.1126/science.aei2575" data-cite="Zhang, Y., Wang, X., Xia, J., Li, C., Li, X., Xu, Z., Tian, J., Zhao, G., Xie, Y., Zhang, X., Ma, N., Wei, H., Huang, Q., Wang, L., Chaffe, P. L. B., Destouni, G., Chiew, F. H. S., Murray, A. M., Yuan, X., ... Blöschl, G. (2026). Abrupt surface water decline during 2023–2024 record warming. Science, 394(6827), 1027-1032. https://doi.org/10.1126/science.aei2575"
-  data-topicname="Earth &amp; Water" data-journal="Science" data-date="Nov 26, 2026"
+  data-topicname="Earth &amp; Water" data-journal="Science" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/202608_Dried-up_riverbed_at_the_mouth_of_Mugua_River.jpg/960px-202608_Dried-up_riverbed_at_the_mouth_of_Mugua_River.jpg"
   data-title="Abrupt surface water decline during 2023–2024 record warming" data-year="2026" data-doi="10.1126/science.aei2575" data-acount="24"
   data-authors="Yongqiang Zhang|Xian Wang|Jun Xia|Congcong Li|Xiaojie Li|Zhenwu Xu|Jing Tian|Gang Zhao|Yuxuan Xie|Xuanze Zhang|Ning Ma|Haoshan Wei|Qi Huang|Longhao Wang|Pedro L. B. Chaffe|Georgia Destouni|Francis H. S. Chiew|Alexandra M. Murray|Xing Yuan|Edwin H. Sutanudjaja" data-alast="Günter Blöschl">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Rivers and lakes worldwide shrank sharply during the record-hot years of 2023–2024</h3>
       <p class="lede">Scientists expect a warmer planet to speed up the water cycle, but it is unclear whether that means more or less water on land.</p>
-      <div class="meta"><span>Science · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Abrupt surface water decline during 2023–2024 record warming”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Abrupt surface water decline during 2023–2024 record warming”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Scientists expect a warmer planet to speed up the water cycle, but it is unclear whether that means more or less water on land. This study asked how rivers and surface water bodies behaved during 2023–2024, the hottest period on record. The researchers combined river-flow measurements from 150 large river basins, blended with models through a process called data assimilation, with satellite observations of more than 1.2 million lakes, reservoirs and other water bodies.</p><p>They found that river flow and stored surface water dropped together across the globe during this period, the biggest fall since 1991. South America made up about 70% of the global loss in river flow. The authors link the drop to two ocean warmings happening at once, an El Niño event in the Pacific and unusually warm waters in the tropical North Atlantic. Together these pushed air downward over large regions and carried moisture away, which suppressed rainfall and worsened drought.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>The results suggest that extreme warm periods can drain surface water quickly, even in normally wet places such as parts of South America. This points to a weak spot in global water supplies that matters for drinking water, farming, hydropower and ecosystems as warming continues.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Streamflow:</dt> <dd>The amount of water flowing in a river or stream over time.</dd><dt>Surface water storage:</dt> <dd>Water held above ground in lakes, reservoirs, wetlands and similar water bodies.</dd><dt>Data assimilation:</dt> <dd>Combining real measurements with computer models to produce the best estimate of a system&#39;s state.</dd><dt>El Niño:</dt> <dd>A periodic warming of the tropical Pacific Ocean that shifts weather patterns around the world.</dd><dt>Atmospheric subsidence:</dt> <dd>Large-scale sinking of air, which warms and dries it and discourages cloud formation and rain.</dd><dt>Moisture divergence:</dt> <dd>When winds carry water vapour away from a region faster than it arrives, leaving less available for rain.</dd></dl>
     <h4>Why it was picked</h4><p>Combining river-flow data from 150 basins with satellite data on more than 1.2 million water bodies shows surface water dropped sharply during the hottest years on record.</p>
     </div></div>
+    
     <div class="src">Zhang, Y., Wang, X., Xia, J., Li, C., Li, X., Xu, Z., Tian, J., Zhao, G., Xie, Y., Zhang, X., Ma, N., Wei, H., Huang, Q., Wang, L., Chaffe, P. L. B., Destouni, G., Chiew, F. H. S., Murray, A. M., Yuan, X., ... Blöschl, G. (2026). Abrupt surface water decline during 2023–2024 record warming. <em>Science</em>, 394(6827), 1027-1032. https://doi.org/10.1126/science.aei2575<br><a href="https://doi.org/10.1126/science.aei2575" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="physics" data-editors="1" data-rank="5" data-score="9"
   data-key="https://doi.org/10.1126/science.aek2102" data-headline="Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs" data-url="https://doi.org/10.1126/science.aek2102" data-cite="Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. Science, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102"
-  data-topicname="Physics" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Physics" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p5" data-image=""
   data-title="Surface-code logical operations on a superconducting quantum processor" data-year="2026" data-doi="10.1126/science.aek2102" data-acount="147"
   data-authors="Weiping Lin|Shaojun Guo|Yuwei Ma|Zhengzhong Yi|Kai Zhang|Jiahao Bei|Jianbin Cai|Sirui Cao|Danning Chen|Guoben Chen|Jianguo Chen|Kefu Chen|Xiawei Chen|Zhe Chen|Zhiyuan Chen|Zihua Chen|Wenhao Chu|Hui Deng|Xun Ding|Zhuzhengqi Ding" data-alast="Jian-Wei Pan">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs</h3>
       <p class="lede">Quantum computers are fragile, so information is spread across many physical qubits to form a protected &#39;logical qubit&#39;. Earlier experiments showed that such protected qubits can store information.</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Surface-code logical operations on a superconducting quantum processor”<br>Published Dec 3, 2026 · From the daily digest of Dec 5, 2026</p>
+    <p class="orig">Original title: “Surface-code logical operations on a superconducting quantum processor”<br>Published 3 Dec 2026 · From the daily digest of 5 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Quantum computers are fragile, so information is spread across many physical qubits to form a protected &#39;logical qubit&#39;. Earlier experiments showed that such protected qubits can store information. The harder step is to compute with them while the protection stays on. The team used a 107-qubit superconducting chip to build small protected qubits called surface-code patches, and then to move, join, split, resize and twist them in ways that act as logic operations.</p><p>Using these building blocks, they moved an encoded state across the chip, and performed three logic gates: CNOT, Hadamard and phase. Together these generate the full set of so-called Clifford gates. They used the smallest code size (distance three), repeated error checks, and a neural-network decoder, and they kept all runs rather than discarding bad ones. Average gate fidelities were about 0.64 for CNOT, 0.85 for Hadamard and 0.85 for phase. Moved states had fidelities of roughly 0.84 to 0.91, and the CNOT&#39;s output states passed a test showing entanglement.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>A useful quantum computer needs to run logic on protected qubits, not just store them. This work shows the main pieces of that kind of processing working together on real hardware. It is a step toward larger machines, though many steps remain.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Logical qubit:</dt> <dd>A qubit whose information is spread over many physical qubits so that errors can be detected and corrected.</dd><dt>Surface code:</dt> <dd>An error-correcting scheme that arranges qubits in a flat grid and repeatedly checks neighbouring qubits for errors.</dd><dt>Lattice surgery:</dt> <dd>Joining and separating neighbouring code patches to measure shared properties and so carry out logic operations.</dd><dt>Clifford gates:</dt> <dd>A family of quantum operations (including CNOT, Hadamard and phase) that is useful but not enough alone for any quantum computation.</dd><dt>Post-selection:</dt> <dd>Throwing away runs where errors were detected; avoiding it makes a test more demanding and realistic.</dd><dt>Fidelity:</dt> <dd>A score from 0 to 1 for how closely the result matches the ideal one.</dd></dl>
     <h4>Why it was picked</h4><p>Running logic operations on error-protected qubits on a 107-qubit chip is a key step toward useful quantum computers.</p>
     </div></div>
+    
     <div class="src">Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. <em>Science</em>, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102<br><a href="https://doi.org/10.1126/science.aek2102" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2607.01473" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="cell_molecular" data-editors="1" data-rank="6" data-score="9"
   data-key="https://doi.org/10.1126/science.aei5852" data-headline="A synthetic tether holding chromosome copies together cut egg errors in older mice" data-url="https://doi.org/10.1126/science.aei5852" data-cite="Webster, A., Yusuf, H., Schweizer, N., Charalambous, C., Mönnich, E. U., Eckel, H., Moltrecht, R., Blayney, M., Elder, K., Sibold, C., Tandler-Schneider, A., &amp; Schuh, M. (2026). An engineered cohesion system reduces errors in aged mammalian eggs. Science, 394(6827), 982-989. https://doi.org/10.1126/science.aei5852"
-  data-topicname="Cellular &amp; Molecular" data-journal="Science" data-date="Nov 26, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Science" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Brinster_Mouse_Egg_Culture_1963_slides.png/960px-Brinster_Mouse_Egg_Culture_1963_slides.png"
   data-title="An engineered cohesion system reduces errors in aged mammalian eggs" data-year="2026" data-doi="10.1126/science.aei5852" data-acount="12"
   data-authors="Alexandre Webster|Halima Yusuf|Nina Schweizer|Chloe Charalambous|Eike Urs Mönnich|Heike Eckel|Rüdiger Moltrecht|Martyn Blayney|Kay Elder|Claus Sibold|Andreas Tandler-Schneider|Melina Schuh" data-alast="">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A synthetic tether holding chromosome copies together cut egg errors in older mice</h3>
       <p class="lede">Female fertility falls sharply from about age 35, mainly because more eggs end up with the wrong number of chromosomes (called aneuploidy).</p>
-      <div class="meta"><span>Science · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “An engineered cohesion system reduces errors in aged mammalian eggs”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “An engineered cohesion system reduces errors in aged mammalian eggs”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Female fertility falls sharply from about age 35, mainly because more eggs end up with the wrong number of chromosomes (called aneuploidy). A major cause is that the two identical copies of each chromosome, called sister chromatids, come apart too early. This happens because cohesin, the natural protein ring that holds the copies together, is gradually lost from chromosomes as eggs age.</p><p>The researchers built an artificial cohesion system, a synthetic way of tethering sister chromatids together, and showed that it reduced early chromatid separation in eggs from aged mice. They also added a site that separase can cut. Separase is the enzyme that normally releases chromatids at the right moment of cell division, so the artificial tether switches off when the chromosomes are meant to separate (anaphase). Finally, they showed the system could be adapted to hold human chromosomes together, which they describe as a proof of principle.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Egg chromosome errors are a leading reason for age-related infertility, miscarriage and conditions caused by extra or missing chromosomes. This work suggests that replacing lost cohesion artificially might one day reduce these errors in eggs from older women, although that application is still far off.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Aneuploidy:</dt> <dd>Having too many or too few chromosomes in a cell.</dd><dt>Sister chromatids:</dt> <dd>The two identical copies of a chromosome made when DNA is replicated. They stay joined until the cell divides.</dd><dt>Cohesin:</dt> <dd>A ring-shaped protein complex that holds sister chromatids together. It is gradually lost from egg chromosomes with age.</dd><dt>PSSC (premature separation of sister chromatids):</dt> <dd>When sister chromatids come apart too early, before the proper stage of division.</dd><dt>Separase:</dt> <dd>An enzyme that cuts cohesion at the right time so that chromosomes can separate.</dd><dt>Anaphase:</dt> <dd>The stage of cell division when separated chromosomes are pulled to opposite ends of the cell.</dd></dl>
     <h4>Why it was picked</h4><p>A synthetic cohesion system reduced chromosome errors in eggs from older mice, addressing a leading cause of age-related infertility and miscarriage.</p>
     </div></div>
+    
     <div class="src">Webster, A., Yusuf, H., Schweizer, N., Charalambous, C., Mönnich, E. U., Eckel, H., Moltrecht, R., Blayney, M., Elder, K., Sibold, C., Tandler-Schneider, A., &amp; Schuh, M. (2026). An engineered cohesion system reduces errors in aged mammalian eggs. <em>Science</em>, 394(6827), 982-989. https://doi.org/10.1126/science.aei5852<br><a href="https://doi.org/10.1126/science.aei5852" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -622,7 +656,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p9" data-topic="physics" data-editors="0" data-rank="9" data-score="9"
   data-key="https://doi.org/10.1038/s41586-026-11310-z" data-headline="Experiments finally produce shock waves that drop pressure, an effect predicted in the 1940s" data-url="https://doi.org/10.1038/s41586-026-11310-z" data-cite="Colonna, P., Medipati, C., &amp; Mercier, B. (2026). Generation and measurement of rarefaction shock waves in dense vapours. Nature. https://doi.org/10.1038/s41586-026-11310-z"
-  data-topicname="Physics" data-journal="Nature" data-date="Dec 2, 2026"
+  data-topicname="Physics" data-journal="Nature" data-date="2 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/CHEMISTRY_LABORATORY_ROOMS_6_AND_7_CHEMICAL_SHOCK_TUBE_-_HIGH_ENERGY_FUELS_LABORATORY_HEFL_ROOM_112_CATALYTIC_PARTIAL_OXIDATION_REACTOR_-_NARA_-_17497813.jpg/960px-CHEMISTRY_LABORATORY_ROOMS_6_AND_7_CHEMICAL_SHOCK_TUBE_-_HIGH_ENERGY_FUELS_LABORATORY_HEFL_ROOM_112_CATALYTIC_PARTIAL_OXIDATION_REACTOR_-_NARA_-_17497813.jpg"
   data-title="Generation and measurement of rarefaction shock waves in dense vapours" data-year="2026" data-doi="10.1038/s41586-026-11310-z" data-acount="3"
   data-authors="Piero Colonna|Chandrasekhar Medipati|Bertrand Mercier" data-alast="">
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Experiments finally produce shock waves that drop pressure, an effect predicted in the 1940s</h3>
       <p class="lede">In ordinary shock waves, such as a sonic boom, pressure jumps up suddenly.</p>
-      <div class="meta"><span>Nature · Dec 2, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 2 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Generation and measurement of rarefaction shock waves in dense vapours”<br>Published Dec 2, 2026 · From the daily digest of Dec 3, 2026</p>
+    <p class="orig">Original title: “Generation and measurement of rarefaction shock waves in dense vapours”<br>Published 2 Dec 2026 · From the daily digest of 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>In ordinary shock waves, such as a sonic boom, pressure jumps up suddenly. In the 1940s, Hans Bethe and Yakov Zel&#39;dovich showed in theory that a fluid with a large heat capacity, close to its vapour-liquid critical point, could instead form a shock where pressure drops suddenly. Air and steam cannot do this. Later work by Philip Thompson built a theory called nonclassical gas dynamics, but nobody had managed to see it in an experiment.</p><p>The authors built a special Ludwieg tube, a long tube used to produce sudden pressure waves in a gas. They filled it with the dense, hot, high-pressure vapour of siloxane D6, a light silicone oil. They measured the pressure jump of the rarefaction shock waves and found the waves travel faster than sound, as theory says they should. The results were repeatable and met several theoretical requirements.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>This is the first experimental evidence for a kind of fluid behaviour that had been only theoretical for about 80 years. The authors suggest it could matter for making tiny particles with organic solvents, for designing turbines in small power cycles and large heat pumps that avoid shocks, and for studying astrophysical plasmas.</p>
@@ -659,6 +694,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Rarefaction shock wave:</dt> <dd>An abrupt wave across which pressure falls suddenly, the opposite of the usual compression shock.</dd><dt>Critical point:</dt> <dd>The temperature and pressure at which the distinction between liquid and vapour disappears.</dd><dt>Ludwieg tube:</dt> <dd>A long tube with a fast-opening valve, used to create controlled sudden flows and waves in a gas.</dd><dt>Supersonic:</dt> <dd>Moving faster than the speed of sound in the fluid.</dd><dt>Nonclassical gas dynamics:</dt> <dd>The study of gas flow in unusual conditions where normal rules, such as shocks only compressing, can fail.</dd></dl>
     <h4>Why it was picked</h4><p>Experiments finally produced pressure-dropping shock waves, an effect predicted in the 1940s and never observed before.</p>
     </div></div>
+    
     <div class="src">Colonna, P., Medipati, C., &amp; Mercier, B. (2026). Generation and measurement of rarefaction shock waves in dense vapours. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11310-z<br><a href="https://doi.org/10.1038/s41586-026-11310-z" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11310-z" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -666,7 +702,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="chemistry" data-editors="0" data-rank="17" data-score="8"
   data-key="https://doi.org/10.1126/science.aei2385" data-headline="Chemists make the fungal anticancer compound chetomin in 11 steps, at gram scale" data-url="https://doi.org/10.1126/science.aei2385" data-cite="Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. Science, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385"
-  data-topicname="Chemistry" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Chemistry" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Chimie_Organique.jpg/500px-Chimie_Organique.jpg"
   data-title="Practical synthesis of chetomin-type alkaloids" data-year="2026" data-doi="10.1126/science.aei2385" data-acount="5"
   data-authors="Jian Liu|Robin Ekberg|Hugo Talbot|Mattias Belting|Daniel Strand" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Chemists make the fungal anticancer compound chetomin in 11 steps, at gram scale</h3>
       <p class="lede">Chetomin is a complex molecule made by fungi that has been studied as a possible cancer drug. It belongs to a family of sulfur-containing compounds called ETPs, and the chetomin type is among the most intricate of them.</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Practical synthesis of chetomin-type alkaloids”<br>Published Dec 3, 2026 · From the daily digest of Dec 5, 2026</p>
+    <p class="orig">Original title: “Practical synthesis of chetomin-type alkaloids”<br>Published 3 Dec 2026 · From the daily digest of 5 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Chetomin is a complex molecule made by fungi that has been studied as a possible cancer drug. It belongs to a family of sulfur-containing compounds called ETPs, and the chetomin type is among the most intricate of them. Chemists had long been unable to build these molecules in the lab, so it was hard to make modified versions to test.</p><p>The authors report a way to make (+)-chetomin in 11 steps, with 19% of the starting material ending up as product, at a scale of grams. The key step adds all the needed sulfur atoms in one operation by attaching sulfur to carbon-hydrogen bonds in a precursor ring structure. This step gets around a built-in tendency of the molecule&#39;s shape to favor the wrong 3D arrangement. The route also gave access to chetomin analogs with altered skeletons and enhanced potency, and to three related natural products, chaetocochins A to C.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>Until now, researchers depended on the fungus or on very long lab routes, which made it hard to design and test improved versions of these molecules. A practical synthesis lets chemists change the structure in a systematic way and see how each change affects activity. That could help in developing better drug candidates or drug conjugates, though this paper is about making the molecules, not about treating patients.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>ETP (epidithiodiketopiperazine):</dt> <dd>A class of natural products built around a ring containing a sulfur-sulfur bridge, often biologically active.</dd><dt>Total synthesis:</dt> <dd>Building a complex natural molecule in the lab from simple starting chemicals.</dd><dt>Overall yield:</dt> <dd>The share of starting material that ends up as final product after all steps; here 19%.</dd><dt>Analog:</dt> <dd>A modified version of a molecule, made to test how structure affects activity.</dd><dt>Stereochemical bias:</dt> <dd>A built-in preference of a molecule to form one 3D arrangement of atoms over another.</dd></dl>
     <h4>Why it was picked</h4><p>An 11-step, gram-scale synthesis of chetomin makes a complex anticancer fungal compound available for systematic modification and testing.</p>
     </div></div>
+    
     <div class="src">Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. <em>Science</em>, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385<br><a href="https://doi.org/10.1126/science.aei2385" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.15005235/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p20" data-topic="computing" data-editors="0" data-rank="20" data-score="7"
   data-key="https://doi.org/10.1038/s42256-026-01345-2" data-headline="When AI chatbots talk to each other, their words keep growing but their meanings narrow" data-url="https://doi.org/10.1038/s42256-026-01345-2" data-cite="Kong, W., Lai, S., Piao, J., &amp; Evans, J. (2026). Multi-large language model systems exhibit robust semantic collapse. Nature Machine Intelligence. https://doi.org/10.1038/s42256-026-01345-2"
-  data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="Dec 1, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="1 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Server_Room_%2822397102849%29.jpg/960px-Server_Room_%2822397102849%29.jpg"
   data-title="Multi-large language model systems exhibit robust semantic collapse" data-year="2026" data-doi="10.1038/s42256-026-01345-2" data-acount="4"
   data-authors="Weiyi Kong|Shiyang Lai|Jinghua Piao|James Evans" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">When AI chatbots talk to each other, their words keep growing but their meanings narrow</h3>
       <p class="lede">The researchers asked what happens when several large language models (LLMs, the AI systems behind chatbots) talk to one another in a closed loop, where each model&#39;s output becomes the next model&#39;s input.</p>
-      <div class="meta"><span>Nature Machine Intelligence · Dec 1, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Machine Intelligence · 1 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Multi-large language model systems exhibit robust semantic collapse”<br>Published Dec 1, 2026 · From the daily digest of Dec 2, 2026</p>
+    <p class="orig">Original title: “Multi-large language model systems exhibit robust semantic collapse”<br>Published 1 Dec 2026 · From the daily digest of 2 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The researchers asked what happens when several large language models (LLMs, the AI systems behind chatbots) talk to one another in a closed loop, where each model&#39;s output becomes the next model&#39;s input. They looked at how the vocabulary and the range of meanings in the conversation changed over time.</p><p>They found a split: the number of distinct words kept growing, but the range of meanings narrowed. They call this semantic collapse. They also tried 13 different fixes, ranging from changes in how text is generated (decoding) to training with reinforcement learning, and none of them reliably reversed the narrowing.<sup><a href="#ref20">[20]</a></sup></p>
     <h4>Why it matters</h4><p>Systems built from many interacting AI models are becoming more common, and this suggests that chatting among themselves can quietly reduce the diversity of ideas they produce. Richer wording can hide this problem, so counting different words is not a good way to check for it. It also shows that simple fixes may not be enough.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Large language model (LLM):</dt> <dd>An AI system trained on huge amounts of text that can generate human-like writing.</dd><dt>Semantic collapse:</dt> <dd>A shrinking of the range of meanings expressed, so ideas become more alike even if the wording stays varied.</dd><dt>Closed loop:</dt> <dd>A setup where the models only respond to each other&#39;s outputs, with no fresh outside input.</dd><dt>Decoding:</dt> <dd>The method used to pick each next word when a model generates text; changing it is one type of intervention.</dd><dt>Reinforcement learning:</dt> <dd>A training approach where a model is adjusted using rewards for desired behavior.</dd></dl>
     <h4>Why it was picked</h4><p>Chatbots talking to each other grew their vocabulary while their meanings narrowed, a risk for systems built from many interacting AI models.</p>
     </div></div>
+    
     <div class="src">Kong, W., Lai, S., Piao, J., &amp; Evans, J. (2026). Multi-large language model systems exhibit robust semantic collapse. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01345-2<br><a href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p18" data-topic="astronomy" data-editors="0" data-rank="18" data-score="8"
   data-key="https://doi.org/10.1038/s41550-026-03017-y" data-headline="Big galaxies hold less dark matter in their centres than simulations predict" data-url="https://doi.org/10.1038/s41550-026-03017-y" data-cite="Lei, Y., Zhu, L., Yang, M., Despali, G., Zheng, Z., Li, R., Xu, D., Yu, N., Falcón-Barroso, J., Jiang, F., Ven, G. v. d., &amp; Wang, J. (2026). Lower central dark matter densities in nearby galaxies than predicted by simulations. Nature Astronomy. https://doi.org/10.1038/s41550-026-03017-y"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="Nov 26, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg/960px-Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg"
   data-title="Lower central dark matter densities in nearby galaxies than predicted by simulations" data-year="2026" data-doi="10.1038/s41550-026-03017-y" data-acount="12"
   data-authors="Yu Lei|Ling Zhu|Meng Yang|Giulia Despali|Zheng Zheng|Ran Li|Dandan Xu|Niankun Yu|Jesús Falcón-Barroso|Fangzhou Jiang|Glenn van de Ven|Jie Wang" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Big galaxies hold less dark matter in their centres than simulations predict</h3>
       <p class="lede">Computer simulations of the universe based on the standard cold dark matter model (ΛCDM) predict how dark matter, the invisible mass that holds galaxies together, should be spread out inside galaxies.</p>
-      <div class="meta"><span>Nature Astronomy · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Astronomy · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Lower central dark matter densities in nearby galaxies than predicted by simulations”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Lower central dark matter densities in nearby galaxies than predicted by simulations”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Computer simulations of the universe based on the standard cold dark matter model (ΛCDM) predict how dark matter, the invisible mass that holds galaxies together, should be spread out inside galaxies. In massive galaxies, these simulations tend to pile dark matter up in the centre, because ordinary matter collapsing inward drags dark matter with it. The researchers wanted to check this against real galaxies across a wide range of masses, from the inner few kiloparsecs out to 20–50 kpc. They studied 136 nearby galaxies, combining maps of star motions in the inner regions (from the MaNGA and CALIFA surveys) with radio measurements of hydrogen gas reaching further out (from HI-MaNGA and China&#39;s FAST telescope). They fitted dynamical models to separate the gravity due to stars from the gravity due to dark matter.</p><p>For the smallest galaxies in the sample (about 1–10 billion solar masses of stars), the dark matter roughly matched simulations. In more massive galaxies, the centres held clearly less dark matter than simulations predicted. This low-density zone grew with galaxy mass: about 10 kpc across in mid-sized galaxies, 20–30 kpc in larger ones, and possibly beyond 50 kpc in the biggest. About 90% of the most massive galaxies had less dark matter within 20 kpc than the typical simulated galaxy. A simulation using &#39;self-interacting&#39; dark matter moved in the right direction but did not create large enough low-density cores.<sup><a href="#ref18">[18]</a></sup></p>
     <h4>Why it matters</h4><p>Current galaxy-formation simulations appear to be missing something, whether in how dark matter behaves or in how processes like black hole outbursts push matter around. The measurements give modellers a consistent observational target that future simulations must reproduce.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Dark matter:</dt> <dd>Invisible matter that does not emit light but whose gravity shapes how stars and gas move in galaxies.</dd><dt>ΛCDM:</dt> <dd>The standard cosmological model, with dark energy (Λ) and slow-moving &#39;cold&#39; dark matter.</dd><dt>Adiabatic contraction:</dt> <dd>Ordinary matter sinking to a galaxy&#39;s centre pulls dark matter inward too, making the centre denser.</dd><dt>IFU (integral field unit):</dt> <dd>An instrument that records a spectrum at many points across a galaxy, giving a map of how stars move.</dd><dt>Self-interacting dark matter (SIDM):</dt> <dd>A version of dark matter in which particles can bump into each other, which can spread out galaxy centres.</dd><dt>kpc (kiloparsec):</dt> <dd>A distance of about 3,260 light-years, used to measure sizes within galaxies.</dd></dl>
     <h4>Why it was picked</h4><p>Observations show big galaxies hold less central dark matter than standard simulations predict, giving future models a clear target.</p>
     </div></div>
+    
     <div class="src">Lei, Y., Zhu, L., Yang, M., Despali, G., Zheng, Z., Li, R., Xu, D., Yu, N., Falcón-Barroso, J., Jiang, F., Ven, G. v. d., &amp; Wang, J. (2026). Lower central dark matter densities in nearby galaxies than predicted by simulations. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03017-y<br><a href="https://doi.org/10.1038/s41550-026-03017-y" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2609.16740" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p15" data-topic="materials" data-editors="0" data-rank="15" data-score="8"
   data-key="https://doi.org/10.1126/science.aei8355" data-headline="A layered, crystal-based solid electrolyte lets lithium batteries run thousands of cycles" data-url="https://doi.org/10.1126/science.aei8355" data-cite="Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. Science, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/KTS_CR1220_Lithium_coin_cell_battery-9622.jpg/960px-KTS_CR1220_Lithium_coin_cell_battery-9622.jpg"
   data-title="A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries" data-year="2026" data-doi="10.1126/science.aei8355" data-acount="17"
   data-authors="Xudong Wang|Byungwook Kang|Chanwoong Park|Diancheng Chen|Zhiwei Fang|Zhe Huang|Shiqi Liu|Sheng Xu|Hanjun Wang|Xu Chen|Mingdeng Wei|Yuxin Tang|Haijun Yu|Yang Sun|Haoshen Zhou|Kisuk Kang|Songyan Bai" data-alast="">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A layered, crystal-based solid electrolyte lets lithium batteries run thousands of cycles</h3>
       <p class="lede">Solid-state batteries replace the flowing liquid inside a battery with a solid material, but it has been hard to find a solid that carries lithium ions quickly, stays stable at high voltage, is soft enough to press against…</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries”<br>Published Dec 3, 2026 · From the daily digest of Dec 5, 2026</p>
+    <p class="orig">Original title: “A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries”<br>Published 3 Dec 2026 · From the daily digest of 5 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Solid-state batteries replace the flowing liquid inside a battery with a solid material, but it has been hard to find a solid that carries lithium ions quickly, stays stable at high voltage, is soft enough to press against electrodes, and is cheap. The researchers made a layered crystal built from a metal–organic framework (a crystal of metal atoms linked by carbon-based molecules), held together by links involving lithium. They went beyond the very high salt concentrations usually used for this kind of material.</p><p>The perfectly ordered crystal let ions move poorly. Guided by computer calculations of atomic behavior, the team added local disorder to the structure, which made ions move quickly. The disordered material worked across 0 to 5.1 volts, allowed lithium metal to be deposited and removed smoothly for over 3000 hours, and could be melted and soaked into electrodes for close contact. Lithium–LiCoO2 cells using it kept about 80% of their capacity after 5900 cycles at 4.6 volts under 0.8 megapascals of pressure.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>Solid electrolytes that conduct well, last long, and are easy to make could lead to safer, longer-lasting batteries. Being able to melt the material into electrodes avoids a common manufacturing problem of poor contact between solid layers.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Solid electrolyte:</dt> <dd>A solid material that carries ions between a battery&#39;s two electrodes in place of a liquid.</dd><dt>Metal–organic framework:</dt> <dd>A crystal made of metal atoms joined by carbon-based molecules into a repeating, often porous, structure.</dd><dt>Lithium plating and stripping:</dt> <dd>Depositing lithium metal onto an electrode when charging and removing it when discharging.</dd><dt>Electrochemical window:</dt> <dd>The range of voltages over which a material stays stable without breaking down.</dd><dt>Melt infiltration:</dt> <dd>Melting a material so it flows into the gaps of an electrode and makes close contact.</dd></dl>
     <h4>Why it was picked</h4><p>A new solid electrolyte conducts lithium well, melts into electrodes for good contact and supports thousands of battery cycles.</p>
     </div></div>
+    
     <div class="src">Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. <em>Science</em>, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355<br><a href="https://doi.org/10.1126/science.aei8355" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p23" data-topic="core_engineering" data-editors="0" data-rank="23" data-score="7"
   data-key="https://doi.org/10.1038/s41565-026-02339-2" data-headline="A redesigned electrolyte keeps lithium-ion batteries working down to −50 °C" data-url="https://doi.org/10.1038/s41565-026-02339-2" data-cite="Liang, J., Liu, X., Zhang, Y., You, Y., Xia, Y., Liu, B., Li, Q., Zhang, Y., Shi, J., Yue, J., Zhao, Y., Guan, B., Xiang, J., Wang, F., Zhang, W., Yang, C., Xin, S., Han, J., &amp; Guo, Y. (2026). Dual-cation solvation-tailored electrolyte solutions for low-temperature 48-V/30-Ah lithium-ion battery modules. Nature Nanotechnology. https://doi.org/10.1038/s41565-026-02339-2"
-  data-topicname="Core Engineering" data-journal="Nature Nanotechnology" data-date="Nov 27, 2026"
+  data-topicname="Core Engineering" data-journal="Nature Nanotechnology" data-date="27 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p23" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Graphic-working_%2850831686767%29.jpg/960px-Graphic-working_%2850831686767%29.jpg"
   data-title="Dual-cation solvation-tailored electrolyte solutions for low-temperature 48-V/30-Ah lithium-ion battery modules" data-year="2026" data-doi="10.1038/s41565-026-02339-2" data-acount="19"
   data-authors="Jia-Yan Liang|Xiaowei Liu|Yanyan Zhang|Ya You|Yang Xia|Bo-Zheng Liu|Qian Li|Yu Zhang|Ji-Lei Shi|Ji-Ling Yue|Yao Zhao|Bo Guan|Jun-Feng Xiang|Fuyi Wang|Wenkui Zhang|Chunhui Yang|Sen Xin|Jiecai Han|Yu-Guo Guo" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A redesigned electrolyte keeps lithium-ion batteries working down to −50 °C</h3>
       <p class="lede">Lithium-ion batteries struggle in the cold because lithium ions move slowly through the liquid electrolyte and have trouble shedding the solvent molecules that cling to them before entering an electrode.</p>
-      <div class="meta"><span>Nature Nanotechnology · Nov 27, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Nanotechnology · 27 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Dual-cation solvation-tailored electrolyte solutions for low-temperature 48-V/30-Ah lithium-ion battery modules”<br>Published Nov 27, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Dual-cation solvation-tailored electrolyte solutions for low-temperature 48-V/30-Ah lithium-ion battery modules”<br>Published 27 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Lithium-ion batteries struggle in the cold because lithium ions move slowly through the liquid electrolyte and have trouble shedding the solvent molecules that cling to them before entering an electrode. &#39;Weakly solvated&#39; electrolytes, where solvents hold lithium loosely, make that shedding easier. The catch is that lithium then binds tightly to the negatively charged salt ions (anions), which slows ion movement and makes the salt clump together below freezing. The researchers set out to get around this trade-off.</p><p>They started from a standard carbonate-based weakly solvated electrolyte and added a small amount (15% by volume) of triethyl phosphate (TEP), a solvent that binds lithium strongly, plus a second salt, lithium difluoro(oxalate)borate (LiDFOB). Lab measurements suggested two useful structures. TEP pulls two lithium ions together into a pair, mostly near the electrode surface, which spreads out their charge and lowers the energy needed to strip off solvent. Around this two-lithium-plus-TEP core sits a loose outer shell of DFOB anions and carbonate solvents, which let go easily so lithium can move quickly. Batteries using the electrolyte worked with several electrode materials and sizes, from small coin cells up to 48-volt, 30-amp-hour battery modules, and kept operating stably down to −50 °C.<sup><a href="#ref23">[23]</a></sup></p>
     <h4>Why it matters</h4><p>Electric vehicles, grid storage and equipment used in polar, high-altitude or aerospace settings lose much of their battery performance in the cold. This work points to a fairly simple change to a conventional electrolyte that tackles that problem, and it was tested at the scale of practical battery modules, not just tiny lab cells.</p>
@@ -879,6 +924,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Electrolyte:</dt> <dd>The liquid inside a battery, a salt dissolved in solvents, that carries lithium ions between the two electrodes.</dd><dt>Solvation sheath:</dt> <dd>The cluster of solvent molecules and anions that surrounds a lithium ion in the electrolyte.</dd><dt>Desolvation:</dt> <dd>The step where a lithium ion sheds its surrounding solvent molecules before entering an electrode; it gets harder in the cold.</dd><dt>Weakly solvated electrolyte:</dt> <dd>An electrolyte whose solvents hold lithium ions only loosely, making desolvation easier.</dd><dt>Anion:</dt> <dd>A negatively charged ion, here the counterpart of lithium in the dissolved salt.</dd><dt>Dual-cation aggregate:</dt> <dd>A cluster in which two lithium ions are held together, here by a TEP molecule.</dd><dt>Triethyl phosphate (TEP):</dt> <dd>A solvent that binds strongly to lithium ions; a small amount was added to the electrolyte.</dd></dl>
     <h4>Why it was picked</h4><p>A redesigned electrolyte keeps lithium-ion batteries working down to −50 °C, tested at practical battery scale.</p>
     </div></div>
+    
     <div class="src">Liang, J., Liu, X., Zhang, Y., You, Y., Xia, Y., Liu, B., Li, Q., Zhang, Y., Shi, J., Yue, J., Zhao, Y., Guan, B., Xiang, J., Wang, F., Zhang, W., Yang, C., Xin, S., Han, J., &amp; Guo, Y. (2026). Dual-cation solvation-tailored electrolyte solutions for low-temperature 48-V/30-Ah lithium-ion battery modules. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02339-2<br><a href="https://doi.org/10.1038/s41565-026-02339-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -886,7 +932,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="applied_tech" data-editors="0" data-rank="12" data-score="8"
   data-key="https://doi.org/10.1038/s41591-026-04530-3" data-headline="Brain implants for paralysis kept working for years, a 20-year review finds" data-url="https://doi.org/10.1038/s41591-026-04530-3" data-cite="Hahn, N. V., Stein, E., Consortium, B., Abramovich-Krasa, B., Abreu, J., Acosta, A., Ajiboye, A., Albites-Sanabria, J., Allcroft, S., Avansino, D., Bacher, D., Barefoot, L., Berhanu, E., Blabe, C., Black, M., Blana, D., Bowker, M., Brandman, D., Brea, J., ... Willett, F. R. (2026). Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period. Nature Medicine. https://doi.org/10.1038/s41591-026-04530-3"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Medicine" data-date="Nov 26, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Medicine" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Stretchable_Microelectrode_Array_%28sMEA%29_with_PDMS_glue.jpg/960px-Stretchable_Microelectrode_Array_%28sMEA%29_with_PDMS_glue.jpg"
   data-title="Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period" data-year="2026" data-doi="10.1038/s41591-026-04530-3" data-acount="134"
   data-authors="Nick V. Hahn|Elias Stein|BrainGate Consortium|Benyamin Abramovich-Krasa|Jessica Abreu|Alex Acosta|Abidemi Ajiboye|Jose Albites-Sanabria|Shane Allcroft|Donald Avansino|Daniel Bacher|Laurie Barefoot|Etsub Berhanu|Christine Blabe|Michael Black|Dimitra Blana|Marguerite Bowker|David Brandman|Jannis Brea|Emery Brown" data-alast="Francis R. Willett">
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Brain implants for paralysis kept working for years, a 20-year review finds</h3>
       <p class="lede">Brain–computer interfaces (BCIs) let people with paralysis move a cursor or type by reading signals from neurons.</p>
-      <div class="meta"><span>Nature Medicine · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Medicine · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Brain–computer interfaces (BCIs) let people with paralysis move a cursor or type by reading signals from neurons. Many of the best systems use the &#39;Utah&#39; array, a small silicon chip with 96 needle-like electrodes pushed into the brain&#39;s surface. Until now, most reports came from just one or two users, so it was unclear how long these arrays keep working and how much they vary between people. The researchers looked back at data from the BrainGate clinical trials: 14 participants with paralysis, 20 arrays (almost all placed in the hand area of the motor cortex), and 2,289 recording sessions collected between 2004 and 2019.</p><p>On average, about 36% of electrodes picked up clear neuron &#39;spikes&#39;. This share fell only modestly over time, from about 41% in the first three months to about 34% in the last three months, across recording periods of up to 7.3 years. Results varied a lot between arrays: a few failed early, and some improved. To measure how well intended movements could be read out, the team used a score called dSNR, tested on 729 cursor-control sessions from 9 participants. Eleven of 14 arrays allowed meaningful decoding throughout the study. The best three reached about 71% of the accuracy of healthy people using a computer mouse, while a typical array reached about one-third. How the brain signals encoded movement was mostly stable over about a month. Decoding improved with more electrodes, but with diminishing returns, roughly following a logarithmic curve.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>This is the largest long-term look at how well implanted brain electrodes perform in people. It gives a benchmark for judging new devices, and it suggests that adding more electrodes could improve how well these systems work. Because tuning stayed stable over weeks, decoders might only need small automatic updates rather than frequent full recalibration.</p>
@@ -923,6 +970,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Utah array:</dt> <dd>A small silicon chip with a grid of 96 tiny electrodes that is inserted into the brain&#39;s surface to record individual neurons.</dd><dt>Array yield:</dt> <dd>The share of an array&#39;s electrodes that detect clear spiking activity from neurons.</dd><dt>dSNR (decoding signal-to-noise ratio):</dt> <dd>A score of how well the intended movement direction can be read from brain signals, comparing the useful &#39;signal&#39; part with random &#39;noise&#39;. Values above 1 mean the decoding is meaningful.</dd><dt>Spike band power:</dt> <dd>The strength of brain signals in a high-frequency range. It can capture weak neuron activity that a simple spike detector misses.</dd><dt>Tuning stability:</dt> <dd>How similar the link between brain activity and intended movement stays from one day to the next.</dd></dl>
     <h4>Why it was picked</h4><p>A 20-year review of 14 BrainGate participants gives the first large benchmark of how long implanted brain electrodes keep working.</p>
     </div></div>
+    
     <div class="src">Hahn, N. V., Stein, E., Consortium, B., Abramovich-Krasa, B., Abreu, J., Acosta, A., Ajiboye, A., Albites-Sanabria, J., Allcroft, S., Avansino, D., Bacher, D., Barefoot, L., Berhanu, E., Blabe, C., Black, M., Blana, D., Bowker, M., Brandman, D., Brea, J., ... Willett, F. R. (2026). Performance of intracortical microelectrode arrays in people with implanted brain–computer interfaces over a 20-year period. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04530-3<br><a href="https://doi.org/10.1038/s41591-026-04530-3" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41591-026-04530-3" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -930,7 +978,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="cell_molecular" data-editors="0" data-rank="8" data-score="9"
   data-key="https://doi.org/10.1038/s41586-026-11360-3" data-headline="A short-lived add-on helps CRISPR insert genes precisely in mouse liver cells" data-url="https://doi.org/10.1038/s41586-026-11360-3" data-cite="Lee, W. T. C., Warshaw, G., Jin, H., Zheng, H., Zhang, L., Tareen, A., Wang, Y., Rego-Costa, A., Brown, H., Vardoshvili, A., Melley, C., Vlahos, J., Woon, E., Wang, Z., Morse, B., Howell, K., Grant, C., Chen, J., Kerk, S. Y., ... Bonetti, C. (2026). Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo. Nature. https://doi.org/10.1038/s41586-026-11360-3"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature" data-date="Dec 2, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature" data-date="2 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Overview_of_TALENs.png/500px-Overview_of_TALENs.png"
   data-title="Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo" data-year="2026" data-doi="10.1038/s41586-026-11360-3" data-acount="24"
   data-authors="Wei Ting C. Lee|Gregg Warshaw|Huan Jin|Haizi Zheng|Liang Zhang|Ammar Tareen|Yiqing Wang|Artur Rego-Costa|Heather Brown|Ana Vardoshvili|Clare Melley|John Vlahos|Eric Woon|Zhong Wang|Brian Morse|Kristen Howell|Craig Grant|Jianchun Chen|Sze Yen Kerk|Jeremy S. Rabinowitz" data-alast="Ciro Bonetti">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A short-lived add-on helps CRISPR insert genes precisely in mouse liver cells</h3>
       <p class="lede">CRISPR-Cas9 cuts DNA at a chosen spot, and cells can then fix the cut in two main ways. One is quick but sloppy.</p>
-      <div class="meta"><span>Nature · Dec 2, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 2 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo”<br>Published Dec 2, 2026 · From the daily digest of Dec 3, 2026</p>
+    <p class="orig">Original title: “Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo”<br>Published 2 Dec 2026 · From the daily digest of 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>CRISPR-Cas9 cuts DNA at a chosen spot, and cells can then fix the cut in two main ways. One is quick but sloppy. The other, homology-directed repair, copies in a supplied DNA template accurately, which is what you need to insert or correct a gene. Most adult liver cells are quiescent, meaning they are not dividing, and they rarely use the precise route. That makes accurate gene insertion in living animals hard.</p><p>The researchers built a homology-directed repair booster that is delivered only briefly. It does two things: it brings a protein called CtIP to the Cas9 cut site, and it blocks another protein, 53BP1. Both changes tilt the cell toward the precise repair route. In living mice, this allowed precise gene insertion in non-dividing liver cells. In mice with haemophilia B, a bleeding disorder, it restored blood clotting, and it did so with lower doses of the AAV virus used to deliver the editing tools.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Precise gene insertion in adult tissues could help treat inherited diseases without relying on cells dividing. Needing less AAV, a virus used as a delivery vehicle, could also make such therapies safer and cheaper. This is mouse work, so human use is still a long way off.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Homology-directed repair:</dt> <dd>A way cells fix a DNA break by copying from a template, which allows accurate edits or insertions.</dd><dt>Quiescent cells:</dt> <dd>Cells that are not actively dividing, like most adult liver cells.</dd><dt>CtIP:</dt> <dd>A protein that helps start the precise repair pathway; here it is steered to the Cas9 cut.</dd><dt>53BP1:</dt> <dd>A protein that pushes cells toward the quicker, error-prone repair route; blocking it favours precise repair.</dd><dt>AAV:</dt> <dd>Adeno-associated virus, a harmless viral shell commonly used to deliver genetic material into cells.</dd><dt>Haemophilia B:</dt> <dd>An inherited bleeding disorder caused by a missing or faulty clotting factor.</dd></dl>
     <h4>Why it was picked</h4><p>A short-lived booster enabled precise gene insertion in non-dividing mouse liver cells with less viral vector, though human use is far off.</p>
     </div></div>
+    
     <div class="src">Lee, W. T. C., Warshaw, G., Jin, H., Zheng, H., Zhang, L., Tareen, A., Wang, Y., Rego-Costa, A., Brown, H., Vardoshvili, A., Melley, C., Vlahos, J., Woon, E., Wang, Z., Morse, B., Howell, K., Grant, C., Chen, J., Kerk, S. Y., ... Bonetti, C. (2026). Enabling CRISPR-mediated homology-directed repair in somatic cells in vivo. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11360-3<br><a href="https://doi.org/10.1038/s41586-026-11360-3" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11360-3" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p11" data-topic="organismal" data-editors="0" data-rank="11" data-score="8"
   data-key="https://doi.org/10.1038/d41586-026-03693-w" data-headline="Bogong moths also steer using the angle at which Earth&#39;s magnetic field dips" data-url="https://doi.org/10.1038/d41586-026-03693-w" data-cite="Bogong moths can migrate using an internal geomagnetic compass. (2026). Nature. https://doi.org/10.1038/d41586-026-03693-w"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="Nov 25, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="25 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg/960px-CSIRO_ScienceImage_2_Agrotis_infusa_the_Bogong_Moth.jpg"
   data-title="Bogong moths can migrate using an internal geomagnetic compass" data-year="2026" data-doi="10.1038/d41586-026-03693-w" data-acount="0"
   data-authors="" data-alast="">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Bogong moths also steer using the angle at which Earth&#39;s magnetic field dips</h3>
       <p class="lede">Bogong moths are Australian insects that fly long distances during their yearly migration. Earlier work showed they can use the stars to keep their heading.</p>
-      <div class="meta"><span>Nature · Nov 25, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 25 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Bogong moths can migrate using an internal geomagnetic compass”<br>Published Nov 25, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Bogong moths can migrate using an internal geomagnetic compass”<br>Published 25 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Bogong moths are Australian insects that fly long distances during their yearly migration. Earlier work showed they can use the stars to keep their heading. This piece asks whether the moths have a second way to find direction, one based on Earth&#39;s magnetic field.</p><p>The report says the moths do have such a backup: a magnetic compass that reads the inclination of the field lines, meaning the angle at which those lines dip relative to the ground, rather than which way is magnetic north. The compass most likely depends on light and on a quantum-mechanical process, similar to the one thought to guide songbirds that migrate at night. The short description does not explain how the experiments were done.<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>It shows that an insect may share a light-dependent, quantum-based magnetic sense with migratory birds, which hints that this way of navigating could be widespread across very different animals. Having two independent compasses, the stars and the magnetic field, may help the moths stay on course when one of them is unavailable.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Inclination compass:</dt> <dd>A direction sense that reads the angle at which Earth&#39;s magnetic field lines tilt toward the ground. It does not detect which way is north or south.</dd><dt>Geomagnetic:</dt> <dd>Relating to Earth&#39;s magnetic field.</dd><dt>Light-dependent quantum mechanism:</dt> <dd>A proposed process in which light triggers chemical reactions in the eye, and the outcome of those reactions is sensitive to magnetic fields because of quantum effects. It is thought to underlie the magnetic sense of night-migrating songbirds.</dd></dl>
     <h4>Why it was picked</h4><p>Bogong moths turn out to have a magnetic compass based on field inclination, which hints at a shared light-dependent magnetic sense across animals.</p>
     </div></div>
+    
     <div class="src">Bogong moths can migrate using an internal geomagnetic compass. (2026). <em>Nature</em>. https://doi.org/10.1038/d41586-026-03693-w<br><a href="https://doi.org/10.1038/d41586-026-03693-w" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/d41586-026-03693-w" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p22" data-topic="ecology" data-editors="0" data-rank="22" data-score="7"
   data-key="https://doi.org/10.1038/s41559-026-03254-4" data-headline="More tree species help some forests recover from disturbance, but hurt recovery in others" data-url="https://doi.org/10.1038/s41559-026-03254-4" data-cite="Hong, Y., Forzieri, G., Petrie, M. D., Yan, Y., Huang, H., Chen, Y., Zhang, Y., &amp; Chen, H. (2026). Tree species diversity shapes forest resilience across current and future climates. Nature Ecology &amp; Evolution. https://doi.org/10.1038/s41559-026-03254-4"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="Nov 27, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="27 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p22" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Mixed_forest_tasmania.JPG/960px-Mixed_forest_tasmania.JPG"
   data-title="Tree species diversity shapes forest resilience across current and future climates" data-year="2026" data-doi="10.1038/s41559-026-03254-4" data-acount="8"
   data-authors="Yixue Hong|Giovanni Forzieri|Matthew D. Petrie|Yuchao Yan|Heng Huang|Yaping Chen|Yu Zhang|Hao Chen" data-alast="">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">More tree species help some forests recover from disturbance, but hurt recovery in others</h3>
       <p class="lede">Ecologists often assume that forests with many tree species cope better with disturbance. This study checked whether that holds worldwide and whether it will still hold as the climate warms.</p>
-      <div class="meta"><span>Nature Ecology &amp; Evolution · Nov 27, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Ecology &amp; Evolution · 27 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Tree species diversity shapes forest resilience across current and future climates”<br>Published Nov 27, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Tree species diversity shapes forest resilience across current and future climates”<br>Published 27 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Ecologists often assume that forests with many tree species cope better with disturbance. This study checked whether that holds worldwide and whether it will still hold as the climate warms. The researchers combined counts of tree species from more than 700,000 forest plots with satellite measurements of how quickly forest greenness recovers after small disturbances. They then used machine learning to relate diversity to this resilience and projected the patterns forward to 2100 using standard climate model scenarios.</p><p>For 2000–2021, having more tree species went along with higher resilience in about 51.5% of the world&#39;s forests, especially dry ones. In the other 48.5%, mostly wet forests, more species went along with lower resilience. Climate stresses largely explained which pattern a region showed, notably how much temperature swings across the year and how hot and dry the warmest and driest seasons are. Under future scenarios, diversity&#39;s stabilizing effect strengthened where cold or water limits are expected to ease. It weakened where forests are near, or may pass, climate tipping points. Model simulations suggested that planting more species in tree plantations could raise resilience most in dry biomes that currently have few species.<sup><a href="#ref22">[22]</a></sup></p>
     <h4>Why it matters</h4><p>The work suggests that the benefit of tree diversity depends on local climate and may change over time, rather than being a fixed rule. This could help forest managers decide where adding species to restoration projects or plantations is likely to pay off most.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Resilience:</dt> <dd>A forest&#39;s ability to recover from disturbances such as drought or heat and return to its usual state.</dd><dt>kNDVI:</dt> <dd>A satellite-derived index of vegetation greenness, used as a stand-in for how healthy and productive plants are.</dd><dt>Lag-1 temporal autocorrelation:</dt> <dd>How strongly one measurement resembles the previous one in a time series. Higher values suggest slower recovery, meaning lower resilience.</dd><dt>Species richness:</dt> <dd>The number of different species found in an area.</dd><dt>CMIP6 / SSP scenarios:</dt> <dd>A coordinated set of global climate model projections run under different possible futures for emissions and society.</dd></dl>
     <h4>Why it was picked</h4><p>Combining 700,000 forest plots with satellite data shows tree diversity helps recovery in some climates but hurts it in others.</p>
     </div></div>
+    
     <div class="src">Hong, Y., Forzieri, G., Petrie, M. D., Yan, Y., Huang, H., Chen, Y., Zhang, Y., &amp; Chen, H. (2026). Tree species diversity shapes forest resilience across current and future climates. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03254-4<br><a href="https://doi.org/10.1038/s41559-026-03254-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="clinical" data-editors="0" data-rank="7" data-score="9"
   data-key="https://doi.org/10.1038/s41591-026-04764-1" data-headline="Dengue cases in Yogyakarta stayed about 76% lower for years after Wolbachia mosquito releases" data-url="https://doi.org/10.1038/s41591-026-04764-1" data-cite="Indriani, C., Supriyati, E., Arguni, E., Tanamas, S. K., Ansari, M. R., Dufault, S. M., Bhandari, D., Budiwati, N., Fitriana, V., Unwanah, L., Thohir, B., Silalahi, F. S. M., Utarini, A., Ahmad, R. A., Simmons, C. P., &amp; Anders, K. L. (2026). Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment. Nature Medicine. https://doi.org/10.1038/s41591-026-04764-1"
-  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="Dec 3, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="3 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Aedes_aegypti_%2883920%29.jpg/960px-Aedes_aegypti_%2883920%29.jpg"
   data-title="Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment" data-year="2026" data-doi="10.1038/s41591-026-04764-1" data-acount="16"
   data-authors="Citra Indriani|Endah Supriyati|Eggi Arguni|Stephanie K. Tanamas|Muhammad Ridwan Ansari|Suzanne M. Dufault|Dinesh Bhandari|Nida Budiwati|Vivin Fitriana|Lana Unwanah|Burhanuddin Thohir|Fadjar S. M. Silalahi|Adi Utarini|Riris Andono Ahmad|Cameron P. Simmons|Katherine L. Anders" data-alast="">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Dengue cases in Yogyakarta stayed about 76% lower for years after Wolbachia mosquito releases</h3>
       <p class="lede">Dengue is a mosquito-borne virus whose outbreaks are growing worldwide.</p>
-      <div class="meta"><span>Nature Medicine · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Medicine · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment”<br>Published Dec 3, 2026 · From the daily digest of Dec 3, 2026</p>
+    <p class="orig">Original title: “Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment”<br>Published 3 Dec 2026 · From the daily digest of 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Dengue is a mosquito-borne virus whose outbreaks are growing worldwide. Releasing Aedes aegypti mosquitoes that carry a harmless bacterium called Wolbachia (the wMel strain) has cut dengue in earlier short-term trials, but little was known about long-term effects after a whole city was covered. Researchers followed Yogyakarta, Indonesia, the first dengue-endemic city where Wolbachia became established across the city. Releases finished in January 2021 and the team began enhanced surveillance two years later. They used routine case reports, clinic-based virus testing, spatial analyses and blood tests for past infection in the population.</p><p>Over the 5 years after deployment, dengue incidence in Yogyakarta was 76% lower than in untreated cities in Java, and lower than in any comparable period in the previous three decades. Among children under 10, the share with signs of past dengue infection fell from 72% before the intervention (2015) to 34% in 2023-2024. Still, confirmed cases in 2024 showed some local transmission, with several dengue serotypes (virus types) circulating, during a very large global epidemic. So dengue was strongly suppressed, but not eliminated.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>Dengue is hard to control, and many cities need methods that last without constant repeated effort. This study suggests one round of city-wide Wolbachia releases can keep protecting people for years, even through a major global epidemic. It supports using Wolbachia alongside other control measures rather than as a sole solution.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Wolbachia:</dt> <dd>A common insect bacterium that, when it lives in Aedes aegypti mosquitoes, makes them much less able to pass on dengue virus.</dd><dt>Seroprevalence:</dt> <dd>The share of people whose blood shows antibodies, meaning they have been infected with a virus before.</dd><dt>Serotype:</dt> <dd>One of several distinct varieties of the dengue virus.</dd><dt>Incidence:</dt> <dd>How many new cases occur in a population over a given time.</dd><dt>Hyperendemic:</dt> <dd>A setting where a disease is constantly present at high levels, often with multiple virus types circulating.</dd></dl>
     <h4>Why it was picked</h4><p>Dengue stayed about 76% lower for years after city-wide Wolbachia releases in Yogyakarta, showing lasting protection.</p>
     </div></div>
+    
     <div class="src">Indriani, C., Supriyati, E., Arguni, E., Tanamas, S. K., Ansari, M. R., Dufault, S. M., Bhandari, D., Budiwati, N., Fitriana, V., Unwanah, L., Thohir, B., Silalahi, F. S. M., Utarini, A., Ahmad, R. A., Simmons, C. P., &amp; Anders, K. L. (2026). Long-term dengue control in a hyperendemic setting following a city-wide Wolbachia deployment. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04764-1<br><a href="https://doi.org/10.1038/s41591-026-04764-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1106,7 +1162,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="therapeutics" data-editors="0" data-rank="13" data-score="8"
   data-key="https://doi.org/10.1016/S0140-6736(26)01649-1" data-headline="New daily psoriasis pill beat placebo and an existing pill in two large trials" data-url="https://doi.org/10.1016/S0140-6736(26)01649-1" data-cite="Blauvelt, A., Armstrong, A. W., Ehst, B. D., Gold, L. F. S., Sofen, H., Tyring, S. K., Soung, J., Papp, K. A., Bhatia, N., Alam, M. S., Rodriguez, D., Weglowska, J., Morita, A., Reich, A., Yamanaka, K., Vitarella, D., Ma, G., Rubio, R. G., &amp; Muscianisi, E. (2026). Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials. The Lancet. https://doi.org/10.1016/S0140-6736(26)01649-1"
-  data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="Nov 26, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Psoriasis_black_skin_leg.jpg/960px-Psoriasis_black_skin_leg.jpg"
   data-title="Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials" data-year="2026" data-doi="10.1016/S0140-6736(26)01649-1" data-acount="19"
   data-authors="Andrew Blauvelt|April W Armstrong|Benjamin D Ehst|Linda F Stein Gold|Howard Sofen|Stephen K Tyring|Jennifer Soung|Kim A Papp|Neal Bhatia|Maryam Shayesteh Alam|David Rodriguez|Jolanta Weglowska|Akimichi Morita|Adam Reich|Keiichi Yamanaka|Domenico Vitarella|Grace Ma|Roman G Rubio|Elisa Muscianisi" data-alast="">
@@ -1122,8 +1178,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New daily psoriasis pill beat placebo and an existing pill in two large trials</h3>
       <p class="lede">Moderate-to-severe plaque psoriasis causes thick, scaly patches over large areas of skin, and there are few oral treatments for it that are both safe and strongly effective.</p>
-      <div class="meta"><span>The Lancet · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1134,7 +1190,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Moderate-to-severe plaque psoriasis causes thick, scaly patches over large areas of skin, and there are few oral treatments for it that are both safe and strongly effective. These two matched phase 3 trials, ONWARD1 and ONWARD2, tested envudeucitinib (ESK-001), an experimental pill that blocks an immune-signalling enzyme called tyrosine kinase 2 (TYK2). Together the trials enrolled 1,771 adults at 333 sites in 19 countries. Participants were randomly assigned in a 2:1:1 ratio to envudeucitinib 40 mg twice a day, a dummy pill (placebo), or apremilast 30 mg twice a day, an oral psoriasis drug already in use. Treatment lasted 24 weeks, and neither patients nor doctors knew who was getting which pill. The placebo group was switched to envudeucitinib at week 16.</p><p>The two main goals were measured at week 16: whether a patient&#39;s psoriasis severity score dropped by at least 75%, and whether a doctor rated the skin as clear or almost clear. Envudeucitinib met both goals compared with placebo in both trials. It also met every key secondary goal at weeks 16 and 24, including the comparisons with apremilast. The authors report better skin signs and better patient-reported outcomes, and say the drug was well tolerated. The abstract available here does not give the exact response rates.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Many effective psoriasis treatments are injections, so a pill that works well and is tolerated could widen patients&#39; choices. Having two large, replicate trials with both a placebo group and an existing-drug comparison makes the findings more convincing than a single study would.</p>
@@ -1143,6 +1200,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Tyrosine kinase 2 (TYK2):</dt> <dd>An enzyme inside immune cells that passes on inflammatory signals; blocking it calms the immune activity that drives psoriasis.</dd><dt>Allosteric inhibitor:</dt> <dd>A drug that switches an enzyme off by binding a site other than its main active site, which can make it more selective.</dd><dt>PASI 75:</dt> <dd>At least a 75% improvement in the Psoriasis Area Severity Index, a score combining how much skin is affected and how severe the patches are.</dd><dt>sPGA 0 or 1:</dt> <dd>A doctor&#39;s overall rating of the skin as clear (0) or almost clear (1).</dd><dt>Phase 3 trial:</dt> <dd>A large late-stage study that tests whether a drug works and is safe before regulators consider approving it.</dd><dt>Apremilast:</dt> <dd>An approved oral psoriasis drug, used here as the active comparator.</dd></dl>
     <h4>Why it was picked</h4><p>Two large phase 3 trials with placebo and active comparators found a new oral psoriasis drug effective.</p>
     </div></div>
+    
     <div class="src">Blauvelt, A., Armstrong, A. W., Ehst, B. D., Gold, L. F. S., Sofen, H., Tyring, S. K., Soung, J., Papp, K. A., Bhatia, N., Alam, M. S., Rodriguez, D., Weglowska, J., Morita, A., Reich, A., Yamanaka, K., Vitarella, D., Ma, G., Rubio, R. G., &amp; Muscianisi, E. (2026). Envudeucitinib in moderate-to-severe plaque psoriasis (ONWARD1 and ONWARD2): results from two replicate, multicentre, double-blinded, placebo-controlled and active comparator-controlled, phase 3 randomised controlled trials. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01649-1<br><a href="https://doi.org/10.1016/S0140-6736(26)01649-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1150,7 +1208,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p19" data-topic="behavioral" data-editors="0" data-rank="19" data-score="8"
   data-key="https://doi.org/10.1038/s41588-026-02849-8" data-headline="A large genetic study links DNA variants to depression that starts in the teenage years" data-url="https://doi.org/10.1038/s41588-026-02849-8" data-cite="Grimes, P. Z., Mitchell, B. L., Thompson, K. N., Thomas, J. T., Deng, Q., Shen, X., Wolfe, J. C., Li, A., Wootton, R. E., Adkins, D. E., Arirangan, S., Assary, E., Chatzinakos, C., Dennison, C. A., Harder, A., Gangaraju, S. H., Jangmo, A., Jeong, Y., Kurvits, S., ... Kwong, A. S. F. (2026). Multi-ancestry genome-wide association study of adolescent-onset depression. Nature Genetics. https://doi.org/10.1038/s41588-026-02849-8"
-  data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Genetics" data-date="Nov 30, 2026"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Genetics" data-date="30 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Wiki_Bisulfite_sequencing_Figure_2_small.png/960px-Wiki_Bisulfite_sequencing_Figure_2_small.png"
   data-title="Multi-ancestry genome-wide association study of adolescent-onset depression" data-year="2026" data-doi="10.1038/s41588-026-02849-8" data-acount="77"
   data-authors="Poppy Z. Grimes|Brittany L. Mitchell|Katherine N. Thompson|Jodi T. Thomas|Qingkun Deng|Xueyi Shen|Jareth C. Wolfe|Ang Li|Robyn E. Wootton|Daniel E. Adkins|Saranya Arirangan|Elham Assary|Chris Chatzinakos|Charlotte A. Dennison|Arvid Harder|Swathi Hassan Gangaraju|Andreas Jangmo|Yeongmi Jeong|Siim Kurvits|Qingqin S. Li" data-alast="Alex S. F. Kwong">
@@ -1166,8 +1224,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A large genetic study links DNA variants to depression that starts in the teenage years</h3>
       <p class="lede">Depression that begins in the teenage years runs in families and is becoming more common worldwide, but scientists know little about its biology.</p>
-      <div class="meta"><span>Nature Genetics · Nov 30, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 30 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1178,7 +1236,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Multi-ancestry genome-wide association study of adolescent-onset depression”<br>Published Nov 30, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Multi-ancestry genome-wide association study of adolescent-onset depression”<br>Published 30 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Depression that begins in the teenage years runs in families and is becoming more common worldwide, but scientists know little about its biology. To look for genetic clues, researchers ran a genome-wide association study, scanning DNA across the whole genome of about 107,000 people whose depression began in adolescence (identified by diagnosis or by symptom scores above a clinical cut-off) and about 451,000 people without it. The sample included people of several ancestries.</p><p>Combining all ancestries, the team found 66 independent DNA variants at 19 regions of the genome. Analysing only people of European ancestry gave 74 variants at 27 regions. Common variants explained about 11.4% of the variation in risk. Follow-up analyses pointed to 56 genes. Of these, 38 differ from genes previously tied to depression at any age, and they tend to be active in inhibitory interneurons, nerve cells that dampen brain activity. Three genes make proteins that existing drugs might target. A combined genetic risk score predicted adolescent-onset depression across ancestries, as well as worse illness courses, severe outcomes and weaker white-matter wiring in the brains of young teens. Further statistical analyses suggested genetic overlap with, and possible causal links to, early puberty and changeable health and behaviour factors.<sup><a href="#ref19">[19]</a></sup></p>
     <h4>Why it matters</h4><p>The results suggest that depression starting in adolescence may involve partly different biology from depression in general. This points to new genes, brain cell types and possible existing drugs to study. Links to modifiable risk factors hint at chances for earlier prevention.</p>
@@ -1187,6 +1246,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Genome-wide association study (GWAS):</dt> <dd>A study that compares DNA across the whole genome between people with and without a condition to find variants that are more common in one group.</dd><dt>Locus (plural loci):</dt> <dd>A region of the genome; one locus can contain several linked variants.</dd><dt>SNP heritability:</dt> <dd>The share of differences in a trait between people that can be explained by common single-letter DNA variants (SNPs).</dd><dt>Polygenic score:</dt> <dd>A number that adds up the small effects of many genetic variants to estimate a person&#39;s inherited risk.</dd><dt>Mendelian randomization:</dt> <dd>A method that uses genetic variants as natural experiments to test whether one factor may cause another.</dd><dt>Inhibitory interneurons:</dt> <dd>Local brain nerve cells that reduce the activity of other neurons.</dd></dl>
     <h4>Why it was picked</h4><p>A genome-wide study of about 107,000 cases points to biology specific to depression that begins in adolescence.</p>
     </div></div>
+    
     <div class="src">Grimes, P. Z., Mitchell, B. L., Thompson, K. N., Thomas, J. T., Deng, Q., Shen, X., Wolfe, J. C., Li, A., Wootton, R. E., Adkins, D. E., Arirangan, S., Assary, E., Chatzinakos, C., Dennison, C. A., Harder, A., Gangaraju, S. H., Jangmo, A., Jeong, Y., Kurvits, S., ... Kwong, A. S. F. (2026). Multi-ancestry genome-wide association study of adolescent-onset depression. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02849-8<br><a href="https://doi.org/10.1038/s41588-026-02849-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1194,7 +1254,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p10" data-topic="earth_water" data-editors="0" data-rank="10" data-score="8"
   data-key="https://doi.org/10.1126/science.aef2089" data-headline="A rough patch of fault may have started Kamchatka&#39;s huge 2025 earthquake" data-url="https://doi.org/10.1126/science.aef2089" data-cite="Luo, H., Tan, F., Ma, Z., Chen, K., Zhang, J., Wang, X., Xu, S., Carvajal, M., Xu, H., Yun, S., &amp; Chen, L. (2026). Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake. Science, 394(6827), 1002-1006. https://doi.org/10.1126/science.aef2089"
-  data-topicname="Earth &amp; Water" data-journal="Science" data-date="Nov 26, 2026"
+  data-topicname="Earth &amp; Water" data-journal="Science" data-date="26 Nov 2026"
   data-report="reports/weekly-2026-12-06.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Kamchatka_peninsula_topo.jpg/960px-Kamchatka_peninsula_topo.jpg"
   data-title="Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake" data-year="2026" data-doi="10.1126/science.aef2089" data-acount="11"
   data-authors="Haipeng Luo|Fengzhou Tan|Zhangfeng Ma|Kejie Chen|Jian Zhang|Xin Wang|Shiqing Xu|Matías Carvajal|Hang Xu|Sang-Ho Yun|Ling Chen" data-alast="">
@@ -1210,8 +1270,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A rough patch of fault may have started Kamchatka&#39;s huge 2025 earthquake</h3>
       <p class="lede">Parts of a fault that are geologically rough, with uneven surfaces and properties, are usually thought to stop big earthquakes from growing.</p>
-      <div class="meta"><span>Science · Nov 26, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 26 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1222,7 +1282,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake”<br>Published Nov 26, 2026 · From the daily digest of Nov 30, 2026</p>
+    <p class="orig">Original title: “Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake”<br>Published 26 Nov 2026 · From the daily digest of 30 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Parts of a fault that are geologically rough, with uneven surfaces and properties, are usually thought to stop big earthquakes from growing. This study asked whether the 2025 magnitude 8.8 earthquake off Kamchatka, a megathrust event where one tectonic plate dives beneath another, might instead have started in such a rough zone. The researchers examined how the rupture unfolded over time, including how far the fault slipped and how much high-frequency (rapidly vibrating) seismic energy it released. They also studied four magnitude 7+ quakes that came just before and after the main shock.</p><p>The first roughly 50 seconds of the main quake were slow and produced little slip, but gave off strong, patchy high-frequency shaking, which fits a start in a rough area. The rupture then moved south into a smoother section, where the fault slipped by more than 20 meters while releasing less intense high-frequency energy. The foreshocks and aftershocks pointed to seismic patches of various sizes inside the rough zone. The authors interpret this as uneven stress or friction on the rough segment, which usually causes only local failures but can kick off a giant rupture when it sits next to a smooth, stuck (locked) segment.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>This kind of setup, where a rough fault area triggers a huge quake on a neighboring smooth one, has received little attention. If such cases are more common than thought, seismic hazard assessments may need to treat rough zones as possible starting points for great earthquakes, not only as barriers.</p>
@@ -1231,6 +1292,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Megathrust earthquake:</dt> <dd>A very large quake on the boundary where one tectonic plate slides beneath another.</dd><dt>Moment magnitude (Mw):</dt> <dd>A scale for earthquake size based on the total energy released, determined by fault area and slip.</dd><dt>Fault slip:</dt> <dd>How far the two sides of a fault move past each other during a quake.</dd><dt>High-frequency radiation:</dt> <dd>Fast seismic vibrations, often generated where a rupture meets irregular or uneven parts of the fault.</dd><dt>Locked segment:</dt> <dd>Part of a fault that is stuck and builds up strain over time until it suddenly breaks.</dd><dt>Foreshocks and aftershocks:</dt> <dd>Smaller earthquakes occurring before and after a main shock in the same area.</dd></dl>
     <h4>Why it was picked</h4><p>The study proposes that a rough fault patch can start a great earthquake, which could change how seismic hazard is assessed.</p>
     </div></div>
+    
     <div class="src">Luo, H., Tan, F., Ma, Z., Chen, K., Zhang, J., Wang, X., Xu, S., Carvajal, M., Xu, H., Yun, S., &amp; Chen, L. (2026). Rough fracture zone as a gateway to the 2025 Mw 8.8 Kamchatka earthquake. <em>Science</em>, 394(6827), 1002-1006. https://doi.org/10.1126/science.aef2089<br><a href="https://doi.org/10.1126/science.aef2089" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1238,7 +1300,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p14" data-topic="climate" data-editors="0" data-rank="14" data-score="8"
   data-key="https://doi.org/10.1038/d41586-026-03868-5" data-headline="Draining peatlands since 1800 has added about 3% of human-caused warming" data-url="https://doi.org/10.1038/d41586-026-03868-5" data-cite="How centuries of peatland drainage have heated Earth. (2026). Nature. https://doi.org/10.1038/d41586-026-03868-5"
-  data-topicname="Climate &amp; Environment" data-journal="Nature" data-date="Dec 2, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Nature" data-date="2 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Drained_Peatland_-_geograph.org.uk_-_3005715.jpg/960px-Drained_Peatland_-_geograph.org.uk_-_3005715.jpg"
   data-title="How centuries of peatland drainage have heated Earth" data-year="2026" data-doi="10.1038/d41586-026-03868-5" data-acount="0"
   data-authors="" data-alast="">
@@ -1254,8 +1316,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Draining peatlands since 1800 has added about 3% of human-caused warming</h3>
       <p class="lede">Peatlands are wet, carbon-rich soils built from partly decayed plants. People have drained them for farming and other uses for centuries.</p>
-      <div class="meta"><span>Nature · Dec 2, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 2 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1266,7 +1328,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “How centuries of peatland drainage have heated Earth”<br>Published Dec 2, 2026 · From the daily digest of Dec 3, 2026</p>
+    <p class="orig">Original title: “How centuries of peatland drainage have heated Earth”<br>Published 2 Dec 2026 · From the daily digest of 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Peatlands are wet, carbon-rich soils built from partly decayed plants. People have drained them for farming and other uses for centuries. The question is how this drainage has changed Earth&#39;s temperature, given that it has two opposite effects: draining releases carbon dioxide, which warms the planet, but it also cuts methane emissions, which cools it compared with a wet peatland.</p><p>The work, summarised in this Nature piece, weighs those two effects for drainage since 1800. The warming from carbon dioxide outweighs the cooling from reduced methane. The net result explains about 3% of the human-caused warming seen today. If existing drainage stays in place, this extra warming could almost double by 2100.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>Peatlands are often left out of the picture when people think about climate change, yet drained ones keep adding to warming. The result suggests that how we manage existing drained peatland could matter for future temperatures, since the warming effect is projected to grow if nothing changes.</p>
@@ -1275,6 +1338,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Peatland:</dt> <dd>A wet landscape where dead plant material builds up as peat, storing large amounts of carbon.</dd><dt>Drainage:</dt> <dd>Removing water from the land, which lets air into the peat so it decays and releases carbon dioxide.</dd><dt>Anthropogenic warming:</dt> <dd>Global temperature rise caused by human activities.</dd><dt>Methane:</dt> <dd>A potent greenhouse gas that wet peatlands naturally release; draining reduces these emissions.</dd></dl>
     <h4>Why it was picked</h4><p>Drained peatlands have added about 3% of human-caused warming since 1800, a share projected to grow if nothing changes.</p>
     </div></div>
+    
     <div class="src">How centuries of peatland drainage have heated Earth. (2026). <em>Nature</em>. https://doi.org/10.1038/d41586-026-03868-5<br><a href="https://doi.org/10.1038/d41586-026-03868-5" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/d41586-026-03868-5" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1282,7 +1346,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="social_economic" data-editors="0" data-rank="16" data-score="8"
   data-key="https://doi.org/10.1126/science.aeh5214" data-headline="Wallaby bones suggest early humans carried animals across open sea 42,000 years ago" data-url="https://doi.org/10.1126/science.aeh5214" data-cite="Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. Science, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214"
-  data-topicname="Social &amp; Economic Sciences" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Social &amp; Economic Sciences" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Wallaby_001.jpg/960px-Wallaby_001.jpg"
   data-title="Deliberate translocation of two wallaby species to Wallacea 42,000 years ago" data-year="2026" data-doi="10.1126/science.aeh5214" data-acount="6"
   data-authors="Hendri A. F. Kaharudin|Shimona Kealy|Kristofer M. Helgen|Ceri Shipton|Marlon N. R. Ririmasse|Sue O’Connor" data-alast="">
@@ -1298,8 +1362,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Wallaby bones suggest early humans carried animals across open sea 42,000 years ago</h3>
       <p class="lede">Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce.</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1310,7 +1374,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Deliberate translocation of two wallaby species to Wallacea 42,000 years ago”<br>Published Dec 3, 2026 · From the daily digest of Dec 5, 2026</p>
+    <p class="orig">Original title: “Deliberate translocation of two wallaby species to Wallacea 42,000 years ago”<br>Published 3 Dec 2026 · From the daily digest of 5 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Researchers asked how early modern humans managed to settle remote islands in Wallacea, a group of islands between Asia and Australia where reaching land meant crossing deep sea and where food was scarce. They studied a rock-shelter called Elivavan on Fordata Island, in the Tanimbar group, and looked at the animal remains found there.</p><p>They found many bones from two wallaby species (small kangaroo relatives), dated to about 42,000 years ago, the same time as the first signs of people living on the island. These wallabies come from the Australia-New Guinea landmass (Sahul) and are poor at crossing water, so they are unlikely to have arrived on their own. The authors conclude that people probably carried several wallabies across more than 100 kilometers of open sea on purpose.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>If correct, this shows that early Homo sapiens did more than just reach new islands. They planned ahead and moved animals to shape the ecology of places they settled, possibly to secure food. It adds to our picture of how humans spread through Island Southeast Asia.</p>
@@ -1319,6 +1384,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Wallacea:</dt> <dd>A region of islands between mainland Asia and Australia-New Guinea, separated by deep water that animals and people could only cross by sea.</dd><dt>Sahul:</dt> <dd>The ancient landmass joining Australia and New Guinea, home to wallabies and their relatives.</dd><dt>Translocation:</dt> <dd>Moving animals from one place to another, here done by people rather than by natural spread.</dd><dt>Endemic:</dt> <dd>Naturally found only in a particular region.</dd></dl>
     <h4>Why it was picked</h4><p>Wallaby bones from 42,000 years ago suggest early humans carried animals across open sea and shaped the ecology of islands they settled.</p>
     </div></div>
+    
     <div class="src">Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. <em>Science</em>, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214<br><a href="https://doi.org/10.1126/science.aeh5214" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1326,7 +1392,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p21" data-topic="resources" data-editors="0" data-rank="21" data-score="7"
   data-key="https://doi.org/10.1038/s41588-026-02867-6" data-headline="Two wheat genes that fight stem rust turn out to be versions of one gene" data-url="https://doi.org/10.1038/s41588-026-02867-6" data-cite="Russell, I., Seira, E., &amp; Ntoukakis, V. (2026). An ancient kinase fusion resists stem rust. Nature Genetics. https://doi.org/10.1038/s41588-026-02867-6"
-  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Genetics" data-date="Dec 3, 2026"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Genetics" data-date="3 Dec 2026"
   data-report="reports/weekly-2026-12-06.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Save_the_wheat-_eradicate_the_common_barberry%2C_ally_of_black_stem_rust_-_DPLA_-_be0ec5cab5a2c738cb49e19f821f11c1_%28page_7%29.jpg/500px-Save_the_wheat-_eradicate_the_common_barberry%2C_ally_of_black_stem_rust_-_DPLA_-_be0ec5cab5a2c738cb49e19f821f11c1_%28page_7%29.jpg"
   data-title="An ancient kinase fusion resists stem rust" data-year="2026" data-doi="10.1038/s41588-026-02867-6" data-acount="3"
   data-authors="Isobel Russell|Eleftheria Seira|Vardis Ntoukakis" data-alast="">
@@ -1342,8 +1408,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Two wheat genes that fight stem rust turn out to be versions of one gene</h3>
       <p class="lede">Stem rust is a fungal disease that attacks wheat, and farmers rely on resistance genes in the plant to stop it. This study asked what two known resistance genes, Sr39 and Sr32, actually are at the molecular level.</p>
-      <div class="meta"><span>Nature Genetics · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1354,7 +1420,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=weekly-2026-12-06&amp;n=21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “An ancient kinase fusion resists stem rust”<br>Published Dec 3, 2026 · From the daily digest of Dec 4, 2026</p>
+    <p class="orig">Original title: “An ancient kinase fusion resists stem rust”<br>Published 3 Dec 2026 · From the daily digest of 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Stem rust is a fungal disease that attacks wheat, and farmers rely on resistance genes in the plant to stop it. This study asked what two known resistance genes, Sr39 and Sr32, actually are at the molecular level.</p><p>The authors show that both are variants of a single gene called PKCL1. It makes a protein that joins a kinase (an enzyme that switches other proteins on or off) to a domain resembling CBP60 proteins. After infection, the PKCL1 protein builds up in the cell nucleus and turns on defenses driven by salicylic acid, a plant defense hormone.<sup><a href="#ref21">[21]</a></sup></p>
     <h4>Why it matters</h4><p>Knowing what these resistance genes are could help breeders track and combine them in new wheat varieties. It also shows that an unusual protein fusion can work as a plant immune defense, which adds to our picture of how crops resist disease.</p>
@@ -1363,6 +1430,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Stem rust:</dt> <dd>A fungal disease of wheat that can seriously cut grain yields.</dd><dt>Protein kinase:</dt> <dd>An enzyme that adds phosphate groups to other proteins to change their activity.</dd><dt>Salicylic acid:</dt> <dd>A plant hormone that triggers defense responses against disease.</dd><dt>Resistance gene:</dt> <dd>A plant gene that helps it detect or fight a specific pathogen.</dd></dl>
     <h4>Why it was picked</h4><p>Two known wheat stem-rust resistance genes turn out to be variants of one gene, which helps breeders and reveals an unusual immune protein fusion.</p>
     </div></div>
+    
     <div class="src">Russell, I., Seira, E., &amp; Ntoukakis, V. (2026). An ancient kinase fusion resists stem rust. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02867-6<br><a href="https://doi.org/10.1038/s41588-026-02867-6" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1529,7 +1597,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1539,7 +1607,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

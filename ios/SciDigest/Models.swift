@@ -49,6 +49,7 @@ struct Digest: Codable, Identifiable, Hashable {
     let journals: [String]
     let aiSummaries: Bool
     let headlinesV: Int?        // 2 = headlines in the plain, engaging style
+    let model: String?          // added later: the Claude model that wrote the summaries
     let intro: String?
     let papers: [Paper]
 
@@ -93,6 +94,7 @@ struct Paper: Codable, Identifiable, Hashable {
     let categoryName: String?
     let editorsPick: Bool?
     let preprint: Bool?
+    let abstract: String?       // added later: the paper's own abstract
 
     var id: String { "\(rank)-\(url)" }
     var isFullText: Bool { basedOn == "full text" }

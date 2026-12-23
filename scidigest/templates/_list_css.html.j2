@@ -7,6 +7,7 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .searchbox input:focus{outline:none}
 .searchbox select{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:7px 8px;font:inherit;font-size:.85rem;max-width:40%}
 .count{color:var(--muted);font-size:.85rem;margin:14px 2px 10px}
+.empty{overflow-wrap:anywhere}
 .items{display:grid;gap:12px}.items>*{min-width:0}
 .item{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:12px;text-decoration:none;color:inherit}
 .item .im{flex:none;width:84px;height:84px;border-radius:14px;background:var(--ph) center/cover no-repeat;display:grid;place-items:center;font-weight:700;color:var(--muted);font-size:1.3rem}
@@ -22,5 +23,8 @@ html[data-saver] .item .im{background-image:none!important}
 .empty{border-radius:22px;padding:28px 20px;text-align:center;color:var(--soft)}
 .empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
 mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}.recent .rl{color:var(--muted);font-size:.8rem;font-weight:600;margin-right:4px}
+.recent .chip{border:1px solid var(--line);background:var(--glass);color:var(--soft);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linkbtn.inline{display:inline;min-height:0;padding:0;font-weight:600;text-decoration:underline}
 .citeall{justify-self:start;width:auto;margin-bottom:4px}
 </style>

@@ -68,7 +68,14 @@ def paper_json(e: dict) -> dict:
         "category_name": topic_name(pick.get("topic")),
         "editors_pick": bool(pick.get("editors_pick", True)),
         "preprint": bool(getattr(a, "preprint", False)),
+        # The paper's own abstract, shown as "From the paper" beside the AI summary (no AI cost).
+        "abstract": (getattr(a, "abstract", "") or "")[:3000],
     }
+
+
+def _model() -> str:
+    from . import ai
+    return ai.MODEL
 
 
 def _now() -> str:
@@ -89,6 +96,7 @@ def day_json(entries, day: date, scanned: int, journals: list[str], ai: bool) ->
         "journals": journals,
         "ai_summaries": ai,
         "headlines_v": 2 if ai else 0,   # 2 = written with the plain, engaging headline rules
+        "model": _model() if ai else "",   # which Claude model wrote the summaries, for the AI label
         "intro": "",
         "papers": [paper_json(e) for e in entries],
     }
@@ -146,8 +154,8 @@ def search_index(days: list[dict]) -> list[dict]:
             if key in seen:
                 continue
             seen.add(key)
-            out.append({"k": p["url"], "h": p["headline"], "i": e["intro"], "j": p["journal"],
-                        "t": p.get("category") or "", "tn": e["topic_name"], "o": p["original_title"],
+            out.append({"k": p["url"], "h": e["s"]["headline"], "i": e["intro"], "j": p["journal"],
+                        "t": p.get("category") or "", "tn": e["topic_name"], "o": e["article"].title,
                         "d": e["published_label"].replace("Published ", ""), "r": f"reports/{ident}.html#p{p['rank']}",
                         "img": (p.get("image") or {}).get("url", "")})
     return out

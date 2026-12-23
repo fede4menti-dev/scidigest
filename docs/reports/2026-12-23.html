@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Wednesday 23 December</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Wednesday, December 23, 2026 · 17 papers chosen from 611 recent research articles in 42 journals. Top pick: Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats">
+<meta name="description" content="17 papers chosen from 611 recent research articles in 42 journals. Top pick: Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-23.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Wednesday, December 23, 2026 · SciDigest">
-<meta property="og:description" content="Wednesday, December 23, 2026 · 17 papers chosen from 611 recent research articles in 42 journals. Top pick: Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats">
+<meta property="og:title" content="Daily digest, Wednesday 23 December 2026 · SciDigest">
+<meta property="og:description" content="17 papers chosen from 611 recent research articles in 42 journals. Top pick: Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-23.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Wednesday, December 23, 2026 · SciDigest">
-<meta name="twitter:description" content="Wednesday, December 23, 2026 · 17 papers chosen from 611 recent research articles in 42 journals. Top pick: Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats">
+<meta name="twitter:title" content="Daily digest, Wednesday 23 December 2026 · SciDigest">
+<meta name="twitter:description" content="17 papers chosen from 611 recent research articles in 42 journals. Top pick: Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Wednesday, December 23, 2026 · 17 papers chosen from 611 recent research articles in 42 journals</div>
+  <h1>Wednesday 23 December</h1>
+  <div class="sub">17 papers chosen from 611 recent research articles in 42 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="organismal" data-editors="1" data-rank="1" data-score="8"
   data-key="https://doi.org/10.1038/s41564-026-02554-6" data-headline="Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats" data-url="https://doi.org/10.1038/s41564-026-02554-6" data-cite="Lipp, N., Kocharian, E., &amp; Budin, I. (2026). A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea. Nature Microbiology. https://doi.org/10.1038/s41564-026-02554-6"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature Microbiology" data-date="Dec 21, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature Microbiology" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Yeast_cells_in_Gram_stain.jpg/960px-Yeast_cells_in_Gram_stain.jpg"
   data-title="A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea" data-year="2026" data-doi="10.1038/s41564-026-02554-6" data-acount="3"
   data-authors="Nicolas-Frédéric Lipp|Elida Kocharian|Itay Budin" data-alast="">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats</h3>
       <p class="lede">Complex cells like ours (eukaryotes) use lipid transfer proteins to carry oily phospholipids, which don&#39;t dissolve in water, between internal membranes. This helps them build organelles.</p>
-      <div class="meta"><span>Nature Microbiology · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Microbiology · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Complex cells like ours (eukaryotes) use lipid transfer proteins to carry oily phospholipids, which don&#39;t dissolve in water, between internal membranes. This helps them build organelles. Simple cells without organelles shouldn&#39;t need such a system, so it was unclear whether it arose before or during the origin of eukaryotes. The researchers looked at Asgard archaea, the closest known archaeal relatives of eukaryotes, for similar proteins.</p><p>Asgard genomes encode three kinds of proteins related to the eukaryotic START family (StarAsg1, 2 and 3), found in most Asgard groups. Only StarAsg1 had the features needed to handle lipids. StarAsg1 from a group called Lokiarchaeia stuck to negatively charged membranes in test tubes and in yeast cells. It pulled phospholipids out of membranes and moved several types between membranes, much as eukaryotic START proteins do. Family-tree analysis suggested eukaryotic lipid transfer proteins share an ancestor with StarAsg1, while StarAsg2 and 3 are related to eukaryotic co-chaperones, helper proteins for other proteins.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>The findings suggest that moving lipids between membranes began in archaea before eukaryotes appeared. That machinery may then have helped early eukaryotic cells grow organelles. It adds a concrete piece to the puzzle of how complex cells originated.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Asgard archaea:</dt> <dd>A group of single-celled microbes that are the closest known archaeal relatives of eukaryotes.</dd><dt>Lipid transfer protein:</dt> <dd>A protein that carries fatty, water-insoluble molecules such as phospholipids from one membrane to another.</dd><dt>START domain:</dt> <dd>A protein region, found in a large family of proteins, that forms a pocket able to bind lipids.</dd><dt>Eukaryogenesis:</dt> <dd>The evolutionary process that produced the first eukaryotic cells, those with a nucleus and organelles.</dd><dt>Co-chaperone:</dt> <dd>A helper protein that works with chaperones to assist the folding and handling of other proteins.</dd></dl>
     <h4>Why it was picked</h4><p>Asgard archaea, the closest archaeal relatives of eukaryotes, encode eukaryote-like START-domain phospholipid transfer proteins, which bears on how organelle-supporting lipid transport evolved during eukaryogenesis.</p>
     </div></div>
+    
     <div class="src">Lipp, N., Kocharian, E., &amp; Budin, I. (2026). A eukaryotic-like phospholipid transfer protein conserved in Asgard archaea. <em>Nature Microbiology</em>. https://doi.org/10.1038/s41564-026-02554-6<br><a href="https://doi.org/10.1038/s41564-026-02554-6" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41564-026-02554-6" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1038/s41593-026-02533-4" data-headline="In mice, pancreatic cancer pressing on nerves may lead support cells to release a pain-linked signal" data-url="https://doi.org/10.1038/s41593-026-02533-4" data-cite="Schwann cells convert mechanical stress from nerve-invading cancer into pain. (2026). Nature Neuroscience. https://doi.org/10.1038/s41593-026-02533-4"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature Neuroscience" data-date="Dec 22, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature Neuroscience" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Nerve_cell.png/500px-Nerve_cell.png"
   data-title="Schwann cells convert mechanical stress from nerve-invading cancer into pain" data-year="2026" data-doi="10.1038/s41593-026-02533-4" data-acount="0"
   data-authors="" data-alast="">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">In mice, pancreatic cancer pressing on nerves may lead support cells to release a pain-linked signal</h3>
       <p class="lede">Pancreatic cancer cells often invade nearby nerves, and this is linked to severe chronic pain. The researchers asked how that invasion turns into a pain signal.</p>
-      <div class="meta"><span>Nature Neuroscience · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Neuroscience · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Schwann cells convert mechanical stress from nerve-invading cancer into pain”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Schwann cells convert mechanical stress from nerve-invading cancer into pain”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Pancreatic cancer cells often invade nearby nerves, and this is linked to severe chronic pain. The researchers asked how that invasion turns into a pain signal. They focused on Schwann cells, the support cells that wrap around nerve fibers, and studied the process in mice.</p><p>The invading cancer cells put mechanical pressure on Schwann cells. This pressure switches on PIEZO1, a channel in the cell surface that responds to physical force. Activation changes which genes the Schwann cells use, including a higher output of a signaling molecule called Fgf9. Fgf9 acts on nearby sensory neurons, the nerve cells that carry feeling to the brain, and makes them more excitable. The authors conclude that this helps cause and sustain chronic pain.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>Pain from pancreatic cancer is often hard to treat. This work points to Schwann cells, and to the PIEZO1 and Fgf9 steps, as possible targets for new pain treatments. It also shows that physical force from a tumor, not just chemical signals, can drive pain.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Schwann cells:</dt> <dd>Support cells that wrap around peripheral nerve fibers and help them work.</dd><dt>PIEZO1:</dt> <dd>A channel protein in the cell membrane that opens when the cell is stretched or squeezed.</dd><dt>Fgf9:</dt> <dd>A signaling molecule that cells release to influence neighboring cells.</dd><dt>Paracrine signaling:</dt> <dd>Communication in which a cell releases a molecule that acts on cells close by.</dd><dt>Primary sensory neurons:</dt> <dd>The first nerve cells in the pain pathway, which detect sensations in the body and send them toward the spinal cord.</dd></dl>
     <h4>Why it was picked</h4><p>In mice, pancreatic cancer invading nerves stresses Schwann cells, which activate PIEZO1 and signal through Fgf9 to excite sensory neurons, giving a mechanism for cancer pain.</p>
     </div></div>
+    
     <div class="src">Schwann cells convert mechanical stress from nerve-invading cancer into pain. (2026). <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02533-4<br><a href="https://doi.org/10.1038/s41593-026-02533-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="physics" data-editors="1" data-rank="3" data-score="7"
   data-key="https://doi.org/10.1103/smcg-h16w" data-headline="Dark matter detector sees a first hint of the Sun&#39;s lowest-energy neutrinos" data-url="https://doi.org/10.1103/smcg-h16w" data-cite="Chen, P., Chen, W., Chen, X., Chen, X., Chen, Y., Cheng, C., Cui, X., Cui, Y., Deng, M., Dey, R., Fan, Y., Fang, D., Fu, X., Gao, Z., Ge, Y., Geng, L., Guo, X., Guo, X., Guo, Z., ... Collaboration, P. (2026). First Indication of Low-Energy Solar Neutrino-Electron Scattering with PandaX-4T Run 2 Data. Physical Review Letters, 137(26), 261801. https://doi.org/10.1103/smcg-h16w"
-  data-topicname="Physics" data-journal="Physical Review Letters" data-date="Dec 21, 2026"
+  data-topicname="Physics" data-journal="Physical Review Letters" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Particle_Segregation.png/500px-Particle_Segregation.png"
   data-title="First Indication of Low-Energy Solar Neutrino-Electron Scattering with PandaX-4T Run 2 Data" data-year="2026" data-doi="10.1103/smcg-h16w" data-acount="107"
   data-authors="Peiyuan Chen|Wei Chen|Xiaohua Chen|Xun Chen|Yunhua Chen|Chen Cheng|Xiangyi Cui|Yuxin Cui|Manna Deng|Roni Dey|Yingjie Fan|Deqing Fang|Xuanye Fu|Zhixing Gao|Yujie Ge|Lisheng Geng|Xunan Guo|Xuyuan Guo|Zichao Guo|Chencheng Han" data-alast="PandaX Collaboration">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Dark matter detector sees a first hint of the Sun&#39;s lowest-energy neutrinos</h3>
       <p class="lede">Neutrinos are extremely light particles that rarely interact with matter. The Sun makes huge numbers of them, and the most common kind come from proton-proton (pp) fusion.</p>
-      <div class="meta"><span>Physical Review Letters · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Physical Review Letters · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “First Indication of Low-Energy Solar Neutrino-Electron Scattering with PandaX-4T Run 2 Data”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “First Indication of Low-Energy Solar Neutrino-Electron Scattering with PandaX-4T Run 2 Data”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Neutrinos are extremely light particles that rarely interact with matter. The Sun makes huge numbers of them, and the most common kind come from proton-proton (pp) fusion. The PandaX-4T team asked whether their xenon detector, built to hunt for dark matter, could spot these neutrinos when they bump into electrons. The team looked at data taken from 2024 to 2026, an exposure of 1.9 tonne-years, after upgrades that improved the detector&#39;s response and lowered its background noise.</p><p>The researchers tracked radioactive noble gases in the detector, using the physics data together with a gas-assay system. They also improved their data processing, their model of the detector response, and their background models. They then ran a blind analysis, with the method fixed before looking at the result, over energies from 20 to 1000 keV. Combined with earlier Run 0 data, they measured a pp neutrino flux of (8.5 ± 3.5) × 10^10 per cm² per second, matching the standard solar model. The combined significance is 2.2 sigma, which counts as an indication rather than a firm detection.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Neutrinos from pp fusion tell us about the main energy-producing reaction in the Sun. This is the first positive hint of such scattering using data below the 165 keV threshold of the Borexino experiment. It suggests that dark matter detectors can also work as solar neutrino observatories.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>pp neutrino:</dt> <dd>A neutrino made when two protons fuse in the Sun, the first step in its main energy-producing chain.</dd><dt>Neutrino-electron elastic scattering:</dt> <dd>A neutrino bumps into an electron and gives it a small kick that the detector can record.</dd><dt>Standard solar model:</dt> <dd>The accepted theoretical description of how the Sun works, which predicts its neutrino output.</dd><dt>2.2 sigma:</dt> <dd>A measure of statistical confidence. Here it means a hint, well short of the usual 5 sigma needed to claim a discovery.</dd><dt>Blind analysis:</dt> <dd>An analysis whose method is fixed before the result is seen, to avoid bias.</dd></dl>
     <h4>Why it was picked</h4><p>PandaX-4T gives a 2.2σ first indication of solar neutrino-electron scattering below Borexino&#39;s threshold, consistent with the standard solar model.</p>
     </div></div>
+    
     <div class="src">Chen, P., Chen, W., Chen, X., Chen, X., Chen, Y., Cheng, C., Cui, X., Cui, Y., Deng, M., Dey, R., Fan, Y., Fang, D., Fu, X., Gao, Z., Ge, Y., Geng, L., Guo, X., Guo, X., Guo, Z., ... Collaboration, P. (2026). First Indication of Low-Energy Solar Neutrino-Electron Scattering with PandaX-4T Run 2 Data. <em>Physical Review Letters</em>, 137(26), 261801. https://doi.org/10.1103/smcg-h16w<br><a href="https://doi.org/10.1103/smcg-h16w" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1103/smcg-h16w" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="cell_molecular" data-editors="1" data-rank="4" data-score="7"
   data-key="https://doi.org/10.1038/s41588-026-02865-8" data-headline="AI model reads DNA to predict exactly where genes start being copied" data-url="https://doi.org/10.1038/s41588-026-02865-8" data-cite="He, A. Y., &amp; Danko, C. G. (2026). Dissection of core promoter syntax through single-nucleotide-resolution modeling of transcription initiation. Nature Genetics. https://doi.org/10.1038/s41588-026-02865-8"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Dec 22, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Double_stranded_DNA_with_coloured_bases.png/960px-Double_stranded_DNA_with_coloured_bases.png"
   data-title="Dissection of core promoter syntax through single-nucleotide-resolution modeling of transcription initiation" data-year="2026" data-doi="10.1038/s41588-026-02865-8" data-acount="2"
   data-authors="Adam Y. He|Charles G. Danko" data-alast="">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">AI model reads DNA to predict exactly where genes start being copied</h3>
       <p class="lede">Before a gene can be used, cell machinery must begin copying its DNA into RNA at specific spots. This is called transcription initiation, and it happens at stretches of DNA called promoters and enhancers.</p>
-      <div class="meta"><span>Nature Genetics · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Dissection of core promoter syntax through single-nucleotide-resolution modeling of transcription initiation”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Dissection of core promoter syntax through single-nucleotide-resolution modeling of transcription initiation”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Before a gene can be used, cell machinery must begin copying its DNA into RNA at specific spots. This is called transcription initiation, and it happens at stretches of DNA called promoters and enhancers. The authors asked which short DNA patterns near the start site determine where copying begins and how much of it occurs.</p><p>They built a deep learning model called CLIPNET. It takes DNA sequence as input and predicts both the position and the amount of transcription initiation, down to a single DNA letter. By examining what the model had learned, the authors identified a set of core motifs (short recurring DNA patterns) that explain initiation patterns across most promoters and enhancers.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Knowing the DNA rules that tell cells where to start copying genes helps researchers interpret the huge regions of the genome that do not code for proteins. It could also make it easier to predict how DNA changes affect gene activity.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Transcription initiation:</dt> <dd>The first step in copying DNA into RNA, when the cell&#39;s machinery begins at a particular spot.</dd><dt>Core promoter:</dt> <dd>The short DNA region right around where copying of a gene begins.</dd><dt>Enhancer:</dt> <dd>A DNA region that helps boost the activity of genes and can also show transcription initiation.</dd><dt>Motif:</dt> <dd>A short, recurring DNA pattern that proteins can recognize.</dd><dt>Deep learning model:</dt> <dd>A computer program built from layered artificial neurons that learns patterns from large amounts of data.</dd></dl>
     <h4>Why it was picked</h4><p>CLIPNET predicts transcription initiation at single-nucleotide resolution from DNA sequence and identifies core motifs behind initiation patterns at most promoters and enhancers; a companion paper reaches similar conclusions.</p>
     </div></div>
+    
     <div class="src">He, A. Y., &amp; Danko, C. G. (2026). Dissection of core promoter syntax through single-nucleotide-resolution modeling of transcription initiation. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02865-8<br><a href="https://doi.org/10.1038/s41588-026-02865-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="climate" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1038/s41558-026-02824-5" data-headline="Intact European forest canopies keep the forest floor warming more slowly than the open air" data-url="https://doi.org/10.1038/s41558-026-02824-5" data-cite="Haesen, S., Senf, C., Seidl, R., Lembrechts, J. J., Lenoir, J., Frenne, P. D., Aalto, J., Christiansen, D. M., Greiser, C., Kemppinen, J., Klinges, D. H., Kopecký, M., Niittynen, P., Nijs, I., Vondel, S. V. d., Bertrand, R., Blandino, C., Borg, M., Brůna, J., ... Meerbeek, K. V. (2026). Undisturbed forest canopies slow understory warming by more than one-third across Europe. Nature Climate Change. https://doi.org/10.1038/s41558-026-02824-5"
-  data-topicname="Climate &amp; Environment" data-journal="Nature Climate Change" data-date="Dec 22, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Nature Climate Change" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/P%C5%99%C3%ADrodn%C3%AD_rezervace_Mal%C3%BD_Blan%C3%ADk%2C_koruny_strom%C5%AF.JPG/960px-P%C5%99%C3%ADrodn%C3%AD_rezervace_Mal%C3%BD_Blan%C3%ADk%2C_koruny_strom%C5%AF.JPG"
   data-title="Undisturbed forest canopies slow understory warming by more than one-third across Europe" data-year="2026" data-doi="10.1038/s41558-026-02824-5" data-acount="54"
   data-authors="Stef Haesen|Cornelius Senf|Rupert Seidl|Jonas J. Lembrechts|Jonathan Lenoir|Pieter De Frenne|Juha Aalto|Ditte Marie Christiansen|Caroline Greiser|Julia Kemppinen|David H. Klinges|Martin Kopecký|Pekka Niittynen|Ivan Nijs|Stijn Van de Vondel|Romain Bertrand|Cristina Blandino|Malin Borg|Josef Brůna|Sebastian Bury" data-alast="Koenraad Van Meerbeek">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Intact European forest canopies keep the forest floor warming more slowly than the open air</h3>
       <p class="lede">Forest canopies shade and cool the air beneath them. It was unclear how far the temperature near the forest floor (the understory) follows the warming of the wider climate, known as macroclimate.</p>
-      <div class="meta"><span>Nature Climate Change · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Climate Change · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Undisturbed forest canopies slow understory warming by more than one-third across Europe”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Undisturbed forest canopies slow understory warming by more than one-third across Europe”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Forest canopies shade and cool the air beneath them. It was unclear how far the temperature near the forest floor (the understory) follows the warming of the wider climate, known as macroclimate. The authors compared temperatures under tree canopies across Europe with macroclimate temperatures to see how fast each was warming.</p><p>They found that temperatures beneath the canopy warmed substantially more slowly than the wider climate. The title puts the slowdown at more than one-third in undisturbed forests. The authors also report that forest disturbances can quickly erase this buffering effect, so the forest floor then warms more like the surrounding climate.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>Many forest plants and animals live near the ground, and a slower-warming understory may give them some protection from climate change. The results suggest that keeping forest canopies intact helps preserve this protection, while disturbance can remove it quickly.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Understory:</dt> <dd>The lower layer of a forest, beneath the tree canopy, where shrubs, herbs and young trees grow.</dd><dt>Macroclimate:</dt> <dd>The general climate of a region, measured in open conditions rather than beneath trees.</dd><dt>Thermal decoupling:</dt> <dd>When local temperatures, such as those under a canopy, do not follow the warming of the wider climate.</dd><dt>Forest disturbance:</dt> <dd>An event that damages or removes trees, such as logging, storms, fires or pest outbreaks.</dd></dl>
     <h4>Why it was picked</h4><p>Across Europe, undisturbed forest canopies slow understory warming by more than a third, but disturbances rapidly erase that buffering, which matters for climate refugia.</p>
     </div></div>
+    
     <div class="src">Haesen, S., Senf, C., Seidl, R., Lembrechts, J. J., Lenoir, J., Frenne, P. D., Aalto, J., Christiansen, D. M., Greiser, C., Kemppinen, J., Klinges, D. H., Kopecký, M., Niittynen, P., Nijs, I., Vondel, S. V. d., Bertrand, R., Blandino, C., Borg, M., Brůna, J., ... Meerbeek, K. V. (2026). Undisturbed forest canopies slow understory warming by more than one-third across Europe. <em>Nature Climate Change</em>. https://doi.org/10.1038/s41558-026-02824-5<br><a href="https://doi.org/10.1038/s41558-026-02824-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="applied_tech" data-editors="1" data-rank="6" data-score="7"
   data-key="https://doi.org/10.1038/s41565-026-02364-1" data-headline="Tiny light-trapping cavity detects and tells apart single amino acids in water" data-url="https://doi.org/10.1038/s41565-026-02364-1" data-cite="Rasch, J. K., Clayborn, A. L., Sole-Barber, D., Saavedra, C. A., Wan, S., Fairhall, A. J., Hu, F., Bartz, J., Elsner, Y., Bergsten, A. J., Young, Z. D., Barrera, I. D. R., Mone, T. H. K., Asgari, N., Markland, T. E., &amp; Goldsmith, R. H. (2026). Label-free optical differentiation of single diffusing amino acids at picomolar concentrations. Nature Nanotechnology. https://doi.org/10.1038/s41565-026-02364-1"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Nanotechnology" data-date="Dec 21, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Nanotechnology" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Fiberlaser2.png/500px-Fiberlaser2.png"
   data-title="Label-free optical differentiation of single diffusing amino acids at picomolar concentrations" data-year="2026" data-doi="10.1038/s41565-026-02364-1" data-acount="16"
   data-authors="Julia K. Rasch|Anna L. Clayborn|Daniel Sole-Barber|Carlos A. Saavedra|Sushu Wan|Alex J. Fairhall|Frank Hu|Jeffrey Bartz|Yulia Elsner|Anders J. Bergsten|Z. Donte’ Young|Itzel D. Ruiz Barrera|T. H. Kendrixe Mone|Nasrin Asgari|Thomas E. Markland|Randall H. Goldsmith" data-alast="">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Tiny light-trapping cavity detects and tells apart single amino acids in water</h3>
       <p class="lede">Reading out a protein one amino acid at a time is hard, partly because the building blocks are so small and usually need chemical tags.</p>
-      <div class="meta"><span>Nature Nanotechnology · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Nanotechnology · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Label-free optical differentiation of single diffusing amino acids at picomolar concentrations”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “Label-free optical differentiation of single diffusing amino acids at picomolar concentrations”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Reading out a protein one amino acid at a time is hard, partly because the building blocks are so small and usually need chemical tags. The researchers used a fibre-based optical microcavity: two mirror-coated fibre tips about 10 micrometres apart that trap laser light. When a single amino acid drifts through the trapped light, it slightly changes the cavity&#39;s refractive index. The small change is amplified by a tiny heating and cooling effect, which makes the transmitted light drop in a burst of spikes.</p><p>The team tuned the cavity&#39;s sensitivity so it acted like a filter, detecting larger molecules but not smaller ones. At about 10 picomolar, this separated tryptophan from the 10-residue Myc-tag peptide, histidine from tryptophan, and alanine from histidine. It also separated threonine from its phosphorylated form. It could detect glycine, the smallest amino acid, but could not tell glycine from alanine because the two respond too similarly. A computer model of the optical and thermal behaviour reproduced the burst signals.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Current protein sequencing methods struggle with tiny samples and with modified amino acids. A label-free method that works at very low concentrations could eventually be paired with enzymes that chop proteins apart one residue at a time. This work is an early step, not a working sequencer.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Fabry–Pérot microcavity:</dt> <dd>A pair of facing mirrors that traps light so it bounces many times and interacts strongly with anything in between.</dd><dt>Post-translational modification (PTM):</dt> <dd>A chemical change added to an amino acid after the protein is made, such as a phosphate group.</dd><dt>Excess polarizability:</dt> <dd>How strongly a molecule changes the local refractive index, and so how easily light can sense it.</dd><dt>Label-free:</dt> <dd>Detecting a molecule directly, without attaching a fluorescent tag or other marker.</dd></dl>
     <h4>Why it was picked</h4><p>Label-free fibre-cavity optics discriminate single amino acids at picomolar concentrations, a step toward single-molecule protein sequencing.</p>
     </div></div>
+    
     <div class="src">Rasch, J. K., Clayborn, A. L., Sole-Barber, D., Saavedra, C. A., Wan, S., Fairhall, A. J., Hu, F., Bartz, J., Elsner, Y., Bergsten, A. J., Young, Z. D., Barrera, I. D. R., Mone, T. H. K., Asgari, N., Markland, T. E., &amp; Goldsmith, R. H. (2026). Label-free optical differentiation of single diffusing amino acids at picomolar concentrations. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02364-1<br><a href="https://doi.org/10.1038/s41565-026-02364-1" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41565-026-02364-1" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -622,7 +656,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p11" data-topic="physics" data-editors="0" data-rank="11" data-score="6"
   data-key="https://doi.org/10.1103/s8yg-g2jd" data-headline="Electric current alone can replace magnets in Josephson quantum interference experiments" data-url="https://doi.org/10.1103/s8yg-g2jd" data-cite="Ye, H., He, W., Fan, K., Zhang, Y., Li, S., Pan, Y., Geng, D., Yang, F., Watanabe, K., Taniguchi, T., &amp; Ren, H. (2026). Magnetic-Free Quantum Interference and Universal Josephson Diode Effect Driven by Superfluid Momentum. Physical Review Letters, 137(26), 266301. https://doi.org/10.1103/s8yg-g2jd"
-  data-topicname="Physics" data-journal="Physical Review Letters" data-date="Dec 21, 2026"
+  data-topicname="Physics" data-journal="Physical Review Letters" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p11" data-image=""
   data-title="Magnetic-Free Quantum Interference and Universal Josephson Diode Effect Driven by Superfluid Momentum" data-year="2026" data-doi="10.1103/s8yg-g2jd" data-acount="11"
   data-authors="Haowei Ye|Wenxue He|Kaixuan Fan|Yingpeng Zhang|Shijin Li|Yu Pan|Dechao Geng|Fan Yang|Kenji Watanabe|Takashi Taniguchi|Hechen Ren" data-alast="">
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Electric current alone can replace magnets in Josephson quantum interference experiments</h3>
       <p class="lede">Josephson junctions are two superconductors separated by a thin barrier. Their current normally shows an interference pattern, much like light through slits, and until now this pattern has needed a magnetic field to appear.</p>
-      <div class="meta"><span>Physical Review Letters · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Physical Review Letters · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Magnetic-Free Quantum Interference and Universal Josephson Diode Effect Driven by Superfluid Momentum”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “Magnetic-Free Quantum Interference and Universal Josephson Diode Effect Driven by Superfluid Momentum”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Josephson junctions are two superconductors separated by a thin barrier. Their current normally shows an interference pattern, much like light through slits, and until now this pattern has needed a magnetic field to appear. A related effect, the Josephson diode effect, is when a junction carries more supercurrent in one direction than the other. It has often been treated as unusual and linked to exotic materials with broken symmetries.</p><p>The researchers built flat Josephson junctions using two materials, Bi2O2Se and bilayer graphene. The superconducting leads had high kinetic inductance, meaning their supercurrent responds strongly to changes in current. Sending current through these leads created a superfluid momentum, a shift in how the paired electrons move. Used in place of a magnetic field, this produced quantum interference with no magnet. The authors also report that the diode effect arises from a universal mechanism rather than needing exotic physics.<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>Removing magnets could make interference measurements simpler and easier to build into small electronic devices. It also offers a magnet-free way to test the phase of superconductivity in new materials, which could help identify unconventional superconductors.</p>
@@ -659,6 +694,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Josephson junction:</dt> <dd>Two superconductors separated by a thin barrier, through which a supercurrent can flow.</dd><dt>Josephson diode effect:</dt> <dd>A junction that carries more supercurrent in one direction than in the opposite direction.</dd><dt>Superfluid momentum:</dt> <dd>A shift in the motion of the paired electrons in a superconductor, here caused by driving current through it.</dd><dt>Kinetic inductance:</dt> <dd>How strongly a superconductor&#39;s current resists changes because of the inertia of its moving charge carriers.</dd></dl>
     <h4>Why it was picked</h4><p>Magnetic-field-free quantum interference and a universal Josephson diode effect driven by superfluid momentum, shown in carefully designed junction geometries.</p>
     </div></div>
+    
     <div class="src">Ye, H., He, W., Fan, K., Zhang, Y., Li, S., Pan, Y., Geng, D., Yang, F., Watanabe, K., Taniguchi, T., &amp; Ren, H. (2026). Magnetic-Free Quantum Interference and Universal Josephson Diode Effect Driven by Superfluid Momentum. <em>Physical Review Letters</em>, 137(26), 266301. https://doi.org/10.1103/s8yg-g2jd<br><a href="https://doi.org/10.1103/s8yg-g2jd" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1103/s8yg-g2jd" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -666,7 +702,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="chemistry" data-editors="0" data-rank="12" data-score="6"
   data-key="https://doi.org/10.1038/s41557-026-02289-1" data-headline="A new dye design makes near-infrared fluorescent dyes up to 240 times brighter" data-url="https://doi.org/10.1038/s41557-026-02289-1" data-cite="Zhou, X., Belavek, K. J., Yin, R., Fang, Y., McAfee, J. L., Lesiak, L., Zhang, K., Cai, M., He, J., Rabani, E., Fleming, G. R., Stains, C. I., &amp; Miller, E. W. (2026). A multiple-resonance-effect-inspired strategy to enhance the brightness of near-infrared fluorophores. Nature Chemistry. https://doi.org/10.1038/s41557-026-02289-1"
-  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Dec 22, 2026"
+  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Fluorescent_dye_on_fruit_fly_pupae.jpg/960px-Fluorescent_dye_on_fruit_fly_pupae.jpg"
   data-title="A multiple-resonance-effect-inspired strategy to enhance the brightness of near-infrared fluorophores" data-year="2026" data-doi="10.1038/s41557-026-02289-1" data-acount="13"
   data-authors="Xinqi Zhou|Kayla J. Belavek|Ruwen Yin|Yuan Fang|Julia L. McAfee|Lauren Lesiak|Kunyan Zhang|Mao-Rui Cai|Jiang He|Eran Rabani|Graham R. Fleming|Cliff I. Stains|Evan W. Miller" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A new dye design makes near-infrared fluorescent dyes up to 240 times brighter</h3>
       <p class="lede">Near-infrared dyes glow in light that passes fairly well through living tissue, so they are useful for imaging inside whole animals.</p>
-      <div class="meta"><span>Nature Chemistry · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Chemistry · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A multiple-resonance-effect-inspired strategy to enhance the brightness of near-infrared fluorophores”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “A multiple-resonance-effect-inspired strategy to enhance the brightness of near-infrared fluorophores”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Near-infrared dyes glow in light that passes fairly well through living tissue, so they are useful for imaging inside whole animals. But they are usually much dimmer than dyes that glow in visible colors, and tricks that brighten visible dyes help NIR dyes only a little. The researchers asked whether a design idea called the multiple resonance effect (MRE), in which electrons are spread across the molecule in a particular pattern, could make NIR dyes brighter.</p><p>They applied this idea to NIR-emitting xanthene dyes, a family of ring-shaped dye molecules. Brightness rose by up to about 240-fold, because the dyes both absorbed light better and turned more of the absorbed light into glow. Lab measurements and computer calculations suggest the cause: the molecules lose less energy through vibrations, so less energy is wasted as heat. The team also built a dataset of measured dye properties that can be used to predict the behavior of new NIR dyes. When they used the same design on a different dye class, an oxazine, it gave clearly better images of whole mice.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>Brighter NIR dyes could make it easier to see deep structures in living animals with clearer images. The design rule also gives chemists a guide for building better dyes on purpose instead of by trial and error.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Near-infrared (NIR) fluorophore:</dt> <dd>A dye molecule that absorbs and emits light just beyond visible red, which passes through tissue relatively well.</dd><dt>Multiple resonance effect (MRE):</dt> <dd>A design approach in which electrons are arranged across a molecule in a way that helps it handle light energy more efficiently.</dd><dt>Fluorescence quantum yield:</dt> <dd>The fraction of absorbed light that a dye gives back out as glow.</dd><dt>Molar extinction coefficient:</dt> <dd>A measure of how strongly a dye absorbs light.</dd><dt>Vibronic coupling:</dt> <dd>A link between electron motion and molecular vibrations that lets a dye lose energy as heat instead of light.</dd></dl>
     <h4>Why it was picked</h4><p>A multiple-resonance-inspired donor-placement strategy suppresses vibrational energy loss and brightens near-infrared fluorophores used for bioimaging.</p>
     </div></div>
+    
     <div class="src">Zhou, X., Belavek, K. J., Yin, R., Fang, Y., McAfee, J. L., Lesiak, L., Zhang, K., Cai, M., He, J., Rabani, E., Fleming, G. R., Stains, C. I., &amp; Miller, E. W. (2026). A multiple-resonance-effect-inspired strategy to enhance the brightness of near-infrared fluorophores. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02289-1<br><a href="https://doi.org/10.1038/s41557-026-02289-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="math_stats" data-editors="0" data-rank="7" data-score="8"
   data-key="https://doi.org/10.48550/arXiv.2612.31389" data-headline="Long-trusted guess about the most noise-stable way to split space turns out wrong" data-url="https://doi.org/10.48550/arXiv.2612.31389" data-cite="Lu, Z. (2026). Symmetry Breaking and Phase Transitions in Gaussian Noise Stability. arXiv (Mathematics). https://doi.org/10.48550/arXiv.2612.31389"
-  data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="Dec 22, 2026"
+  data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Foam_-_big.jpg/960px-Foam_-_big.jpg"
   data-title="Symmetry Breaking and Phase Transitions in Gaussian Noise Stability" data-year="2026" data-doi="10.48550/arXiv.2612.31389" data-acount="1"
   data-authors="ZeHua Lu" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Long-trusted guess about the most noise-stable way to split space turns out wrong</h3>
       <p class="lede">Imagine splitting space into m equally likely regions, then nudging a random point a little using correlated Gaussian (bell-curve) noise. Which split makes the point most likely to stay in the same region?</p>
-      <div class="meta"><span>arXiv (Mathematics) · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>arXiv (Mathematics) · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Symmetry Breaking and Phase Transitions in Gaussian Noise Stability”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Symmetry Breaking and Phase Transitions in Gaussian Noise Stability”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Imagine splitting space into m equally likely regions, then nudging a random point a little using correlated Gaussian (bell-curve) noise. Which split makes the point most likely to stay in the same region? Two well-known conjectures said the answer was a symmetric &#39;simplex&#39; shape, and that plurality voting was the most stable voting rule. The authors studied this question allowing any number of dimensions.</p><p>They show both conjectures fail when the noise correlation is positive. For large m, replacing one Gaussian score by a constant beats the simplex. They also map out how the simplex stops being best: at a certain correlation, another partition with a curved special region and one fewer dimension ties with it, followed by a series of further transitions. The gain over the simplex is positive but tiny, below 3×10^-41. With enough symmetry among label pairs, the simplex is exactly best again. This is a preprint that has not yet been peer reviewed.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>The simplex answer was a natural guess for how to make voting or classification robust to random errors, and this shows the guess breaks down. It also gives a precise picture of how the best solution changes as noise correlation changes. The results bear on plurality bounds for voting rules in which no single voter has much influence.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Gaussian noise stability:</dt> <dd>The chance that a random point and a slightly noisy copy of it land in the same region of a partition.</dd><dt>Simplex:</dt> <dd>A highly symmetric partition in which the regions are arranged like the corners of a regular triangle, tetrahedron, or higher-dimensional analogue.</dd><dt>Plurality is Stablest:</dt> <dd>A conjecture that, among fair voting rules where no voter has much influence, plurality is the most robust to random vote errors.</dd><dt>Phase transition:</dt> <dd>A sudden change in which shape is the best one as a parameter, here the correlation, is varied.</dd></dl>
     <h4>Why it was picked</h4><p>This preprint disproves the Standard Simplex and Plurality is Stablest conjectures for positive correlations and characterises how the simplex loses optimality.</p>
     </div></div>
+    
     <div class="src">Lu, Z. (2026). Symmetry Breaking and Phase Transitions in Gaussian Noise Stability. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.31389<br><a href="https://doi.org/10.48550/arXiv.2612.31389" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="computing" data-editors="0" data-rank="8" data-score="8"
   data-key="https://doi.org/10.48550/arXiv.2612.31494" data-headline="New diffusion sampler needs only about √d steps, down from d, and this is provably optimal" data-url="https://doi.org/10.48550/arXiv.2612.31494" data-cite="Chen, F., Chen, S., Chewi, S., Lu, J., Wang, L., &amp; Zhang, M. S. (2026). Settling the query complexity of diffusion model sampling. arXiv (Computer Science). https://doi.org/10.48550/arXiv.2612.31494"
-  data-topicname="Computer Science &amp; IT" data-journal="arXiv (Computer Science)" data-date="Dec 22, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="arXiv (Computer Science)" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Google_server%2C_circa_1999%2C_Computer_History_Museum.jpg/960px-Google_server%2C_circa_1999%2C_Computer_History_Museum.jpg"
   data-title="Settling the query complexity of diffusion model sampling" data-year="2026" data-doi="10.48550/arXiv.2612.31494" data-acount="6"
   data-authors="Fan Chen|Sitan Chen|Sinho Chewi|Jianfeng Lu|Liye Wang|Matthew S. Zhang" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New diffusion sampler needs only about √d steps, down from d, and this is provably optimal</h3>
       <p class="lede">Diffusion models generate images and other data by starting from noise and removing it step by step. At each step they ask a trained model for a &#34;score&#34;, which points toward more likely data.</p>
-      <div class="meta"><span>arXiv (Computer Science) · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>arXiv (Computer Science) · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Settling the query complexity of diffusion model sampling”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Settling the query complexity of diffusion model sampling”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Diffusion models generate images and other data by starting from noise and removing it step by step. At each step they ask a trained model for a &#34;score&#34;, which points toward more likely data. Earlier theory showed the number of these queries needed grows in proportion to the data dimension d (for example, the number of pixel values). A more recent result showed that at least about the square root of d queries are sometimes unavoidable, which left a big gap between the two.</p><p>The authors design a new sampling algorithm that needs only about the square root of d queries, up to small logarithmic factors, for any distribution with bounded second moment (a basic limit on how spread out the data is). They also give a dial that trades the number of queries against sensitivity to errors in the scores. Using fewer queries makes the final sample more affected by score errors, and they prove this trade-off cannot be improved. This is a theoretical preprint that has not yet been peer reviewed.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>It pins down how many score queries diffusion sampling fundamentally needs in the worst case, ending a gap between known upper and lower bounds. It is also the first proof that sampling can beat the linear-in-dimension rate for arbitrary distributions, which could guide the design of faster samplers.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Diffusion model:</dt> <dd>A generative model that makes new data by gradually turning random noise into a realistic sample.</dd><dt>Score:</dt> <dd>A quantity, the gradient of the log probability, that points toward regions where data is more likely.</dd><dt>Query complexity:</dt> <dd>How many times an algorithm must call the score model to produce a sample.</dd><dt>Lower bound:</dt> <dd>A proof that no algorithm can do better than a certain amount of work in the worst case.</dd><dt>Statistical error:</dt> <dd>How far the distribution of generated samples is from the true target distribution.</dd></dl>
     <h4>Why it was picked</h4><p>This preprint gives a diffusion sampler using about √d score queries, closing the quadratic gap with the known lower bound on query complexity.</p>
     </div></div>
+    
     <div class="src">Chen, F., Chen, S., Chewi, S., Lu, J., Wang, L., &amp; Zhang, M. S. (2026). Settling the query complexity of diffusion model sampling. <em>arXiv (Computer Science)</em>. https://doi.org/10.48550/arXiv.2612.31494<br><a href="https://doi.org/10.48550/arXiv.2612.31494" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p9" data-topic="materials" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1038/s41563-026-02791-4" data-headline="A solid battery electrolyte lets fluorinated carbon cathodes be recharged" data-url="https://doi.org/10.1038/s41563-026-02791-4" data-cite="Dubois, M., &amp; Guérin, K. (2026). Unlocking rechargeable fluorinated carbon. Nature Materials. https://doi.org/10.1038/s41563-026-02791-4"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="Dec 21, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/1.5V_Lithium_Battery_Charger_and_Cable_Front_Picture.png/960px-1.5V_Lithium_Battery_Charger_and_Cable_Front_Picture.png"
   data-title="Unlocking rechargeable fluorinated carbon" data-year="2026" data-doi="10.1038/s41563-026-02791-4" data-acount="2"
   data-authors="Marc Dubois|Katia Guérin" data-alast="">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A solid battery electrolyte lets fluorinated carbon cathodes be recharged</h3>
       <p class="lede">Fluorinated graphite is a battery cathode material that stores a lot of energy, but it normally works only once.</p>
-      <div class="meta"><span>Nature Materials · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Materials · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Unlocking rechargeable fluorinated carbon”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “Unlocking rechargeable fluorinated carbon”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Fluorinated graphite is a battery cathode material that stores a lot of energy, but it normally works only once. Its carbon–fluorine bonds are very strong, and the lithium fluoride made during discharge is hard to turn back into fluorine bonded to carbon. The question here was whether this process could be made reversible.</p><p>The researchers used a solid halide electrolyte (a solid material that carries ions) in contact with the cathode. According to the summary, this electrolyte forms a reactive interhalogen compound, made of two different halogen elements, right inside the cell. That compound weakens the carbon–fluorine bonds and helps lithium fluoride break down again during charging. The result is reversible fluorine conversion in a fluorinated graphite cathode. The summary gives no performance numbers.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>Fluorinated carbon cathodes are attractive because of their high energy storage, but they are limited to single use. Making them rechargeable could open a route to new kinds of rechargeable lithium batteries.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Fluorinated graphite:</dt> <dd>Graphite, a form of carbon, with fluorine atoms bonded to it; used as a battery cathode material.</dd><dt>Catholyte:</dt> <dd>An electrolyte placed in contact with the cathode to carry ions to and from it.</dd><dt>Interhalogen species:</dt> <dd>A compound made of two different halogen elements, such as fluorine, chlorine, bromine or iodine.</dd><dt>Lithium fluoride:</dt> <dd>A stable salt formed during discharge that is hard to convert back when recharging.</dd></dl>
     <h4>Why it was picked</h4><p>A solid halide catholyte generates an interhalogen species in situ that makes fluorinated graphite cathodes reversibly rechargeable.</p>
     </div></div>
+    
     <div class="src">Dubois, M., &amp; Guérin, K. (2026). Unlocking rechargeable fluorinated carbon. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02791-4<br><a href="https://doi.org/10.1038/s41563-026-02791-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="cell_molecular" data-editors="0" data-rank="13" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-80910-0" data-headline="A drug-like molecule jams the liver protein that hepatitis B and D viruses use to enter" data-url="https://doi.org/10.1038/s41467-026-80910-0" data-cite="Xu, J., Zhang, H., Wei, M., Tang, Y., Zhang, X., Lei, X., &amp; Chen, L. (2026). Mechanism of human NTCP inhibition by high-affinity inhibitor. Nature Communications. https://doi.org/10.1038/s41467-026-80910-0"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature Communications" data-date="Dec 22, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature Communications" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Anatomy_model_LPB_Laos.jpg/960px-Anatomy_model_LPB_Laos.jpg"
   data-title="Mechanism of human NTCP inhibition by high-affinity inhibitor" data-year="2026" data-doi="10.1038/s41467-026-80910-0" data-acount="7"
   data-authors="Jiaxuan Xu|Haowen Zhang|Miao Wei|Yuliang Tang|Xianhe Zhang|Xiaoguang Lei|Lei Chen" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A drug-like molecule jams the liver protein that hepatitis B and D viruses use to enter</h3>
       <p class="lede">NTCP is a protein on liver cells that pulls bile acids (digestive fluids made by the liver) into the cell. Hepatitis B and D viruses also use it as a doorway to get in.</p>
-      <div class="meta"><span>Nature Communications · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Mechanism of human NTCP inhibition by high-affinity inhibitor”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Mechanism of human NTCP inhibition by high-affinity inhibitor”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>NTCP is a protein on liver cells that pulls bile acids (digestive fluids made by the liver) into the cell. Hepatitis B and D viruses also use it as a doorway to get in. The authors asked how a small molecule that binds NTCP very tightly and selectively manages to shut it down.</p><p>They worked out how this inhibitor interacts with human NTCP. According to the summary, the molecule holds NTCP in an inward-facing shape, meaning the transporter is stuck open toward the inside of the cell. In that locked shape, NTCP cannot move bile acids and the virus cannot attach to it.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Because one protein is both a bile acid transporter and a virus entry point, a drug aimed at it must block the virus without causing problems. Seeing exactly how an inhibitor locks the protein could guide the design of better antiviral drugs for hepatitis B and D.</p>
@@ -879,6 +924,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>NTCP:</dt> <dd>A transporter protein on liver cells that moves bile acids into the cell and is also the entry receptor for hepatitis B and D viruses.</dd><dt>Bile acids:</dt> <dd>Molecules made by the liver that help digest fats.</dd><dt>Inward-facing conformation:</dt> <dd>A shape of a transporter in which its binding pocket is open toward the inside of the cell.</dd><dt>Inhibitor:</dt> <dd>A molecule that attaches to a protein and stops it from working.</dd></dl>
     <h4>Why it was picked</h4><p>The structure shows how a high-affinity inhibitor locks NTCP, the hepatitis B and D virus entry receptor, in an inward-facing state, blocking bile acid transport and virus binding.</p>
     </div></div>
+    
     <div class="src">Xu, J., Zhang, H., Wei, M., Tang, Y., Zhang, X., Lei, X., &amp; Chen, L. (2026). Mechanism of human NTCP inhibition by high-affinity inhibitor. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80910-0<br><a href="https://doi.org/10.1038/s41467-026-80910-0" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -886,7 +932,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p10" data-topic="organismal" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1038/s41562-026-02581-7" data-headline="Brain growth charts built from Chinese people differ from charts built mostly from white people" data-url="https://doi.org/10.1038/s41562-026-02581-7" data-cite="Sun, L., Qin, W., Liang, X., Wang, C., Men, W., Duan, Y., Fan, X., Cai, Q., Qiu, S., Wang, M., Gong, Q., Tian, Y., Liang, P., Liu, Z., Zhang, X., Song, H., Ye, Z., Zhang, P., Dong, Q., ... He, Y. (2026). Population-specific brain charts reveal differences between Chinese and predominantly white participants from Europe, North America and Oceania. Nature Human Behaviour. https://doi.org/10.1038/s41562-026-02581-7"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature Human Behaviour" data-date="Dec 21, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature Human Behaviour" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/NCCT_Brain_Imaging.jpg/960px-NCCT_Brain_Imaging.jpg"
   data-title="Population-specific brain charts reveal differences between Chinese and predominantly white participants from Europe, North America and Oceania" data-year="2026" data-doi="10.1038/s41562-026-02581-7" data-acount="628"
   data-authors="Lianglong Sun|Wen Qin|Xinyuan Liang|Caihong Wang|Weiwei Men|Yunyun Duan|Xue-Ru Fan|Qing Cai|Shijun Qiu|Meiyun Wang|Qiyong Gong|Yanghua Tian|Peipeng Liang|Zeyu Liu|Xiaochu Zhang|Hongwen Song|Zhaoxiang Ye|Peng Zhang|Qi Dong|Sha Tao" data-alast="Yong He">
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Brain growth charts built from Chinese people differ from charts built mostly from white people</h3>
       <p class="lede">Brain charts work like pediatric growth charts: they show the typical range of brain measures at each age, so doctors and researchers can spot unusual brains.</p>
-      <div class="meta"><span>Nature Human Behaviour · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Human Behaviour · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Population-specific brain charts reveal differences between Chinese and predominantly white participants from Europe, North America and Oceania”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “Population-specific brain charts reveal differences between Chinese and predominantly white participants from Europe, North America and Oceania”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Brain charts work like pediatric growth charts: they show the typical range of brain measures at each age, so doctors and researchers can spot unusual brains. Most existing charts come from mainly white participants in Europe, North America and Oceania. This study asked whether such charts fit Chinese people equally well.</p><p>The team pooled MRI brain scans from 43,037 people aged 0 to 100 across 384 sites in China. They built typical lifespan curves for 296 measures of brain structure. They then compared these with curves from 56,339 mainly white participants at 174 sites. The Chinese curves showed a longer period of development in association cortex (regions that combine information from many other areas) and faster growth in the primary visual cortex. Charts built from Chinese data predicted typical brain measures in Chinese participants better, and they were better at flagging abnormal deviations in Chinese patient groups.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>If brain charts are used as clinical benchmarks, a chart built from one population could misjudge people from another. This work suggests charts should be built from diverse, representative groups so that brain-based tools are fair and accurate for more people.</p>
@@ -923,6 +970,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Brain chart:</dt> <dd>A set of curves showing the typical range of a brain measure, such as cortical size, across age, like a growth chart for the brain.</dd><dt>Normative trajectory:</dt> <dd>The expected pattern of change in a measure over a lifetime in a typical population.</dd><dt>Association cortex:</dt> <dd>Brain regions that combine information from many other areas and support higher-level thinking.</dd><dt>Primary visual cortex:</dt> <dd>The part of the cortex that first receives and processes signals from the eyes.</dd></dl>
     <h4>Why it was picked</h4><p>Lifespan brain charts from 43,037 Chinese participants across 384 sites reveal differences from charts built on predominantly white Western cohorts, which matters for clinical benchmarks.</p>
     </div></div>
+    
     <div class="src">Sun, L., Qin, W., Liang, X., Wang, C., Men, W., Duan, Y., Fan, X., Cai, Q., Qiu, S., Wang, M., Gong, Q., Tian, Y., Liang, P., Liu, Z., Zhang, X., Song, H., Ye, Z., Zhang, P., Dong, Q., ... He, Y. (2026). Population-specific brain charts reveal differences between Chinese and predominantly white participants from Europe, North America and Oceania. <em>Nature Human Behaviour</em>. https://doi.org/10.1038/s41562-026-02581-7<br><a href="https://doi.org/10.1038/s41562-026-02581-7" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1101/2025.06.17.659820" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -930,7 +978,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p14" data-topic="ecology" data-editors="0" data-rank="14" data-score="6"
   data-key="https://doi.org/10.1038/s41559-026-03272-2" data-headline="Queensland can build wind and solar while steering clear of key wildlife habitat" data-url="https://doi.org/10.1038/s41559-026-03272-2" data-cite="A renewable energy transition that protects biodiversity is feasible and affordable. (2026). Nature Ecology &amp; Evolution. https://doi.org/10.1038/s41559-026-03272-2"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="Dec 22, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wind_Turbines_%5E_Solar_Panels_at_Upper_Holton_Wind_%5E_Solar_Farm_-_geograph.org.uk_-_4618380.jpg/960px-Wind_Turbines_%5E_Solar_Panels_at_Upper_Holton_Wind_%5E_Solar_Farm_-_geograph.org.uk_-_4618380.jpg"
   data-title="A renewable energy transition that protects biodiversity is feasible and affordable" data-year="2026" data-doi="10.1038/s41559-026-03272-2" data-acount="0"
   data-authors="" data-alast="">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Queensland can build wind and solar while steering clear of key wildlife habitat</h3>
       <p class="lede">Building wind farms, solar plants and power lines can harm wildlife by taking over habitat.</p>
-      <div class="meta"><span>Nature Ecology &amp; Evolution · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Ecology &amp; Evolution · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A renewable energy transition that protects biodiversity is feasible and affordable”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “A renewable energy transition that protects biodiversity is feasible and affordable”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Building wind farms, solar plants and power lines can harm wildlife by taking over habitat. The researchers asked whether a clean energy system could be built in Queensland, Australia, without putting threatened species at much risk, and what that would cost.</p><p>They mapped and costed possible future renewable energy systems that placed wind, solar and transmission (power line) projects in areas with lower biodiversity risk. They found that avoiding biodiversity impacts across 30% of the state would keep about 91% of the ranges of threatened species intact. That approach would still meet national clean energy targets, and it would raise household electricity bills only slightly in 2050.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>Fighting climate change needs a lot of new renewable energy, but that build-out can clash with protecting nature. This work suggests careful planning of where projects go can reduce that clash at a small extra cost to households.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Biodiversity risk:</dt> <dd>How likely a location is for a development to harm the wildlife and plants living there.</dd><dt>Threatened species:</dt> <dd>Species at risk of dying out, such as those listed as vulnerable or endangered.</dd><dt>Transmission:</dt> <dd>The high-voltage power lines that carry electricity from where it is generated to where it is used.</dd><dt>Species distribution:</dt> <dd>The geographic area where a species is found.</dd></dl>
     <h4>Why it was picked</h4><p>In Queensland, siting wind, solar and transmission away from high-biodiversity-risk areas would still meet clean energy targets and protect about 91% of threatened species distributions, for a marginal rise in electricity bills.</p>
     </div></div>
+    
     <div class="src">A renewable energy transition that protects biodiversity is feasible and affordable. (2026). <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03272-2<br><a href="https://doi.org/10.1038/s41559-026-03272-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p15" data-topic="clinical" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1001/jama.2026.21415" data-headline="Most people with thickened heart muscle live normal lives, and several treatments ease symptoms" data-url="https://doi.org/10.1001/jama.2026.21415" data-cite="Ommen, S. R. (2026). Hypertrophic Cardiomyopathy: A Review. JAMA, 336(24), 2267. https://doi.org/10.1001/jama.2026.21415"
-  data-topicname="Clinical &amp; Disease Research" data-journal="JAMA" data-date="Dec 22, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="JAMA" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Echocardiogram_4chambers.jpg/500px-Echocardiogram_4chambers.jpg"
   data-title="Hypertrophic Cardiomyopathy: A Review" data-year="2026" data-doi="10.1001/jama.2026.21415" data-acount="1"
   data-authors="Steve R. Ommen" data-alast="">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Most people with thickened heart muscle live normal lives, and several treatments ease symptoms</h3>
       <p class="lede">This is a review article, not a new experiment. The authors gathered existing evidence on hypertrophic cardiomyopathy, a condition where the wall of the heart&#39;s main pumping chamber (the left ventricle) becomes abnormally thick…</p>
-      <div class="meta"><span>JAMA · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>JAMA · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Hypertrophic Cardiomyopathy: A Review”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Hypertrophic Cardiomyopathy: A Review”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>This is a review article, not a new experiment. The authors gathered existing evidence on hypertrophic cardiomyopathy, a condition where the wall of the heart&#39;s main pumping chamber (the left ventricle) becomes abnormally thick, over 15 mm, without another cause such as valve disease or uncontrolled high blood pressure. They summarize how common it is, what causes it, how it is found, and how it is treated.</p><p>The condition affects about 0.2% of people worldwide and is usually found with an ultrasound scan of the heart. About 30% to 40% of patients carry a harmful variant in a gene for heart muscle proteins, which makes the muscle over-contract and relax slowly. Roughly 35% to 40% have symptoms like breathlessness on effort, chest pain or lightheadedness. Most patients have a normal lifespan, though sudden cardiac death occurs at about 0.8% per year. First-line drugs are beta-blockers or certain calcium channel blockers. If these fail, options include disopyramide, newer drugs called cardiac myosin inhibitors, or procedures that thin the thickened wall. Surgery helps about 90% to 95% of patients, and the other options help roughly 60% to 80%. Relatives are advised to be screened.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>The condition is fairly common and can cause sudden death, yet most patients do well, so clear guidance on diagnosis and treatment matters. The review suggests regular light-to-moderate exercise is encouraged and that a stepwise treatment plan can relieve symptoms. Screening relatives can find the condition in family members who do not yet know they have it.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Left ventricular hypertrophy:</dt> <dd>Thickening of the muscular wall of the heart&#39;s main pumping chamber.</dd><dt>Sarcomere:</dt> <dd>The basic contracting unit of muscle cells, built from proteins such as myosin and troponin.</dd><dt>Obstructive hypertrophic cardiomyopathy:</dt> <dd>A form where the thickened wall partly blocks blood flowing out of the left ventricle.</dd><dt>Cardiac myosin inhibitors:</dt> <dd>Drugs (mavacamten, aficamten) that reduce the heart muscle&#39;s excess contraction.</dd><dt>Septal myectomy:</dt> <dd>Surgery that removes part of the thickened wall between the heart&#39;s chambers.</dd></dl>
     <h4>Why it was picked</h4><p>A JAMA review of hypertrophic cardiomyopathy covering prevalence, sudden death risk and current management.</p>
     </div></div>
+    
     <div class="src">Ommen, S. R. (2026). Hypertrophic Cardiomyopathy: A Review. <em>JAMA</em>, 336(24), 2267. https://doi.org/10.1001/jama.2026.21415<br><a href="https://doi.org/10.1001/jama.2026.21415" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="therapeutics" data-editors="0" data-rank="16" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-80681-8" data-headline="Mosquito control plus fewer bites, started early, best limits China&#39;s chikungunya outbreak, models suggest" data-url="https://doi.org/10.1038/s41467-026-80681-8" data-cite="Zhao, J., Xie, Y., Ke, Y., Xie, F., Zhang, M., Abudunaibi, B., Song, W., Li, J., Wei, H., Li, K., Su, Y., Chen, Q., Rui, J., Zhao, Z., &amp; Chen, T. (2026). Effective strategies to control a large chikungunya fever outbreak in China. Nature Communications. https://doi.org/10.1038/s41467-026-80681-8"
-  data-topicname="Therapeutics &amp; Care" data-journal="Nature Communications" data-date="Dec 22, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="Nature Communications" data-date="22 Dec 2026"
   data-report="reports/2026-12-23.html#p16" data-image=""
   data-title="Effective strategies to control a large chikungunya fever outbreak in China" data-year="2026" data-doi="10.1038/s41467-026-80681-8" data-acount="15"
   data-authors="Jianguo Zhao|Yulun Xie|Yanshu Ke|Fang Xie|Meng Zhang|Buasiyamu Abudunaibi|Wentao Song|Jiahui Li|Hongjie Wei|Kangguo Li|Yanhua Su|Qiuping Chen|Jia Rui|Zeyu Zhao|Tianmu Chen" data-alast="">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Mosquito control plus fewer bites, started early, best limits China&#39;s chikungunya outbreak, models suggest</h3>
       <p class="lede">This study asks how China could best limit its large chikungunya outbreak in 2025. Chikungunya is a viral disease spread by mosquito bites.</p>
-      <div class="meta"><span>Nature Communications · Dec 22, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 22 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Effective strategies to control a large chikungunya fever outbreak in China”<br>Published Dec 22, 2026</p>
+    <p class="orig">Original title: “Effective strategies to control a large chikungunya fever outbreak in China”<br>Published 22 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>This study asks how China could best limit its large chikungunya outbreak in 2025. Chikungunya is a viral disease spread by mosquito bites. The researchers built a mathematical model of the outbreak and used it to compare different control measures.</p><p>The model suggests that acting early and using several measures together worked best at keeping the epidemic small. The strongest pairing was vector control (reducing the mosquito population) combined with bite reduction (helping people avoid being bitten). The abstract gives no further numbers or details on the individual measures.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>Mosquito-borne diseases can spread fast in places where they have not been common. The results suggest that health authorities do better by acting quickly and combining mosquito control with ways to prevent bites than by relying on a single measure.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Chikungunya:</dt> <dd>A viral disease passed to people by mosquito bites.</dd><dt>Vector control:</dt> <dd>Cutting down the mosquitoes that carry a disease, for example by targeting them or their breeding sites.</dd><dt>Modeling study:</dt> <dd>Research that uses a computer-based mathematical model to test what might happen under different scenarios, rather than testing measures in real life.</dd></dl>
     <h4>Why it was picked</h4><p>A modelling study of China&#39;s 2025 chikungunya outbreak finds early, combined interventions, especially vector control plus bite reduction, most effective at limiting its scale.</p>
     </div></div>
+    
     <div class="src">Zhao, J., Xie, Y., Ke, Y., Xie, F., Zhang, M., Abudunaibi, B., Song, W., Li, J., Wei, H., Li, K., Su, Y., Chen, Q., Rui, J., Zhao, Z., &amp; Chen, T. (2026). Effective strategies to control a large chikungunya fever outbreak in China. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80681-8<br><a href="https://doi.org/10.1038/s41467-026-80681-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="behavioral" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.1038/s41562-026-02651-w" data-headline="Siblings who fight more tend to have more mental health problems, especially in early adolescence" data-url="https://doi.org/10.1038/s41562-026-02651-w" data-cite="Jiang, Z., &amp; Chen, B. (2026). Sibling relationship and psychopathology from childhood to emerging adulthood: a systematic review and meta-analysis. Nature Human Behaviour. https://doi.org/10.1038/s41562-026-02651-w"
-  data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Human Behaviour" data-date="Dec 21, 2026"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Human Behaviour" data-date="21 Dec 2026"
   data-report="reports/2026-12-23.html#p17" data-image=""
   data-title="Sibling relationship and psychopathology from childhood to emerging adulthood: a systematic review and meta-analysis" data-year="2026" data-doi="10.1038/s41562-026-02651-w" data-acount="2"
   data-authors="Zixin Jiang|Bin-Bin Chen" data-alast="">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Siblings who fight more tend to have more mental health problems, especially in early adolescence</h3>
       <p class="lede">Researchers asked how the quality of the bond between brothers and sisters relates to mental health problems, from early childhood to young adulthood.</p>
-      <div class="meta"><span>Nature Human Behaviour · Dec 21, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Human Behaviour · 21 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-23&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Sibling relationship and psychopathology from childhood to emerging adulthood: a systematic review and meta-analysis”<br>Published Dec 21, 2026</p>
+    <p class="orig">Original title: “Sibling relationship and psychopathology from childhood to emerging adulthood: a systematic review and meta-analysis”<br>Published 21 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 22 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Researchers asked how the quality of the bond between brothers and sisters relates to mental health problems, from early childhood to young adulthood. They pooled results from 138 earlier studies covering 79,048 participants, using a statistical method (meta-analysis) that combines many studies into one overall estimate. They also checked each study for risk of bias.</p><p>Poorer sibling relationships were linked to more psychopathology (mental health difficulties), but the link was small (r = 0.18). The link changed with age: it dipped slightly from early to middle childhood, peaked in early adolescence, dipped in late adolescence, then rose again in emerging adulthood. Negative sides of the relationship, like conflict and aggression, were more strongly tied to problems than positive sides, like warmth. Negativity was most strongly linked to aggression, externalizing problems (acting-out behaviors) and general psychopathology. In young children, more individualistic cultures showed smaller links.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>Sibling bonds last longer than most relationships, yet are often overlooked in mental health research. The results suggest that sibling conflict, more than lack of warmth, is worth attention, particularly around early adolescence.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Meta-analysis:</dt> <dd>A statistical method that combines results from many studies to estimate an overall effect.</dd><dt>Effect size (r):</dt> <dd>A number showing how strongly two things are related; 0 means no link and 1 means a perfect link.</dd><dt>Psychopathology:</dt> <dd>Symptoms or conditions of mental health difficulty, such as aggression, anxiety or depression.</dd><dt>Externalizing problems:</dt> <dd>Difficulties shown outwardly, like aggression, rule-breaking or acting out.</dd><dt>Cultural individualism:</dt> <dd>How much a society emphasizes personal independence over group ties.</dd></dl>
     <h4>Why it was picked</h4><p>A multilevel meta-analysis of 138 studies and 79,048 participants links poorer sibling relationship quality to higher psychopathology from childhood to emerging adulthood.</p>
     </div></div>
+    
     <div class="src">Jiang, Z., &amp; Chen, B. (2026). Sibling relationship and psychopathology from childhood to emerging adulthood: a systematic review and meta-analysis. <em>Nature Human Behaviour</em>. https://doi.org/10.1038/s41562-026-02651-w<br><a href="https://doi.org/10.1038/s41562-026-02651-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1265,7 +1321,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1275,7 +1331,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

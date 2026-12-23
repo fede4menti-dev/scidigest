@@ -6,30 +6,31 @@
 <title>Search · SciDigest</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
@@ -227,6 +235,7 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .searchbox input:focus{outline:none}
 .searchbox select{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:7px 8px;font:inherit;font-size:.85rem;max-width:40%}
 .count{color:var(--muted);font-size:.85rem;margin:14px 2px 10px}
+.empty{overflow-wrap:anywhere}
 .items{display:grid;gap:12px}.items>*{min-width:0}
 .item{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:12px;text-decoration:none;color:inherit}
 .item .im{flex:none;width:84px;height:84px;border-radius:14px;background:var(--ph) center/cover no-repeat;display:grid;place-items:center;font-weight:700;color:var(--muted);font-size:1.3rem}
@@ -242,6 +251,9 @@ html[data-saver] .item .im{background-image:none!important}
 .empty{border-radius:22px;padding:28px 20px;text-align:center;color:var(--soft)}
 .empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
 mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
+.recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}.recent .rl{color:var(--muted);font-size:.8rem;font-weight:600;margin-right:4px}
+.recent .chip{border:1px solid var(--line);background:var(--glass);color:var(--soft);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linkbtn.inline{display:inline;min-height:0;padding:0;font-weight:600;text-decoration:underline}
 .citeall{justify-self:start;width:auto;margin-bottom:4px}
 </style>
 </head>
@@ -257,7 +269,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="search.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -266,7 +278,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="search.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 
@@ -278,6 +290,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
   <input id="q" type="search" placeholder="Try “malaria”, “black hole” or “Nature”" autocomplete="off" aria-label="Search papers">
   <select id="topic" aria-label="Topic"><option value="">All topics</option><optgroup label="Physical Sciences, Math &amp; Computing"><option value="physics">Physics</option><option value="chemistry">Chemistry</option><option value="math_stats">Mathematics &amp; Statistics</option><option value="computing">Computer Science &amp; IT</option><option value="astronomy">Astronomy &amp; Planetary Science</option><option value="materials">Materials &amp; Nanoscience</option></optgroup><optgroup label="Engineering &amp; Technology"><option value="core_engineering">Core Engineering</option><option value="applied_tech">Applied &amp; Emerging Tech</option></optgroup><optgroup label="Biological &amp; Life Sciences"><option value="cell_molecular">Cellular &amp; Molecular</option><option value="organismal">Organismal &amp; Systems</option><option value="ecology">Ecology &amp; Biodiversity</option></optgroup><optgroup label="Health &amp; Medical Sciences"><option value="clinical">Clinical &amp; Disease Research</option><option value="therapeutics">Therapeutics &amp; Care</option><option value="behavioral">Behavioral &amp; Mental Health</option></optgroup><optgroup label="Earth &amp; Environmental Sciences"><option value="earth_water">Earth &amp; Water</option><option value="climate">Climate &amp; Environment</option></optgroup><optgroup label="Society, Policy &amp; Interdisciplinary Studies"><option value="social_economic">Social &amp; Economic Sciences</option><option value="resources">Resource &amp; Applied Fields</option></optgroup></select>
 </div>
+<div class="recent hidden" id="recent"></div>
 <div class="count" id="count" aria-live="polite"></div>
 <div class="items" id="items"></div>
 </main>
@@ -432,7 +445,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -442,7 +455,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "search", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "search", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="cite.js" defer></script>
 <script src="app.js" defer></script>
 <script>
@@ -460,8 +473,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     count.textContent = (words.length || t) ? hits.length + " paper" + (hits.length === 1 ? "" : "s") : papers.length + " papers so far, newest first";
     list.innerHTML = "";
+    syncUrl(); showRecent();
     if (!hits.length) {
-      var e = el("div", "flat empty"); e.appendChild(el("strong", null, "No papers found")); e.appendChild(document.createTextNode("Try a different word or topic."));
+      var e = el("div", "flat empty"); e.appendChild(el("strong", null, "No papers found"));
+      var guess = words.length ? suggest(words) : null;
+      if (guess) {
+        e.appendChild(document.createTextNode("Did you mean "));
+        var g = el("button", "linkbtn inline", guess); g.type = "button";
+        g.onclick = function () { q.value = guess; render(); };
+        e.appendChild(g); e.appendChild(document.createTextNode("?"));
+      } else e.appendChild(document.createTextNode(t ? "Try another word, or search all topics." : "Try a different word or topic."));
+      if (t) { var all = el("button", "linkbtn", "Search all topics"); all.type = "button"; all.onclick = function () { topic.value = ""; render(); }; e.appendChild(document.createElement("br")); e.appendChild(all); }
       list.appendChild(e); return;
     }
     hits.slice(0, 120).forEach(function (p) {
@@ -471,15 +493,74 @@ document.addEventListener("DOMContentLoaded", function () {
       tx.appendChild(el("div", "m", p.j + " · " + p.d)); tx.appendChild(el("div", "ln", p.i));
       var ch = el("span", "chev"); ch.setAttribute("aria-hidden", "true"); ch.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
       ch.style.alignSelf = "center"; a.appendChild(im); a.appendChild(tx); a.appendChild(ch); list.appendChild(a);
+      a.addEventListener("click", remember);
     });
+    if (hits.length > 120) list.appendChild(el("p", "small", "Showing the first 120 of " + hits.length + ". Add another word to narrow it down."));
+  }
+  // The query lives in the address (search.html?q=...), so Back from a paper and shared links keep it.
+  var urlTimer;
+  function syncUrl() {
+    clearTimeout(urlTimer);
+    urlTimer = setTimeout(function () {
+      var u = new URL(location.href);
+      if (q.value.trim()) u.searchParams.set("q", q.value.trim()); else u.searchParams.delete("q");
+      if (topic.value) u.searchParams.set("t", topic.value); else u.searchParams.delete("t");
+      try { history.replaceState(null, "", u.pathname + u.search); } catch (e) {}
+    }, 300);
+  }
+  // Recent searches: kept on this device only.
+  var RECENT = "scidigest-recent-searches";
+  function recentList() { try { return JSON.parse(localStorage.getItem(RECENT) || "[]"); } catch (e) { return []; } }
+  function remember() {
+    var v = q.value.trim(); if (v.length < 2) return;
+    var r = [v].concat(recentList().filter(function (x) { return x.toLowerCase() !== v.toLowerCase(); })).slice(0, 6);
+    try { localStorage.setItem(RECENT, JSON.stringify(r)); } catch (e) {}
+  }
+  var recentBox = document.getElementById("recent");
+  function showRecent() {
+    var r = recentList();
+    recentBox.classList.toggle("hidden", !!q.value.trim() || !r.length);
+    if (q.value.trim() || !r.length) return;
+    recentBox.innerHTML = "";
+    recentBox.appendChild(el("span", "rl", "Recent"));
+    r.forEach(function (v) { var b = el("button", "chip", v); b.type = "button"; b.onclick = function () { q.value = v; render(); }; recentBox.appendChild(b); });
+    var clr = el("button", "linkbtn", "Clear"); clr.type = "button";
+    clr.onclick = function () { try { localStorage.removeItem(RECENT); } catch (e) {} showRecent(); };
+    recentBox.appendChild(clr);
+  }
+  // "Did you mean": the closest word from paper headlines and titles, at most 2 letters different.
+  var vocab = null;
+  function suggest(words) {
+    if (!vocab) { vocab = {}; papers.forEach(function (p) { norm(p.h + " " + p.o + " " + p.tn).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) vocab[w] = (vocab[w] || 0) + 1; }); }); }
+    var fixed = words.map(function (w) {
+      if (vocab[w] || w.length < 4) return w;
+      var best = null, bd = 3;
+      Object.keys(vocab).forEach(function (v) { if (Math.abs(v.length - w.length) > 2) return; var d = dist(w, v); if (d < bd || (d === bd && best && vocab[v] > vocab[best])) { bd = d; best = v; } });
+      return best || w;
+    });
+    var out = fixed.join(" ");
+    return out !== words.join(" ") ? out : null;
+  }
+  function dist(a, b) {
+    var m = [], i, j;
+    for (i = 0; i <= a.length; i++) m[i] = [i];
+    for (j = 0; j <= b.length; j++) m[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return m[a.length][b.length];
   }
   fetch(root + "data/search.json").then(function (r) { return r.json(); }).then(function (d) { var rel = window.SciDigestReleased || function () { return true; };
     // Leave out an edition that isn't out yet in this time zone (it's revealed at 8am local).
     papers = (d.papers || []).filter(function (p) { var m = /(\d{4}-\d{2}-\d{2})/.exec(p.r || ""); return !m || rel(m[1]); }); render(); })
     .catch(function () { count.textContent = "Search isn't available offline yet. Open it once while connected."; });
   q.addEventListener("input", render); topic.addEventListener("change", render);
-  var params = new URLSearchParams(location.search); if (params.get("q")) q.value = params.get("q");
-  q.focus();
+  q.addEventListener("keydown", function (e) { if (e.key === "Enter") { remember(); q.blur(); } });
+  var params = new URLSearchParams(location.search);
+  if (params.get("q")) q.value = params.get("q");
+  if (params.get("t")) topic.value = params.get("t");
+  window.addEventListener("pageshow", function () { if (papers.length) render(); });   // Back keeps what's typed
+  // Only jump into the box on a computer: on a phone it would pop the keyboard over the page.
+  if (window.matchMedia && matchMedia("(pointer:fine)").matches) q.focus();
 });
 </script>
 </body></html>

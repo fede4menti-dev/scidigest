@@ -6,30 +6,31 @@
 <title>SciDigest</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 .hero{padding:10px 0 4px}
@@ -281,7 +289,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
     <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -290,7 +298,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
     <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 
@@ -316,7 +324,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Organismal &amp; Systems</span>
         <span class="ptitle">Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats</span>
         <span class="pintro">Complex cells like ours (eukaryotes) use lipid transfer proteins to carry oily phospholipids, which don&#39;t dissolve in water, between internal membranes. This helps them build organelles.</span>
-        <span class="pfoot"><span class="pmeta">Nature Microbiology · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Microbiology · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -326,7 +334,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Organismal &amp; Systems</span>
         <span class="ptitle">In mice, pancreatic cancer pressing on nerves may lead support cells to release a pain-linked signal</span>
         <span class="pintro">Pancreatic cancer cells often invade nearby nerves, and this is linked to severe chronic pain. The researchers asked how that invasion turns into a pain signal.</span>
-        <span class="pfoot"><span class="pmeta">Nature Neuroscience · Dec 22, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Neuroscience · 22 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -336,7 +344,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Physics</span>
         <span class="ptitle">Dark matter detector sees a first hint of the Sun&#39;s lowest-energy neutrinos</span>
         <span class="pintro">Neutrinos are extremely light particles that rarely interact with matter. The Sun makes huge numbers of them, and the most common kind come from proton-proton (pp) fusion.</span>
-        <span class="pfoot"><span class="pmeta">Physical Review Letters · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Physical Review Letters · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -346,7 +354,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Cellular &amp; Molecular</span>
         <span class="ptitle">AI model reads DNA to predict exactly where genes start being copied</span>
         <span class="pintro">Before a gene can be used, cell machinery must begin copying its DNA into RNA at specific spots. This is called transcription initiation, and it happens at stretches of DNA called promoters and enhancers.</span>
-        <span class="pfoot"><span class="pmeta">Nature Genetics · Dec 22, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Genetics · 22 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -356,7 +364,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Climate &amp; Environment</span>
         <span class="ptitle">Intact European forest canopies keep the forest floor warming more slowly than the open air</span>
         <span class="pintro">Forest canopies shade and cool the air beneath them. It was unclear how far the temperature near the forest floor (the understory) follows the warming of the wider climate, known as macroclimate.</span>
-        <span class="pfoot"><span class="pmeta">Nature Climate Change · Dec 22, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Climate Change · 22 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -366,7 +374,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Applied &amp; Emerging Tech</span>
         <span class="ptitle">Tiny light-trapping cavity detects and tells apart single amino acids in water</span>
         <span class="pintro">Reading out a protein one amino acid at a time is hard, partly because the building blocks are so small and usually need chemical tags.</span>
-        <span class="pfoot"><span class="pmeta">Nature Nanotechnology · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Nanotechnology · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -383,7 +391,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Organismal &amp; Systems</span>
         <span class="ptitle">Ancient DNA shows broad migration from across the North Sea reshaped early medieval English ancestry</span>
         <span class="pintro">Historians and archaeologists have long argued over how much the population of Britain changed after Roman rule ended.</span>
-        <span class="pfoot"><span class="pmeta">Nature Human Behaviour · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Human Behaviour · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -393,7 +401,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Computer Science &amp; IT</span>
         <span class="ptitle">A neural network fixes quantum computer errors in parallel, fast enough for real-time use</span>
         <span class="pintro">Quantum computers store information in fragile units that easily pick up errors. Error correction spreads the information across many physical units and checks them repeatedly.</span>
-        <span class="pfoot"><span class="pmeta">Nature Machine Intelligence · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Machine Intelligence · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -403,7 +411,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Climate &amp; Environment</span>
         <span class="ptitle">Satellite data and AI show harmful nitrogen dioxide spikes hit people worldwide, especially in big cities</span>
         <span class="pintro">Nitrogen dioxide is a polluting gas released mainly when fuels burn, and breathing high levels can harm health. Measuring it at ground level every day across the whole world is hard, because monitoring stations are sparse.</span>
-        <span class="pfoot"><span class="pmeta">Nature Geoscience · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Geoscience · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -413,7 +421,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Materials &amp; Nanoscience</span>
         <span class="ptitle">Fluorinated graphite cathode becomes rechargeable in a solid-state lithium battery using bromine and iodine helpers</span>
         <span class="pintro">Batteries that pair lithium metal with fluorinated graphite (graphite with fluorine atoms attached, written CF1.1) can store a lot of energy.</span>
-        <span class="pfoot"><span class="pmeta">Nature Materials · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Materials · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -423,7 +431,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Organismal &amp; Systems</span>
         <span class="ptitle">Nerve-wrapping cells sense stretch from pancreatic tumors and trigger pain through a signaling chain, in mice</span>
         <span class="pintro">Pancreatic cancer often spreads along nerves, a process called perineural invasion, and it causes severe pain. How this pain arises was unclear.</span>
-        <span class="pfoot"><span class="pmeta">Nature Neuroscience · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Neuroscience · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -433,7 +441,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
         <span class="ptopic">Therapeutics &amp; Care</span>
         <span class="ptitle">Training face-analysis AI on more diverse patients makes rare disease diagnosis more accurate for underrepresented groups</span>
         <span class="pintro">Some rare genetic diseases change facial features, and AI tools can analyze photos of a patient&#39;s face to help doctors narrow down a diagnosis.</span>
-        <span class="pfoot"><span class="pmeta">Nature Genetics · Dec 21, 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+        <span class="pfoot"><span class="pmeta">Nature Genetics · 21 Dec 2026</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
       </span>
     </a>
   
@@ -466,63 +474,63 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
 
 <h2>Earlier daily digests</h2>
 <div class="list"><a class="row tap" data-release="2026-12-23" href="reports/2026-12-23.html" data-daily hidden>
-  <div class="top"><span class="d">Wednesday, December 23, 2026</span><span class="n">17 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Wednesday 23 December 2026</span><span class="n">17 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Asgard archaea, close relatives of complex cells, carry a protein that moves membrane fats</li><li>In mice, pancreatic cancer pressing on nerves may lead support cells to release a pain-linked signal</li><li>Dark matter detector sees a first hint of the Sun&#39;s lowest-energy neutrinos</li></ul></a><a class="row tap" data-release="2026-12-22" href="reports/2026-12-22.html" data-daily>
-  <div class="top"><span class="d">Tuesday, December 22, 2026</span><span class="n">20 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Tuesday 22 December 2026</span><span class="n">20 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Ancient DNA shows broad migration from across the North Sea reshaped early medieval English ancestry</li><li>A neural network fixes quantum computer errors in parallel, fast enough for real-time use</li><li>Satellite data and AI show harmful nitrogen dioxide spikes hit people worldwide, especially in big cities</li></ul></a><a class="row tap" data-release="2026-12-21" href="reports/2026-12-21.html" data-daily>
-  <div class="top"><span class="d">Monday, December 21, 2026</span><span class="n">17 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Monday 21 December 2026</span><span class="n">17 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Flexible spike loop helps bat coronaviruses infect mink, and one mutation may aid human cell entry</li><li>Tiny superconducting sandwiches trap graphene waves that strongly interact with light-like modes at near absolute zero</li><li>A mucin gene variant in East Asian people is linked to lower risk of severe COVID-19</li></ul></a><a class="row tap" data-release="2026-12-20" href="reports/2026-12-20.html" data-daily>
-  <div class="top"><span class="d">Sunday, December 20, 2026</span><span class="n">23 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Sunday 20 December 2026</span><span class="n">23 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight</li><li>CMS data show three related four-charm-quark particles, hinting they form a family</li><li>New PET scan tracer lights up aging tumor cells in cancer patients</li></ul></a><a class="row tap" data-release="2026-12-19" href="reports/2026-12-19.html" data-daily>
-  <div class="top"><span class="d">Saturday, December 19, 2026</span><span class="n">22 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Saturday 19 December 2026</span><span class="n">22 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Oseltamivir did not help critically ill flu patients and may have harmed them</li><li>Early humans who left Africa 100,000 years ago likely vanished as Arabia dried out</li><li>Spiders that evolved social living three times mutate about half as fast</li></ul></a><a class="row tap" data-release="2026-12-18" href="reports/2026-12-18.html" data-daily>
-  <div class="top"><span class="d">Friday, December 18, 2026</span><span class="n">22 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Friday 18 December 2026</span><span class="n">22 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>One gene therapy dose eased autism-like signs in mice and marmosets lacking SHANK3</li><li>Squeezed lanthanum-scandium hydride loses electrical resistance at about 243 K, supporting earlier claims</li><li>A common DNA mutation pattern in humans comes from cells repairing damage nearby</li></ul></a><a class="row tap" data-release="2026-12-17" href="reports/2026-12-17.html" data-daily>
-  <div class="top"><span class="d">Thursday, December 17, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Thursday 17 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Researchers map how yew trees make paclitaxel and rebuild the process in tobacco</li><li>Telescope finds benzonitrile, a ring-shaped molecule, in a cloud about to form stars</li><li>New chiral catalyst turns ring-shaped amines into one-handed lactams, scaled to kilograms</li></ul></a><a class="row tap" data-release="2026-12-16" href="reports/2026-12-16.html" data-daily>
-  <div class="top"><span class="d">Wednesday, December 16, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Wednesday 16 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>One-time gene-editing treatment stopped severe sickle cell pain crises for a year or more in all 46 patients</li><li>Mosunetuzumab plus lenalidomide kept follicular lymphoma from worsening longer in a large trial</li><li>Tropical storm clouds are shifting toward night, which may add to warming</li></ul></a><a class="row tap" data-release="2026-12-15" href="reports/2026-12-15.html" data-daily>
-  <div class="top"><span class="d">Tuesday, December 15, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Tuesday 15 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>New drug that destroys a cancer-driving protein shows promise in blood cancers</li><li>Map of 2 million brain cells shows how Parkinson&#39;s changes gene activity</li><li>Mixing three particle sizes lets solid-state battery cathodes hold more active material without blocking ions</li></ul></a><a class="row tap" data-release="2026-12-14" href="reports/2026-12-14.html" data-daily>
-  <div class="top"><span class="d">Monday, December 14, 2026</span><span class="n">18 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Monday 14 December 2026</span><span class="n">18 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs</li><li>A single nasal dose of a short-acting psychedelic eased treatment-resistant depression in a mid-sized trial</li><li>Ageing immune signal in brain cells may block amyloid cleanup; blocking it helps in Alzheimer&#39;s models</li></ul></a><a class="row tap" data-release="2026-12-13" href="reports/2026-12-13.html" data-daily>
-  <div class="top"><span class="d">Sunday, December 13, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Sunday 13 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo</li><li>Redesigned immune cells settle in healthy mouse brains and help clear Alzheimer&#39;s plaques</li><li>Free electrons and single light particles shown to be quantum entangled in an electron microscope</li></ul></a><a class="row tap" data-release="2026-12-12" href="reports/2026-12-12.html" data-daily>
-  <div class="top"><span class="d">Saturday, December 12, 2026</span><span class="n">20 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Saturday 12 December 2026</span><span class="n">20 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Antibody drug canakinumab changed lung nodule growth in 10 of 15 patients</li><li>Tumors with a BAP1 mutation wire into the brainstem and boost stress signals body-wide</li><li>Samples from asteroid Bennu contain chains of phosphate, a building block for life&#39;s chemistry</li></ul></a><a class="row tap" data-release="2026-12-11" href="reports/2026-12-11.html" data-daily>
-  <div class="top"><span class="d">Friday, December 11, 2026</span><span class="n">22 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Friday 11 December 2026</span><span class="n">22 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>New antibody-drug treatment doubles time before aggressive breast cancer worsens, versus chemotherapy, in Chinese trial</li><li>Electron microscope produces entangled electron-light pairs, shown by tight position and momentum links</li><li>Aluminum ion clock reaches precision of 4.8 parts in ten quintillion</li></ul></a><a class="row tap" data-release="2026-12-10" href="reports/2026-12-10.html" data-daily>
-  <div class="top"><span class="d">Thursday, December 10, 2026</span><span class="n">18 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Thursday 10 December 2026</span><span class="n">18 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Free electrons and single light particles shown to be quantum entangled in an electron microscope</li><li>Early humans used stone tools to butcher an elephant 2.6 million years ago</li><li>Reported dengue cases rose almost 34-fold worldwide between 1990 and 2024, faster than thought</li></ul></a><a class="row tap" data-release="2026-12-09" href="reports/2026-12-09.html" data-daily>
-  <div class="top"><span class="d">Wednesday, December 9, 2026</span><span class="n">17 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Wednesday 9 December 2026</span><span class="n">17 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>A single nasal dose of a short-acting psychedelic eased treatment-resistant depression in a mid-sized trial</li><li>A small molecule shrinks Huntington&#39;s DNA repeats in mice and improves their symptoms</li><li>Clot-busting drugs and clot removal help stroke patients recover, even many hours after symptoms start</li></ul></a><a class="row tap" data-release="2026-12-08" href="reports/2026-12-08.html" data-daily>
-  <div class="top"><span class="d">Tuesday, December 8, 2026</span><span class="n">19 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Tuesday 8 December 2026</span><span class="n">19 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Rare DNA changes point to nine genes tied to heart artery disease</li><li>Blocking a methionine recycling pathway protects mouse hearts from a common type of heart failure</li><li>Lab-grown human pericytes closely match real ones and repair leaky brain vessels in mice</li></ul></a><a class="row tap" data-release="2026-12-07" href="reports/2026-12-07.html" data-daily>
-  <div class="top"><span class="d">Monday, December 7, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Monday 7 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Dengue cases in Yogyakarta stayed about 76% lower for years after Wolbachia mosquito releases</li><li>Soft, water-rich gels can now be built into working electronic circuits</li><li>Review of 155 studies finds COVID-19 vaccines still cut hospital risk, with no new safety signals</li></ul></a><a class="row tap" data-release="2026-12-06" href="reports/2026-12-06.html" data-daily>
-  <div class="top"><span class="d">Sunday, December 6, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Sunday 6 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects</li><li>Human centromeres stay in place across generations but change their chemical tags when cells are reprogrammed</li><li>Nine parallel gene-knockout screens reveal many new human genes that flu viruses need</li></ul></a><a class="row tap" data-release="2026-12-05" href="reports/2026-12-05.html" data-daily>
-  <div class="top"><span class="d">Saturday, December 5, 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Saturday 5 December 2026</span><span class="n">21 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Quantum chip performs basic logic steps on error-protected qubits, without discarding bad runs</li><li>Squid and octopus grow new brain cells in tissue outside the brain</li><li>A gene from green iguanas cuts dengue virus growth about 10,000-fold in human cells</li></ul></a><a class="row tap" data-release="2026-12-04" href="reports/2026-12-04.html" data-daily>
-  <div class="top"><span class="d">Friday, December 4, 2026</span><span class="n">23 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Friday 4 December 2026</span><span class="n">23 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Older adults with unexplained late-onset epilepsy had less dementia on sodium channel blockers than on levetiracetam</li><li>A crystal of about 100 trapped ions mimics how light and matter interact</li><li>Melatonin switches on a lizard&#39;s sleep rhythm, but doesn&#39;t make it sleep</li></ul></a><a class="row tap" data-release="2026-12-03" href="reports/2026-12-03.html" data-daily>
-  <div class="top"><span class="d">Thursday, December 3, 2026</span><span class="n">24 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Thursday 3 December 2026</span><span class="n">24 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Dengue cases in Yogyakarta stayed about 76% lower for years after Wolbachia mosquito releases</li><li>A short-lived add-on helps CRISPR insert genes precisely in mouse liver cells</li><li>Experiments finally produce shock waves that drop pressure, an effect predicted in the 1940s</li></ul></a><a class="row tap" data-release="2026-12-02" href="reports/2026-12-02.html" data-daily>
-  <div class="top"><span class="d">Wednesday, December 2, 2026</span><span class="n">26 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Wednesday 2 December 2026</span><span class="n">26 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>AI-selected women benefit from extra MRI after normal mammograms, trial finds</li><li>New antibody-drug conjugate beats topotecan for relapsed small-cell lung cancer in Chinese trial</li><li>A new breast cancer pill cut recurrence risk by 30% compared with standard hormone therapy</li></ul></a><a class="row tap" data-release="2026-11-30" href="reports/2026-11-30.html" data-daily>
-  <div class="top"><span class="d">Monday, November 30, 2026</span><span class="n">44 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Monday 30 November 2026</span><span class="n">44 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>AI designs new enzymes from scratch by placing individual atoms exactly where they are needed</li><li>Lowering blood pressure cuts heart and stroke risk even in lower-risk people</li><li>Rivers and lakes worldwide shrank sharply during the record-hot years of 2023–2024</li></ul></a><a class="row tap" data-release="2026-11-25" href="reports/2026-11-25.html" data-daily>
-  <div class="top"><span class="d">Wednesday, November 25, 2026</span><span class="n">37 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Wednesday 25 November 2026</span><span class="n">37 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Later-born generations reach old age with sharper memory that declines more slowly</li><li>In lupus mice, harmful antibodies come from short-lived cells that are constantly replaced</li><li>A new way to build peptides runs in the same direction as cells, with less waste</li></ul></a><a class="row tap" data-release="2026-11-24" href="reports/2026-11-24.html" data-daily>
-  <div class="top"><span class="d">Tuesday, November 24, 2026</span><span class="n">28 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Tuesday 24 November 2026</span><span class="n">28 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Paper wasps have brain cells that respond to the faces of their nestmates</li><li>A model trained on some languages predicted brain responses to languages it had never seen</li><li>A bumpy surface lets solid-state batteries discharge ten times faster before gaps form</li></ul></a><a class="row tap" data-release="2026-11-23" href="reports/2026-11-23.html" data-daily>
-  <div class="top"><span class="d">Monday, November 23, 2026</span><span class="n">40 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Monday 23 November 2026</span><span class="n">40 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Engineered enzyme uses light to close molecular chains into rings with precise 3D control</li><li>Intensive farming in Sumatra changes which species live there, not just how many</li><li>El Niño years made European famines more likely to start and longer to end, 1500–1800</li></ul></a><a class="row tap" data-release="2026-11-21" href="reports/2026-11-21.html" data-daily>
-  <div class="top"><span class="d">Saturday, November 21, 2026</span><span class="n">39 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Saturday 21 November 2026</span><span class="n">39 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Two new four-drug tuberculosis combinations pass an early screening trial</li><li>Weekly semaglutide injections lowered BMI in children aged 6 to 11 with obesity</li><li>Google quantum chip wins cooperation games beyond any classical strategy</li></ul></a><a class="row tap" data-release="2026-11-20" href="reports/2026-11-20.html" data-daily>
-  <div class="top"><span class="d">Friday, November 20, 2026</span><span class="n">8 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Friday 20 November 2026</span><span class="n">8 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Vaccinating whole communities against malaria each season cut infection rates</li><li>Newly found gut viruses are poxviruses&#39; closest known relatives</li><li>Astronomers watch a star spiral inside its giant partner&#39;s outer layers</li></ul></a><a class="row tap" data-release="2026-11-19" href="reports/2026-11-19.html" data-daily>
-  <div class="top"><span class="d">Thursday, November 19, 2026</span><span class="n">8 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
+  <div class="top"><span class="d">Thursday 19 November 2026</span><span class="n">8 papers <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span></div>
   <ul><li>Molecular recorder traces family tree of over a million mouse embryo cells</li><li>A small patch of the brain&#39;s &#39;listening&#39; area helps plan spoken words</li><li>Organic nitrogen falling from the air feeds the oceans more than thought</li></ul></a></div>
 
 </main>
@@ -677,7 +685,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -687,7 +695,7 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "home", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "home", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="cite.js" defer></script>
 <script src="app.js" defer></script>
 </body></html>

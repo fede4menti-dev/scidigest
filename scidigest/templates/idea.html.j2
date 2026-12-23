@@ -26,14 +26,19 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .samplechip{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.78rem;background:var(--accent-bg);color:var(--accent);margin-bottom:10px}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .examples button{border:1px solid var(--glass-border);background:var(--glass);color:var(--soft);padding:7px 12px;border-radius:999px;font:inherit;font-size:.82rem;cursor:pointer;text-align:left}
-.status{display:flex;gap:12px;align-items:center;margin-top:18px}
+.status{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:18px}.status #status-text{flex:1 1 220px}.status #status-time{font-variant-numeric:tabular-nums;min-width:3ch}
 .spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--accent-bg);border-top-color:var(--accent);animation:spin 1s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .error{margin-top:16px;background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:.92rem}
 .result{display:grid;gap:16px;margin-top:20px}
 .verdict{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.vchip{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.82rem;text-transform:capitalize}
-.v-well{background:var(--warn-bg);color:var(--warn)}.v-partly{background:rgba(59,130,246,.14);color:#2563eb}.v-new{background:var(--ok-bg);color:var(--ok)}
+.vchip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+.vicon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none}
+.v-well .vicon{background:currentColor}.v-partly .vicon{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.vfact{color:var(--soft);font-size:.92rem;font-variant-numeric:tabular-nums}
+.coverage ul.b li{color:var(--soft);font-size:.92rem}
+.v-well{background:var(--warn-bg);color:var(--warn)}.v-partly{background:rgba(59,130,246,.14);color:#1d4ed8}.v-new{background:var(--accent-bg);color:var(--accent)}
+html[data-theme=dark] .v-partly{color:#93c5fd}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .v-partly{color:#93c5fd}}
 .score{display:flex;flex-direction:column}.score .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.score .v{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 12px}
 .q{display:grid;gap:12px}
@@ -100,7 +105,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
   <p class="small" style="margin:10px 0 0">Without an account: the sample reports only. With a free account: 2 Idea Checks a day on your own questions{% if payments %}, and you can buy more{% endif %}. Your question is sent to the SciDigest server, to the OpenAlex and Europe PMC paper databases, and to Anthropic's Claude to write the report. Don't include personal or confidential information. <a href="privacy.html">Privacy</a></p>
 </form>
 
-<div class="status hidden" id="status" role="status"><div class="spinner"></div><span id="status-text"></span></div>
+<div class="status hidden" id="status"><div class="spinner" aria-hidden="true"></div><span id="status-text" role="status"></span><span id="status-time" class="small" aria-hidden="true"></span><button type="button" class="secondary" id="cancel">Cancel</button></div>
 <div class="error hidden" id="error" role="alert"></div>
 <div class="result" id="result"></div>
 <section class="panel flat hidden" id="history" style="margin-top:20px"></section>
@@ -160,9 +165,13 @@ document.addEventListener("DOMContentLoaded",function(){
   function panel(title){var p=el("section","panel flat");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
   function link(href,text){var a=el("a",null,text);a.href=href;a.target="_blank";a.rel="noopener";return a}
 
-  var steps=["Planning searches…","Searching OpenAlex and Europe PMC…","Reading the most relevant papers…","Reviewing your question…","Writing your report…"],timer;
-  function busy(on,list){go.disabled=on;statusEl.classList.toggle("hidden",!on);clearInterval(timer);
-    if(on){var i=0;statusText.textContent=list[0];timer=setInterval(function(){i=Math.min(i+1,list.length-1);statusText.textContent=list[i]},9000)}}
+  // Honest progress: the server doesn't report its stages, so say what happens and show the time taken.
+  var steps=["Searching OpenAlex and Europe PMC, then writing your report. This usually takes 20 to 60 seconds."],timer,controller=null;
+  var statusTime=document.getElementById("status-time"),cancelBtn=document.getElementById("cancel");
+  function busy(on,list){go.disabled=on;statusEl.classList.toggle("hidden",!on);clearInterval(timer);statusTime.textContent="";
+    cancelBtn.hidden=!controller;
+    if(on){var t0=Date.now();statusText.textContent=list[0];timer=setInterval(function(){statusTime.textContent=Math.round((Date.now()-t0)/1000)+" s"},1000)}}
+  cancelBtn.addEventListener("click",function(){if(controller){controller.abort()}});
   function fail(msg){errEl.textContent=msg;errEl.classList.remove("hidden")}
 
   function paperRow(p,parent){
@@ -177,10 +186,14 @@ document.addEventListener("DOMContentLoaded",function(){
     parent.appendChild(d)}
 
   function renderReport(r){
-    out.innerHTML="";
+    out.innerHTML="";out.dataset.q=r.question||q.value.trim();
+    // The verdict is words + a shape + colour (never colour alone), and never claims "novel": the search only
+    // covers what it retrieved, which the coverage panel below says plainly.
     var top=panel(),v=el("div","verdict"),cls=r.verdict==="already well researched"?"v-well":r.verdict==="partly researched"?"v-partly":"v-new";
-    v.appendChild(el("span","vchip "+cls,r.verdict));
-    [["Novelty",r.novelty_score],["Question quality",r.overall_score]].forEach(function(x){var s=el("div","score");s.appendChild(el("span","l",x[0]));s.appendChild(el("span","v",x[1]+"/10"));v.appendChild(s)});
+    var chip=el("span","vchip "+cls);chip.appendChild(el("span","vicon"));chip.appendChild(document.createTextNode(verdictLabel(r.verdict)));v.appendChild(chip);
+    var close=(r.related||[]).filter(function(p){return p.relevance==="directly addresses it"||p.relevance==="closely related"}).length;
+    v.appendChild(el("span","vfact",close+" closely related paper"+(close===1?"":"s")+" found"));
+    v.appendChild(el("span","vfact","Question "+r.overall_score+"/10"));
     if(r.sample&&!app.signedIn()){top.appendChild(el("span","samplechip","Sample report · checked in advance"))}
     top.appendChild(v);if(r.cached){var cn=el("p","small","Answered from a recent identical check, so it was instant and free.");cn.style.margin="8px 0 0";top.appendChild(cn)}var sm=el("p",null,r.summary);sm.style.margin="12px 0 0";top.appendChild(sm);
 
@@ -209,8 +222,16 @@ document.addEventListener("DOMContentLoaded",function(){
     var ip=panel("Suggested version");ip.appendChild(el("p","improved",r.improved_question));
     var again=el("button","secondary","Check this version");again.type="button";
     again.addEventListener("click",function(){q.value=r.improved_question;window.scrollTo({top:0,behavior:"smooth"});q.dispatchEvent(new Event("input"))});ip.appendChild(again);
-    var s=r.search||{};out.appendChild(el("p","small","Searched "+(s.sources||[]).join(" and ")+" with: "+(s.queries||[]).map(function(x){return "“"+x+"”"}).join(", ")+
-      ". "+(s.papers_considered||0)+" papers reviewed. A search can miss work, so treat “little prior research” as a starting point, not proof. Summaries are AI-written; check the papers themselves."))}
+    // Coverage: what was searched and what the verdict can and can't tell you. Shown right under the verdict.
+    var s=r.search||{},cov=el("section","panel flat coverage");cov.appendChild(el("h2",null,"What was searched"));
+    var cl=el("ul","b");
+    cl.appendChild(el("li",null,(s.sources&&s.sources.length?s.sources.join(" and "):"The paper databases")+", with "+((s.queries||[]).length||"a few")+" search phrases: "+(s.queries||[]).map(function(x){return "“"+x+"”"}).join(", ")+"."));
+    cl.appendChild(el("li",null,(s.papers_considered||0)+" of the best-matching papers were read closely (title and abstract). Full texts weren't read."));
+    if(s.failures&&s.failures.length)cl.appendChild(el("li",null,"One database didn't answer this time, so fewer papers were searched than usual."));
+    cl.appendChild(el("li",null,"A search can miss work that uses different words. “Little prior work found” means nothing turned up in these results, not that nobody has studied it."));
+    cov.appendChild(cl);cov.appendChild(el("p","small","This report was written by AI"+(r.generated_at?" on "+new Date(r.generated_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"")+". Check the papers themselves before relying on it."));
+    out.insertBefore(cov,top.nextSibling)}
+  function verdictLabel(v){return v==="already well researched"?"Well explored":v==="partly researched"?"Partly explored":v?"Little prior work found":""}
 
   var STOP="a an the of in on for to and or with without by from into about is are was were be been does do did can could should would will may might how what which who whom whose why when where whether this that these those it its their there than then as at if not no more most less very".split(" ");
   function keywords(text){var seen={};return text.toLowerCase().replace(/[^a-z0-9\- ]+/g," ").split(/\s+/).filter(function(w){
@@ -255,8 +276,12 @@ document.addEventListener("DOMContentLoaded",function(){
     hist.classList.remove("hidden");hist.appendChild(el("h2",null,"Your recent checks"));
     if(ideas.some(function(i){return i.kw&&i.kw.length}))hist.appendChild(el("p","watch","Watching: new papers in the daily digest that match these ideas get a \u201cYour idea\u201d tag."));
     ideas.slice(0,8).forEach(function(i){var b=el("button","hist");b.type="button";
-      b.appendChild(el("span","hq",i.q));b.appendChild(el("span","hm",(i.verdict||"")+" · novelty "+i.novelty+"/10 · quality "+i.overall+"/10 · "+new Date(i.at).toLocaleDateString()));
-      b.onclick=function(){q.value=i.q;q.dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:"smooth"})};hist.appendChild(b)})}
+      b.appendChild(el("span","hq",i.q));b.appendChild(el("span","hm",[verdictLabel(i.verdict),i.overall?"question "+i.overall+"/10":"",new Date(i.at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})].filter(Boolean).join(" · ")));
+      b.onclick=function(){
+        if(signedOutMode()){app.toast("Sign in to check this idea again.");return}
+        q.value=i.q;q.dispatchEvent(new Event("input"));
+        if(out.dataset.q!==i.q){out.innerHTML="";errEl.classList.add("hidden")}   // don't leave another idea's report on screen
+        window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){q.focus({preventScroll:true})},300)};hist.appendChild(b)})}
   renderHistory();
   form.addEventListener("submit",function(ev){ev.preventDefault();if(signedOutMode()){app.openSettings();return}runCheck(q.value.trim(),false)});
   function runCheck(question,sample){
@@ -268,15 +293,21 @@ document.addEventListener("DOMContentLoaded",function(){
     var headers={"Content-Type":"application/json"},tok=app.token();if(tok)headers["X-App-Token"]=tok;var at=app.authToken();if(at)headers.Authorization="Bearer "+at;
     var payload=sample?{question:question,level:"undergraduate",time:"term"}:
       {question:question,level:levelEl.value,time:timeEl.value,paper:fromPaper?{title:fromPaper.title,url:fromPaper.url,summary:fromPaper.summary}:undefined};
-    fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify(payload)})
+    controller=window.AbortController?new AbortController():null;cancelBtn.hidden=!controller;
+    var cancelled=false;
+    fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){
         if(d.needs_purchase){fail(d.error);var bb=document.createElement("button");bb.className="primary";bb.type="button";bb.textContent="Buy "+d.billing.pack_size+" more checks for "+d.billing.price;bb.style.marginTop="10px";bb.onclick=function(){app.buyChecks(bb)};errEl.appendChild(document.createElement("br"));errEl.appendChild(bb);return null}
         if(d.needs_account){fail(d.error);var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Sign in or create an account";b.style.marginTop="10px";b.onclick=app.openSettings;errEl.appendChild(document.createElement("br"));errEl.appendChild(b);applyAccess();return null}
         throw new Error(d.error||("The idea checker answered with an error ("+r.status+")."))}return d})})
       .then(function(r){if(!r)return;renderReport(r);showQuota(r.quota);
         if(!(r.sample&&!app.signedIn())){app.addIdea({q:question,verdict:r.verdict,novelty:r.novelty_score,overall:r.overall_score,improved:r.improved_question,kw:((r.search&&r.search.queries)||[]).slice(0,4),from:fromPaper&&!sample?fromPaper.headline:undefined,at:Date.now()});renderHistory()}})
-      .catch(function(e){fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check the address in Settings.":e.message)})
-      .then(function(){busy(false);out.scrollIntoView&&out.firstChild&&out.scrollIntoView({behavior:"smooth",block:"start"})})}
+      .catch(function(e){
+        if(e&&e.name==="AbortError"){cancelled=true;app.toast("Check cancelled.");return}
+        fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check your connection and try again.":e.message);
+        var rb=document.createElement("button");rb.className="secondary";rb.type="button";rb.textContent="Try again";rb.style.marginTop="10px";
+        rb.onclick=function(){runCheck(question,sample)};errEl.appendChild(document.createElement("br"));errEl.appendChild(rb)})
+      .then(function(){controller=null;busy(false);if(!cancelled&&out.firstChild&&errEl.classList.contains("hidden"))out.scrollIntoView({behavior:"smooth",block:"start"})})}
 });
 </script>
 </body></html>

@@ -132,7 +132,7 @@
         return navigator.clipboard.write([new ClipboardItem({
           "text/plain": new Blob([c.text], { type: "text/plain" }),
           "text/html": new Blob([c.html], { type: "text/html" }),
-        })]).catch(function () { return window.SciDigestApp.copy(c.text); });
+        })]).then(function () { return true; }, function () { return window.SciDigestApp.copy(c.text); });
       }
     } catch (e) {}
     return window.SciDigestApp.copy(c.text);
@@ -174,7 +174,7 @@
     var cp = el("button", "primary", infos.length === 1 ? "Copy citation" : "Copy reference list"); cp.type = "button";
     cp.onclick = function () {
       var all = list(), c = { text: all.map(function (x) { return x.text; }).join("\n\n"), html: all.map(function (x) { return "<p>" + x.html + "</p>"; }).join("") };
-      copyRich(c).then(function () { app.toast("Copied (" + STYLES[style].label + ")"); });
+      copyRich(c).then(function (ok) { if (ok !== false) app.toast("Copied (" + STYLES[style].label + ")"); });
     };
     foot.appendChild(close); foot.appendChild(cp);
     d.appendChild(body); d.appendChild(foot); document.body.appendChild(d);

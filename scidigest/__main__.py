@@ -333,7 +333,7 @@ def make_review(args, kind, today, use_ai):
 def run():
     try:
         main()
-        if ai._usage["calls"]:
+        if ai._usage["calls"] or ai._usage["batch_calls"]:
             print("\n" + ai.usage_line())
     except ai.anthropic.AuthenticationError:
         sys.exit("\nERROR: Anthropic rejected the API key (401). Check the ANTHROPIC_API_KEY secret: it should "

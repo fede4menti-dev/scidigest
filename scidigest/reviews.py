@@ -48,11 +48,13 @@ def build_review(site, kind: str, today: date, top: int, use_ai: bool, log=print
     pool: dict[str, dict] = {}
     journals: set[str] = set()
     ai_written = True
+    model = ""
     for d in load_dailies(site):
         if not (start.isoformat() <= d["date"] <= end.isoformat()):
             continue
         journals.update(d.get("journals", []))
         ai_written = ai_written and d.get("ai_summaries", False)
+        model = d.get("model") or model
         for p in d["papers"]:
             k = paper_key(p.get("doi"), p.get("url"), p.get("original_title", ""))
             entry = pool.setdefault(k, {"paper": copy.deepcopy(p), "dates": []})
@@ -104,6 +106,7 @@ def build_review(site, kind: str, today: date, top: int, use_ai: bool, log=print
         "journals": sorted(journals),
         "ai_summaries": ai_written,   # are the summaries AI paraphrases (they come from the dailies)
         "headlines_v": 2,             # reviews reuse the dailies' (already rewritten) headlines
+        "model": model,               # the model that wrote the dailies' summaries, for the AI label
         "intro": intro,
         "papers": chosen,
     }

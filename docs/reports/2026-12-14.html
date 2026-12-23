@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Monday 14 December</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Monday, December 14, 2026 · 18 papers chosen from 510 recent research articles in 37 journals. Top pick: Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs">
+<meta name="description" content="18 papers chosen from 510 recent research articles in 37 journals. Top pick: Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-14.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Monday, December 14, 2026 · SciDigest">
-<meta property="og:description" content="Monday, December 14, 2026 · 18 papers chosen from 510 recent research articles in 37 journals. Top pick: Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs">
+<meta property="og:title" content="Daily digest, Monday 14 December 2026 · SciDigest">
+<meta property="og:description" content="18 papers chosen from 510 recent research articles in 37 journals. Top pick: Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-14.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Monday, December 14, 2026 · SciDigest">
-<meta name="twitter:description" content="Monday, December 14, 2026 · 18 papers chosen from 510 recent research articles in 37 journals. Top pick: Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs">
+<meta name="twitter:title" content="Daily digest, Monday 14 December 2026 · SciDigest">
+<meta name="twitter:description" content="18 papers chosen from 510 recent research articles in 37 journals. Top pick: Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Monday, December 14, 2026 · 18 papers chosen from 510 recent research articles in 37 journals</div>
+  <h1>Monday 14 December</h1>
+  <div class="sub">18 papers chosen from 510 recent research articles in 37 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1016/S0140-6736(26)02410-4" data-headline="Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs" data-url="https://doi.org/10.1016/S0140-6736(26)02410-4" data-cite="Williams, T. N., Amorut, D., Ongodia, P., Connon, R., Okalebo, C. B., Abeso, J., Alaroker, F., Asio, S., Odiit, A., Kiyaga, C., Muhindo, R., Uyoga, S., Mochamah, G., Nyutu, G., Mogaka, C., Muyinda, A., Abongo, G., Maitland, K., Gibb, D. M., ... Alinga, M. (2026). Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)02410-4"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 13, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="13 Dec 2026"
   data-report="reports/2026-12-14.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/AnophelesGambiaemosquito.jpg/500px-AnophelesGambiaemosquito.jpg"
   data-title="Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial" data-year="2026" data-doi="10.1016/S0140-6736(26)02410-4" data-acount="99"
   data-authors="Thomas N Williams|Denis Amorut|Paul Ongodia|Roisin Connon|Charles B Okalebo|Julian Abeso|Florence Alaroker|Sarah Asio|Amos Odiit|Charles Kiyaga|Rita Muhindo|Sophie Uyoga|George Mochamah|Gideon Nyutu|Christabel Mogaka|Asad Muyinda|Grace Abongo|Kathryn Maitland|Diana M Gibb|A Sarah Walker" data-alast="Martha Alinga">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Weekly dihydroartemisinin–piperaquine cut hospital stays in Ugandan children with sickle cell disease versus older malaria drugs</h3>
       <p class="lede">Children with sickle cell anaemia, an inherited blood disorder, are very vulnerable to malaria. In places where malaria is common, they are often given regular preventive medicine based on sulphonamide drugs.</p>
-      <div class="meta"><span>The Lancet · Dec 13, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 13 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial”<br>Published Dec 13, 2026</p>
+    <p class="orig">Original title: “Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial”<br>Published 13 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Children with sickle cell anaemia, an inherited blood disorder, are very vulnerable to malaria. In places where malaria is common, they are often given regular preventive medicine based on sulphonamide drugs. This trial in eastern Uganda asked whether a different weekly preventive drug combination, dihydroartemisinin–piperaquine, would work better.</p><p>The researchers ran a multicentre phase 3 trial, which is a large comparison test of a treatment. It was randomised, so children were assigned to treatments by chance, and open-label, so everyone knew which drug was given. Children who took weekly dihydroartemisinin–piperaquine had significantly fewer hospital admissions, both those caused by malaria and those from any cause, than children on sulphonamide-based drugs. The researchers found no sign of heart safety problems, which matters because piperaquine-type drugs can affect heart rhythm.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>Children with sickle cell anaemia in malaria-endemic regions face a high risk of severe illness and hospital stays. The results suggest the current preventive drugs may not be the best option. The authors say the findings support a review of malaria prevention policy for these children.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Sickle cell anaemia:</dt> <dd>An inherited condition in which red blood cells are misshapen and break down easily, leaving people anaemic and prone to infections.</dd><dt>Malaria chemoprevention:</dt> <dd>Giving anti-malarial medicine regularly to people who are not sick, to stop malaria infections from taking hold.</dd><dt>Dihydroartemisinin–piperaquine:</dt> <dd>A combination anti-malarial drug, here given once a week as prevention.</dd><dt>Open-label trial:</dt> <dd>A trial where participants and doctors know which treatment is being given.</dd><dt>Cardiac safety signal:</dt> <dd>A hint in the data that a drug may harm the heart.</dd></dl>
     <h4>Why it was picked</h4><p>A phase 3 randomised trial found weekly dihydroartemisinin–piperaquine cut hospital admissions in children with sickle cell anaemia compared with sulphonamide-based chemoprevention, with no cardiac safety signal, and it could change malaria chemoprevention policy; it is also new, published yesterday.</p>
     </div></div>
+    
     <div class="src">Williams, T. N., Amorut, D., Ongodia, P., Connon, R., Okalebo, C. B., Abeso, J., Alaroker, F., Asio, S., Odiit, A., Kiyaga, C., Muhindo, R., Uyoga, S., Mochamah, G., Nyutu, G., Mogaka, C., Muyinda, A., Abongo, G., Maitland, K., Gibb, D. M., ... Alinga, M. (2026). Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02410-4<br><a href="https://doi.org/10.1016/S0140-6736(26)02410-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="behavioral" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1001/jama.2026.18380" data-headline="A single nasal dose of a short-acting psychedelic eased treatment-resistant depression in a mid-sized trial" data-url="https://doi.org/10.1001/jama.2026.18380" data-cite="Feifel, D., Seynaeve, M., Cubała, W. J., Dunbar, F., Gründer, G., Herrero, R. M. D., Hindocha, C., Liknaitzky, P., McGuigan, S. M., Mehta, S., Pierce, M., Repantis, D., Roberts, C., Wiegand, F., &amp; Conley, R. (2026). Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression. JAMA, 336(22), 2065. https://doi.org/10.1001/jama.2026.18380"
-  data-topicname="Behavioral &amp; Mental Health" data-journal="JAMA" data-date="Dec 8, 2026"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="JAMA" data-date="8 Dec 2026"
   data-report="reports/2026-12-14.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/A_teddy_bear_wearing_a_mask_sits_on_a_wooden_table_next_to_a_blue_nasal_spray_bottle.jpg/960px-A_teddy_bear_wearing_a_mask_sits_on_a_wooden_table_next_to_a_blue_nasal_spray_bottle.jpg"
   data-title="Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression" data-year="2026" data-doi="10.1001/jama.2026.18380" data-acount="15"
   data-authors="David Feifel|Mathieu Seynaeve|Wiesław Jerzy Cubała|Fiona Dunbar|Gerhard Gründer|Rosa María Dueñas Herrero|Chandni Hindocha|Paul Liknaitzky|Sean M. McGuigan|Sejal Mehta|Mimi Pierce|Dimitris Repantis|Claire Roberts|Frank Wiegand|Robert Conley" data-alast="">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">A single nasal dose of a short-acting psychedelic eased treatment-resistant depression in a mid-sized trial</h3>
       <p class="lede">People with treatment-resistant depression, meaning depression that has not improved after two to five antidepressants, often have few options.</p>
-      <div class="meta"><span>JAMA · Dec 8, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>JAMA · 8 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression”<br>Published Dec 8, 2026 · Also featured on Dec 9, 2026</p>
+    <p class="orig">Original title: “Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression”<br>Published 8 Dec 2026 · Also featured on 9 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>People with treatment-resistant depression, meaning depression that has not improved after two to five antidepressants, often have few options. Psychedelics like psilocybin may help, but patients need many hours of monitoring in a clinic. Researchers tested mebufotenin (also called 5-MeO-DMT), a psychedelic given as a nasal spray that causes a brief experience, to see if it works and if people could go home sooner.</p><p>In this phase 2b trial, 193 adults were randomly assigned to one dose of 8 mg, 12 mg, or a very low 0.3 mg comparator dose, with psychological support. Neither patients nor staff knew who got which dose. After four weeks, depression scores fell by about 12.5 points with 8 mg and 11.1 with 12 mg, versus 5.5 with the low dose. Response rates (a large drop in symptoms) were 35%, 34% and 12%, and remission rates were 26%, 18% and 8%. Side effects were common in all groups (73-85%) but almost all were mild or moderate. About 78-85% of those on the higher doses were ready to leave within 2 hours.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>If these results hold up, a psychedelic treatment that needs only a couple of hours in the clinic could be easier to deliver to many more patients than longer-acting options. Depression that resists standard drugs is hard to treat, so any new option with lasting benefit is worth studying further.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Treatment-resistant depression:</dt> <dd>Depression that has not improved after several different antidepressant medicines.</dd><dt>Mebufotenin (5-MeO-DMT):</dt> <dd>A psychedelic compound that acts on serotonin receptors in the brain and produces a short-lasting experience.</dd><dt>MADRS:</dt> <dd>A standard 0-60 scale clinicians use to rate depression severity; higher means worse.</dd><dt>Phase 2b trial:</dt> <dd>A mid-stage study that tests whether a treatment works and finds suitable doses, before larger final trials.</dd><dt>Remission:</dt> <dd>Symptoms drop low enough that the person is considered essentially free of depression.</dd></dl>
     <h4>Why it was picked</h4><p>A trial of intranasal mebufotenin for treatment-resistant depression addresses the main logistical barrier to psychedelic therapy (long in-clinic monitoring), though it was already featured and is a few days old.</p>
     </div></div>
+    
     <div class="src">Feifel, D., Seynaeve, M., Cubała, W. J., Dunbar, F., Gründer, G., Herrero, R. M. D., Hindocha, C., Liknaitzky, P., McGuigan, S. M., Mehta, S., Pierce, M., Repantis, D., Roberts, C., Wiegand, F., &amp; Conley, R. (2026). Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression. <em>JAMA</em>, 336(22), 2065. https://doi.org/10.1001/jama.2026.18380<br><a href="https://doi.org/10.1001/jama.2026.18380" target="_blank" rel="noopener">Read the original</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13711228/" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="organismal" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11362-1" data-headline="Ageing immune signal in brain cells may block amyloid cleanup; blocking it helps in Alzheimer&#39;s models" data-url="https://doi.org/10.1038/s41586-026-11362-1" data-cite="Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. Nature. https://doi.org/10.1038/s41586-026-11362-1"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="Dec 9, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Unctional_complex_and_pinocytotic_vesicles_-_embryonic_brain_-_TEM.jpg/960px-Unctional_complex_and_pinocytotic_vesicles_-_embryonic_brain_-_TEM.jpg"
   data-title="Age-dependent cGAS–STING activation impairs microglial amyloid clearance" data-year="2026" data-doi="10.1038/s41586-026-11362-1" data-acount="34"
   data-authors="Seoyeon Lee|Nathan R. Zemke|Steven F. Grieco|Xiaoxiao Lin|Carlos J. Rodriguez-Ortiz|Bing Yang|Emily Hsu|Celina Nguyen|B. Maximiliano Garduño|Zhiqun Tan|Eric Velazquez-Rivera|Alexandra Samawi|Hannah S. Indralingam|Qian Yang|Nicole Berchtold|Pik Ki Lau|Sainath Mamde|Christopher W. Butler|Samantha Mak|Michael Miller" data-alast="Bing Ren">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Ageing immune signal in brain cells may block amyloid cleanup; blocking it helps in Alzheimer&#39;s models</h3>
       <p class="lede">Microglia are the brain&#39;s resident immune cells, and one of their jobs is clearing amyloid-β, the sticky protein that builds up in Alzheimer&#39;s disease. This study asked why they get worse at this job with age.</p>
-      <div class="meta"><span>Nature · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Age-dependent cGAS–STING activation impairs microglial amyloid clearance”<br>Published Dec 9, 2026 · Also featured on Dec 10, 2026</p>
+    <p class="orig">Original title: “Age-dependent cGAS–STING activation impairs microglial amyloid clearance”<br>Published 9 Dec 2026 · Also featured on 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Microglia are the brain&#39;s resident immune cells, and one of their jobs is clearing amyloid-β, the sticky protein that builds up in Alzheimer&#39;s disease. This study asked why they get worse at this job with age. The authors looked at an internal alarm pathway called cGAS–STING, which is part of the innate (first-line) immune system and is known to become more active as we age.</p><p>According to the summary, the researchers found that this pathway connects to a gene-regulating protein called MEF2C, forming a chain of signals that weakens microglia&#39;s ability to clear amyloid-β. When they targeted cGAS–STING in models of Alzheimer&#39;s disease, the microglia regained their protective function. The summary does not give details such as which models were used or how large the effects were.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Alzheimer&#39;s disease is strongly tied to age, yet it is not well understood how ageing makes the brain&#39;s cleanup cells less effective. This work points to a specific immune pathway that might be adjusted to keep those cells working. It could suggest new drug targets, though that is far from proven.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Microglia:</dt> <dd>Immune cells that live in the brain and clear debris, including misfolded proteins.</dd><dt>Amyloid-β:</dt> <dd>A protein that clumps into plaques in the brain in Alzheimer&#39;s disease.</dd><dt>cGAS–STING:</dt> <dd>An innate immune alarm pathway that senses stray DNA in a cell and triggers inflammatory responses.</dd><dt>MEF2C:</dt> <dd>A transcription factor, meaning a protein that switches genes on or off, linked here to microglial function.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies an age-dependent cGAS–STING–MEF2C axis that impairs microglial amyloid clearance, and shows that targeting cGAS–STING restores clearance in Alzheimer&#39;s models, a mechanistic advance with therapeutic implications.</p>
     </div></div>
+    
     <div class="src">Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11362-1<br><a href="https://doi.org/10.1038/s41586-026-11362-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="clinical" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1056/NEJMoa2611997" data-headline="New antibody-drug treatment doubles time before aggressive breast cancer worsens, versus chemotherapy, in Chinese trial" data-url="https://doi.org/10.1056/NEJMoa2611997" data-cite="Fan, L., Li, H., Liu, X., Zhang, Q., Liu, Y., Cui, J., Fu, P., Tong, Z., Yan, M., Wang, H., Huang, J., Yin, Y., Ouyang, Q., Sun, Z., Gu, Y., Liu, X., Luo, T., Wang, S., Han, G., ... Shao, Z. (2026). Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer. The New England Journal of Medicine, NEJMoa2611997. https://doi.org/10.1056/NEJMoa2611997"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="Dec 9, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cleveland_Clinic_Taussig_Cancer_Center.jpg/500px-Cleveland_Clinic_Taussig_Cancer_Center.jpg"
   data-title="Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer" data-year="2026" data-doi="10.1056/NEJMoa2611997" data-acount="32"
   data-authors="Lei Fan|Huiping Li|Xiyu Liu|Qingyuan Zhang|Yunjiang Liu|Jiuwei Cui|Peifen Fu|Zhongsheng Tong|Min Yan|Hao Wang|Juan Huang|Yongmei Yin|Quchang Ouyang|Zhengkui Sun|Yuanting Gu|Xiaoyu Liu|Ting Luo|Shusen Wang|Guohui Han|Chuangui Song" data-alast="Zhi-Ming Shao">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">New antibody-drug treatment doubles time before aggressive breast cancer worsens, versus chemotherapy, in Chinese trial</h3>
       <p class="lede">Triple-negative breast cancer is an aggressive form that lacks three common targets used by other breast cancer drugs.</p>
-      <div class="meta"><span>The New England Journal of Medicine · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The New England Journal of Medicine · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer”<br>Published Dec 9, 2026 · Also featured on Dec 11, 2026</p>
+    <p class="orig">Original title: “Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer”<br>Published 9 Dec 2026 · Also featured on 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Triple-negative breast cancer is an aggressive form that lacks three common targets used by other breast cancer drugs. Sacituzumab tirumotecan is an antibody-drug conjugate: an antibody that finds a protein called TROP2 on cancer cells and delivers a chemotherapy-type drug to them. It had already shown activity in patients who had been treated before. This phase 3 trial asked whether it works better than standard chemotherapy as the first treatment for advanced disease.</p><p>Researchers at 71 centers in China randomly assigned 537 patients with untreated, advanced or spreading triple-negative breast cancer to the new drug (267) or to chemotherapy chosen by their doctor (270). Almost all had a low PD-L1 score, a marker that predicts response to immune-boosting drugs. At a median follow-up of 13.2 months, cancer stayed controlled for a median of 12.1 months with the new drug versus 6.0 months with chemotherapy. The risk of progression or death was about 59% lower (hazard ratio 0.41). This was a first planned interim look, and the abstract gives no overall survival result.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Triple-negative breast cancer has fewer treatment options than other breast cancers, and chemotherapy is still the usual first step for many patients. A drug that holds the cancer back for about twice as long could become a better first-line choice if the results are confirmed.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Antibody-drug conjugate:</dt> <dd>A medicine that links an antibody, which seeks out a protein on cancer cells, to a cell-killing drug, so the drug is delivered more directly to the tumor.</dd><dt>Triple-negative breast cancer:</dt> <dd>A breast cancer that lacks estrogen receptors, progesterone receptors and extra HER2 protein, so hormone and HER2-targeted drugs do not work against it.</dd><dt>Progression-free survival:</dt> <dd>The length of time a patient lives without the cancer growing or spreading.</dd><dt>Hazard ratio:</dt> <dd>A measure of relative risk over time; 0.41 means the chance of progression or death at any point was about 41% of that in the comparison group.</dd><dt>PD-L1 combined positive score:</dt> <dd>A lab measure of the PD-L1 protein in a tumor, used to decide whether immunotherapy is likely to help.</dd></dl>
     <h4>Why it was picked</h4><p>A phase 3 randomised trial of an antibody-drug conjugate in untreated advanced triple-negative breast cancer tests it against chemotherapy in a hard-to-treat disease, though it was already featured.</p>
     </div></div>
+    
     <div class="src">Fan, L., Li, H., Liu, X., Zhang, Q., Liu, Y., Cui, J., Fu, P., Tong, Z., Yan, M., Wang, H., Huang, J., Yin, Y., Ouyang, Q., Sun, Z., Gu, Y., Liu, X., Luo, T., Wang, S., Han, G., ... Shao, Z. (2026). Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer. <em>The New England Journal of Medicine</em>, NEJMoa2611997. https://doi.org/10.1056/NEJMoa2611997<br><a href="https://doi.org/10.1056/NEJMoa2611997" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="resources" data-editors="1" data-rank="5" data-score="8"
   data-key="https://doi.org/10.1038/s41467-026-80236-x" data-headline="Mixing or rotating crops raises staple crop yields by 18–38% in most farmland worldwide" data-url="https://doi.org/10.1038/s41467-026-80236-x" data-cite="Jiang, P., Cheng, Y., Hu, J., Liu, Y., Wang, Y., Li, J., Mahemuti, M., Zhang, Y., Guo, J., Fallah, N., Luo, Y., Li, C., Xie, G., Liao, C., Zhang, J., Rong, X., Nie, J., Uwiragiye, Y., Peng, J., &amp; Luo, G. (2026). Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis. Nature Communications. https://doi.org/10.1038/s41467-026-80236-x"
-  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Communications" data-date="Dec 13, 2026"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Communications" data-date="13 Dec 2026"
   data-report="reports/2026-12-14.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Intercropping_coconut_n_Tagetes_erecta.jpg/960px-Intercropping_coconut_n_Tagetes_erecta.jpg"
   data-title="Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis" data-year="2026" data-doi="10.1038/s41467-026-80236-x" data-acount="20"
   data-authors="Pan Jiang|Yi Cheng|Jinmeng Hu|Yao Liu|Yizhe Wang|Junru Li|Mukedaisi Mahemuti|Yuping Zhang|Junjie Guo|Nyumah Fallah|Yuhan Luo|Changjian Li|Guixian Xie|Chaolin Liao|Jianglin Zhang|Xiangmin Rong|Jun Nie|Yves Uwiragiye|Jianwei Peng|Gongwen Luo" data-alast="">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Mixing or rotating crops raises staple crop yields by 18–38% in most farmland worldwide</h3>
       <p class="lede">Farmers can grow more than one crop in the same field, either at the same time (intercropping) or one after another across seasons (crop rotation).</p>
-      <div class="meta"><span>Nature Communications · Dec 13, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 13 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis”<br>Published Dec 13, 2026</p>
+    <p class="orig">Original title: “Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis”<br>Published 13 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Farmers can grow more than one crop in the same field, either at the same time (intercropping) or one after another across seasons (crop rotation). Whether these diversified systems really boost yields around the world has been unclear. The researchers wanted to know how large the gains are and where they apply.</p><p>They ran a meta-analysis, which pools results from many earlier studies. It covered 5,822 comparisons between diversified and simpler cropping. The results suggest that intercropping and crop rotation tailored to local conditions raise yields by 18–38%. The benefits could apply across more than 96% of global cropland, though the size of the gain depends on the context.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>Feeding a growing population without clearing more land requires getting more food from existing fields. This work suggests that changing which crops are grown together or in sequence could help, if the practices are matched to local conditions. It also gives a global picture of where such approaches are likely to work.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Intercropping:</dt> <dd>Growing two or more crops together in the same field at the same time.</dd><dt>Crop rotation:</dt> <dd>Growing different crops on the same field in successive seasons or years.</dd><dt>Meta-analysis:</dt> <dd>A statistical method that combines results from many separate studies to find an overall pattern.</dd><dt>Staple crops:</dt> <dd>Major crops that supply much of people&#39;s basic food, such as cereals.</dd></dl>
     <h4>Why it was picked</h4><p>A global meta-analysis of 5,822 comparisons finds that locally tailored intercropping and rotation raise staple crop yields by 18–38%, which matters broadly for food security and sustainable agriculture, and it is new.</p>
     </div></div>
+    
     <div class="src">Jiang, P., Cheng, Y., Hu, J., Liu, Y., Wang, Y., Li, J., Mahemuti, M., Zhang, Y., Guo, J., Fallah, N., Luo, Y., Li, C., Xie, G., Liao, C., Zhang, J., Rong, X., Nie, J., Uwiragiye, Y., Peng, J., &amp; Luo, G. (2026). Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80236-x<br><a href="https://doi.org/10.1038/s41467-026-80236-x" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="organismal" data-editors="1" data-rank="6" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11383-w" data-headline="Ancient DNA shows some European dog breeds split into distinct lines centuries before official recognition" data-url="https://doi.org/10.1038/s41586-026-11383-w" data-cite="Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. Nature. https://doi.org/10.1038/s41586-026-11383-w"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="Dec 9, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Dog_Skull_Roman.JPG/960px-Dog_Skull_Roman.JPG"
   data-title="Lineages leading to European dog breeds diverged by the high Middle Ages" data-year="2026" data-doi="10.1038/s41586-026-11383-w" data-acount="20"
   data-authors="Laura Botigué|Laura Winkelbach|Thomas Bertino|Peter Z. Schall|Alice Iob|Oriol Rocabert|Manuel Piñero|Valeska Becker|Sílvia Albizuri|Jordi Nadal|Annamária Bárány|Zsuzsanna Hajnal|István Koncz|Gergely Szenthe|Béla Miklós Szőke|Timo Seregély|Helmut Hemmer|Joachim Burger|Krishna R. Veeramah|Jeffrey M. Kidd" data-alast="">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Ancient DNA shows some European dog breeds split into distinct lines centuries before official recognition</h3>
       <p class="lede">Modern dog breeds are often thought of as recent inventions, with formal breed standards and kennel clubs only appearing in recent centuries.</p>
-      <div class="meta"><span>Nature · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Lineages leading to European dog breeds diverged by the high Middle Ages”<br>Published Dec 9, 2026 · Also featured on Dec 10, 2026</p>
+    <p class="orig">Original title: “Lineages leading to European dog breeds diverged by the high Middle Ages”<br>Published 9 Dec 2026 · Also featured on 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Modern dog breeds are often thought of as recent inventions, with formal breed standards and kennel clubs only appearing in recent centuries. The researchers asked when the family lines that led to today&#39;s European breeds actually began to separate from one another.</p><p>They analysed the full genetic material (genomes) of 51 ancient dogs and traced the genetic history leading to modern European breeds. They found that the lineages behind European breeds had diverged by the high Middle Ages, and that some breeds were already well established hundreds of years before they were officially recognized.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>The work suggests that the roots of many dog breeds go back much further than the formal breed registries of recent times. It shows how ancient DNA can help reconstruct the history of animals that people shaped through breeding.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Palaeogenomics:</dt> <dd>The study of whole genomes recovered from ancient remains, used to reconstruct the past.</dd><dt>Lineage:</dt> <dd>A line of descent connecting ancestors to their later descendants.</dd><dt>High Middle Ages:</dt> <dd>A period of European history, roughly the 11th to 13th centuries.</dd></dl>
     <h4>Why it was picked</h4><p>A palaeogenomic analysis of 51 ancient dog genomes shows European breed lineages diverged by the high Middle Ages, hundreds of years before breeds were formally recognised, which is a novel finding with wide appeal.</p>
     </div></div>
+    
     <div class="src">Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11383-w<br><a href="https://doi.org/10.1038/s41586-026-11383-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -621,10 +655,10 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <h2 class="by-topic">More by topic</h2>
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p8" data-topic="physics" data-editors="0" data-rank="8" data-score="8"
-  data-key="https://doi.org/10.1103/w6hn-r9n4" data-headline="Aluminum ion clock reaches precision of 4.8 parts in ten quintillion" data-url="https://doi.org/10.1103/w6hn-r9n4" data-cite="Ma, Z., Pang, L., Wang, B., Wang, Z., Wei, S., Liu, Y., Gao, Y., Yang, X., Liu, H., Yuan, W., Deng, K., Zhang, J., Lu, Z., Han, H., Tang, L., &amp; Luo, J. (2026). ${^{27}\mathrm{A}\mathrm{l}}^{+}$ Ion Optical Clock with a Fractional Systematic Uncertainty of $4.8×{10}^{−19}$. Physical Review Letters, 137(24), 243603. https://doi.org/10.1103/w6hn-r9n4"
-  data-topicname="Physics" data-journal="Physical Review Letters" data-date="Dec 9, 2026"
+  data-key="https://doi.org/10.1103/w6hn-r9n4" data-headline="Aluminum ion clock reaches precision of 4.8 parts in ten quintillion" data-url="https://doi.org/10.1103/w6hn-r9n4" data-cite="Ma, Z., Pang, L., Wang, B., Wang, Z., Wei, S., Liu, Y., Gao, Y., Yang, X., Liu, H., Yuan, W., Deng, K., Zhang, J., Lu, Z., Han, H., Tang, L., &amp; Luo, J. (2026). ²⁷Al⁺ Ion Optical Clock with a Fractional Systematic Uncertainty of 4.8×10−19. Physical Review Letters, 137(24), 243603. https://doi.org/10.1103/w6hn-r9n4"
+  data-topicname="Physics" data-journal="Physical Review Letters" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/LTQ_Top_Cover.jpg/960px-LTQ_Top_Cover.jpg"
-  data-title="${^{27}\mathrm{A}\mathrm{l}}^{+}$ Ion Optical Clock with a Fractional Systematic Uncertainty of $4.8×{10}^{−19}$" data-year="2026" data-doi="10.1103/w6hn-r9n4" data-acount="16"
+  data-title="²⁷Al⁺ Ion Optical Clock with a Fractional Systematic Uncertainty of 4.8×10−19" data-year="2026" data-doi="10.1103/w6hn-r9n4" data-acount="16"
   data-authors="Zhiyu Ma|Liren Pang|Biao Wang|Zhiyuan Wang|Songquan Wei|Yehan Liu|Yiming Gao|Xiaoyi Yang|Hongli Liu|Wenhao Yuan|Ke Deng|Jie Zhang|Zehuang Lu|Huili Han|Liyan Tang|Jun Luo" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Aluminum ion clock reaches precision of 4.8 parts in ten quintillion</h3>
       <p class="lede">The researchers built and tested an optical clock based on a single charged aluminum atom (an aluminum-27 ion). Aluminum ions are hard to probe directly, so the clock uses a technique called quantum logic spectroscopy.</p>
-      <div class="meta"><span>Physical Review Letters · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Physical Review Letters · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “${^{27}\mathrm{A}\mathrm{l}}^{+}$ Ion Optical Clock with a Fractional Systematic Uncertainty of $4.8×{10}^{−19}$”<br>Published Dec 9, 2026 · Also featured on Dec 11, 2026</p>
+    <p class="orig">Original title: “²⁷Al⁺ Ion Optical Clock with a Fractional Systematic Uncertainty of 4.8×10−19”<br>Published 9 Dec 2026 · Also featured on 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The researchers built and tested an optical clock based on a single charged aluminum atom (an aluminum-27 ion). Aluminum ions are hard to probe directly, so the clock uses a technique called quantum logic spectroscopy. A second ion, magnesium-25, sits next to the aluminum and acts as a helper: it reads out the aluminum&#39;s state and helps cool it.</p><p>The team reports several improvements to the setup, including one that deals with population slowly leaking among tiny energy sublevels of the magnesium ion&#39;s ground states. With these changes they evaluated how large the clock&#39;s systematic errors (consistent, built-in offsets in its ticking rate) could be. They put the total at a fractional uncertainty of 4.8 × 10^-19, meaning the clock&#39;s rate is understood to better than about five parts in ten quintillion. The abstract provided is cut short, so further details are not available.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Optical clocks keep time by the extremely fast oscillations of light interacting with atoms, and the best ones are used to test physics and to redefine the second. Aluminum ion clocks are especially valued because their ticking is little disturbed by outside influences, so pushing their uncertainty lower sets a high bar for timekeeping and for sensitive tests of fundamental physics.</p>
@@ -659,14 +694,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Optical clock:</dt> <dd>A clock that counts the very rapid oscillations of light tuned to a specific atomic transition, allowing far finer time resolution than microwave clocks.</dd><dt>Quantum logic spectroscopy:</dt> <dd>A method where a well-controlled helper ion is used to cool and read out a second ion that is difficult to handle directly.</dd><dt>Fractional systematic uncertainty:</dt> <dd>How large the possible consistent error in the clock&#39;s frequency is, expressed as a fraction of the frequency itself.</dd><dt>Zeeman sublevels:</dt> <dd>Slightly different energy states of an atom that split apart in a magnetic field, depending on the atom&#39;s magnetic orientation.</dd></dl>
     <h4>Why it was picked</h4><p>An Al+ optical clock with fractional systematic uncertainty of 4.8×10^-19 is a major precision-metrology milestone.</p>
     </div></div>
-    <div class="src">Ma, Z., Pang, L., Wang, B., Wang, Z., Wei, S., Liu, Y., Gao, Y., Yang, X., Liu, H., Yuan, W., Deng, K., Zhang, J., Lu, Z., Han, H., Tang, L., &amp; Luo, J. (2026). ${^{27}\mathrm{A}\mathrm{l}}^{+}$ Ion Optical Clock with a Fractional Systematic Uncertainty of $4.8×{10}^{−19}$. <em>Physical Review Letters</em>, 137(24), 243603. https://doi.org/10.1103/w6hn-r9n4<br><a href="https://doi.org/10.1103/w6hn-r9n4" target="_blank" rel="noopener">Read the original</a></div>
+    
+    <div class="src">Ma, Z., Pang, L., Wang, B., Wang, Z., Wei, S., Liu, Y., Gao, Y., Yang, X., Liu, H., Yuan, W., Deng, K., Zhang, J., Lu, Z., Han, H., Tang, L., &amp; Luo, J. (2026). ²⁷Al⁺ Ion Optical Clock with a Fractional Systematic Uncertainty of 4.8×10−19. <em>Physical Review Letters</em>, 137(24), 243603. https://doi.org/10.1103/w6hn-r9n4<br><a href="https://doi.org/10.1103/w6hn-r9n4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
 </article>
 
 <article class="card tap" id="p11" data-topic="chemistry" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.1038/s41557-026-02295-3" data-headline="Cobalt catalyst steers plastic building blocks into an orderly pattern during radical polymerization" data-url="https://doi.org/10.1038/s41557-026-02295-3" data-cite="Li, X., Li, J., Wang, D., Zhang, X. P., &amp; Niu, J. (2026). Stereoselective radical polymerization mediated by organocobalt complexes. Nature Chemistry. https://doi.org/10.1038/s41557-026-02295-3"
-  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Dec 11, 2026"
+  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="11 Dec 2026"
   data-report="reports/2026-12-14.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Polypropylene_Pellets_-_DPLA_-_f7c2fa29d14525ce21219452f4a1a316.jpg/960px-Polypropylene_Pellets_-_DPLA_-_f7c2fa29d14525ce21219452f4a1a316.jpg"
   data-title="Stereoselective radical polymerization mediated by organocobalt complexes" data-year="2026" data-doi="10.1038/s41557-026-02295-3" data-acount="5"
   data-authors="Xiaonan Li|Jiayuan Li|Duo-Sheng Wang|X. Peter Zhang|Jia Niu" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Cobalt catalyst steers plastic building blocks into an orderly pattern during radical polymerization</h3>
       <p class="lede">Plastics like acrylics are chains of repeating units, and the way side groups are arranged along the chain (called tacticity) affects how the material behaves.</p>
-      <div class="meta"><span>Nature Chemistry · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Chemistry · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Stereoselective radical polymerization mediated by organocobalt complexes”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Stereoselective radical polymerization mediated by organocobalt complexes”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Plastics like acrylics are chains of repeating units, and the way side groups are arranged along the chain (called tacticity) affects how the material behaves. Radical polymerization is a popular way to make these chains because it works with many starting molecules, but the growing chain end is a highly reactive carbon radical whose shape is hard to control, so the arrangement is usually fairly random.</p><p>The researchers used cobalt complexes held in a porphyrin ring ligand carrying amide groups. These groups form hydrogen bonds that hold the incoming monomer and the growing chain end in a set position, so each new unit adds in a repeating alternating pattern (syndiotactic). With light-driven polymerization, this worked for many methacrylates and for simple acrylates, giving high conversion and chains of similar length. Reported selectivity reached up to 92 percent rr for methacrylates and 82 percent r for acrylates. They also converted commercial poly(methyl methacrylate) into a syndiotactic version, and showed that changing tacticity tunes material properties without changing the chemical makeup.<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>Being able to set the 3D arrangement of a plastic while keeping the easy, widely used radical method could let chemists tune properties like those of everyday acrylics without changing the ingredients. Upcycling existing commercial plastic into a different-property version is also a possible route to getting more value from it.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Tacticity:</dt> <dd>The pattern in which side groups are oriented along a polymer chain, for example random or alternating.</dd><dt>Syndiotactic:</dt> <dd>A tacticity in which side groups alternate regularly from one side of the chain to the other.</dd><dt>Radical polymerization:</dt> <dd>Building a polymer by adding monomers to a chain end that carries an unpaired electron.</dd><dt>Porphyrin:</dt> <dd>A ring-shaped molecule that can hold a metal atom such as cobalt at its centre.</dd><dt>Second coordination sphere:</dt> <dd>Parts of a ligand near a metal that influence reactions through interactions like hydrogen bonds, without binding the metal directly.</dd><dt>Dispersity:</dt> <dd>A measure of how similar the polymer chain lengths are; narrow means they are close in size.</dd></dl>
     <h4>Why it was picked</h4><p>Stereocontrolled radical polymerisation with cobalt complexes tackles the long-standing problem of controlling tacticity and also allows PMMA upcycling.</p>
     </div></div>
+    
     <div class="src">Li, X., Li, J., Wang, D., Zhang, X. P., &amp; Niu, J. (2026). Stereoselective radical polymerization mediated by organocobalt complexes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02295-3<br><a href="https://doi.org/10.1038/s41557-026-02295-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="computing" data-editors="0" data-rank="13" data-score="6"
   data-key="https://doi.org/10.1001/jama.2026.24600" data-headline="JAMA corrects funding list and a data table in a blood test study" data-url="https://doi.org/10.1001/jama.2026.24600" data-cite="Missing Information in End Matter and Errors in eTable. (2026). JAMA, 336(22), 2112. https://doi.org/10.1001/jama.2026.24600"
-  data-topicname="Computer Science &amp; IT" data-journal="JAMA" data-date="Dec 8, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="JAMA" data-date="8 Dec 2026"
   data-report="reports/2026-12-14.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Complete_blood_count_and_differential.jpg/960px-Complete_blood_count_and_differential.jpg"
   data-title="Missing Information in End Matter and Errors in eTable" data-year="2026" data-doi="10.1001/jama.2026.24600" data-acount="0"
   data-authors="" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">JAMA corrects funding list and a data table in a blood test study</h3>
       <p class="lede">This is a correction notice, not a new study. It concerns an earlier JAMA paper on whether a blood test measuring p-tau217, a protein linked to Alzheimer&#39;s disease, can predict who goes on to develop cognitive impairment.</p>
-      <div class="meta"><span>JAMA · Dec 8, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>JAMA · 8 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Missing Information in End Matter and Errors in eTable”<br>Published Dec 8, 2026</p>
+    <p class="orig">Original title: “Missing Information in End Matter and Errors in eTable”<br>Published 8 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>This is a correction notice, not a new study. It concerns an earlier JAMA paper on whether a blood test measuring p-tau217, a protein linked to Alzheimer&#39;s disease, can predict who goes on to develop cognitive impairment.</p><p>The journal fixed two things in that paper. It added funders that had been left out of the Funding/Support section, and it replaced incorrect data in eTable 13, a table in the online supplement. The notice does not say what the corrected numbers are or whether the paper&#39;s main conclusions change.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Funding disclosures let readers see who paid for research, which helps them judge possible conflicts of interest. Corrections to data tables keep the scientific record accurate, even when the errors are in supporting material.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>p-tau217:</dt> <dd>A form of the tau protein with a phosphate group attached, which can be measured in blood and is linked to Alzheimer&#39;s disease.</dd><dt>eTable:</dt> <dd>A table published online in a paper&#39;s supplementary material rather than in the main article.</dd><dt>Funding/Support section:</dt> <dd>The part of a paper that names the organizations that paid for the research.</dd></dl>
     <h4>Why it was picked</h4><p>A statistical-physics account of why neural networks generalise beyond overfitting, tying broken ergodicity to a central puzzle in machine learning.</p>
     </div></div>
+    
     <div class="src">Missing Information in End Matter and Errors in eTable. (2026). <em>JAMA</em>, 336(22), 2112. https://doi.org/10.1001/jama.2026.24600<br><a href="https://doi.org/10.1001/jama.2026.24600" target="_blank" rel="noopener">Read the original</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/13756191" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p9" data-topic="astronomy" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1038/s41586-026-11364-z" data-headline="Giant bubbles blown by dying stars may explain the Milky Way&#39;s wavy gas strip" data-url="https://doi.org/10.1038/s41586-026-11364-z" data-cite="Wang, T., Yuan, H., Chen, B., Huang, B., Liu, J., Tsai, C., Wang, S., Zhang, R., Xiao, K., &amp; Gu, H. (2026). Superbubble breakout shapes the Milky Way and the Radcliffe Wave. Nature, 660(8144), 362-367. https://doi.org/10.1038/s41586-026-11364-z"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature" data-date="Dec 9, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Night_Sky_from_Hawai%E2%80%98i_and_Chile_%28iotw2225c%29.jpg/960px-Night_Sky_from_Hawai%E2%80%98i_and_Chile_%28iotw2225c%29.jpg"
   data-title="Superbubble breakout shapes the Milky Way and the Radcliffe Wave" data-year="2026" data-doi="10.1038/s41586-026-11364-z" data-acount="10"
   data-authors="Tao Wang|Haibo Yuan|Bingqiu Chen|Bowen Huang|Jifeng Liu|Chao-Wei Tsai|Shuaicong Wang|Ruoyi Zhang|Kai Xiao|Hongrui Gu" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Giant bubbles blown by dying stars may explain the Milky Way&#39;s wavy gas strip</h3>
       <p class="lede">Astronomers have long asked how much the energy and push from massive stars (stellar feedback) shapes the gas between stars on scales of thousands of light-years.</p>
-      <div class="meta"><span>Nature · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Superbubble breakout shapes the Milky Way and the Radcliffe Wave”<br>Published Dec 9, 2026 · Also featured on Dec 11, 2026</p>
+    <p class="orig">Original title: “Superbubble breakout shapes the Milky Way and the Radcliffe Wave”<br>Published 9 Dec 2026 · Also featured on 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Astronomers have long asked how much the energy and push from massive stars (stellar feedback) shapes the gas between stars on scales of thousands of light-years. One striking structure is the Radcliffe Wave, a long, wavy band of gas near the Sun that was seen as a giant ripple in the galaxy&#39;s disk.</p><p>The team used a detailed 3D map of dust in the Milky Way to count superbubbles, which are huge cavities carved out by groups of massive stars. They found 30 that are breaking through the galactic disk, so the disk looks like a network of voids and shells. They argue the Radcliffe Wave is not one coherent ripple but a line-of-sight overlap of several superbubbles that open in alternating directions, which creates the up-and-down look and its motions.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>The result suggests that stars themselves, not only large-scale waves or gravity, strongly shape the gas structure around us. It offers a simpler explanation for a puzzling feature and a way to read other wavy gas structures in the galaxy. It also ties our galaxy to similar bubbly patterns seen in other galaxies.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Superbubble:</dt> <dd>A giant cavity of hot, thin gas blown out by the winds and explosions of many massive stars.</dd><dt>Stellar feedback:</dt> <dd>Energy and momentum that massive stars release into surrounding gas, which can stir, heat or push it away.</dd><dt>Interstellar medium:</dt> <dd>The gas and dust that fill the space between stars.</dd><dt>Radcliffe Wave:</dt> <dd>A long, wavy band of star-forming gas near the Sun that was previously seen as a galaxy-scale oscillation.</dd><dt>Dust extinction map:</dt> <dd>A 3D map made from how much starlight is dimmed by dust, used to trace where gas and dust lie.</dd></dl>
     <h4>Why it was picked</h4><p>Shows the Milky Way&#39;s interstellar medium is bubble-dominated and that superbubble breakout shapes the Radcliffe Wave, addressing an open question about stellar feedback.</p>
     </div></div>
+    
     <div class="src">Wang, T., Yuan, H., Chen, B., Huang, B., Liu, J., Tsai, C., Wang, S., Zhang, R., Xiao, K., &amp; Gu, H. (2026). Superbubble breakout shapes the Milky Way and the Radcliffe Wave. <em>Nature</em>, 660(8144), 362-367. https://doi.org/10.1038/s41586-026-11364-z<br><a href="https://doi.org/10.1038/s41586-026-11364-z" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p15" data-topic="materials" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1038/s41563-026-02818-w" data-headline="Copper ions let cheap lithium salts store charge as battery cathodes" data-url="https://doi.org/10.1038/s41563-026-02818-w" data-cite="Yu, M., Wang, J., Liu, X., Li, B., Hao, H., Kao, H., Huang, J., Yadav, A. K., Zhang, N., Zhang, W., Zhang, Q., Wang, T., Li, M., Lu, M., Jung, M. S., Xue, Z., Cho, Y., Kim, M., Feng, G., ... Ji, X. (2026). Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes. Nature Materials. https://doi.org/10.1038/s41563-026-02818-w"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="Dec 7, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="7 Dec 2026"
   data-report="reports/2026-12-14.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Cathode_materials.jpg/500px-Cathode_materials.jpg"
   data-title="Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes" data-year="2026" data-doi="10.1038/s41563-026-02818-w" data-acount="39"
   data-authors="Mingliang Yu|Jing Wang|Xiaolin Liu|Bo Li|Hongchang Hao|Hsin-Mei Kao|Jinghao Huang|Ankit Kumar Yadav|Nan Zhang|Weiran Zhang|Qiu Zhang|Tengrui Wang|Matthew Li|Mu-huai Lu|Min Soo Jung|Zhichen Xue|Yukio Cho|Min-Jae Kim|Guangxia Feng|Junyan Li" data-alast="Xiulei Ji">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Copper ions let cheap lithium salts store charge as battery cathodes</h3>
       <p class="lede">Many high-energy battery cathodes (the electrode that holds lithium during discharge) are layered materials that rely on costly nickel and cobalt.</p>
-      <div class="meta"><span>Nature Materials · Dec 7, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Materials · 7 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes”<br>Published Dec 7, 2026 · Also featured on Dec 8, 2026</p>
+    <p class="orig">Original title: “Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes”<br>Published 7 Dec 2026 · Also featured on 8 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many high-energy battery cathodes (the electrode that holds lithium during discharge) are layered materials that rely on costly nickel and cobalt. The researchers asked whether very cheap lithium salts, lithium carbonate and lithium sulfate, could serve as cathodes instead. Normally these salts are not useful for this job.</p><p>They implanted copper ions into the two salts, which activated anionic redox. That means the charge-storing reactions happen on the negatively charged part of the compound (the carbonate or sulfate) rather than on a metal. The abstract reports that this reaction became reversible, and that the cathodes could be cycled for an extended period while offering high energy. It does not give specific numbers.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>If cheap lithium salts can work as cathodes, batteries might depend less on expensive nickel and cobalt. This could lower cost while keeping high energy storage. It also suggests a new way to make materials that were thought to be inactive useful.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Cathode:</dt> <dd>The battery electrode that takes up lithium ions and electrons when the battery discharges.</dd><dt>Anionic redox:</dt> <dd>Charge storage that happens on negatively charged ions in the material, rather than on a metal such as nickel or cobalt.</dd><dt>Ion implantation:</dt> <dd>Firing ions of an element, here copper, into a material so they become embedded and change its behavior.</dd><dt>Layered cathode:</dt> <dd>A common type of cathode with stacked sheets of metal oxide that lithium moves between.</dd></dl>
     <h4>Why it was picked</h4><p>Cu-ion implantation activates reversible anionic redox in cheap lithium salts, pointing to low-cost high-energy battery cathodes.</p>
     </div></div>
+    
     <div class="src">Yu, M., Wang, J., Liu, X., Li, B., Hao, H., Kao, H., Huang, J., Yadav, A. K., Zhang, N., Zhang, W., Zhang, Q., Wang, T., Li, M., Lu, M., Jung, M. S., Xue, Z., Cho, Y., Kim, M., Feng, G., ... Ji, X. (2026). Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02818-w<br><a href="https://doi.org/10.1038/s41563-026-02818-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="core_engineering" data-editors="0" data-rank="16" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aej4830" data-headline="Training a device&#39;s nonlinear response, not just its weights, lets small hardware networks learn well" data-url="https://doi.org/10.1126/sciadv.aej4830" data-cite="Taglietti, F., Pulici, A., Roxburgh, M., Seguini, G., Vidamour, I., Urban, F., Chen, X., Balducci, F., Franco, E., Laus, M., Menzel, S., Vasilaki, E., Perego, M., Hayward, T. J., Fanciulli, M., &amp; Gartside, J. C. (2026). Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks. Science Advances, 12(50), eaej4830. https://doi.org/10.1126/sciadv.aej4830"
-  data-topicname="Core Engineering" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Core Engineering" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-14.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Wafer_with_Pentium_chips.jpg/960px-Wafer_with_Pentium_chips.jpg"
   data-title="Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks" data-year="2026" data-doi="10.1126/sciadv.aej4830" data-acount="16"
   data-authors="Fabiana Taglietti|Andrea Pulici|Maxwell Roxburgh|Gabriele Seguini|Ian Vidamour|Francesca Urban|Xing Chen|Federico Balducci|Edoardo Franco|Michele Laus|Stephan Menzel|Eleni Vasilaki|Michele Perego|Thomas J. Hayward|Marco Fanciulli|Jack C. Gartside" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Training a device&#39;s nonlinear response, not just its weights, lets small hardware networks learn well</h3>
       <p class="lede">Most neural networks built from physical devices learn by adjusting simple linear weights, while the nonlinear behavior of each device stays fixed.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Most neural networks built from physical devices learn by adjusting simple linear weights, while the nonlinear behavior of each device stays fixed. The researchers asked whether doing the opposite would work better: training the nonlinear response itself. This is the idea behind Kolmogorov-Arnold networks (KANs), which learn the shape of the functions on their connections.</p><p>They built physical KANs from silicon devices they call SYNEs. The devices run at room temperature, use microampere currents and operate at 2 megahertz, using about 750 femtojoules per single-device nonlinear operation. They showed no observed degradation over months. The team tested the networks on fitting nonlinear functions, classification, and predicting lithium-ion battery behavior from noisy sensor data. The physical KANs beat standard multilayer perceptrons with the same number of parameters on a range of tasks, with up to 100 times fewer parameters needed.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>Computing with physical devices could be much more energy-efficient than running neural networks on conventional chips. This work suggests that making use of each device&#39;s own nonlinear behavior could shrink the hardware needed for a given task. That could help build compact learning systems.</p>
@@ -879,6 +924,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Kolmogorov-Arnold network (KAN):</dt> <dd>A neural network that learns the shape of the functions on its connections, rather than only learning numerical weights.</dd><dt>Multilayer perceptron:</dt> <dd>The standard neural network design, with learned linear weights and fixed nonlinear activation steps.</dd><dt>Nonlinearity:</dt> <dd>A response where the output is not simply proportional to the input, which lets networks learn complex patterns.</dd><dt>SYNE (synaptic nonlinear element):</dt> <dd>The authors&#39; silicon-on-insulator device whose nonlinear response can be trained and acts as a network connection.</dd><dt>Time-multiplexed:</dt> <dd>Reusing the same physical device for different parts of a computation one after another.</dd></dl>
     <h4>Why it was picked</h4><p>Physical Kolmogorov-Arnold networks demonstrated experimentally in silicon devices deliver better performance per physical resource, at about 750 femtojoules per operation.</p>
     </div></div>
+    
     <div class="src">Taglietti, F., Pulici, A., Roxburgh, M., Seguini, G., Vidamour, I., Urban, F., Chen, X., Balducci, F., Franco, E., Laus, M., Menzel, S., Vasilaki, E., Perego, M., Hayward, T. J., Fanciulli, M., &amp; Gartside, J. C. (2026). Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks. <em>Science Advances</em>, 12(50), eaej4830. https://doi.org/10.1126/sciadv.aej4830<br><a href="https://doi.org/10.1126/sciadv.aej4830" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aej4830" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -886,7 +932,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="applied_tech" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aeh7110" data-headline="Magnet-powered soft gel delivers wireless electrical pulses that help injured spinal cords regrow in rats and dogs" data-url="https://doi.org/10.1126/sciadv.aeh7110" data-cite="Ling, Q., Guo, W., Li, H., Lin, J., Hu, Y., Wang, C., Zhang, J., Feng, Q., Zhang, K., &amp; Bian, L. (2026). Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface. Science Advances, 12(50), eaeh7110. https://doi.org/10.1126/sciadv.aeh7110"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-14.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Notice_Board_of_Department_of_Biomedical_Engineering_%28BME%29%2C_BUET.jpg/960px-Notice_Board_of_Department_of_Biomedical_Engineering_%28BME%29%2C_BUET.jpg"
   data-title="Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface" data-year="2026" data-doi="10.1126/sciadv.aeh7110" data-acount="10"
   data-authors="Qiangjun Ling|Weitang Guo|Hao Li|Jiali Lin|Yuan Hu|Chen Wang|Junji Zhang|Qian Feng|Kunyu Zhang|Liming Bian" data-alast="">
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Magnet-powered soft gel delivers wireless electrical pulses that help injured spinal cords regrow in rats and dogs</h3>
       <p class="lede">Spinal cord injuries often cause lasting disability, and few treatments restore nerve connections.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Spinal cord injuries often cause lasting disability, and few treatments restore nerve connections. Electrical stimulation can help nerves regrow, but wired electrodes are stiff, invasive and fit poorly in the delicate 3D tissue of the spine. The researchers built a soft gel, called Mag-e-Gel, that makes its own small electrical currents when a rotating magnetic field is applied from outside the body, so no wires are needed.</p><p>The gel has a web of electrically conductive polymer running through a soft, cell-friendly gel that carries neural stem cells (cells that can turn into nerve cells). The conductive web wraps around the cells, so the currents arise right next to their membranes. These currents switched on a growth-related signalling pathway (Wnt/β-catenin) and raised levels of a protein called t-PA in the stem cells. This promoted nerve fibre growth and reduced scar tissue. In rat and dog spinal injury models, the gel with the magnetic field led to more nerve cell maturation, longer nerve fibres, renewed connections between nerves and better movement recovery.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>Wired stimulators are hard to use in the spinal cord, so a soft implant that is powered remotely by a magnetic field could be a gentler way to deliver electrical therapy. Showing benefits in both rats and dogs makes the approach more convincing than a single small-animal test. It is still an early step toward any human treatment.</p>
@@ -923,6 +970,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Magnetoelectric generator:</dt> <dd>A material that turns a changing magnetic field into electrical current.</dd><dt>Hydrogel:</dt> <dd>A soft, water-rich, jelly-like material that can hold cells and mimic body tissue.</dd><dt>Neural stem cells:</dt> <dd>Immature cells that can develop into nerve cells and their support cells.</dd><dt>Wnt/β-catenin signaling:</dt> <dd>A cell communication pathway that helps control growth and specialization.</dd><dt>t-PA (tissue-type plasminogen activator):</dt> <dd>A protein that here helped promote nerve fibre growth and limit scarring.</dd></dl>
     <h4>Why it was picked</h4><p>A wireless magnetoelectric hydrogel for spinal cord regeneration gives localised electrical stimulation in situ without rigid wired electrodes.</p>
     </div></div>
+    
     <div class="src">Ling, Q., Guo, W., Li, H., Lin, J., Hu, Y., Wang, C., Zhang, J., Feng, Q., Zhang, K., &amp; Bian, L. (2026). Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface. <em>Science Advances</em>, 12(50), eaeh7110. https://doi.org/10.1126/sciadv.aeh7110<br><a href="https://doi.org/10.1126/sciadv.aeh7110" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aeh7110" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -930,7 +978,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p10" data-topic="cell_molecular" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1038/s41586-026-11404-8" data-headline="Two backup genes hide tumours from immune attack; deleting both helps immunotherapy work in mice" data-url="https://doi.org/10.1038/s41586-026-11404-8" data-cite="Jiang, A., Kim, S. Y., Shinkre, R., Bersuker, K., Fetterman, R., Thorup, J. R., Damon, A., Nguyen, K., Bi, K., Xie, H., Huang, H., Zhao, X., Tsao, H., Huang, A. Y., Tarantino, G., Perera, J. J., Chinai, J., Chuong, C. L., Cheruiyot, C., ... Manguso, R. T. (2026). Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity. Nature. https://doi.org/10.1038/s41586-026-11404-8"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature" data-date="Dec 9, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Lab_mouse_mg_3244.jpg/960px-Lab_mouse_mg_3244.jpg"
   data-title="Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity" data-year="2026" data-doi="10.1038/s41586-026-11404-8" data-acount="32"
   data-authors="Aiping Jiang|Sarah Y. Kim|Rohan Shinkre|Kirill Bersuker|Rachel Fetterman|John R. Thorup|Amanda Damon|Khanh Nguyen|Kevin Bi|Hongyan Xie|Hai-Tsang Huang|Xu Zhao|Hsiao-Wei Tsao|Amy Y. Huang|Giuseppe Tarantino|Jonathan J. Perera|Jordan Chinai|Cun Lan Chuong|Collins Cheruiyot|Cong Fu" data-alast="Robert T. Manguso">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Two backup genes hide tumours from immune attack; deleting both helps immunotherapy work in mice</h3>
       <p class="lede">Many genes have a near-identical twin (a paralogue) that can cover for them, so knocking out one gene often shows nothing in genetic screens.</p>
-      <div class="meta"><span>Nature · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity”<br>Published Dec 9, 2026 · Also featured on Dec 11, 2026</p>
+    <p class="orig">Original title: “Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity”<br>Published 9 Dec 2026 · Also featured on 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many genes have a near-identical twin (a paralogue) that can cover for them, so knocking out one gene often shows nothing in genetic screens. The researchers asked whether twin genes hide important controls of how tumours escape the immune system. They ran large CRISPR gene-editing screens in living mice with intact immune systems, deleting 2,147 pairs of twin genes in tumour cells while the mice got immune checkpoint blockade (a drug treatment that releases the brakes on T cells).</p><p>Some pairs only helped treatment when both genes were lost. The standout was RNF19A and RNF19B, two enzymes that tag proteins for disposal. Together they send immune-signal receptors, including IFNGR1, IFNGR2, TNFR1 and lymphotoxin-β receptor, to be broken down in the lysosome (the cell&#39;s recycling compartment). Removing both left more receptors on the tumour cell surface, making tumours more sensitive to inflammatory signals and to killing by T cells, and diverse tumours responded better to immunotherapy. Removing both genes in immune cells also helped, by raising surface levels of 4-1BB and IFNGR1 and boosting T cell activity.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>Single-gene screens can miss targets because a backup gene masks the effect. This work shows that deleting gene pairs together can reveal hidden immune regulators. It also points to RNF19A and RNF19B as possible drug targets that could act on both tumour and immune cells.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Paralogue:</dt> <dd>One of a pair of related genes, descended from a common ancestor, that can often do the same job and cover for each other.</dd><dt>Immune checkpoint blockade:</dt> <dd>A cancer treatment that blocks molecular brakes on T cells so they attack tumours more effectively.</dd><dt>E3 ubiquitin ligase:</dt> <dd>An enzyme that attaches a molecular tag to specific proteins, often marking them for breakdown.</dd><dt>CRISPR screen:</dt> <dd>An experiment that uses gene editing to disable many genes and sees which losses change a result.</dd><dt>Syngeneic tumour model:</dt> <dd>Mouse tumour grown in a genetically matched mouse with a working immune system.</dd></dl>
     <h4>Why it was picked</h4><p>In vivo CRISPR screens of 2,147 paralogue pairs reveal RNF19A–RNF19B as redundant suppressors of tumour immunity, a systematic approach to targets that single-gene screens miss.</p>
     </div></div>
+    
     <div class="src">Jiang, A., Kim, S. Y., Shinkre, R., Bersuker, K., Fetterman, R., Thorup, J. R., Damon, A., Nguyen, K., Bi, K., Xie, H., Huang, H., Zhao, X., Tsao, H., Huang, A. Y., Tarantino, G., Perera, J. J., Chinai, J., Chuong, C. L., Cheruiyot, C., ... Manguso, R. T. (2026). Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11404-8<br><a href="https://doi.org/10.1038/s41586-026-11404-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p18" data-topic="ecology" data-editors="0" data-rank="18" data-score="6"
   data-key="https://doi.org/10.1038/s41588-026-02873-8" data-headline="Gene-variant prediction tools flag more variants as harmful in groups missing from clinical databases" data-url="https://doi.org/10.1038/s41588-026-02873-8" data-cite="Pathak, A. K., Bora, N., Badonyi, M., Livesey, B. J., Consortium, S., Ngeow, J., &amp; Marsh, J. A. (2026). Ancestry bias in variant effect predictors. Nature Genetics. https://doi.org/10.1038/s41588-026-02873-8"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Genetics" data-date="Dec 10, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Genetics" data-date="10 Dec 2026"
   data-report="reports/2026-12-14.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/DNBSEQ-G400%282%29.jpg/960px-DNBSEQ-G400%282%29.jpg"
   data-title="Ancestry bias in variant effect predictors" data-year="2026" data-doi="10.1038/s41588-026-02873-8" data-acount="7"
   data-authors="Ankit K. Pathak|Nikita Bora|Mihaly Badonyi|Benjamin J. Livesey|SG10K_Health Consortium|Joanne Ngeow|Joseph A. Marsh" data-alast="">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Gene-variant prediction tools flag more variants as harmful in groups missing from clinical databases</h3>
       <p class="lede">Doctors use computer tools called variant effect predictors to guess whether a small DNA change, which swaps one amino acid in a protein, is harmful.</p>
-      <div class="meta"><span>Nature Genetics · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Ancestry bias in variant effect predictors”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Ancestry bias in variant effect predictors”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Doctors use computer tools called variant effect predictors to guess whether a small DNA change, which swaps one amino acid in a protein, is harmful. Many of these tools learn from clinical records and population databases that mostly contain people of European descent. The researchers asked whether this skew changes the tools&#39; scores for other ancestry groups.</p><p>They ran 55 predictors on variants from 14 ancestry groups, using large public datasets from gnomAD, Mexico and Singapore. To keep groups comparable, they only used variants of similar frequency (0.1% to 1%). Predictors trained on clinical labels varied the most between groups. One, MetaRNN, called about 45% of variants damaging in Indigenous Mexican people but only about 11% in admixed American people. Their scores closely followed how many of each group&#39;s variants had been classified in ClinVar, a clinical database. Tools that never saw human variants, relying on evolutionary or protein information, gave much more even results. Tools tuned on population data fell in between, but most still varied more than the tools without human data.<sup><a href="#ref18">[18]</a></sup></p>
     <h4>Why it matters</h4><p>If a tool flags more harmless variants as damaging in groups that are poorly represented in databases, patients from those groups could be misdiagnosed. The authors argue that clinics should use more tools that do not train on human variant data, and that more diverse databases alone will not fix the problem.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Variant effect predictor (VEP):</dt> <dd>A computer tool that estimates how likely a DNA change is to harm a protein and cause disease.</dd><dt>Missense variant:</dt> <dd>A single DNA change that swaps one amino acid in a protein for another.</dd><dt>Population-free VEP:</dt> <dd>A predictor that does not train on clinical or human population variants, using evolutionary or protein information instead.</dd><dt>ClinVar:</dt> <dd>A public database where clinicians and labs record whether variants are harmful or benign.</dd><dt>Overfitting:</dt> <dd>When a model learns its training examples too closely, so it looks accurate on known cases but does worse on new ones.</dd></dl>
     <h4>Why it was picked</h4><p>An evaluation of 55 variant effect predictors across 14 ancestry groups finds ancestry bias, a significant equity issue for clinical genomics.</p>
     </div></div>
+    
     <div class="src">Pathak, A. K., Bora, N., Badonyi, M., Livesey, B. J., Consortium, S., Ngeow, J., &amp; Marsh, J. A. (2026). Ancestry bias in variant effect predictors. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02873-8<br><a href="https://doi.org/10.1038/s41588-026-02873-8" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41588-026-02873-8" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="therapeutics" data-editors="0" data-rank="7" data-score="8"
   data-key="https://doi.org/10.1056/NEJMoa2600885" data-headline="One azithromycin dose cut cholera infection in children living with patients, a Bangladesh trial found" data-url="https://doi.org/10.1056/NEJMoa2600885" data-cite="Akter, A., Rao, S. R., Bhuiyan, M. T. R., Chac, D., Ahmmed, F., Slater, D. M., Tauheed, I., Khan, A. I., Afrad, M. H., Rahman, S. I. A., Hossain, M. I., LaRocque, R. C., Azman, A. S., Weil, A. A., Qadri, F., Chowdhury, F., &amp; Harris, J. B. (2026). Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera. The New England Journal of Medicine, NEJMoa2600885. https://doi.org/10.1056/NEJMoa2600885"
-  data-topicname="Therapeutics &amp; Care" data-journal="The New England Journal of Medicine" data-date="Dec 9, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="The New England Journal of Medicine" data-date="9 Dec 2026"
   data-report="reports/2026-12-14.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Zithromax_%28Azithromycin%29_tablets.jpg/960px-Zithromax_%28Azithromycin%29_tablets.jpg"
   data-title="Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera" data-year="2026" data-doi="10.1056/NEJMoa2600885" data-acount="17"
   data-authors="Afroza Akter|Sowmya R. Rao|Md. Taufiqur R. Bhuiyan|Denise Chac|Faisal Ahmmed|Damien M. Slater|Imam Tauheed|Ashraful I. Khan|Mokibul Hassan Afrad|Sadia Isfat Ara Rahman|Md. Iqbal Hossain|Regina C. LaRocque|Andrew S. Azman|Ana A. Weil|Firdausi Qadri|Fahima Chowdhury|Jason B. Harris" data-alast="">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">One azithromycin dose cut cholera infection in children living with patients, a Bangladesh trial found</h3>
       <p class="lede">Cholera spreads easily within households, and it was unclear whether giving preventive antibiotics to family members helps.</p>
-      <div class="meta"><span>The New England Journal of Medicine · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The New England Journal of Medicine · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera”<br>Published Dec 9, 2026 · Also featured on Dec 11, 2026</p>
+    <p class="orig">Original title: “Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera”<br>Published 9 Dec 2026 · Also featured on 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Cholera spreads easily within households, and it was unclear whether giving preventive antibiotics to family members helps. Researchers in Bangladesh ran a double-blind trial, meaning neither families nor staff knew who got the drug. It included 627 children aged 1 to 15 living with someone who had cholera. Households were randomly assigned to a single dose of the antibiotic azithromycin or a placebo. The main outcome was a lab-confirmed infection within 7 days.</p><p>Infection occurred in 8.6% of children given azithromycin and 21.4% of those given placebo. Among children who tested negative for cholera at the start, 1 of 274 (0.4%) on azithromycin and 29 of 264 (11.0%) on placebo became infected. No infections were resistant to azithromycin. Four days after the dose, stool samples showed more genes for resistance to macrolides (the antibiotic family azithromycin belongs to) and fewer for some other antibiotic classes. By 6 months, the two groups did not differ much. No immediate reactions needing medical care occurred, and one serious adverse event was judged unrelated to the treatment.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>People living with a cholera patient are at high risk of catching it themselves. This trial suggests that a single cheap oral dose could protect children in that situation. The apparently temporary changes in resistance genes are reassuring, though resistance remains a concern for wider use of antibiotics.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Prophylaxis:</dt> <dd>Treatment given to healthy people to prevent an infection before it develops.</dd><dt>Household contacts:</dt> <dd>People who live with someone who is infected and so are more likely to catch it.</dd><dt>Placebo:</dt> <dd>A dummy treatment with no active drug, used for comparison.</dd><dt>Hazard ratio:</dt> <dd>A measure of relative risk over time. A value of 0.41 means infection risk was about 59% lower in the treated group.</dd><dt>Resistance genes:</dt> <dd>Genes that let bacteria survive particular antibiotics. Metagenomic profiling counts them in stool samples.</dd></dl>
     <h4>Why it was picked</h4><p>A double-blind, household-randomised, placebo-controlled trial in Bangladesh tests single-dose azithromycin prophylaxis for child contacts of cholera patients, a practical public health question.</p>
     </div></div>
+    
     <div class="src">Akter, A., Rao, S. R., Bhuiyan, M. T. R., Chac, D., Ahmmed, F., Slater, D. M., Tauheed, I., Khan, A. I., Afrad, M. H., Rahman, S. I. A., Hossain, M. I., LaRocque, R. C., Azman, A. S., Weil, A. A., Qadri, F., Chowdhury, F., &amp; Harris, J. B. (2026). Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera. <em>The New England Journal of Medicine</em>, NEJMoa2600885. https://doi.org/10.1056/NEJMoa2600885<br><a href="https://doi.org/10.1056/NEJMoa2600885" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="earth_water" data-editors="0" data-rank="12" data-score="6"
   data-key="https://doi.org/10.1038/s41550-026-03020-3" data-headline="Venus&#39;s thick air would have sped up its spin and ended any long habitable period" data-url="https://doi.org/10.1038/s41550-026-03020-3" data-cite="Salazar, A. M., &amp; Wordsworth, R. (2026). No recent long-lived habitable states on Venus due to spin–climate interaction. Nature Astronomy. https://doi.org/10.1038/s41550-026-03020-3"
-  data-topicname="Earth &amp; Water" data-journal="Nature Astronomy" data-date="Dec 7, 2026"
+  data-topicname="Earth &amp; Water" data-journal="Nature Astronomy" data-date="7 Dec 2026"
   data-report="reports/2026-12-14.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/PIA00271_Venus_%28Computer_Simulated_Global_View_of_the_Northern_Hemisphere%29.jpg/960px-PIA00271_Venus_%28Computer_Simulated_Global_View_of_the_Northern_Hemisphere%29.jpg"
   data-title="No recent long-lived habitable states on Venus due to spin–climate interaction" data-year="2026" data-doi="10.1038/s41550-026-03020-3" data-acount="2"
   data-authors="Andrea M. Salazar|Robin Wordsworth" data-alast="">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Venus&#39;s thick air would have sped up its spin and ended any long habitable period</h3>
       <p class="lede">Researchers asked whether Venus could have stayed habitable, with mild enough conditions for liquid water, for a long stretch in its recent past.</p>
-      <div class="meta"><span>Nature Astronomy · Dec 7, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Astronomy · 7 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “No recent long-lived habitable states on Venus due to spin–climate interaction”<br>Published Dec 7, 2026 · Also featured on Dec 9, 2026</p>
+    <p class="orig">Original title: “No recent long-lived habitable states on Venus due to spin–climate interaction”<br>Published 7 Dec 2026 · Also featured on 9 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Researchers asked whether Venus could have stayed habitable, with mild enough conditions for liquid water, for a long stretch in its recent past. Venus rotates extremely slowly, and its climate depends on a protective layer of clouds. The team ran computer simulations that link the planet&#39;s spin to its climate, so each can affect the other.</p><p>In the simulations, Venus&#39;s atmosphere would speed up the planet&#39;s rotation over time. A faster spin would weaken the cloud cover that a habitable climate needs. The authors conclude that Venus probably could not have stayed habitable for long in recent times.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>Whether Venus once had oceans and mild conditions is a major open question about how planets become habitable or lose that ability. This result suggests that the planet&#39;s spin and climate cannot be studied separately. It could also affect how scientists judge which Venus-like planets around other stars might be habitable.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Coupled simulation:</dt> <dd>A computer model in which two processes, here the planet&#39;s rotation and its climate, influence each other as the model runs.</dd><dt>Habitable state:</dt> <dd>A condition in which a planet&#39;s surface is mild enough for liquid water to exist.</dd><dt>Cloud cover:</dt> <dd>The layer of clouds that shapes how much sunlight a planet absorbs and so helps set its temperature.</dd></dl>
     <h4>Why it was picked</h4><p>Coupled spin–climate simulations suggest Venus could not have remained habitable for long, bearing on a long-standing question in planetary evolution.</p>
     </div></div>
+    
     <div class="src">Salazar, A. M., &amp; Wordsworth, R. (2026). No recent long-lived habitable states on Venus due to spin–climate interaction. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03020-3<br><a href="https://doi.org/10.1038/s41550-026-03020-3" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1106,7 +1162,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p14" data-topic="climate" data-editors="0" data-rank="14" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aee9858" data-headline="Air turbulence washes out how particle size affects cloud droplets and brightness" data-url="https://doi.org/10.1126/sciadv.aee9858" data-cite="Gali, K. F., Sadi, H. F., Anderson, J. C., Beeler, P., Wang, A., Richter, D., Shaw, R. A., Yang, F., Cantrell, W., &amp; Fierce, L. (2026). Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties. Science Advances, 12(50), eaee9858. https://doi.org/10.1126/sciadv.aee9858"
-  data-topicname="Climate &amp; Environment" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-14.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/White_Cumulus_Clouds_against_Blue_Sky_%284%29.jpg/960px-White_Cumulus_Clouds_against_Blue_Sky_%284%29.jpg"
   data-title="Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties" data-year="2026" data-doi="10.1126/sciadv.aee9858" data-acount="10"
   data-authors="Kadja Flore Gali|Hamed Fahandezh Sadi|Jesse Charles Anderson|Payton Beeler|Aaron Wang|David Richter|Raymond A. Shaw|Fan Yang|Will Cantrell|Laura Fierce" data-alast="">
@@ -1122,8 +1178,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Air turbulence washes out how particle size affects cloud droplets and brightness</h3>
       <p class="lede">Clouds form when water vapor condenses onto tiny airborne particles called aerosols.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1134,7 +1190,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-14&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 13 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Clouds form when water vapor condenses onto tiny airborne particles called aerosols. Theory says bigger and smaller particles should turn into droplets differently, which should change the sizes of droplets in a cloud and how much light the cloud reflects. The researchers asked whether that size effect actually shows up in real, turbulent clouds.</p><p>They ran experiments in a cloud chamber, a container where cloud-like conditions are created on purpose, and combined them with detailed computer simulations. In most cases they tested, random swings in the air&#39;s moisture level caused by turbulence greatly weakened the link between particle size and the resulting droplet sizes and cloud optical properties. Particle size mattered most only when convection (rising air) was weak and particle numbers were high, because moisture was then scarce and droplets competed for it. Overall, the total number of particles and the moisture level mattered most for cloud behavior.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>Aerosols change how bright clouds are, which affects Earth&#39;s energy balance, and this effect is one of the least certain parts of climate science. These results suggest that, for many conditions, how many particles there are matters more than how big they are. That could help simplify how clouds are represented in climate models.</p>
@@ -1143,6 +1200,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Aerosol:</dt> <dd>A tiny solid or liquid particle floating in the air, such as dust, salt or smoke.</dd><dt>Cloud condensation nuclei (CCN):</dt> <dd>Aerosol particles that water vapor can condense onto to form cloud droplets.</dd><dt>Supersaturation:</dt> <dd>A state where air holds more water vapor than it normally could, which drives droplets to form and grow.</dd><dt>Cloud droplet size distribution:</dt> <dd>The spread of droplet sizes in a cloud, which helps set how much light it reflects.</dd><dt>Cloud chamber:</dt> <dd>A lab container where cloud conditions are recreated and measured under control.</dd></dl>
     <h4>Why it was picked</h4><p>Cloud-chamber experiments plus high-resolution simulations show that turbulence weakens aerosol-size effects on droplet size distributions, helping constrain the uncertain aerosol effect on cloud brightness.</p>
     </div></div>
+    
     <div class="src">Gali, K. F., Sadi, H. F., Anderson, J. C., Beeler, P., Wang, A., Richter, D., Shaw, R. A., Yang, F., Cantrell, W., &amp; Fierce, L. (2026). Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties. <em>Science Advances</em>, 12(50), eaee9858. https://doi.org/10.1126/sciadv.aee9858<br><a href="https://doi.org/10.1126/sciadv.aee9858" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aee9858" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1153,7 +1211,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <section>
   <h2>References</h2>
   <div class="flat refs-wrap">
-  <ol class="refs"><li id="ref1" value="1">Williams, T. N., Amorut, D., Ongodia, P., Connon, R., Okalebo, C. B., Abeso, J., Alaroker, F., Asio, S., Odiit, A., Kiyaga, C., Muhindo, R., Uyoga, S., Mochamah, G., Nyutu, G., Mogaka, C., Muyinda, A., Abongo, G., Maitland, K., Gibb, D. M., ... Alinga, M. (2026). Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02410-4</li><li id="ref2" value="2">Feifel, D., Seynaeve, M., Cubała, W. J., Dunbar, F., Gründer, G., Herrero, R. M. D., Hindocha, C., Liknaitzky, P., McGuigan, S. M., Mehta, S., Pierce, M., Repantis, D., Roberts, C., Wiegand, F., &amp; Conley, R. (2026). Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression. <em>JAMA</em>, 336(22), 2065. https://doi.org/10.1001/jama.2026.18380</li><li id="ref3" value="3">Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11362-1</li><li id="ref4" value="4">Fan, L., Li, H., Liu, X., Zhang, Q., Liu, Y., Cui, J., Fu, P., Tong, Z., Yan, M., Wang, H., Huang, J., Yin, Y., Ouyang, Q., Sun, Z., Gu, Y., Liu, X., Luo, T., Wang, S., Han, G., ... Shao, Z. (2026). Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer. <em>The New England Journal of Medicine</em>, NEJMoa2611997. https://doi.org/10.1056/NEJMoa2611997</li><li id="ref5" value="5">Jiang, P., Cheng, Y., Hu, J., Liu, Y., Wang, Y., Li, J., Mahemuti, M., Zhang, Y., Guo, J., Fallah, N., Luo, Y., Li, C., Xie, G., Liao, C., Zhang, J., Rong, X., Nie, J., Uwiragiye, Y., Peng, J., &amp; Luo, G. (2026). Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80236-x</li><li id="ref6" value="6">Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11383-w</li><li id="ref7" value="7">Akter, A., Rao, S. R., Bhuiyan, M. T. R., Chac, D., Ahmmed, F., Slater, D. M., Tauheed, I., Khan, A. I., Afrad, M. H., Rahman, S. I. A., Hossain, M. I., LaRocque, R. C., Azman, A. S., Weil, A. A., Qadri, F., Chowdhury, F., &amp; Harris, J. B. (2026). Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera. <em>The New England Journal of Medicine</em>, NEJMoa2600885. https://doi.org/10.1056/NEJMoa2600885</li><li id="ref8" value="8">Ma, Z., Pang, L., Wang, B., Wang, Z., Wei, S., Liu, Y., Gao, Y., Yang, X., Liu, H., Yuan, W., Deng, K., Zhang, J., Lu, Z., Han, H., Tang, L., &amp; Luo, J. (2026). ${^{27}\mathrm{A}\mathrm{l}}^{+}$ Ion Optical Clock with a Fractional Systematic Uncertainty of $4.8×{10}^{−19}$. <em>Physical Review Letters</em>, 137(24), 243603. https://doi.org/10.1103/w6hn-r9n4</li><li id="ref9" value="9">Wang, T., Yuan, H., Chen, B., Huang, B., Liu, J., Tsai, C., Wang, S., Zhang, R., Xiao, K., &amp; Gu, H. (2026). Superbubble breakout shapes the Milky Way and the Radcliffe Wave. <em>Nature</em>, 660(8144), 362-367. https://doi.org/10.1038/s41586-026-11364-z</li><li id="ref10" value="10">Jiang, A., Kim, S. Y., Shinkre, R., Bersuker, K., Fetterman, R., Thorup, J. R., Damon, A., Nguyen, K., Bi, K., Xie, H., Huang, H., Zhao, X., Tsao, H., Huang, A. Y., Tarantino, G., Perera, J. J., Chinai, J., Chuong, C. L., Cheruiyot, C., ... Manguso, R. T. (2026). Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11404-8</li><li id="ref11" value="11">Li, X., Li, J., Wang, D., Zhang, X. P., &amp; Niu, J. (2026). Stereoselective radical polymerization mediated by organocobalt complexes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02295-3</li><li id="ref12" value="12">Salazar, A. M., &amp; Wordsworth, R. (2026). No recent long-lived habitable states on Venus due to spin–climate interaction. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03020-3</li><li id="ref13" value="13">Missing Information in End Matter and Errors in eTable. (2026). <em>JAMA</em>, 336(22), 2112. https://doi.org/10.1001/jama.2026.24600</li><li id="ref14" value="14">Gali, K. F., Sadi, H. F., Anderson, J. C., Beeler, P., Wang, A., Richter, D., Shaw, R. A., Yang, F., Cantrell, W., &amp; Fierce, L. (2026). Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties. <em>Science Advances</em>, 12(50), eaee9858. https://doi.org/10.1126/sciadv.aee9858</li><li id="ref15" value="15">Yu, M., Wang, J., Liu, X., Li, B., Hao, H., Kao, H., Huang, J., Yadav, A. K., Zhang, N., Zhang, W., Zhang, Q., Wang, T., Li, M., Lu, M., Jung, M. S., Xue, Z., Cho, Y., Kim, M., Feng, G., ... Ji, X. (2026). Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02818-w</li><li id="ref16" value="16">Taglietti, F., Pulici, A., Roxburgh, M., Seguini, G., Vidamour, I., Urban, F., Chen, X., Balducci, F., Franco, E., Laus, M., Menzel, S., Vasilaki, E., Perego, M., Hayward, T. J., Fanciulli, M., &amp; Gartside, J. C. (2026). Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks. <em>Science Advances</em>, 12(50), eaej4830. https://doi.org/10.1126/sciadv.aej4830</li><li id="ref17" value="17">Ling, Q., Guo, W., Li, H., Lin, J., Hu, Y., Wang, C., Zhang, J., Feng, Q., Zhang, K., &amp; Bian, L. (2026). Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface. <em>Science Advances</em>, 12(50), eaeh7110. https://doi.org/10.1126/sciadv.aeh7110</li><li id="ref18" value="18">Pathak, A. K., Bora, N., Badonyi, M., Livesey, B. J., Consortium, S., Ngeow, J., &amp; Marsh, J. A. (2026). Ancestry bias in variant effect predictors. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02873-8</li></ol>
+  <ol class="refs"><li id="ref1" value="1">Williams, T. N., Amorut, D., Ongodia, P., Connon, R., Okalebo, C. B., Abeso, J., Alaroker, F., Asio, S., Odiit, A., Kiyaga, C., Muhindo, R., Uyoga, S., Mochamah, G., Nyutu, G., Mogaka, C., Muyinda, A., Abongo, G., Maitland, K., Gibb, D. M., ... Alinga, M. (2026). Weekly dihydroartemisinin–piperaquine versus sulphonamide-based drugs for malaria chemoprevention in children with sickle cell anaemia in eastern Uganda (H-PRIME): a multicentre, open-label, factorial, randomised, phase 3 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02410-4</li><li id="ref2" value="2">Feifel, D., Seynaeve, M., Cubała, W. J., Dunbar, F., Gründer, G., Herrero, R. M. D., Hindocha, C., Liknaitzky, P., McGuigan, S. M., Mehta, S., Pierce, M., Repantis, D., Roberts, C., Wiegand, F., &amp; Conley, R. (2026). Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression. <em>JAMA</em>, 336(22), 2065. https://doi.org/10.1001/jama.2026.18380</li><li id="ref3" value="3">Lee, S., Zemke, N. R., Grieco, S. F., Lin, X., Rodriguez-Ortiz, C. J., Yang, B., Hsu, E., Nguyen, C., Garduño, B. M., Tan, Z., Velazquez-Rivera, E., Samawi, A., Indralingam, H. S., Yang, Q., Berchtold, N., Lau, P. K., Mamde, S., Butler, C. W., Mak, S., ... Ren, B. (2026). Age-dependent cGAS–STING activation impairs microglial amyloid clearance. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11362-1</li><li id="ref4" value="4">Fan, L., Li, H., Liu, X., Zhang, Q., Liu, Y., Cui, J., Fu, P., Tong, Z., Yan, M., Wang, H., Huang, J., Yin, Y., Ouyang, Q., Sun, Z., Gu, Y., Liu, X., Luo, T., Wang, S., Han, G., ... Shao, Z. (2026). Sacituzumab Tirumotecan in Untreated Advanced Triple-Negative Breast Cancer. <em>The New England Journal of Medicine</em>, NEJMoa2611997. https://doi.org/10.1056/NEJMoa2611997</li><li id="ref5" value="5">Jiang, P., Cheng, Y., Hu, J., Liu, Y., Wang, Y., Li, J., Mahemuti, M., Zhang, Y., Guo, J., Fallah, N., Luo, Y., Li, C., Xie, G., Liao, C., Zhang, J., Rong, X., Nie, J., Uwiragiye, Y., Peng, J., &amp; Luo, G. (2026). Diversified cropping systems substantially increase staple crop yields with context-dependent benefits: a global meta-analysis. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80236-x</li><li id="ref6" value="6">Botigué, L., Winkelbach, L., Bertino, T., Schall, P. Z., Iob, A., Rocabert, O., Piñero, M., Becker, V., Albizuri, S., Nadal, J., Bárány, A., Hajnal, Z., Koncz, I., Szenthe, G., Szőke, B. M., Seregély, T., Hemmer, H., Burger, J., Veeramah, K. R., &amp; Kidd, J. M. (2026). Lineages leading to European dog breeds diverged by the high Middle Ages. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11383-w</li><li id="ref7" value="7">Akter, A., Rao, S. R., Bhuiyan, M. T. R., Chac, D., Ahmmed, F., Slater, D. M., Tauheed, I., Khan, A. I., Afrad, M. H., Rahman, S. I. A., Hossain, M. I., LaRocque, R. C., Azman, A. S., Weil, A. A., Qadri, F., Chowdhury, F., &amp; Harris, J. B. (2026). Azithromycin to Prevent Infection in Child Contacts of Patients with Cholera. <em>The New England Journal of Medicine</em>, NEJMoa2600885. https://doi.org/10.1056/NEJMoa2600885</li><li id="ref8" value="8">Ma, Z., Pang, L., Wang, B., Wang, Z., Wei, S., Liu, Y., Gao, Y., Yang, X., Liu, H., Yuan, W., Deng, K., Zhang, J., Lu, Z., Han, H., Tang, L., &amp; Luo, J. (2026). ²⁷Al⁺ Ion Optical Clock with a Fractional Systematic Uncertainty of 4.8×10−19. <em>Physical Review Letters</em>, 137(24), 243603. https://doi.org/10.1103/w6hn-r9n4</li><li id="ref9" value="9">Wang, T., Yuan, H., Chen, B., Huang, B., Liu, J., Tsai, C., Wang, S., Zhang, R., Xiao, K., &amp; Gu, H. (2026). Superbubble breakout shapes the Milky Way and the Radcliffe Wave. <em>Nature</em>, 660(8144), 362-367. https://doi.org/10.1038/s41586-026-11364-z</li><li id="ref10" value="10">Jiang, A., Kim, S. Y., Shinkre, R., Bersuker, K., Fetterman, R., Thorup, J. R., Damon, A., Nguyen, K., Bi, K., Xie, H., Huang, H., Zhao, X., Tsao, H., Huang, A. Y., Tarantino, G., Perera, J. J., Chinai, J., Chuong, C. L., Cheruiyot, C., ... Manguso, R. T. (2026). Paralogue screens reveal RNF19A–RNF19B as redundant suppressors of tumour immunity. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11404-8</li><li id="ref11" value="11">Li, X., Li, J., Wang, D., Zhang, X. P., &amp; Niu, J. (2026). Stereoselective radical polymerization mediated by organocobalt complexes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02295-3</li><li id="ref12" value="12">Salazar, A. M., &amp; Wordsworth, R. (2026). No recent long-lived habitable states on Venus due to spin–climate interaction. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03020-3</li><li id="ref13" value="13">Missing Information in End Matter and Errors in eTable. (2026). <em>JAMA</em>, 336(22), 2112. https://doi.org/10.1001/jama.2026.24600</li><li id="ref14" value="14">Gali, K. F., Sadi, H. F., Anderson, J. C., Beeler, P., Wang, A., Richter, D., Shaw, R. A., Yang, F., Cantrell, W., &amp; Fierce, L. (2026). Turbulence weakens aerosol-size effects on cloud droplet size distribution and optical properties. <em>Science Advances</em>, 12(50), eaee9858. https://doi.org/10.1126/sciadv.aee9858</li><li id="ref15" value="15">Yu, M., Wang, J., Liu, X., Li, B., Hao, H., Kao, H., Huang, J., Yadav, A. K., Zhang, N., Zhang, W., Zhang, Q., Wang, T., Li, M., Lu, M., Jung, M. S., Xue, Z., Cho, Y., Kim, M., Feng, G., ... Ji, X. (2026). Cu-ion implantation enables reversible anionic redox of Li 2 CO 3 and Li 2 SO 4 as lithium battery cathodes. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02818-w</li><li id="ref16" value="16">Taglietti, F., Pulici, A., Roxburgh, M., Seguini, G., Vidamour, I., Urban, F., Chen, X., Balducci, F., Franco, E., Laus, M., Menzel, S., Vasilaki, E., Perego, M., Hayward, T. J., Fanciulli, M., &amp; Gartside, J. C. (2026). Learning nonlinear heterogeneity in physical Kolmogorov-Arnold networks. <em>Science Advances</em>, 12(50), eaej4830. https://doi.org/10.1126/sciadv.aej4830</li><li id="ref17" value="17">Ling, Q., Guo, W., Li, H., Lin, J., Hu, Y., Wang, C., Zhang, J., Feng, Q., Zhang, K., &amp; Bian, L. (2026). Wireless pericellular electrostimulation promotes spinal cord regeneration via a cell-adaptable magnetoelectric hydrogel biointerface. <em>Science Advances</em>, 12(50), eaeh7110. https://doi.org/10.1126/sciadv.aeh7110</li><li id="ref18" value="18">Pathak, A. K., Bora, N., Badonyi, M., Livesey, B. J., Consortium, S., Ngeow, J., &amp; Marsh, J. A. (2026). Ancestry bias in variant effect predictors. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02873-8</li></ol>
   </div>
 </section>
 <p class="ainote">Summaries are paraphrased by AI from each paper's abstract, plus its full text when a free, legal copy was available. Preprints have not been peer reviewed. Images are open-access figures from the paper or free-licensed illustrations, credited on each card. Check the original paper before citing it in your own work.</p>
@@ -1309,7 +1367,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1319,7 +1377,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

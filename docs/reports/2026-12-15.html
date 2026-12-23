@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Tuesday 15 December</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Tuesday, December 15, 2026 · 21 papers chosen from 653 recent research articles in 43 journals. Top pick: New drug that destroys a cancer-driving protein shows promise in blood cancers">
+<meta name="description" content="21 papers chosen from 653 recent research articles in 43 journals. Top pick: New drug that destroys a cancer-driving protein shows promise in blood cancers">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-15.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Tuesday, December 15, 2026 · SciDigest">
-<meta property="og:description" content="Tuesday, December 15, 2026 · 21 papers chosen from 653 recent research articles in 43 journals. Top pick: New drug that destroys a cancer-driving protein shows promise in blood cancers">
+<meta property="og:title" content="Daily digest, Tuesday 15 December 2026 · SciDigest">
+<meta property="og:description" content="21 papers chosen from 653 recent research articles in 43 journals. Top pick: New drug that destroys a cancer-driving protein shows promise in blood cancers">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-15.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Tuesday, December 15, 2026 · SciDigest">
-<meta name="twitter:description" content="Tuesday, December 15, 2026 · 21 papers chosen from 653 recent research articles in 43 journals. Top pick: New drug that destroys a cancer-driving protein shows promise in blood cancers">
+<meta name="twitter:title" content="Daily digest, Tuesday 15 December 2026 · SciDigest">
+<meta name="twitter:description" content="21 papers chosen from 653 recent research articles in 43 journals. Top pick: New drug that destroys a cancer-driving protein shows promise in blood cancers">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Tuesday, December 15, 2026 · 21 papers chosen from 653 recent research articles in 43 journals</div>
+  <h1>Tuesday 15 December</h1>
+  <div class="sub">21 papers chosen from 653 recent research articles in 43 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="8"
   data-key="https://doi.org/10.1016/S0140-6736(26)02292-0" data-headline="New drug that destroys a cancer-driving protein shows promise in blood cancers" data-url="https://doi.org/10.1016/S0140-6736(26)02292-0" data-cite="Thompson, M. C., Frustaci, A. M., Ahn, I. E., Parrondo, R. D., Allan, J. N., Ghia, P., Mocanu, I., Roos-Weil, D., Tam, C. S., Stilgenbauer, S., Trotman, J., Scarfò, L., Lamanna, N., Cheah, C. Y., Guieze, R., Visco, C., Tariq, B., Zhang, Y., Xu, L., ... investigators, C. s. (2026). Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)02292-0"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 14, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Clear_cell_renal_cell_carcinoma_--_intermed_mag.jpg/960px-Clear_cell_renal_cell_carcinoma_--_intermed_mag.jpg"
   data-title="Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial" data-year="2026" data-doi="10.1016/S0140-6736(26)02292-0" data-acount="26"
   data-authors="Meghan C Thompson|Anna Maria Frustaci|Inhye E Ahn|Ricardo D Parrondo|John N Allan|Paolo Ghia|Irina Mocanu|Damien Roos-Weil|Constantine S Tam|Stephan Stilgenbauer|Judith Trotman|Lydia Scarfò|Nicole Lamanna|Chan Y Cheah|Romain Guieze|Carlo Visco|Bilal Tariq|Yanan Zhang|Linlin Xu|Kaiyuan Hua" data-alast="CaDAnCe-101 study investigators">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New drug that destroys a cancer-driving protein shows promise in blood cancers</h3>
       <p class="lede">Many B-cell cancers (cancers of immune cells that make antibodies) rely on a protein called BTK to survive. Existing drugs block BTK, but cancers often stop responding to them.</p>
-      <div class="meta"><span>The Lancet · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many B-cell cancers (cancers of immune cells that make antibodies) rely on a protein called BTK to survive. Existing drugs block BTK, but cancers often stop responding to them. Tacabrutideg works differently: instead of blocking BTK, it is designed to mark the protein for destruction by the cell&#39;s own disposal machinery. This is called targeted protein degradation.</p><p>This was the phase 1 part of an ongoing, international, open-label trial, meaning everyone knew they were getting the drug and the main goals were early safety and signs of benefit. Participants had B-cell cancers and had already received many earlier treatments. The authors report that the drug was tolerable and showed promising effects across these cancers. They say the results offer proof-of-concept that degrading BTK may get around the resistance seen with BTK-blocking drugs.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>When cancers resist a drug, patients can run out of options. A drug that removes its target protein rather than just blocking it could help people whose cancers have stopped responding to current treatments. The result also supports protein degradation as a general strategy for cancer drugs.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Bruton tyrosine kinase (BTK):</dt> <dd>A protein that sends survival and growth signals inside B cells, and that many B-cell cancers depend on.</dd><dt>Targeted protein degradation:</dt> <dd>A drug approach that tags a specific protein so the cell breaks it down, rather than just blocking its activity.</dd><dt>Kinase inhibitor:</dt> <dd>A drug that blocks the activity of a kinase, an enzyme like BTK, without removing it.</dd><dt>Phase 1 trial:</dt> <dd>An early human study mainly testing safety and dosing, with a first look at whether the drug works.</dd><dt>Open-label:</dt> <dd>A trial in which both patients and doctors know which treatment is being given.</dd></dl>
     <h4>Why it was picked</h4><p>Phase 1 data for a first-in-class BTK degrader in heavily pretreated B-cell malignancies give proof of concept that protein degradation can overcome kinase-inhibitor resistance.</p>
     </div></div>
+    
     <div class="src">Thompson, M. C., Frustaci, A. M., Ahn, I. E., Parrondo, R. D., Allan, J. N., Ghia, P., Mocanu, I., Roos-Weil, D., Tam, C. S., Stilgenbauer, S., Trotman, J., Scarfò, L., Lamanna, N., Cheah, C. Y., Guieze, R., Visco, C., Tariq, B., Zhang, Y., Xu, L., ... investigators, C. s. (2026). Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02292-0<br><a href="https://doi.org/10.1016/S0140-6736(26)02292-0" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="cell_molecular" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1038/s41588-026-02834-1" data-headline="Map of 2 million brain cells shows how Parkinson&#39;s changes gene activity" data-url="https://doi.org/10.1038/s41588-026-02834-1" data-cite="Clarence, T., Masse, N. Y., Porras, C., Cao, X., M, P. N., Tsetsos, F., Berretta, S., Haroutunian, V., Vontell, R., Vance, J. M., Davis, D. A., Scott, W. K., Hoffman, G., Fullard, J. F., Lee, D., Bendl, J., &amp; Roussos, P. (2026). A multi-regional single-cell transcriptomic atlas of Parkinson’s disease. Nature Genetics. https://doi.org/10.1038/s41588-026-02834-1"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Dec 14, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Brain_Tumor_on_Brain_Slice_%2827588729787%29.jpg/960px-Brain_Tumor_on_Brain_Slice_%2827588729787%29.jpg"
   data-title="A multi-regional single-cell transcriptomic atlas of Parkinson’s disease" data-year="2026" data-doi="10.1038/s41588-026-02834-1" data-acount="17"
   data-authors="Tereza Clarence|Nicolas Y. Masse|Christian Porras|Xuan Cao|Prashant N M|Fotios Tsetsos|Sabina Berretta|Vahram Haroutunian|Regina Vontell|Jeffery M. Vance|David A. Davis|William K. Scott|Gabriel Hoffman|John F. Fullard|Donghoon Lee|Jaroslav Bendl|Panos Roussos" data-alast="">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Map of 2 million brain cells shows how Parkinson&#39;s changes gene activity</h3>
       <p class="lede">Parkinson&#39;s disease affects many parts of the brain, but different cell types may respond in different ways. The researchers wanted a detailed picture of which genes are switched on or off in each kind of brain cell.</p>
-      <div class="meta"><span>Nature Genetics · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A multi-regional single-cell transcriptomic atlas of Parkinson’s disease”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “A multi-regional single-cell transcriptomic atlas of Parkinson’s disease”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Parkinson&#39;s disease affects many parts of the brain, but different cell types may respond in different ways. The researchers wanted a detailed picture of which genes are switched on or off in each kind of brain cell. They used single-nucleus RNA sequencing, a method that reads the active genes inside individual cell nuclei, on brain tissue from 97 donors with Parkinson&#39;s disease.</p><p>They profiled five brain regions and gathered more than 2 million nuclei, which they sorted into 62 cell subtypes. Comparing these cells, they found changes that depended on the cell type. The affected gene groups were involved in handling damaged or misfolded proteins, responding to cellular stress, repairing DNA and clearing out cell waste through autophagy (the cell&#39;s recycling process).<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>A cell-by-cell map shows which cell types and cellular processes are altered in Parkinson&#39;s, which can help researchers focus on the most relevant ones. It also gives the field a large shared resource for later studies of the disease.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>single-nucleus gene expression:</dt> <dd>A technique that measures which genes are active inside the nucleus of each individual cell, instead of averaging across a tissue sample.</dd><dt>Autophagy:</dt> <dd>The cell&#39;s recycling process, which breaks down and clears out worn-out or damaged components.</dd><dt>Protein quality control:</dt> <dd>Cell systems that fold proteins correctly and remove faulty ones.</dd><dt>Atlas:</dt> <dd>A large, organized reference dataset that catalogs cell types and their features.</dd></dl>
     <h4>Why it was picked</h4><p>A single-nucleus atlas of over 2 million nuclei from 97 Parkinson&#39;s donors across five brain regions gives a large, well-powered map of cell-type-specific disease pathways.</p>
     </div></div>
+    
     <div class="src">Clarence, T., Masse, N. Y., Porras, C., Cao, X., M, P. N., Tsetsos, F., Berretta, S., Haroutunian, V., Vontell, R., Vance, J. M., Davis, D. A., Scott, W. K., Hoffman, G., Fullard, J. F., Lee, D., Bendl, J., &amp; Roussos, P. (2026). A multi-regional single-cell transcriptomic atlas of Parkinson’s disease. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02834-1<br><a href="https://doi.org/10.1038/s41588-026-02834-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="materials" data-editors="1" data-rank="3" data-score="7"
   data-key="https://doi.org/10.1038/s41560-026-02169-5" data-headline="Mixing three particle sizes lets solid-state battery cathodes hold more active material without blocking ions" data-url="https://doi.org/10.1038/s41560-026-02169-5" data-cite="Trimodal particle packing preserves ion transport in high-loading solid-state cathodes. (2026). Nature Energy. https://doi.org/10.1038/s41560-026-02169-5"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Energy" data-date="Dec 14, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Energy" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Energy_Arc_%28central_electrode_of_a_Plasma_Lamp%29.jpg/960px-Energy_Arc_%28central_electrode_of_a_Plasma_Lamp%29.jpg"
   data-title="Trimodal particle packing preserves ion transport in high-loading solid-state cathodes" data-year="2026" data-doi="10.1038/s41560-026-02169-5" data-acount="0"
   data-authors="" data-alast="">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Mixing three particle sizes lets solid-state battery cathodes hold more active material without blocking ions</h3>
       <p class="lede">Solid-state battery cathodes need two things that pull against each other: lots of active material, which stores the energy, and enough room for ions to move through the solid.</p>
-      <div class="meta"><span>Nature Energy · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Energy · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Trimodal particle packing preserves ion transport in high-loading solid-state cathodes”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Trimodal particle packing preserves ion transport in high-loading solid-state cathodes”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Solid-state battery cathodes need two things that pull against each other: lots of active material, which stores the energy, and enough room for ions to move through the solid. Packing more active material in usually chokes off the ion pathways. The researchers asked why this trade-off happens.</p><p>They built digital-twin analysis (a computer replica of the real electrode structure) and ran particle-packing simulations. These pointed to inefficient packing of the particles as the cause of the bottleneck. Using that insight, they designed a trimodal packing, a mix of three particle size groups. The resulting cathode contains 92 wt% active material (92% of its weight) and still keeps continuous pathways for ions.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Solid-state batteries could store more energy in the same space if their cathodes hold more active material. This work suggests the ion-transport limit can be eased by arranging particles better, rather than by changing the materials themselves.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Solid-state cathode:</dt> <dd>The positive electrode of a battery that uses a solid material, instead of a liquid, to carry ions.</dd><dt>Active material:</dt> <dd>The part of the electrode that actually stores and releases charge.</dd><dt>Digital twin:</dt> <dd>A detailed computer model built to mirror a real physical structure, so it can be analysed virtually.</dd><dt>Trimodal packing:</dt> <dd>An arrangement that uses particles in three different size groups so they fit together more efficiently.</dd></dl>
     <h4>Why it was picked</h4><p>A trimodal particle-packing design reaches 92 wt% active material in a solid-state cathode while keeping ion transport, which addresses a key bottleneck for solid-state batteries.</p>
     </div></div>
+    
     <div class="src">Trimodal particle packing preserves ion transport in high-loading solid-state cathodes. (2026). <em>Nature Energy</em>. https://doi.org/10.1038/s41560-026-02169-5<br><a href="https://doi.org/10.1038/s41560-026-02169-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="astronomy" data-editors="1" data-rank="4" data-score="7"
   data-key="https://doi.org/10.1038/s41467-026-80712-4" data-headline="Heat differences can drive electric current in superionic water ice, a clue to Uranus and Neptune&#39;s magnetism" data-url="https://doi.org/10.1038/s41467-026-80712-4" data-cite="Liu, D., Zhang, W., He, Y., Guo, X., Zhang, C., &amp; Sun, Y. (2026). Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune. Nature Communications. https://doi.org/10.1038/s41467-026-80712-4"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Communications" data-date="Dec 14, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Communications" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Star-sizes.jpg/960px-Star-sizes.jpg"
   data-title="Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune" data-year="2026" data-doi="10.1038/s41467-026-80712-4" data-acount="6"
   data-authors="Daohong Liu|Wei Zhang|Yu He|Xinzhuan Guo|Chuanyu Zhang|Yang Sun" data-alast="">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Heat differences can drive electric current in superionic water ice, a clue to Uranus and Neptune&#39;s magnetism</h3>
       <p class="lede">Uranus and Neptune have unusual magnetic fields, and their deep interiors are thought to hold superionic water.</p>
-      <div class="meta"><span>Nature Communications · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Uranus and Neptune have unusual magnetic fields, and their deep interiors are thought to hold superionic water. In this form of water ice, the oxygen atoms stay locked in a solid lattice while the protons (hydrogen nuclei) flow through it like a liquid. The researchers asked whether a temperature difference across such ice could push the protons and so produce an electric current. This is called a thermoelectric effect.</p><p>The publisher&#39;s summary says the authors found that temperature differences can indeed drive electric currents in superionic water ice. They use this to offer a perspective on how the magnetic fields of Uranus and Neptune might be generated. The summary does not give the method, the numbers, or how strong the effect is.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Uranus and Neptune have magnetic fields that differ from Earth&#39;s, and scientists are still working out what produces them. This work points to a new possible electrical process inside the ice layers of these planets. It could help explain how their fields arise.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Superionic water:</dt> <dd>A high-pressure, high-temperature form of water ice in which oxygen atoms form a fixed solid lattice while protons move freely through it.</dd><dt>Thermoelectric effect:</dt> <dd>The production of an electric voltage or current from a temperature difference across a material.</dd><dt>Proton:</dt> <dd>The positively charged hydrogen nucleus; here it is the particle that carries the current.</dd></dl>
     <h4>Why it was picked</h4><p>Shows that temperature differences can drive protonic currents in superionic water, offering a new mechanism for the magnetic fields of Uranus and Neptune.</p>
     </div></div>
+    
     <div class="src">Liu, D., Zhang, W., He, Y., Guo, X., Zhang, C., &amp; Sun, Y. (2026). Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80712-4<br><a href="https://doi.org/10.1038/s41467-026-80712-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="organismal" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1038/s41564-026-02532-y" data-headline="Two gut microbe chemicals change with age and alter gene activity in mouse brains" data-url="https://doi.org/10.1038/s41564-026-02532-y" data-cite="Chakraborty, M., Shi, S. M., Porter, I. E., Richard, D. J., Marinov, G. K., Murthy, M. N., Moore, A. A., Blum, J. L. E., Natarajan, A., Jahng, J. W., Wu, J. C., Lu, S. X., Davidson, S. M., Greenleaf, W. J., Saw, N. L., Shamloo, M., Brunet, A., Wyss-Coray, T., &amp; Bhatt, A. S. (2026). Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain. Nature Microbiology. https://doi.org/10.1038/s41564-026-02532-y"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature Microbiology" data-date="Dec 14, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature Microbiology" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Lab_mouse_mg_3140.jpg/960px-Lab_mouse_mg_3140.jpg"
   data-title="Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain" data-year="2026" data-doi="10.1038/s41564-026-02532-y" data-acount="19"
   data-authors="Meenakshi Chakraborty|Sophia M. Shi|Imani E. Porter|Daniel J. Richard|Georgi K. Marinov|Mukundh N. Murthy|Ashley A. Moore|Jenna L. E. Blum|Aravind Natarajan|James W. Jahng|Joseph C. Wu|Sydney X. Lu|Shawn M. Davidson|William J. Greenleaf|Nay L. Saw|Mehrdad Shamloo|Anne Brunet|Tony Wyss-Coray|Ami S. Bhatt" data-alast="">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Two gut microbe chemicals change with age and alter gene activity in mouse brains</h3>
       <p class="lede">The question is whether chemicals made by gut bacteria could affect the brain as we get older.</p>
-      <div class="meta"><span>Nature Microbiology · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Microbiology · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The question is whether chemicals made by gut bacteria could affect the brain as we get older. The abstract says that blood levels of two metabolites, which are small molecules produced by the gut microbiome, shift with ageing and with neurodegeneration, the gradual loss of nerve cell function.</p><p>The researchers tested what these two metabolites do in the mouse brain. They found substantial molecular changes, including effects on RNA splicing (how gene transcripts are cut and rejoined to make different versions) and on chromatin accessibility (how open or tightly packed DNA is, which influences whether genes can be read).<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>The results hint at a molecular route by which gut bacteria could influence brain ageing. If this holds up, blood levels of such metabolites might one day help track or understand neurodegeneration.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Metabolite:</dt> <dd>A small molecule made during chemical reactions in the body or by microbes, such as gut bacteria.</dd><dt>RNA splicing:</dt> <dd>The editing of RNA copies of genes, where pieces are cut out and the rest joined, so one gene can yield different products.</dd><dt>Chromatin accessibility:</dt> <dd>How loosely DNA is packaged, which affects whether the cell&#39;s machinery can reach and read genes.</dd><dt>Neurodegeneration:</dt> <dd>Progressive damage and loss of nerve cells, as seen in diseases like Alzheimer&#39;s.</dd></dl>
     <h4>Why it was picked</h4><p>Links two ageing-related gut microbial metabolites to RNA splicing and chromatin changes in the mouse brain, a mechanistic gut-brain-ageing connection.</p>
     </div></div>
+    
     <div class="src">Chakraborty, M., Shi, S. M., Porter, I. E., Richard, D. J., Marinov, G. K., Murthy, M. N., Moore, A. A., Blum, J. L. E., Natarajan, A., Jahng, J. W., Wu, J. C., Lu, S. X., Davidson, S. M., Greenleaf, W. J., Saw, N. L., Shamloo, M., Brunet, A., Wyss-Coray, T., &amp; Bhatt, A. S. (2026). Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain. <em>Nature Microbiology</em>. https://doi.org/10.1038/s41564-026-02532-y<br><a href="https://doi.org/10.1038/s41564-026-02532-y" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="computing" data-editors="1" data-rank="6" data-score="7"
   data-key="https://doi.org/10.1038/s41563-026-02821-1" data-headline="Memristors that resist current more let chip arrays compute in memory with less energy" data-url="https://doi.org/10.1038/s41563-026-02821-1" data-cite="Xu, Y., Song, W., Wang, Z., Wang, Z., Wang, T., Kang, B., Rossetti, D., Pamuk, M., Mahalingam, K., Bowers, C., Shi, C., Kim, S. J., Zhao, R., Zhuo, Y., Liao, H., Zhao, J., Jorgensen, C. S., Ascoli, A., Corinto, F., ... Yang, J. J. (2026). Low-energy in-memory computing with high-resistance and low-current memristor arrays. Nature Materials. https://doi.org/10.1038/s41563-026-02821-1"
-  data-topicname="Computer Science &amp; IT" data-journal="Nature Materials" data-date="Dec 14, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Nature Materials" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg/960px-Multicrystalline_silicon_wafer_with_thin_film_iridescence.jpg"
   data-title="Low-energy in-memory computing with high-resistance and low-current memristor arrays" data-year="2026" data-doi="10.1038/s41563-026-02821-1" data-acount="26"
   data-authors="Yichun Xu|Wenhao Song|Zixu Wang|Zihan Wang|Tong Wang|Byeongsoo Kang|Davide Rossetti|Murat Pamuk|Krishnamurthy Mahalingam|Cynthia Bowers|Chuqiao Shi|Seung Ju Kim|Ruoyu Zhao|Ye Zhuo|Han-Ting Liao|Jian Zhao|Cameron S. Jorgensen|Alon Ascoli|Fernando Corinto|Wei Wu" data-alast="J. Joshua Yang">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Memristors that resist current more let chip arrays compute in memory with less energy</h3>
       <p class="lede">In-memory computing does calculations right where data is stored, instead of shuttling it back and forth between a processor and memory.</p>
-      <div class="meta"><span>Nature Materials · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Materials · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Low-energy in-memory computing with high-resistance and low-current memristor arrays”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Low-energy in-memory computing with high-resistance and low-current memristor arrays”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>In-memory computing does calculations right where data is stored, instead of shuttling it back and forth between a processor and memory. Memristors, tiny electronic parts whose resistance can be tuned and remembered, are a popular way to build this. But the authors say memristors with high resistance, which draw little current, have been missing, and this limits how large such arrays can grow.</p><p>The researchers built memristors from a stack of ruthenium-doped platinum, hafnium oxide and platinum (Ru:Pt/HfO2/Pt). They report that these devices work stably in high-resistance states. They also made wafer-scale arrays of them that behave uniformly from device to device and use little energy, and they present these as suited to neuromorphic computing, meaning brain-inspired hardware. The abstract gives no specific numbers or benchmark results.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Large memristor arrays waste energy and run into trouble when each device draws too much current. Devices that work at high resistance and low current could make bigger, more energy-efficient brain-inspired chips more practical. This is a materials and device advance, not yet a finished computing product.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Memristor:</dt> <dd>A tiny electronic component whose resistance can be changed and which keeps that setting, so it can store information and take part in computation.</dd><dt>In-memory computing:</dt> <dd>Doing calculations inside the memory itself rather than moving data to a separate processor.</dd><dt>Neuromorphic computing:</dt> <dd>Computer designs inspired by how the brain processes information, often using networks of memristors.</dd><dt>High-resistance state:</dt> <dd>A setting where the device strongly resists electric current, so very little current flows and less energy is used.</dd></dl>
     <h4>Why it was picked</h4><p>Wafer-scale, uniform high-resistance memristor arrays enable low-energy in-memory computing, tackling a scalability limit for neuromorphic hardware.</p>
     </div></div>
+    
     <div class="src">Xu, Y., Song, W., Wang, Z., Wang, Z., Wang, T., Kang, B., Rossetti, D., Pamuk, M., Mahalingam, K., Bowers, C., Shi, C., Kim, S. J., Zhao, R., Zhuo, Y., Liao, H., Zhao, J., Jorgensen, C. S., Ascoli, A., Corinto, F., ... Yang, J. J. (2026). Low-energy in-memory computing with high-resistance and low-current memristor arrays. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02821-1<br><a href="https://doi.org/10.1038/s41563-026-02821-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -622,7 +656,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p8" data-topic="physics" data-editors="0" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1126/science.aej9101" data-headline="Light resonator ties its frequency to geometry of the path, not size or shape" data-url="https://doi.org/10.1126/science.aej9101" data-cite="Smirnova, D., Kawaguchi, Y., Komissarenko, F., Kafeeva, D., Yasnov, D., Kiriushechkina, S., Vakulenko, A., Alù, A., Allen, J., Allen, M., &amp; Khanikaev, A. B. (2026). Geometric-phase resonators. Science, 394(6829), 1254-1258. https://doi.org/10.1126/science.aej9101"
-  data-topicname="Physics" data-journal="Science" data-date="Dec 10, 2026"
+  data-topicname="Physics" data-journal="Science" data-date="10 Dec 2026"
   data-report="reports/2026-12-15.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/U.S._Department_of_Energy_-_Science_-_408_003_008_%2810314800126%29.jpg/960px-U.S._Department_of_Energy_-_Science_-_408_003_008_%2810314800126%29.jpg"
   data-title="Geometric-phase resonators" data-year="2026" data-doi="10.1126/science.aej9101" data-acount="11"
   data-authors="Daria Smirnova|Yuma Kawaguchi|Filipp Komissarenko|Daria Kafeeva|Dmitry Yasnov|Svetlana Kiriushechkina|Anton Vakulenko|Andrea Alù|Jeffery Allen|Monica Allen|Alexander B. Khanikaev" data-alast="">
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Light resonator ties its frequency to geometry of the path, not size or shape</h3>
       <p class="lede">Waves can pick up two kinds of phase, which is a measure of where they are in their wave cycle. The usual kind builds up simply as a wave travels farther.</p>
-      <div class="meta"><span>Science · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Geometric-phase resonators”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Geometric-phase resonators”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Waves can pick up two kinds of phase, which is a measure of where they are in their wave cycle. The usual kind builds up simply as a wave travels farther. A geometric phase instead depends on the route a wave&#39;s state takes as it changes slowly. Normally, a resonator (a structure that traps waves at certain frequencies) sets its resonant frequency by how long the wave&#39;s path is. The authors asked whether resonance could come from a geometric phase alone.</p><p>They built a geometric-phase resonator in a photonic topological metasurface, a patterned surface that steers light in ways protected by its underlying design. The resonator guides light modes through an evolution that adds up a full 2π geometric phase, which is one complete wave cycle, so resonance occurs without relying on the usual travel phase. In experiments on resonators with different shapes, the resonance stayed at the same frequency, fixed by the geometric phase alone.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Most wave devices, such as filters and sensors, must be made to precise sizes because their frequency depends on length. A resonance that does not change with shape or length could make optical and other wave-based devices more tolerant of manufacturing errors and design changes. The idea may also apply to other kinds of waves, though the abstract only describes light.</p>
@@ -659,6 +694,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Geometric phase:</dt> <dd>A shift in a wave&#39;s cycle that depends on the path its state takes during a slow change, not on distance travelled.</dd><dt>Resonator:</dt> <dd>A structure that traps waves and strongly responds at particular frequencies.</dd><dt>Metasurface:</dt> <dd>A thin surface patterned with tiny features that control how light behaves.</dd><dt>Adiabatic evolution:</dt> <dd>A change that happens slowly enough that the system follows its path smoothly.</dd></dl>
     <h4>Why it was picked</h4><p>Introduces a resonator whose resonance is set purely by geometric phase, demonstrated in a topological metasurface, a conceptually new photonic element.</p>
     </div></div>
+    
     <div class="src">Smirnova, D., Kawaguchi, Y., Komissarenko, F., Kafeeva, D., Yasnov, D., Kiriushechkina, S., Vakulenko, A., Alù, A., Allen, J., Allen, M., &amp; Khanikaev, A. B. (2026). Geometric-phase resonators. <em>Science</em>, 394(6829), 1254-1258. https://doi.org/10.1126/science.aej9101<br><a href="https://doi.org/10.1126/science.aej9101" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -666,7 +702,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p9" data-topic="chemistry" data-editors="0" data-rank="9" data-score="6"
   data-key="https://doi.org/10.1038/s41557-026-02299-z" data-headline="A chemical shortcut lets labs map lactylation on proteins without antibodies, even from single cells" data-url="https://doi.org/10.1038/s41557-026-02299-z" data-cite="Shao, C., He, Z., Yuan, Q., Giurcoiu, V., He, X., Cao, X., Huang, H., Zhang, Y., Zhang, Y., Wang, D., Jiang, Q., Guo, Z., Hao, H., Wilhelm, M., &amp; Ye, H. (2026). Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes. Nature Chemistry. https://doi.org/10.1038/s41557-026-02299-z"
-  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Dec 11, 2026"
+  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="11 Dec 2026"
   data-report="reports/2026-12-15.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Liquid_chromatograph_with_a_mass_spectrometer_operating_on_the_principle_of_flight_time_in_combination_with_a_quadrupole_analyzer_%28qTOF%29_in_CAFIA_laboratory%2C_Czech_Republic.jpg/960px-Liquid_chromatograph_with_a_mass_spectrometer_operating_on_the_principle_of_flight_time_in_combination_with_a_quadrupole_analyzer_%28qTOF%29_in_CAFIA_laboratory%2C_Czech_Republic.jpg"
   data-title="Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes" data-year="2026" data-doi="10.1038/s41557-026-02299-z" data-acount="15"
   data-authors="Chang Shao|Zimeng He|Qi Yuan|Victor-George Giurcoiu|Xiangyu He|Xu Cao|Haoran Huang|Yuebo Zhang|Yueyang Zhang|Dexiang Wang|Qihe Jiang|Zizhang Guo|Haiping Hao|Mathias Wilhelm|Hui Ye" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A chemical shortcut lets labs map lactylation on proteins without antibodies, even from single cells</h3>
       <p class="lede">Cells decorate proteins with small chemical tags on lysine, and lactylation (a lactate-derived tag) is one of them.</p>
-      <div class="meta"><span>Nature Chemistry · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Chemistry · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Cells decorate proteins with small chemical tags on lysine, and lactylation (a lactate-derived tag) is one of them. Mapping these tags usually needs antibodies that grab tagged peptides, which are hard to make, favour certain sequences, and need milligram amounts of protein. The authors instead treated whole cell protein extracts with a reactive reagent (lactyl-NHS) that attaches lactyl groups to lysines. This produced a reference library of over 250,000 lactylated human peptides, plus libraries for 8 other species. They trained a deep learning model on the library to boost identification of lactylated peptides, by about 24% in the human library and more in antibody-enriched public datasets.</p><p>They then used the library to build targeted mass spectrometry assays that watch thousands of chosen peptides. With about 200 ng of protein, these assays picked up far more lactylation changes in lactate-treated HeLa cells than antibody enrichment (43 vs 1). They detected over 1,000 candidate lactylated peptides in single HeLa cells, and about 890 in lung tumour tissue sections. The same approach worked for acetylation, benzoylation and a newly mapped tag, nicotinylation.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>Antibody needs have held back the study of lysine tags, especially in precious samples like biopsies, rare immune cells and single cells. A cheap, antibody-free route could let more labs explore lactylation and less-studied tags. It could also help find new tag types.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Lysine lactylation (Klac):</dt> <dd>A chemical tag derived from lactate that attaches to lysine amino acids on proteins and may alter their function.</dd><dt>Acyl-NHS chemistry:</dt> <dd>A reactive reagent type that attaches a chosen small acyl group, such as lactyl, onto lysine amino acids.</dd><dt>Spectral library:</dt> <dd>A reference collection of the fragmentation patterns and elution times of known peptides, used to recognise them in mass spectrometry data.</dd><dt>Parallel reaction monitoring (PRM):</dt> <dd>A targeted mass spectrometry method that measures a preselected list of peptides with high sensitivity.</dd><dt>Prosit:</dt> <dd>A deep learning model that predicts how peptides break apart in a mass spectrometer and when they elute, used here to re-score identifications.</dd></dl>
     <h4>Why it was picked</h4><p>An antibody-free, ultra-low-input method maps lysine lactylation and other acylations down to single cells and clinical samples.</p>
     </div></div>
+    
     <div class="src">Shao, C., He, Z., Yuan, Q., Giurcoiu, V., He, X., Cao, X., Huang, H., Zhang, Y., Zhang, Y., Wang, D., Jiang, Q., Guo, Z., Hao, H., Wilhelm, M., &amp; Ye, H. (2026). Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02299-z<br><a href="https://doi.org/10.1038/s41557-026-02299-z" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2026.08.28.746934" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p10" data-topic="math_stats" data-editors="0" data-rank="10" data-score="6"
   data-key="https://doi.org/10.48550/arXiv.2612.17567" data-headline="Mathematicians prove a long-standing formula linking special numbers of certain symmetric-group representations to their L-values" data-url="https://doi.org/10.48550/arXiv.2612.17567" data-cite="Lapid, E., Mao, Z., &amp; Morimoto, K. (2026). Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups. arXiv (Mathematics). https://doi.org/10.48550/arXiv.2612.17567"
-  data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="Dec 14, 2026"
+  data-topicname="Mathematics &amp; Statistics" data-journal="arXiv (Mathematics)" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Example_absolute_value.jpg/960px-Example_absolute_value.jpg"
   data-title="Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups" data-year="2026" data-doi="10.48550/arXiv.2612.17567" data-acount="3"
   data-authors="Erez Lapid|Zhengyu Mao|Kazuki Morimoto" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Mathematicians prove a long-standing formula linking special numbers of certain symmetric-group representations to their L-values</h3>
       <p class="lede">Number theorists study automorphic representations, which are highly symmetric objects built from functions on matrix-like groups.</p>
-      <div class="meta"><span>arXiv (Mathematics) · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>arXiv (Mathematics) · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Number theorists study automorphic representations, which are highly symmetric objects built from functions on matrix-like groups. For some of these objects, called cuspidal and generic, one can compute a number called a Whittaker coefficient. The Lapid-Mao conjectures predict that this number&#39;s size is tied to other quantities: an inner product (the Petersson pairing), a special value of an L-function called the adjoint L-value, and local pieces from each prime and from the real or complex places. The question here is whether those predictions hold for symplectic groups and for even orthogonal groups.</p><p>The authors prove the formulas for both families, assuming the representation is tempered (well-behaved in size) at the archimedean places, which are the real and complex ones. Their proof uses two tools to reduce the global problem to finding local constants: automorphic descent, which moves a representation from one group to a smaller one, and theta correspondence, which links representations of different groups. They then compute the constants place by place, including the tricky primes where the residue characteristic is two, using explicit test vectors and a technique called root exchange. At real and complex places, they extend a method based on formal degree from discrete series to all tempered representations. This is a preprint and has not yet been peer reviewed.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>These formulas connect two very different kinds of data about a representation, which are its fine structure and its L-function value. Such links are a core theme of the Langlands program, a large web of conjectures in number theory. Proving the conjectures for these groups gives a firm base for further work.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Whittaker coefficient:</dt> <dd>A number extracted from an automorphic form by integrating it against a special character; it measures how &#39;generic&#39; the form is.</dd><dt>Cuspidal automorphic representation:</dt> <dd>A basic building block of automorphic forms whose functions decay away from the &#39;cusps&#39; of the space.</dd><dt>Petersson pairing:</dt> <dd>An inner product that measures the size of an automorphic form.</dd><dt>Adjoint L-value:</dt> <dd>A special value of an L-function attached to the representation, which encodes arithmetic information.</dd><dt>Theta correspondence:</dt> <dd>A method for transferring representations between two related groups.</dd><dt>Tempered representation:</dt> <dd>A representation whose matrix coefficients do not grow too fast, a kind of analytic good behavior.</dd></dl>
     <h4>Why it was picked</h4><p>Proves the Lapid-Mao Whittaker coefficient conjectures for symplectic and quasi-split even orthogonal groups, a notable result in automorphic forms (preprint).</p>
     </div></div>
+    
     <div class="src">Lapid, E., Mao, Z., &amp; Morimoto, K. (2026). Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.17567<br><a href="https://doi.org/10.48550/arXiv.2612.17567" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p11" data-topic="computing" data-editors="0" data-rank="11" data-score="6"
   data-key="https://doi.org/10.1038/s42256-026-01341-6" data-headline="Learning a scientist&#39;s preferences lets software tune a compact particle accelerator without a written goal" data-url="https://doi.org/10.1038/s42256-026-01341-6" data-cite="Eberle, C., Irshad, F., Weiße, N., Sato, S., Huang, K., Jin, Z., Hosokai, T., Kando, M., &amp; Döpp, A. (2026). User-aligned optimization of a compact particle accelerator. Nature Machine Intelligence. https://doi.org/10.1038/s42256-026-01341-6"
-  data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="Dec 14, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/2X6m-Steel-Plate-CNC-Laser-Plasma-Cutting-Table_.jpg/500px-2X6m-Steel-Plate-CNC-Laser-Plasma-Cutting-Table_.jpg"
   data-title="User-aligned optimization of a compact particle accelerator" data-year="2026" data-doi="10.1038/s42256-026-01341-6" data-acount="9"
   data-authors="Christoph Eberle|Faran Irshad|Nils Weiße|Shingo Sato|Kai Huang|Zhan Jin|Tomonao Hosokai|Masaki Kando|Andreas Döpp" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Learning a scientist&#39;s preferences lets software tune a compact particle accelerator without a written goal</h3>
       <p class="lede">Automated tuning of experiments usually needs a precise score that says what counts as a good result. Such scores are easy to exploit in unintended ways, and they often miss the gut-level judgement experts use.</p>
-      <div class="meta"><span>Nature Machine Intelligence · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Machine Intelligence · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “User-aligned optimization of a compact particle accelerator”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “User-aligned optimization of a compact particle accelerator”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Automated tuning of experiments usually needs a precise score that says what counts as a good result. Such scores are easy to exploit in unintended ways, and they often miss the gut-level judgement experts use. The authors asked whether software could learn what a scientist wants from simple comparisons, instead of from a formula.</p><p>They built a method in which the expert looks at pairs of experimental outcomes and says which one is better. A generative AI model first learns, without labels, the main patterns in the outcomes. A second model then uses the expert&#39;s choices to work out which of those patterns matter to the person. An optimizer that stays cautious about its own uncertainty then picks the next settings to try. They tested it on a laser wakefield accelerator, a compact machine that uses a laser to accelerate electrons. The system steered the machine toward electron energy spectra that matched the expert&#39;s intuition, effectively copying their unwritten criteria.<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>Many lab tasks depend on expert judgement that is hard to put into numbers. Learning from simple comparisons could let automated labs follow what scientists actually want. It could also reduce the chance that an automated system chases a flawed score.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Bayesian optimization:</dt> <dd>A way of choosing which settings to test next by tracking what is known and unknown, so that few experiments are needed.</dd><dt>Reward hacking:</dt> <dd>When a system maximizes a written score in a way that technically scores well but misses what the person really wanted.</dd><dt>Pairwise comparison:</dt> <dd>Showing a person two outcomes and asking which one they prefer.</dd><dt>Laser wakefield acceleration:</dt> <dd>A compact way to speed up electrons by sending an intense laser pulse through a gas or plasma.</dd><dt>Digital twin:</dt> <dd>A computer model that stands in for something real, here the expert&#39;s preferences.</dd></dl>
     <h4>Why it was picked</h4><p>A Bayesian method learns user goals from feedback to optimize a compact particle accelerator while reducing reward hacking.</p>
     </div></div>
+    
     <div class="src">Eberle, C., Irshad, F., Weiße, N., Sato, S., Huang, K., Jin, Z., Hosokai, T., Kando, M., &amp; Döpp, A. (2026). User-aligned optimization of a compact particle accelerator. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01341-6<br><a href="https://doi.org/10.1038/s42256-026-01341-6" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="astronomy" data-editors="0" data-rank="12" data-score="6"
   data-key="https://doi.org/10.1038/s41550-026-03028-9" data-headline="Nearby star system likely began with a brown dwarf, not a normal star" data-url="https://doi.org/10.1038/s41550-026-03028-9" data-cite="Ramírez, S. H., Gänsicke, B. T., Sahu, S., Belloni, D., Pala, A. F., Koester, D., Toloza, O., &amp; Lagos-Vilches, F. (2026). V3101 Cyg as a cataclysmic variable born with a brown dwarf donor. Nature Astronomy. https://doi.org/10.1038/s41550-026-03028-9"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="Dec 11, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="11 Dec 2026"
   data-report="reports/2026-12-15.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Stellar_Metamorphosis_Wolynski-Taylor_Diagram.jpg/960px-Stellar_Metamorphosis_Wolynski-Taylor_Diagram.jpg"
   data-title="V3101 Cyg as a cataclysmic variable born with a brown dwarf donor" data-year="2026" data-doi="10.1038/s41550-026-03028-9" data-acount="8"
   data-authors="Sergio H. Ramírez|Boris T. Gänsicke|Snehalata Sahu|Diogo Belloni|Anna F. Pala|Detlev Koester|Odette Toloza|Felipe Lagos-Vilches" data-alast="">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Nearby star system likely began with a brown dwarf, not a normal star</h3>
       <p class="lede">Cataclysmic variables are close pairs in which a small star feeds gas onto a white dwarf, the dense leftover core of a dead star.</p>
-      <div class="meta"><span>Nature Astronomy · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Astronomy · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “V3101 Cyg as a cataclysmic variable born with a brown dwarf donor”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “V3101 Cyg as a cataclysmic variable born with a brown dwarf donor”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Cataclysmic variables are close pairs in which a small star feeds gas onto a white dwarf, the dense leftover core of a dead star. Theory says some should start out with a brown dwarf (an object too light to burn hydrogen) as the gas donor, but none had been found. The authors studied V3101 Cyg, a system about 108 parsecs away that flared by about 9.5 magnitudes in 2019.</p><p>Hubble ultraviolet spectra gave the white dwarf a low mass, about 0.47 Suns. Combined with the known mass ratio and with motion measurements, the donor comes out near 0.04 Suns, well under the hydrogen-burning limit. Pre-outburst photometry showed both stars to be unusually cool. Stellar evolution simulations (MESA) of two histories were compared. A normal star that wears down into a brown dwarf gave a donor too heavy, big and hot, and a white dwarf too hot. A brown dwarf and white dwarf pair that started out detached matched all the measured properties well.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>Population models predict that a sizeable share of these binaries should be born with brown dwarf donors, yet none had been confirmed. V3101 Cyg is the best candidate so far, which gives a first chance to check those predictions against a real system.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Cataclysmic variable:</dt> <dd>A close binary where a low-mass companion star loses gas onto a white dwarf, often causing outbursts.</dd><dt>Brown dwarf:</dt> <dd>An object heavier than a planet but too light to sustain hydrogen fusion like a star.</dd><dt>White dwarf:</dt> <dd>The small, dense remnant core left after a Sun-like star dies.</dd><dt>MESA:</dt> <dd>A computer code that simulates how stars change over time.</dd><dt>Dwarf nova outburst:</dt> <dd>A sudden brightening when gas in the disk around the white dwarf becomes unstable and falls inward.</dd></dl>
     <h4>Why it was picked</h4><p>Hubble observations identify V3101 Cyg as a strong candidate for a cataclysmic variable born with a brown dwarf donor, constraining binary population models.</p>
     </div></div>
+    
     <div class="src">Ramírez, S. H., Gänsicke, B. T., Sahu, S., Belloni, D., Pala, A. F., Koester, D., Toloza, O., &amp; Lagos-Vilches, F. (2026). V3101 Cyg as a cataclysmic variable born with a brown dwarf donor. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03028-9<br><a href="https://doi.org/10.1038/s41550-026-03028-9" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41550-026-03028-9" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="materials" data-editors="0" data-rank="13" data-score="6"
   data-key="https://doi.org/10.1038/s41565-026-02347-2" data-headline="Tiny tin sulfide pillars grown at low heat can store memory in several levels" data-url="https://doi.org/10.1038/s41565-026-02347-2" data-cite="Lee, Y., Wei, C., Oh, J., Hong, H., Kim, G., Kim, H., Yoo, H. Y., Hsieh, W., Chiang, C., Yang, Y., Cho, S., Sun, L., Wang, Z., &amp; Yang, H. (2026). Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory. Nature Nanotechnology. https://doi.org/10.1038/s41565-026-02347-2"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Nanotechnology" data-date="Dec 14, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Nanotechnology" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Nion_UltraSTEM_Electron_Microscope_%284434579587%29.jpg/960px-Nion_UltraSTEM_Electron_Microscope_%284434579587%29.jpg"
   data-title="Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory" data-year="2026" data-doi="10.1038/s41565-026-02347-2" data-acount="14"
   data-authors="Yongjoon Lee|Chengqi Wei|Jaewhan Oh|Heemyoung Hong|Gayoon Kim|Hyeonju Kim|Ho Yeon Yoo|Wan-Zhen Hsieh|Ching-Yu Chiang|Yongsoo Yang|Suyeon Cho|Linfeng Sun|Zhongrui Wang|Heejun Yang" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Tiny tin sulfide pillars grown at low heat can store memory in several levels</h3>
       <p class="lede">The researchers wanted a way to build extremely small memory devices called memristors, which are electrical components whose resistance changes depending on the current that has passed through them.</p>
-      <div class="meta"><span>Nature Nanotechnology · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Nanotechnology · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The researchers wanted a way to build extremely small memory devices called memristors, which are electrical components whose resistance changes depending on the current that has passed through them. They grew nanopillars of tin sulfide (SnS), each narrower than 10 nanometres, directly on a surface using a process that runs at low temperature and that the authors describe as scalable.</p><p>The pillars switched reliably between high and low resistance. Their conductance could also be set to several distinct levels, not just on and off. The team then used the devices in demonstrations of neuromorphic computing, which means computing that imitates how brain cells learn and store information. The abstract suggests this platform could be useful for future memory and learning hardware.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Computer memory and brain-inspired chips need components that are tiny, cheap to make and able to hold more than a simple on or off state. Growing such devices at low temperature could make them easier to combine with other electronics. This is an early materials result, but it points to a possible building block for memory that learns.</p>
@@ -879,16 +924,17 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Memristor:</dt> <dd>A device whose electrical resistance depends on the electrical history it has experienced, so it can work as memory.</dd><dt>Resistive switching:</dt> <dd>Flipping a material between high and low resistance to store information.</dd><dt>Multilevel conductance:</dt> <dd>The ability to hold several distinct conductance values, so one device stores more than one bit.</dd><dt>Neuromorphic computing:</dt> <dd>Computing designed to mimic how neurons and synapses in the brain process and store information.</dd><dt>Nanopillar:</dt> <dd>A very thin upright column of material, here under 10 nanometres wide.</dd></dl>
     <h4>Why it was picked</h4><p>Low-temperature, scalable growth of sub-10 nm SnS nanopillars gives reliable multilevel resistive switching for neuromorphic uses.</p>
     </div></div>
+    
     <div class="src">Lee, Y., Wei, C., Oh, J., Hong, H., Kim, G., Kim, H., Yoo, H. Y., Hsieh, W., Chiang, C., Yang, Y., Cho, S., Sun, L., Wang, Z., &amp; Yang, H. (2026). Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02347-2<br><a href="https://doi.org/10.1038/s41565-026-02347-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
 </article>
 
 <article class="card tap" id="p14" data-topic="core_engineering" data-editors="0" data-rank="14" data-score="6"
-  data-key="https://doi.org/10.1103/dt7k-27hr" data-headline="Niobium-tin accelerator cavity pushes electrons to 7.1 MeV using a simple, cheaper cooling system" data-url="https://doi.org/10.1103/dt7k-27hr" data-cite="Pudasaini, U., Ciovati, G., Bachimanchi, R., Castilla, A., Creel, J., Poelker, M., Drury, M., Fischer, J., Magnin, J., Owen, P., Powers, T., Plawski, T., Wang, H., Wang, S., Wang, Y., Weaks, M., &amp; Geng, R. (2026). First Continuous Wave 7.1 MeV Electron Beam Acceleration with a ${\mathrm{Nb}}_{3}\mathrm{Sn}$ Superconducting Radio-Frequency Cryomodule at 4.3 K. Physical Review Letters, 137(24), 245001. https://doi.org/10.1103/dt7k-27hr"
-  data-topicname="Core Engineering" data-journal="Physical Review Letters" data-date="Dec 10, 2026"
+  data-key="https://doi.org/10.1103/dt7k-27hr" data-headline="Niobium-tin accelerator cavity pushes electrons to 7.1 MeV using a simple, cheaper cooling system" data-url="https://doi.org/10.1103/dt7k-27hr" data-cite="Pudasaini, U., Ciovati, G., Bachimanchi, R., Castilla, A., Creel, J., Poelker, M., Drury, M., Fischer, J., Magnin, J., Owen, P., Powers, T., Plawski, T., Wang, H., Wang, S., Wang, Y., Weaks, M., &amp; Geng, R. (2026). First Continuous Wave 7.1 MeV Electron Beam Acceleration with a Nb₃Sn Superconducting Radio-Frequency Cryomodule at 4.3 K. Physical Review Letters, 137(24), 245001. https://doi.org/10.1103/dt7k-27hr"
+  data-topicname="Core Engineering" data-journal="Physical Review Letters" data-date="10 Dec 2026"
   data-report="reports/2026-12-15.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Two_AES_5-cells_cavities.jpg/500px-Two_AES_5-cells_cavities.jpg"
-  data-title="First Continuous Wave 7.1 MeV Electron Beam Acceleration with a ${\mathrm{Nb}}_{3}\mathrm{Sn}$ Superconducting Radio-Frequency Cryomodule at 4.3 K" data-year="2026" data-doi="10.1103/dt7k-27hr" data-acount="17"
+  data-title="First Continuous Wave 7.1 MeV Electron Beam Acceleration with a Nb₃Sn Superconducting Radio-Frequency Cryomodule at 4.3 K" data-year="2026" data-doi="10.1103/dt7k-27hr" data-acount="17"
   data-authors="Uttar Pudasaini|Gianluigi Ciovati|Ramakrishna Bachimanchi|Alejandro Castilla|Jonathan Creel|Matthew Poelker|Michael Drury|John Fischer|Jake Magnin|Peter Owen|Thomas Powers|Tomasz Plawski|Haipeng Wang|Shaoheng Wang|Yan Wang|Matt Weaks|Rongli Geng" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Niobium-tin accelerator cavity pushes electrons to 7.1 MeV using a simple, cheaper cooling system</h3>
       <p class="lede">Particle accelerators often use superconducting cavities, metal structures that carry radio waves with almost no energy loss when very cold.</p>
-      <div class="meta"><span>Physical Review Letters · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Physical Review Letters · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “First Continuous Wave 7.1 MeV Electron Beam Acceleration with a ${\mathrm{Nb}}_{3}\mathrm{Sn}$ Superconducting Radio-Frequency Cryomodule at 4.3 K”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “First Continuous Wave 7.1 MeV Electron Beam Acceleration with a Nb₃Sn Superconducting Radio-Frequency Cryomodule at 4.3 K”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Particle accelerators often use superconducting cavities, metal structures that carry radio waves with almost no energy loss when very cold. Most are made of niobium and need extremely cold liquid helium at about 2 K, which takes a lot of power and money to maintain. This team asked whether a different material, niobium-tin (Nb3Sn), could do the job at a warmer 4.3 K.</p><p>They built a cryomodule, an insulated cooled housing that holds the accelerating cavities, using Nb3Sn cavities. They ran it continuously, rather than in short pulses, and accelerated an electron beam to 7.1 MeV (a measure of the electrons&#39; energy). The publisher&#39;s summary describes this as a first of its kind and says the device reaches high energies while limiting power demands and lowering operating costs.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>Cooling is a major expense of running superconducting accelerators. If Nb3Sn cavities work reliably at 4.3 K, smaller and cheaper accelerators could become practical. That could help with uses beyond big research labs, though the abstract does not name specific applications.</p>
@@ -923,14 +970,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Superconducting radio-frequency (SRF) cavity:</dt> <dd>A metal chamber cooled until it superconducts, so it can hold radio waves and pass their energy to charged particles with very little loss.</dd><dt>Cryomodule:</dt> <dd>An insulated container that keeps accelerator cavities at extremely low temperatures.</dd><dt>Nb3Sn (niobium-tin):</dt> <dd>A superconducting compound that works at warmer temperatures than pure niobium.</dd><dt>Continuous wave (CW):</dt> <dd>Operation where the accelerating field runs steadily rather than in short bursts.</dd><dt>MeV:</dt> <dd>Megaelectronvolt, a unit of particle energy; 7.1 MeV is the energy gained by the electrons.</dd></dl>
     <h4>Why it was picked</h4><p>First continuous-wave electron acceleration to 7.1 MeV with a Nb3Sn superconducting RF cryomodule at 4.3 K promises lower operating cost and power demand.</p>
     </div></div>
-    <div class="src">Pudasaini, U., Ciovati, G., Bachimanchi, R., Castilla, A., Creel, J., Poelker, M., Drury, M., Fischer, J., Magnin, J., Owen, P., Powers, T., Plawski, T., Wang, H., Wang, S., Wang, Y., Weaks, M., &amp; Geng, R. (2026). First Continuous Wave 7.1 MeV Electron Beam Acceleration with a ${\mathrm{Nb}}_{3}\mathrm{Sn}$ Superconducting Radio-Frequency Cryomodule at 4.3 K. <em>Physical Review Letters</em>, 137(24), 245001. https://doi.org/10.1103/dt7k-27hr<br><a href="https://doi.org/10.1103/dt7k-27hr" target="_blank" rel="noopener">Read the original</a></div>
+    
+    <div class="src">Pudasaini, U., Ciovati, G., Bachimanchi, R., Castilla, A., Creel, J., Poelker, M., Drury, M., Fischer, J., Magnin, J., Owen, P., Powers, T., Plawski, T., Wang, H., Wang, S., Wang, Y., Weaks, M., &amp; Geng, R. (2026). First Continuous Wave 7.1 MeV Electron Beam Acceleration with a Nb₃Sn Superconducting Radio-Frequency Cryomodule at 4.3 K. <em>Physical Review Letters</em>, 137(24), 245001. https://doi.org/10.1103/dt7k-27hr<br><a href="https://doi.org/10.1103/dt7k-27hr" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
 </article>
 
 <article class="card tap" id="p15" data-topic="applied_tech" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-80665-8" data-headline="Fixing charge flow between stacked layers makes near-infrared LEDs convert 35% of electrons into light" data-url="https://doi.org/10.1038/s41467-026-80665-8" data-cite="Wang, Y., Zhou, D., Khan, A., Wang, S., Liu, W., Shen, W., Jiang, Z., Chi, Y., Chou, P., Wang, Y., &amp; Liao, L. (2026). Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs. Nature Communications. https://doi.org/10.1038/s41467-026-80665-8"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Communications" data-date="Dec 14, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Communications" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Engineers_Install_Near_Infrared_Camera_into_the_Heart_of_Webb_Telescope_%2813543822205%29.jpg/960px-Engineers_Install_Near_Infrared_Camera_into_the_Heart_of_Webb_Telescope_%2813543822205%29.jpg"
   data-title="Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs" data-year="2026" data-doi="10.1038/s41467-026-80665-8" data-acount="11"
   data-authors="Ye Wang|Dong-Ying Zhou|Aziz Khan|Sheng-Fu Wang|Wei-Zhi Liu|Wan-Shan Shen|Zuo-Quan Jiang|Yun Chi|Pi-Tai Chou|Ya-Kun Wang|Liang-Sheng Liao" data-alast="">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Fixing charge flow between stacked layers makes near-infrared LEDs convert 35% of electrons into light</h3>
       <p class="lede">Near-infrared light sources are useful for medical imaging and communications. One way to make them brighter is to stack two light-emitting units on top of each other, a design called a tandem LED.</p>
-      <div class="meta"><span>Nature Communications · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Near-infrared light sources are useful for medical imaging and communications. One way to make them brighter is to stack two light-emitting units on top of each other, a design called a tandem LED. Combining quantum dots (tiny semiconductor crystals) with organic materials in one stack is difficult, because the two kinds of material carry electric charge at different rates, so the units do not work well together.</p><p>The researchers redesigned how charge moves through the device and reworked the interface where charge is generated between the two units. With these changes, the hybrid tandem LED reached a peak external quantum efficiency of 35%. That figure is the share of electrons put in that come out of the device as light.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>More efficient near-infrared LEDs could help make imaging and communication devices that use less power. The work also suggests that tuning the interfaces between materials is a practical way to combine quantum dots and organic layers in one device.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Quantum dots:</dt> <dd>Tiny semiconductor crystals whose light color depends on their size.</dd><dt>Tandem LED:</dt> <dd>An LED with two light-emitting units stacked and connected in series, so the same current can produce light twice.</dd><dt>External quantum efficiency:</dt> <dd>The fraction of electrons sent through the device that end up as photons leaving it.</dd><dt>Charge-generation interface:</dt> <dd>The junction between the stacked units where electrical charges are created and passed on to each unit.</dd></dl>
     <h4>Why it was picked</h4><p>Hybrid quantum dot/organic tandem near-infrared LEDs reach 35% peak external quantum efficiency through engineered charge transport.</p>
     </div></div>
+    
     <div class="src">Wang, Y., Zhou, D., Khan, A., Wang, S., Liu, W., Shen, W., Jiang, Z., Chi, Y., Chou, P., Wang, Y., &amp; Liao, L. (2026). Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80665-8<br><a href="https://doi.org/10.1038/s41467-026-80665-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="cell_molecular" data-editors="0" data-rank="16" data-score="6"
   data-key="https://doi.org/10.1038/s41588-026-02866-7" data-headline="Comparing gonads across four species shows which gene controls changed fastest in primates" data-url="https://doi.org/10.1038/s41588-026-02866-7" data-cite="Trost, N., Fallahshahroudi, A., Sarropoulos, I., Mbengue, N., Schneider, C., Schmidt, J., Wolff, E., Drummer, C., Frömel, R., Lisgo, S., Murat, F., Sepp, M., Cardoso-Moreira, M., Behr, R., &amp; Kaessmann, H. (2026). The evolution of gene regulatory programs controlling gonadal development in primates. Nature Genetics. https://doi.org/10.1038/s41588-026-02866-7"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Dec 14, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Marmoset_copy.jpg/500px-Marmoset_copy.jpg"
   data-title="The evolution of gene regulatory programs controlling gonadal development in primates" data-year="2026" data-doi="10.1038/s41588-026-02866-7" data-acount="15"
   data-authors="Nils Trost|Amir Fallahshahroudi|Ioannis Sarropoulos|Noe Mbengue|Céline Schneider|Julia Schmidt|Eva Wolff|Charis Drummer|Robert Frömel|Steven Lisgo|Florent Murat|Mari Sepp|Margarida Cardoso-Moreira|Rüdiger Behr|Henrik Kaessmann" data-alast="">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Comparing gonads across four species shows which gene controls changed fastest in primates</h3>
       <p class="lede">Ovaries and testes form through well-studied sex-determining pathways, but how the gene controls behind them changed over evolution is unclear.</p>
-      <div class="meta"><span>Nature Genetics · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “The evolution of gene regulatory programs controlling gonadal development in primates”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “The evolution of gene regulatory programs controlling gonadal development in primates”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Ovaries and testes form through well-studied sex-determining pathways, but how the gene controls behind them changed over evolution is unclear. The researchers compared developing gonads from humans, marmosets (a small monkey), mice and chickens. They measured which genes were active and which stretches of DNA were open and accessible in single cell nuclei, profiling tens of thousands of cells per species. Human data came from 26 samples per method, and mouse data came from earlier published studies.</p><p>They found that humans and marmosets share with mice a similar pattern of X-chromosome activity over development. Germ cells (the cells that become eggs or sperm) from XXY humans (Klinefelter syndrome) reactivated their X chromosome like female cells do. Male-specific regulatory DNA regions evolved quickly, especially on the X chromosome. Even faster change appeared in female germ cells undergoing meiosis, the division that makes eggs, whose open chromatin was linked to the appearance of new genes. The comparisons also point to candidate genes for disorders of sex development.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>The work separates gonad gene controls that are ancient from those that arose recently in primates or humans. This helps explain how reproductive organs diverge between species. The candidate genes could also guide future research into disorders of sex development.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Single-nucleus RNA sequencing:</dt> <dd>A method that reads which genes are active in each individual cell nucleus.</dd><dt>Chromatin accessibility (ATAC-seq):</dt> <dd>A method that finds which parts of DNA are open and available to the cell&#39;s gene-control machinery.</dd><dt>Klinefelter syndrome:</dt> <dd>A condition in which a person has an extra X chromosome, giving XXY instead of XY.</dd><dt>X-chromosome reactivation:</dt> <dd>Switching an inactivated X chromosome back on, which normally happens in developing female germ cells.</dd><dt>Meiosis:</dt> <dd>The special cell division that produces eggs and sperm.</dd><dt>Disorders of sex development:</dt> <dd>Conditions in which the chromosomes, gonads or anatomy of sex develop atypically.</dd></dl>
     <h4>Why it was picked</h4><p>Single-nucleus multiomic comparison of human, marmoset, mouse and chicken gonads reveals how sex-determination regulatory programs evolved in primates.</p>
     </div></div>
+    
     <div class="src">Trost, N., Fallahshahroudi, A., Sarropoulos, I., Mbengue, N., Schneider, C., Schmidt, J., Wolff, E., Drummer, C., Frömel, R., Lisgo, S., Murat, F., Sepp, M., Cardoso-Moreira, M., Behr, R., &amp; Kaessmann, H. (2026). The evolution of gene regulatory programs controlling gonadal development in primates. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02866-7<br><a href="https://doi.org/10.1038/s41588-026-02866-7" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="organismal" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-79854-2" data-headline="Lasting ERK signaling pushes axolotl muscle stem cells to become connective tissue, unlike in tails" data-url="https://doi.org/10.1038/s41467-026-79854-2" data-cite="Yi, C., Liu, X., Feng, W., Yu, T., Wang, L., Song, L., Hu, Y., Wang, K., &amp; Fei, J. (2026). ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail. Nature Communications. https://doi.org/10.1038/s41467-026-79854-2"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature Communications" data-date="Dec 14, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature Communications" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Axolotl_ganz.jpg/960px-Axolotl_ganz.jpg"
   data-title="ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail" data-year="2026" data-doi="10.1038/s41467-026-79854-2" data-acount="9"
   data-authors="Chao Yi|Xinxin Liu|Weimin Feng|Tongbo Yu|Liqun Wang|Li Song|Yan Hu|Kun Wang|Ji-Feng Fei" data-alast="">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Lasting ERK signaling pushes axolotl muscle stem cells to become connective tissue, unlike in tails</h3>
       <p class="lede">Axolotls are salamanders that can regrow lost limbs and tails. Muscle stem cells, which normally repair muscle, behave differently in the two body parts.</p>
-      <div class="meta"><span>Nature Communications · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Axolotls are salamanders that can regrow lost limbs and tails. Muscle stem cells, which normally repair muscle, behave differently in the two body parts. The researchers asked why these cells act differently during tail and limb regeneration.</p><p>The abstract reports that sustained activity of ERK, a signaling protein inside cells, steers muscle stem cells toward a connective tissue fate. This difference in ERK activity helps explain the built-in variation between limb and tail stem cells. The abstract gives no further detail on methods or numbers.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>It suggests that a single internal signal can decide how flexible a stem cell is during regeneration. Knowing what sets these limits could help explain why some body parts regrow better than others. That knowledge may eventually inform efforts to improve repair in animals that regenerate poorly.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>ERK:</dt> <dd>A signaling protein in cells that relays messages from outside the cell and influences decisions such as what cell type to become.</dd><dt>Muscle stem cells:</dt> <dd>Cells that normally repair and rebuild muscle, and that can sometimes take on other roles.</dd><dt>Potency:</dt> <dd>The range of cell types a stem cell is able to become.</dd><dt>Connective tissue lineage:</dt> <dd>The family of cell types that make up supportive tissues such as tendons and the tissue that holds organs together.</dd></dl>
     <h4>Why it was picked</h4><p>Sustained ERK activity explains why muscle stem cells behave differently in axolotl limb and tail regeneration.</p>
     </div></div>
+    
     <div class="src">Yi, C., Liu, X., Feng, W., Yu, T., Wang, L., Song, L., Hu, Y., Wang, K., &amp; Fei, J. (2026). ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79854-2<br><a href="https://doi.org/10.1038/s41467-026-79854-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p18" data-topic="ecology" data-editors="0" data-rank="18" data-score="6"
   data-key="https://doi.org/10.1038/s41477-026-02481-8" data-headline="Wheat rust fungus escapes a resistance gene by changing its protein or making less of it" data-url="https://doi.org/10.1038/s41477-026-02481-8" data-cite="Baig, D. I., Möller, M., Tam, R., Pereira, E. C., Heng, N., Outram, M. A., Greenwood, J. R., Rodriguez-Algaba, J., Mojerlou, S., Hovmøller, M. S., Justesen, A. F., Ho, T. N., Zhang, J., Ding, Y., Li, J., Wu, J., Periyannan, S., Zhang, X., Rathjen, J. P., &amp; Schwessinger, B. (2026). The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation. Nature Plants. https://doi.org/10.1038/s41477-026-02481-8"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Plants" data-date="Dec 14, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Plants" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Development_of_stripe_rust-resistant_wheat_variety_using_the_CRISPR-Cas_system.jpg/500px-Development_of_stripe_rust-resistant_wheat_variety_using_the_CRISPR-Cas_system.jpg"
   data-title="The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation" data-year="2026" data-doi="10.1038/s41477-026-02481-8" data-acount="20"
   data-authors="Danish Ilyas Baig|Mareike Möller|Rita Tam|Eric C. Pereira|Nigel Heng|Megan A. Outram|Julian R. Greenwood|Julian Rodriguez-Algaba|Shideh Mojerlou|Mogens Støvring Hovmøller|Annemarie Fejer Justesen|Thuan Nha Ho|Jinwen Zhang|Yi Ding|Jingyu Li|Jiajie Wu|Sambasivam Periyannan|Xiaoxiao Zhang|John P. Rathjen|Benjamin Schwessinger" data-alast="">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Wheat rust fungus escapes a resistance gene by changing its protein or making less of it</h3>
       <p class="lede">Wheat stripe rust is a fungal disease that damages wheat crops. Wheat fights it with immune receptors, proteins that spot invaders.</p>
-      <div class="meta"><span>Nature Plants · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Plants · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Wheat stripe rust is a fungal disease that damages wheat crops. Wheat fights it with immune receptors, proteins that spot invaders. One of them, called Yr7, recognizes a fungal protein called AvrYr7, which the fungus releases to help it infect plants. The researchers wanted to know how this recognition works and how the fungus gets around it.</p><p>According to the abstract, AvrYr7 binds directly to the Yr7 receptor. The team also found that the AvrYr7 gene varies between fungal strains. Differences in its sequence and lower production of the effector protein offer two ways the fungus can avoid being recognized by Yr7. The abstract does not give details such as the number of strains studied or the exact changes involved.<sup><a href="#ref18">[18]</a></sup></p>
     <h4>Why it matters</h4><p>Resistance genes like Yr7 protect wheat, but fungal strains that evade them can make the protection fail. Knowing exactly how the fungus escapes may help researchers track these strains and design longer-lasting resistance in wheat. Wheat is a major food crop, so the stakes are high.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Effector:</dt> <dd>A protein a pathogen releases into a host plant to help it infect, which the plant&#39;s immune system may also detect.</dd><dt>Immune receptor:</dt> <dd>A plant protein that detects specific pathogen molecules and triggers defense.</dd><dt>Stripe rust:</dt> <dd>A fungal disease of wheat that causes yellow stripes on leaves and reduces yields.</dd><dt>Immune evasion:</dt> <dd>When a pathogen avoids being detected by the host&#39;s immune system.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies how the wheat stripe rust effector AvrYr7 evades Yr7 recognition through sequence and expression variation, informing resistance breeding.</p>
     </div></div>
+    
     <div class="src">Baig, D. I., Möller, M., Tam, R., Pereira, E. C., Heng, N., Outram, M. A., Greenwood, J. R., Rodriguez-Algaba, J., Mojerlou, S., Hovmøller, M. S., Justesen, A. F., Ho, T. N., Zhang, J., Ding, Y., Li, J., Wu, J., Periyannan, S., Zhang, X., Rathjen, J. P., &amp; Schwessinger, B. (2026). The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02481-8<br><a href="https://doi.org/10.1038/s41477-026-02481-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1106,7 +1162,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p19" data-topic="clinical" data-editors="0" data-rank="19" data-score="6"
   data-key="https://doi.org/10.1038/s41591-026-04766-z" data-headline="Two quick blood tests used together spot more future TB cases than either alone" data-url="https://doi.org/10.1038/s41591-026-04766-z" data-cite="Abdulgader, S. M., Chiwaya, A. M., Nguenha, D., Ssengooba, W., Banuls, M., Sserubiri, J., Mdoda, B., Manjate, P., Bazima, C., Leukes, V., Penn-Nicholson, A., Katamba, A., Joloba, M., Garcia-Basteiro, A. L., Theron, G., &amp; Cobelens, F. (2026). Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings. Nature Medicine. https://doi.org/10.1038/s41591-026-04766-z"
-  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="Dec 11, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="11 Dec 2026"
   data-report="reports/2026-12-15.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Tuberculosis_lip_%281%29.jpg/960px-Tuberculosis_lip_%281%29.jpg"
   data-title="Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings" data-year="2026" data-doi="10.1038/s41591-026-04766-z" data-acount="16"
   data-authors="Shima M. Abdulgader|Arthur M. Chiwaya|Dinis Nguenha|Willy Ssengooba|Marc Banuls|James Sserubiri|Bayanda Mdoda|Patricia Manjate|Catarina Bazima|Vinzeigh Leukes|Adam Penn-Nicholson|Achilles Katamba|Moses Joloba|Alberto L. Garcia-Basteiro|Grant Theron|Frank Cobelens" data-alast="">
@@ -1122,8 +1178,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Two quick blood tests used together spot more future TB cases than either alone</h3>
       <p class="lede">Doctors want to give preventive TB treatment to the people most likely to fall ill, but it is hard to tell who that is.</p>
-      <div class="meta"><span>Nature Medicine · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Medicine · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1134,7 +1190,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Doctors want to give preventive TB treatment to the people most likely to fall ill, but it is hard to tell who that is. Researchers followed 3,031 household contacts of people with confirmed TB in Mozambique, South Africa and Uganda. None had TB at the start. At enrollment and again at 6 months, each person had three quick blood tests that can be run near the clinic: Xpert MTB Host Response (reads the body&#39;s immune gene activity), C-reactive protein (CRP, a marker of inflammation) and hemoglobin (low levels mean anemia). Sixty-six people went on to develop confirmed TB within 12 months.</p><p>No single test reached the WHO&#39;s minimum standard of at least 75% sensitivity and 75% specificity. At 75% specificity, Xpert caught 61% of people who developed TB within 6 months, and hemoglobin caught 37%. CRP caught 52% at 71% specificity. Counting a person as positive if either Xpert or CRP was positive raised sensitivity to 76%, but specificity fell to 59%. This pairing gave the most benefit in a decision analysis when the treatment threshold was about 2-5%. Even so, no strategy had a positive predictive value above 6%, meaning most people flagged would not have developed TB.<sup><a href="#ref19">[19]</a></sup></p>
     <h4>Why it matters</h4><p>Preventive TB treatment is hard to fund for everyone, so finding who needs it most could save resources. These results show that one blood marker is not enough, and that combining tests may work better, though still imperfectly. The authors say new markers and treatment approaches are needed.</p>
@@ -1143,6 +1200,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Sensitivity:</dt> <dd>The share of people who later got TB that the test correctly flagged.</dd><dt>Specificity:</dt> <dd>The share of people who did not get TB that the test correctly left unflagged.</dd><dt>C-reactive protein (CRP):</dt> <dd>A protein in the blood that rises with inflammation.</dd><dt>Xpert MTB Host Response:</dt> <dd>A test that measures the activity of immune-related genes in blood to look for signs of TB.</dd><dt>Positive predictive value (PPV):</dt> <dd>Of the people a test flags, the share who actually go on to develop the disease.</dd><dt>Parallel testing:</dt> <dd>Treating a person as positive if any one of the tests is positive.</dd></dl>
     <h4>Why it was picked</h4><p>A multi-country cohort of over 3,000 TB contacts finds that no near-point-of-care blood test alone meets WHO criteria, an informative negative result.</p>
     </div></div>
+    
     <div class="src">Abdulgader, S. M., Chiwaya, A. M., Nguenha, D., Ssengooba, W., Banuls, M., Sserubiri, J., Mdoda, B., Manjate, P., Bazima, C., Leukes, V., Penn-Nicholson, A., Katamba, A., Joloba, M., Garcia-Basteiro, A. L., Theron, G., &amp; Cobelens, F. (2026). Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04766-z<br><a href="https://doi.org/10.1038/s41591-026-04766-z" target="_blank" rel="noopener">Read the original</a> · <a href="https://europepmc.org/article/PMC/PMC13863460" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1150,7 +1208,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="therapeutics" data-editors="0" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1016/j.cell.2026.11.024" data-headline="Dopamine-related molecules make cancer cells more vulnerable to copper-triggered cell death" data-url="https://doi.org/10.1016/j.cell.2026.11.024" data-cite="Xu, Z., Hong, T., Yang, Z., Lu, Z., Tan, L., Siepe, D. H., Yao, J., Zhao, Y., Huo, D., Li, Q., Sun, M., Wu, S., Lee, H., Zhao, X., Aggarwal, S., Yan, Y., Mao, C., Chen, X., You, M. J., ... Gan, B. (2026). Catecholamines confer cuproptosis susceptibility for cancer therapy. Cell. https://doi.org/10.1016/j.cell.2026.11.024"
-  data-topicname="Therapeutics &amp; Care" data-journal="Cell" data-date="Dec 10, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="Cell" data-date="10 Dec 2026"
   data-report="reports/2026-12-15.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Grade_2_clear_cell_renal_cell_carcinoma%2C_original.jpg/960px-Grade_2_clear_cell_renal_cell_carcinoma%2C_original.jpg"
   data-title="Catecholamines confer cuproptosis susceptibility for cancer therapy" data-year="2026" data-doi="10.1016/j.cell.2026.11.024" data-acount="32"
   data-authors="Zhihao Xu|Ting Hong|Zhenglin Yang|Zhengze Lu|Lin Tan|Dirk H. Siepe|Jun Yao|Yang Zhao|David Huo|Qidong Li|Mingchuang Sun|Shengrong Wu|Hyemin Lee|Xi Zhao|Sadhna Aggarwal|Yuelong Yan|Chao Mao|Xiong Chen|Mingjian James You|Liangqi Sun" data-alast="Boyi Gan">
@@ -1166,8 +1224,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Dopamine-related molecules make cancer cells more vulnerable to copper-triggered cell death</h3>
       <p class="lede">Cuproptosis is a form of cell death set off by copper building up inside cells. The researchers asked what makes some cells more prone to it than others.</p>
-      <div class="meta"><span>Cell · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1178,7 +1236,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Catecholamines confer cuproptosis susceptibility for cancer therapy”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Catecholamines confer cuproptosis susceptibility for cancer therapy”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Cuproptosis is a form of cell death set off by copper building up inside cells. The researchers asked what makes some cells more prone to it than others. They looked at catecholamines, a family of molecules that includes dopamine and its precursor L-DOPA, and tested how these affect cells&#39; sensitivity to copper-driven death.</p><p>They found that catechol-containing molecules such as L-DOPA and dopamine raise the level of Cu+ (a form of copper) inside cells and make cuproptosis more likely. Cells that lost tyrosine hydroxylase, an enzyme needed to make catecholamines, became resistant. Using the approved drug L-DOPA or drugs called β-blockers made radiation-resistant tumors more sensitive to radiotherapy.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>It links the body&#39;s dopamine chemistry to a newly described way cells die, and points to a way to weaken tumors that resist radiation. Because L-DOPA and β-blockers are already approved for other uses, they might be repurposed more quickly than brand-new drugs.</p>
@@ -1187,6 +1246,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Cuproptosis:</dt> <dd>A type of cell death triggered by excess copper building up inside the cell.</dd><dt>Catecholamines:</dt> <dd>A family of signaling molecules, including dopamine, that share a chemical catechol group.</dd><dt>L-DOPA:</dt> <dd>A precursor the body converts into dopamine; used as a medicine.</dd><dt>Tyrosine hydroxylase:</dt> <dd>An enzyme that carries out the first step in making catecholamines.</dd><dt>β-blockers:</dt> <dd>Drugs that block receptors for adrenaline-type molecules, commonly used for heart conditions.</dd><dt>Radioresistant:</dt> <dd>Describes tumors that survive radiation treatment.</dd></dl>
     <h4>Why it was picked</h4><p>Links catecholamine metabolism to cuproptosis and shows that FDA-approved L-DOPA or beta-blockers can sensitize radioresistant tumors, a readily repurposable strategy.</p>
     </div></div>
+    
     <div class="src">Xu, Z., Hong, T., Yang, Z., Lu, Z., Tan, L., Siepe, D. H., Yao, J., Zhao, Y., Huo, D., Li, Q., Sun, M., Wu, S., Lee, H., Zhao, X., Aggarwal, S., Yan, Y., Mao, C., Chen, X., You, M. J., ... Gan, B. (2026). Catecholamines confer cuproptosis susceptibility for cancer therapy. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.024<br><a href="https://doi.org/10.1016/j.cell.2026.11.024" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1194,7 +1254,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p20" data-topic="social_economic" data-editors="0" data-rank="20" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-79967-8" data-headline="Ideas often spread along one-way paths in social networks, a new model suggests" data-url="https://doi.org/10.1038/s41467-026-79967-8" data-cite="Tschofenig, F., &amp; Guilbeault, D. (2026). Emergent directedness in social contagion. Nature Communications. https://doi.org/10.1038/s41467-026-79967-8"
-  data-topicname="Social &amp; Economic Sciences" data-journal="Nature Communications" data-date="Dec 14, 2026"
+  data-topicname="Social &amp; Economic Sciences" data-journal="Nature Communications" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Social_Network_Visualization.png/960px-Social_Network_Visualization.png"
   data-title="Emergent directedness in social contagion" data-year="2026" data-doi="10.1038/s41467-026-79967-8" data-acount="2"
   data-authors="Fabian Tschofenig|Douglas Guilbeault" data-alast="">
@@ -1210,8 +1270,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Ideas often spread along one-way paths in social networks, a new model suggests</h3>
       <p class="lede">Predicting how ideas and behaviors travel through social networks is hard. The authors wanted a better way to forecast this.</p>
-      <div class="meta"><span>Nature Communications · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1222,7 +1282,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Emergent directedness in social contagion”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “Emergent directedness in social contagion”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Predicting how ideas and behaviors travel through social networks is hard. The authors wanted a better way to forecast this. They built a causal modeling framework, meaning a method that tries to work out what actually influences what, rather than just noting who is connected to whom.</p><p>Using this framework, they found that many social contagions do not spread evenly in both directions between people. Instead, spread often follows paths that work in only one direction, so influence flows from one person to another but not back. The abstract gives no further detail on the data or the size of the effect.<sup><a href="#ref20">[20]</a></sup></p>
     <h4>Why it matters</h4><p>If ideas or behaviors mostly move along one-way routes, then simply counting connections may mislead us about who spreads what. Understanding these directions could improve forecasts of how trends, habits or information spread. The abstract does not say how this might be applied.</p>
@@ -1231,6 +1292,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>social contagion:</dt> <dd>The spread of ideas, behaviors or habits from person to person through a network.</dd><dt>causal modeling:</dt> <dd>A way of building models that tries to capture what causes what, rather than just what tends to occur together.</dd><dt>asymmetric spread:</dt> <dd>Spread that differs by direction, so influence passes one way along a link more than the other.</dd></dl>
     <h4>Why it was picked</h4><p>A causal modeling framework shows that social contagions often spread asymmetrically along one-directional paths.</p>
     </div></div>
+    
     <div class="src">Tschofenig, F., &amp; Guilbeault, D. (2026). Emergent directedness in social contagion. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79967-8<br><a href="https://doi.org/10.1038/s41467-026-79967-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1238,7 +1300,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p21" data-topic="resources" data-editors="0" data-rank="21" data-score="6"
   data-key="https://doi.org/10.1038/s43016-026-01474-2" data-headline="A third of smallholder farmers in sub-Saharan Africa work under half a hectare" data-url="https://doi.org/10.1038/s43016-026-01474-2" data-cite="Hougni, D. J. M., Chamberlin, J., Hijmans, R. J., Baudron, F., Giller, K. E., &amp; Silva, J. V. (2026). A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land. Nature Food. https://doi.org/10.1038/s43016-026-01474-2"
-  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Food" data-date="Dec 14, 2026"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Food" data-date="14 Dec 2026"
   data-report="reports/2026-12-15.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Smallholder_Maize_%2823970373759%29.jpg/960px-Smallholder_Maize_%2823970373759%29.jpg"
   data-title="A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land" data-year="2026" data-doi="10.1038/s43016-026-01474-2" data-acount="6"
   data-authors="Deo-Gratias J. M. Hougni|Jordan Chamberlin|Robert J. Hijmans|Frédéric Baudron|Ken E. Giller|João Vasco Silva" data-alast="">
@@ -1254,8 +1316,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A third of smallholder farmers in sub-Saharan Africa work under half a hectare</h3>
       <p class="lede">Farm size matters for food and income, but good data on how big farms are across sub-Saharan Africa is hard to find. The researchers asked how farm sizes are spread out across the region, and not just what the average is.</p>
-      <div class="meta"><span>Nature Food · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Food · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1266,7 +1328,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-15&amp;n=21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 14 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Farm size matters for food and income, but good data on how big farms are across sub-Saharan Africa is hard to find. The researchers asked how farm sizes are spread out across the region, and not just what the average is.</p><p>They gathered nearly 180,000 records from household surveys in 16 African countries, each tied to a map location. They then used machine learning to predict the spread of farm sizes for every 10-km grid square across the region. According to the title, about a third of smallholders farm less than half a hectare, which is roughly the size of a large sports field.<sup><a href="#ref21">[21]</a></sup></p>
     <h4>Why it matters</h4><p>Maps of farm sizes can help governments and aid groups see where very small farms are common. That can guide decisions on support, such as which areas need help most. Until now, patchy data has made this difficult.</p>
@@ -1275,6 +1338,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Smallholder:</dt> <dd>A farmer who works a small plot of land, often with family labor.</dd><dt>Hectare:</dt> <dd>A unit of land area equal to 10,000 square meters, about the size of a sports field.</dd><dt>Georeferenced:</dt> <dd>Linked to an exact location on a map.</dd><dt>Machine learning:</dt> <dd>Computer methods that learn patterns from data to make predictions where no data exist.</dd></dl>
     <h4>Why it was picked</h4><p>Nearly 180,000 georeferenced survey records from 16 countries support a machine-learning map of farm sizes in sub-Saharan Africa, where a third of smallholders farm under half a hectare.</p>
     </div></div>
+    
     <div class="src">Hougni, D. J. M., Chamberlin, J., Hijmans, R. J., Baudron, F., Giller, K. E., &amp; Silva, J. V. (2026). A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01474-2<br><a href="https://doi.org/10.1038/s43016-026-01474-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1285,7 +1349,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <section>
   <h2>References</h2>
   <div class="flat refs-wrap">
-  <ol class="refs"><li id="ref1" value="1">Thompson, M. C., Frustaci, A. M., Ahn, I. E., Parrondo, R. D., Allan, J. N., Ghia, P., Mocanu, I., Roos-Weil, D., Tam, C. S., Stilgenbauer, S., Trotman, J., Scarfò, L., Lamanna, N., Cheah, C. Y., Guieze, R., Visco, C., Tariq, B., Zhang, Y., Xu, L., ... investigators, C. s. (2026). Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02292-0</li><li id="ref2" value="2">Clarence, T., Masse, N. Y., Porras, C., Cao, X., M, P. N., Tsetsos, F., Berretta, S., Haroutunian, V., Vontell, R., Vance, J. M., Davis, D. A., Scott, W. K., Hoffman, G., Fullard, J. F., Lee, D., Bendl, J., &amp; Roussos, P. (2026). A multi-regional single-cell transcriptomic atlas of Parkinson’s disease. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02834-1</li><li id="ref3" value="3">Trimodal particle packing preserves ion transport in high-loading solid-state cathodes. (2026). <em>Nature Energy</em>. https://doi.org/10.1038/s41560-026-02169-5</li><li id="ref4" value="4">Liu, D., Zhang, W., He, Y., Guo, X., Zhang, C., &amp; Sun, Y. (2026). Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80712-4</li><li id="ref5" value="5">Chakraborty, M., Shi, S. M., Porter, I. E., Richard, D. J., Marinov, G. K., Murthy, M. N., Moore, A. A., Blum, J. L. E., Natarajan, A., Jahng, J. W., Wu, J. C., Lu, S. X., Davidson, S. M., Greenleaf, W. J., Saw, N. L., Shamloo, M., Brunet, A., Wyss-Coray, T., &amp; Bhatt, A. S. (2026). Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain. <em>Nature Microbiology</em>. https://doi.org/10.1038/s41564-026-02532-y</li><li id="ref6" value="6">Xu, Y., Song, W., Wang, Z., Wang, Z., Wang, T., Kang, B., Rossetti, D., Pamuk, M., Mahalingam, K., Bowers, C., Shi, C., Kim, S. J., Zhao, R., Zhuo, Y., Liao, H., Zhao, J., Jorgensen, C. S., Ascoli, A., Corinto, F., ... Yang, J. J. (2026). Low-energy in-memory computing with high-resistance and low-current memristor arrays. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02821-1</li><li id="ref7" value="7">Xu, Z., Hong, T., Yang, Z., Lu, Z., Tan, L., Siepe, D. H., Yao, J., Zhao, Y., Huo, D., Li, Q., Sun, M., Wu, S., Lee, H., Zhao, X., Aggarwal, S., Yan, Y., Mao, C., Chen, X., You, M. J., ... Gan, B. (2026). Catecholamines confer cuproptosis susceptibility for cancer therapy. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.024</li><li id="ref8" value="8">Smirnova, D., Kawaguchi, Y., Komissarenko, F., Kafeeva, D., Yasnov, D., Kiriushechkina, S., Vakulenko, A., Alù, A., Allen, J., Allen, M., &amp; Khanikaev, A. B. (2026). Geometric-phase resonators. <em>Science</em>, 394(6829), 1254-1258. https://doi.org/10.1126/science.aej9101</li><li id="ref9" value="9">Shao, C., He, Z., Yuan, Q., Giurcoiu, V., He, X., Cao, X., Huang, H., Zhang, Y., Zhang, Y., Wang, D., Jiang, Q., Guo, Z., Hao, H., Wilhelm, M., &amp; Ye, H. (2026). Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02299-z</li><li id="ref10" value="10">Lapid, E., Mao, Z., &amp; Morimoto, K. (2026). Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.17567</li><li id="ref11" value="11">Eberle, C., Irshad, F., Weiße, N., Sato, S., Huang, K., Jin, Z., Hosokai, T., Kando, M., &amp; Döpp, A. (2026). User-aligned optimization of a compact particle accelerator. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01341-6</li><li id="ref12" value="12">Ramírez, S. H., Gänsicke, B. T., Sahu, S., Belloni, D., Pala, A. F., Koester, D., Toloza, O., &amp; Lagos-Vilches, F. (2026). V3101 Cyg as a cataclysmic variable born with a brown dwarf donor. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03028-9</li><li id="ref13" value="13">Lee, Y., Wei, C., Oh, J., Hong, H., Kim, G., Kim, H., Yoo, H. Y., Hsieh, W., Chiang, C., Yang, Y., Cho, S., Sun, L., Wang, Z., &amp; Yang, H. (2026). Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02347-2</li><li id="ref14" value="14">Pudasaini, U., Ciovati, G., Bachimanchi, R., Castilla, A., Creel, J., Poelker, M., Drury, M., Fischer, J., Magnin, J., Owen, P., Powers, T., Plawski, T., Wang, H., Wang, S., Wang, Y., Weaks, M., &amp; Geng, R. (2026). First Continuous Wave 7.1 MeV Electron Beam Acceleration with a ${\mathrm{Nb}}_{3}\mathrm{Sn}$ Superconducting Radio-Frequency Cryomodule at 4.3 K. <em>Physical Review Letters</em>, 137(24), 245001. https://doi.org/10.1103/dt7k-27hr</li><li id="ref15" value="15">Wang, Y., Zhou, D., Khan, A., Wang, S., Liu, W., Shen, W., Jiang, Z., Chi, Y., Chou, P., Wang, Y., &amp; Liao, L. (2026). Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80665-8</li><li id="ref16" value="16">Trost, N., Fallahshahroudi, A., Sarropoulos, I., Mbengue, N., Schneider, C., Schmidt, J., Wolff, E., Drummer, C., Frömel, R., Lisgo, S., Murat, F., Sepp, M., Cardoso-Moreira, M., Behr, R., &amp; Kaessmann, H. (2026). The evolution of gene regulatory programs controlling gonadal development in primates. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02866-7</li><li id="ref17" value="17">Yi, C., Liu, X., Feng, W., Yu, T., Wang, L., Song, L., Hu, Y., Wang, K., &amp; Fei, J. (2026). ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79854-2</li><li id="ref18" value="18">Baig, D. I., Möller, M., Tam, R., Pereira, E. C., Heng, N., Outram, M. A., Greenwood, J. R., Rodriguez-Algaba, J., Mojerlou, S., Hovmøller, M. S., Justesen, A. F., Ho, T. N., Zhang, J., Ding, Y., Li, J., Wu, J., Periyannan, S., Zhang, X., Rathjen, J. P., &amp; Schwessinger, B. (2026). The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02481-8</li><li id="ref19" value="19">Abdulgader, S. M., Chiwaya, A. M., Nguenha, D., Ssengooba, W., Banuls, M., Sserubiri, J., Mdoda, B., Manjate, P., Bazima, C., Leukes, V., Penn-Nicholson, A., Katamba, A., Joloba, M., Garcia-Basteiro, A. L., Theron, G., &amp; Cobelens, F. (2026). Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04766-z</li><li id="ref20" value="20">Tschofenig, F., &amp; Guilbeault, D. (2026). Emergent directedness in social contagion. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79967-8</li><li id="ref21" value="21">Hougni, D. J. M., Chamberlin, J., Hijmans, R. J., Baudron, F., Giller, K. E., &amp; Silva, J. V. (2026). A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01474-2</li></ol>
+  <ol class="refs"><li id="ref1" value="1">Thompson, M. C., Frustaci, A. M., Ahn, I. E., Parrondo, R. D., Allan, J. N., Ghia, P., Mocanu, I., Roos-Weil, D., Tam, C. S., Stilgenbauer, S., Trotman, J., Scarfò, L., Lamanna, N., Cheah, C. Y., Guieze, R., Visco, C., Tariq, B., Zhang, Y., Xu, L., ... investigators, C. s. (2026). Tacabrutideg, a novel Bruton tyrosine kinase degrader, in B-cell malignancies (CaDAnCe-101): phase 1 results from an ongoing, international, multicentre, open-label, phase 1/2 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02292-0</li><li id="ref2" value="2">Clarence, T., Masse, N. Y., Porras, C., Cao, X., M, P. N., Tsetsos, F., Berretta, S., Haroutunian, V., Vontell, R., Vance, J. M., Davis, D. A., Scott, W. K., Hoffman, G., Fullard, J. F., Lee, D., Bendl, J., &amp; Roussos, P. (2026). A multi-regional single-cell transcriptomic atlas of Parkinson’s disease. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02834-1</li><li id="ref3" value="3">Trimodal particle packing preserves ion transport in high-loading solid-state cathodes. (2026). <em>Nature Energy</em>. https://doi.org/10.1038/s41560-026-02169-5</li><li id="ref4" value="4">Liu, D., Zhang, W., He, Y., Guo, X., Zhang, C., &amp; Sun, Y. (2026). Protonic thermoelectric effect of superionic H 2 O and magnetic field generation in Uranus and Neptune. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80712-4</li><li id="ref5" value="5">Chakraborty, M., Shi, S. M., Porter, I. E., Richard, D. J., Marinov, G. K., Murthy, M. N., Moore, A. A., Blum, J. L. E., Natarajan, A., Jahng, J. W., Wu, J. C., Lu, S. X., Davidson, S. M., Greenleaf, W. J., Saw, N. L., Shamloo, M., Brunet, A., Wyss-Coray, T., &amp; Bhatt, A. S. (2026). Ageing-related gut microbial metabolites alter RNA splicing and chromatin accessibility in the mouse brain. <em>Nature Microbiology</em>. https://doi.org/10.1038/s41564-026-02532-y</li><li id="ref6" value="6">Xu, Y., Song, W., Wang, Z., Wang, Z., Wang, T., Kang, B., Rossetti, D., Pamuk, M., Mahalingam, K., Bowers, C., Shi, C., Kim, S. J., Zhao, R., Zhuo, Y., Liao, H., Zhao, J., Jorgensen, C. S., Ascoli, A., Corinto, F., ... Yang, J. J. (2026). Low-energy in-memory computing with high-resistance and low-current memristor arrays. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02821-1</li><li id="ref7" value="7">Xu, Z., Hong, T., Yang, Z., Lu, Z., Tan, L., Siepe, D. H., Yao, J., Zhao, Y., Huo, D., Li, Q., Sun, M., Wu, S., Lee, H., Zhao, X., Aggarwal, S., Yan, Y., Mao, C., Chen, X., You, M. J., ... Gan, B. (2026). Catecholamines confer cuproptosis susceptibility for cancer therapy. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.024</li><li id="ref8" value="8">Smirnova, D., Kawaguchi, Y., Komissarenko, F., Kafeeva, D., Yasnov, D., Kiriushechkina, S., Vakulenko, A., Alù, A., Allen, J., Allen, M., &amp; Khanikaev, A. B. (2026). Geometric-phase resonators. <em>Science</em>, 394(6829), 1254-1258. https://doi.org/10.1126/science.aej9101</li><li id="ref9" value="9">Shao, C., He, Z., Yuan, Q., Giurcoiu, V., He, X., Cao, X., Huang, H., Zhang, Y., Zhang, Y., Wang, D., Jiang, Q., Guo, Z., Hao, H., Wilhelm, M., &amp; Ye, H. (2026). Antibody-free, ultra-low-input profiling of lysine lactylation and diverse acyl-proteomes. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02299-z</li><li id="ref10" value="10">Lapid, E., Mao, Z., &amp; Morimoto, K. (2026). Whittaker coefficients of cuspidal representations of symplectic and even orthogonal groups. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.17567</li><li id="ref11" value="11">Eberle, C., Irshad, F., Weiße, N., Sato, S., Huang, K., Jin, Z., Hosokai, T., Kando, M., &amp; Döpp, A. (2026). User-aligned optimization of a compact particle accelerator. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01341-6</li><li id="ref12" value="12">Ramírez, S. H., Gänsicke, B. T., Sahu, S., Belloni, D., Pala, A. F., Koester, D., Toloza, O., &amp; Lagos-Vilches, F. (2026). V3101 Cyg as a cataclysmic variable born with a brown dwarf donor. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03028-9</li><li id="ref13" value="13">Lee, Y., Wei, C., Oh, J., Hong, H., Kim, G., Kim, H., Yoo, H. Y., Hsieh, W., Chiang, C., Yang, Y., Cho, S., Sun, L., Wang, Z., &amp; Yang, H. (2026). Low-temperature growth of sub-10 nm SnS nanopillars for multilevel memory. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02347-2</li><li id="ref14" value="14">Pudasaini, U., Ciovati, G., Bachimanchi, R., Castilla, A., Creel, J., Poelker, M., Drury, M., Fischer, J., Magnin, J., Owen, P., Powers, T., Plawski, T., Wang, H., Wang, S., Wang, Y., Weaks, M., &amp; Geng, R. (2026). First Continuous Wave 7.1 MeV Electron Beam Acceleration with a Nb₃Sn Superconducting Radio-Frequency Cryomodule at 4.3 K. <em>Physical Review Letters</em>, 137(24), 245001. https://doi.org/10.1103/dt7k-27hr</li><li id="ref15" value="15">Wang, Y., Zhou, D., Khan, A., Wang, S., Liu, W., Shen, W., Jiang, Z., Chi, Y., Chou, P., Wang, Y., &amp; Liao, L. (2026). Interface-directed charge regulation enables efficient quantum dots/organic hybrid tandem LEDs. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80665-8</li><li id="ref16" value="16">Trost, N., Fallahshahroudi, A., Sarropoulos, I., Mbengue, N., Schneider, C., Schmidt, J., Wolff, E., Drummer, C., Frömel, R., Lisgo, S., Murat, F., Sepp, M., Cardoso-Moreira, M., Behr, R., &amp; Kaessmann, H. (2026). The evolution of gene regulatory programs controlling gonadal development in primates. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02866-7</li><li id="ref17" value="17">Yi, C., Liu, X., Feng, W., Yu, T., Wang, L., Song, L., Hu, Y., Wang, K., &amp; Fei, J. (2026). ERK governs the fundamental differences of muscle stem cell potency in axolotl limb and tail. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79854-2</li><li id="ref18" value="18">Baig, D. I., Möller, M., Tam, R., Pereira, E. C., Heng, N., Outram, M. A., Greenwood, J. R., Rodriguez-Algaba, J., Mojerlou, S., Hovmøller, M. S., Justesen, A. F., Ho, T. N., Zhang, J., Ding, Y., Li, J., Wu, J., Periyannan, S., Zhang, X., Rathjen, J. P., &amp; Schwessinger, B. (2026). The polymorphic wheat stripe rust effector gene AvrYr7 evades Yr7 recognition through sequence and expression variation. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02481-8</li><li id="ref19" value="19">Abdulgader, S. M., Chiwaya, A. M., Nguenha, D., Ssengooba, W., Banuls, M., Sserubiri, J., Mdoda, B., Manjate, P., Bazima, C., Leukes, V., Penn-Nicholson, A., Katamba, A., Joloba, M., Garcia-Basteiro, A. L., Theron, G., &amp; Cobelens, F. (2026). Accuracy and clinical utility of near-point-of-care blood tests for predicting incident tuberculosis in exposed contacts in high-burden settings. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04766-z</li><li id="ref20" value="20">Tschofenig, F., &amp; Guilbeault, D. (2026). Emergent directedness in social contagion. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79967-8</li><li id="ref21" value="21">Hougni, D. J. M., Chamberlin, J., Hijmans, R. J., Baudron, F., Giller, K. E., &amp; Silva, J. V. (2026). A third of sub-Saharan Africa’s smallholders cultivate less than half a hectare of land. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01474-2</li></ol>
   </div>
 </section>
 <p class="ainote">Summaries are paraphrased by AI from each paper's abstract, plus its full text when a free, legal copy was available. Preprints have not been peer reviewed. Images are open-access figures from the paper or free-licensed illustrations, credited on each card. Check the original paper before citing it in your own work.</p>
@@ -1441,7 +1505,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1451,7 +1515,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

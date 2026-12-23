@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Friday 20 November</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Friday, November 20, 2026 · 8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
+<meta name="description" content="8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-11-20.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Friday, November 20, 2026 · SciDigest">
-<meta property="og:description" content="Friday, November 20, 2026 · 8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
+<meta property="og:title" content="Daily digest, Friday 20 November 2026 · SciDigest">
+<meta property="og:description" content="8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-11-20.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Friday, November 20, 2026 · SciDigest">
-<meta name="twitter:description" content="Friday, November 20, 2026 · 8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
+<meta name="twitter:title" content="Daily digest, Friday 20 November 2026 · SciDigest">
+<meta name="twitter:description" content="8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Friday, November 20, 2026 · 8 papers chosen from 442 recent research articles in 17 journals</div>
+  <h1>Friday 20 November</h1>
+  <div class="sub">8 papers chosen from 442 recent research articles in 17 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1016/S0140-6736(26)01562-X" data-headline="Vaccinating whole communities against malaria each season cut infection rates" data-url="https://doi.org/10.1016/S0140-6736(26)01562-X" data-cite="Dabira, E. D., Natama, H. M., Erhart, A., Bihoun, B., Keita, M. L., Derra, K., Bah, A., Ilboudo, N., Ndiath, M. O., Bonko, M. D. A., Saidy, L., Ilboudo, A. H., Kafando, M. H. O., Jaiteh, F., Bocoum, F. Y., Grietens, K. P., Gibba, B., Kompaore, S. C. B., Hill, A. V. S., ... Sanyang, D. (2026). Seasonal mass vaccination with R21/Matrix-M against malaria in The Gambia and Burkina Faso: an open-label, cluster-randomised, controlled trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)01562-X"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Nov 19, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="19 Nov 2026"
   data-report="reports/2026-11-20.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Stethoscope_and_globe_on_light_blue_background_%2852102422083%29.jpg/960px-Stethoscope_and_globe_on_light_blue_background_%2852102422083%29.jpg"
   data-title="Seasonal mass vaccination with R21/Matrix-M against malaria in The Gambia and Burkina Faso: an open-label, cluster-randomised, controlled trial" data-year="2026" data-doi="10.1016/S0140-6736(26)01562-X" data-acount="58"
   data-authors="Edgard D Dabira|H Magloire Natama|Annette Erhart|Biébo Bihoun|Modou Lamin Keita|Karim Derra|Amadou Bah|Nafissatou Ilboudo|Mamadou O Ndiath|Massa Dit Achille Bonko|Lamin Saidy|Al Hassan Ilboudo|Miguel Hugues Olivier Kafando|Fatou Jaiteh|Fadima Y Bocoum|Koen Peeters Grietens|Balla Gibba|Sidzabda C B Kompaore|Adrian V S Hill|Lucy Okell" data-alast="Dodou Sanyang">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Vaccinating whole communities against malaria each season cut infection rates</h3>
       <p class="lede">Malaria in parts of West Africa spreads mostly during a rainy season, so researchers asked whether vaccinating entire communities just before that season could lower how many people carry the parasite.</p>
-      <div class="meta"><span>The Lancet · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Seasonal mass vaccination with R21/Matrix-M against malaria in The Gambia and Burkina Faso: an open-label, cluster-randomised, controlled trial”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Seasonal mass vaccination with R21/Matrix-M against malaria in The Gambia and Burkina Faso: an open-label, cluster-randomised, controlled trial”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Malaria in parts of West Africa spreads mostly during a rainy season, so researchers asked whether vaccinating entire communities just before that season could lower how many people carry the parasite. They tested a malaria vaccine called R21/Matrix-M in The Gambia and Burkina Faso. They used a cluster-randomised trial, in which whole groups such as villages, not individuals, are randomly assigned to receive the intervention or serve as controls. The trial was open-label, meaning participants and researchers knew who got the vaccine.</p><p>The publisher&#39;s summary reports that this seasonal mass vaccination lowered malaria prevalence, the share of people infected at a given time, in both countries. The authors propose it as an extra control tool where transmission is seasonal. In areas with low to moderate malaria it might speed progress toward elimination. In high-transmission areas it might further reduce the disease burden.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>Malaria vaccines have mainly been given to young children. Vaccinating whole communities at the right time of year could add a new layer of protection on top of bed nets and drugs. That approach may help countries move closer to getting rid of malaria.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>R21/Matrix-M:</dt> <dd>A malaria vaccine. Matrix-M is an added ingredient (adjuvant) that strengthens the immune response.</dd><dt>Seasonal mass vaccination (SMV):</dt> <dd>Vaccinating a whole population at once, timed to come before the main malaria season.</dd><dt>Cluster-randomised trial:</dt> <dd>A study where whole groups, such as villages, are randomly assigned to the treatment or control condition.</dd><dt>Open-label:</dt> <dd>Everyone involved knows who received the vaccine, unlike a blinded study.</dd><dt>Prevalence:</dt> <dd>The proportion of people who have an infection at a particular time.</dd><dt>Endemic:</dt> <dd>Regularly present in an area.</dd></dl>
     <h4>Why it was picked</h4><p>A cluster-randomised trial in two African countries shows that seasonal mass vaccination with R21 reduces malaria prevalence, pointing to a new large-scale control strategy.</p>
     </div></div>
+    
     <div class="src">Dabira, E. D., Natama, H. M., Erhart, A., Bihoun, B., Keita, M. L., Derra, K., Bah, A., Ilboudo, N., Ndiath, M. O., Bonko, M. D. A., Saidy, L., Ilboudo, A. H., Kafando, M. H. O., Jaiteh, F., Bocoum, F. Y., Grietens, K. P., Gibba, B., Kompaore, S. C. B., Hill, A. V. S., ... Sanyang, D. (2026). Seasonal mass vaccination with R21/Matrix-M against malaria in The Gambia and Burkina Faso: an open-label, cluster-randomised, controlled trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01562-X<br><a href="https://doi.org/10.1016/S0140-6736(26)01562-X" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11283-z" data-headline="Newly found gut viruses are poxviruses&#39; closest known relatives" data-url="https://doi.org/10.1038/s41586-026-11283-z" data-cite="Gaïa, M., Guyet, U., Ruscheweyh, H., Eren, A. M., Sunagawa, S., Koonin, E. V., Krupovic, M., &amp; Delmont, T. O. (2026). Closest relatives of poxviruses prevail in human and animal guts worldwide. Nature. https://doi.org/10.1038/s41586-026-11283-z"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="Nov 18, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="18 Nov 2026"
   data-report="reports/2026-11-20.html#p2" data-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Trichomonas_Gram_stain.jpg/960px-Trichomonas_Gram_stain.jpg"
   data-title="Closest relatives of poxviruses prevail in human and animal guts worldwide" data-year="2026" data-doi="10.1038/s41586-026-11283-z" data-acount="8"
   data-authors="Morgan Gaïa|Ulysse Guyet|Hans-Joachim Ruscheweyh|A. Murat Eren|Shinichi Sunagawa|Eugene V. Koonin|Mart Krupovic|Tom O. Delmont" data-alast="">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Newly found gut viruses are poxviruses&#39; closest known relatives</h3>
       <p class="lede">Large double-stranded DNA viruses are common in soil and water but have rarely been spotted inside animal digestive systems.</p>
-      <div class="meta"><span>Nature · Nov 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 18 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Closest relatives of poxviruses prevail in human and animal guts worldwide”<br>Published Nov 18, 2026</p>
+    <p class="orig">Original title: “Closest relatives of poxviruses prevail in human and animal guts worldwide”<br>Published 18 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Large double-stranded DNA viruses are common in soil and water but have rarely been spotted inside animal digestive systems. Researchers sifting through genetic data from gut samples found a whole new group of such viruses, which they call egoviruses, with big linear DNA genomes. These viruses turn up worldwide and almost only in the guts of humans, farm animals and wild animals, and one human-associated type is found across continents, suggesting a long shared history with the human gut microbiome.</p><p>By comparing egovirus genes with those of single-celled organisms, the team concluded that the viruses probably infect not animal cells but gut-dwelling protists: ciliates that help cows and other ruminants digest food, and parabasalids that affect immunity and gut ecology. Family-tree analysis places egoviruses as the nearest known relatives of poxviruses (the group that includes smallpox). Unlike the brick-shaped poxvirus particle, egoviruses are predicted to build many-layered icosahedral (20-sided) shells, which the authors argue is the older, ancestral shape. They propose that poxvirus ancestors first infected oxygen-free single-celled organisms inside ancient animal guts before switching to infecting animal cells themselves.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>Poxviruses cause serious human and animal disease, but where they came from has been unclear. This work points to a possible origin in gut-dwelling single-celled organisms and shows that a large, previously unrecognised family of DNA viruses is a routine part of gut ecosystems worldwide.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Double-stranded DNA virus:</dt> <dd>A virus whose genetic material is DNA in the familiar two-stranded form, rather than RNA.</dd><dt>Egoviruses:</dt> <dd>The new group of large gut-dwelling DNA viruses named in this study.</dd><dt>Ciliates (Trichostomatia):</dt> <dd>Single-celled organisms covered in hair-like cilia; some live in ruminant stomachs and help break down plant food.</dd><dt>Parabasalia:</dt> <dd>A group of single-celled organisms living in animal guts; includes Trichomonas vaginalis, a human parasite.</dd><dt>Capsid:</dt> <dd>The protein shell that encloses a virus&#39;s genetic material.</dd><dt>Polintons:</dt> <dd>Virus-like DNA elements that have become embedded in the genomes of their hosts.</dd><dt>Phylogenomics:</dt> <dd>Building evolutionary family trees by comparing whole genome sequences.</dd></dl>
     <h4>Why it was picked</h4><p>Reports a previously unknown order of large DNA viruses, the closest relatives of poxviruses, found worldwide in human and animal guts, which clarifies where poxviruses came from.</p>
     </div></div>
+    
     <div class="src">Gaïa, M., Guyet, U., Ruscheweyh, H., Eren, A. M., Sunagawa, S., Koonin, E. V., Krupovic, M., &amp; Delmont, T. O. (2026). Closest relatives of poxviruses prevail in human and animal guts worldwide. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11283-z<br><a href="https://doi.org/10.1038/s41586-026-11283-z" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11283-z" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="astronomy" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11221-z" data-headline="Astronomers watch a star spiral inside its giant partner&#39;s outer layers" data-url="https://doi.org/10.1038/s41586-026-11221-z" data-cite="Karambelkar, V., De, K., Temmink, K. D., Metzger, B. D., Blagorodnova, N., Anupama, G. C., Barway, S., Basu, J., Bellm, E. C., Bhalerao, V., Bochenek, A., Chamoli, S., Das, K., Fremling, C., Frostig, D., Gómez-Muñoz, M. A., Groom, S. L., Hinds, K., Jaimes, J. C., ... Wise, J. (2026). An inspiral of a star inside a common envelope with its giant companion. Nature, 659(8141), 628-633. https://doi.org/10.1038/s41586-026-11221-z"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature" data-date="Nov 18, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature" data-date="18 Nov 2026"
   data-report="reports/2026-11-20.html#p3" data-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg/960px-Andromeda_Galaxy_%28with_h-alpha%29.jpg"
   data-title="An inspiral of a star inside a common envelope with its giant companion" data-year="2026" data-doi="10.1038/s41586-026-11221-z" data-acount="45"
   data-authors="Viraj Karambelkar|Kishalay De|Karel D. Temmink|Brian D. Metzger|Nadejda Blagorodnova|G. C. Anupama|Sudhanshu Barway|Judhajeet Basu|Eric C. Bellm|Varun Bhalerao|Aleksandra Bochenek|Shatakshi Chamoli|Kaustav Das|Christoffer Fremling|Danielle Frostig|Marco A. Gómez-Muñoz|Steven L. Groom|K-Ryan Hinds|Joahan Castaneda Jaimes|Jacob Jencson" data-alast="Jacob Wise">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Astronomers watch a star spiral inside its giant partner&#39;s outer layers</h3>
       <p class="lede">Many tight pairs of stars, including the compact stellar remnants that orbit each other closely, are thought to start out much farther apart.</p>
-      <div class="meta"><span>Nature · Nov 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 18 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “An inspiral of a star inside a common envelope with its giant companion”<br>Published Nov 18, 2026</p>
+    <p class="orig">Original title: “An inspiral of a star inside a common envelope with its giant companion”<br>Published 18 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many tight pairs of stars, including the compact stellar remnants that orbit each other closely, are thought to start out much farther apart. A leading idea is &#34;common envelope evolution&#34;: when one star swells into a giant, its companion ends up orbiting inside the giant&#39;s puffy outer layers. Friction-like drag then makes the companion spiral inward. This spiralling had been predicted but never directly seen. The team studied AT 2025abao, an eruption in the Andromeda Galaxy. It involved a giant star of about 7 solar masses, late in its life (an asymptotic giant branch, or AGB, star), and a companion. They used spectra (light split into its wavelengths) taken both before and after the outburst.</p><p>The data fit best with a companion of roughly 0.7 solar masses sinking through the giant&#39;s churning outer envelope. For about seven years, the system slowly got brighter, powered by energy released by the drag. That energy escaped efficiently as light, as models of heat carried by convection predicted. The companion then merged with the giant&#39;s core. The merger threw off the outermost tenth of the envelope at about ten times the speed needed to escape the star. From this, the authors estimated how efficiently lost orbital energy can push away the shared envelope. That efficiency, called α, came out between roughly 0.01 and 0.4.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Common envelope evolution is a key step in how close binaries form, and models of it rely on poorly known numbers such as the energy-efficiency factor α. This event gives one of the first direct observational looks at the inspiral phase and a measured range for α. It also shows that sky surveys could be used to find and study more such events.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Common envelope evolution (CEE):</dt> <dd>A phase in which two stars orbit inside a single shared, loosely held outer gas layer. Drag there shrinks their orbit.</dd><dt>Asymptotic giant branch (AGB) star:</dt> <dd>A late stage in a star&#39;s life when it has swollen into a large, cool giant with a turbulent outer envelope.</dd><dt>Inspiral:</dt> <dd>The gradual inward spiralling of one object toward another as its orbit loses energy.</dd><dt>Convective envelope:</dt> <dd>An outer layer of a star where heat is carried by rising and sinking gas, like boiling water.</dd><dt>α (alpha) efficiency:</dt> <dd>The fraction of the orbital energy lost during the inspiral that goes into pushing the envelope away from the star.</dd><dt>Transient:</dt> <dd>An astronomical object that suddenly brightens or appears for a limited time.</dd></dl>
     <h4>Why it was picked</h4><p>One of the first direct observations of a companion star spiralling inside a giant&#39;s shared envelope, a long-theorised but unseen step in how compact binaries form.</p>
     </div></div>
+    
     <div class="src">Karambelkar, V., De, K., Temmink, K. D., Metzger, B. D., Blagorodnova, N., Anupama, G. C., Barway, S., Basu, J., Bellm, E. C., Bhalerao, V., Bochenek, A., Chamoli, S., Das, K., Fremling, C., Frostig, D., Gómez-Muñoz, M. A., Groom, S. L., Hinds, K., Jaimes, J. C., ... Wise, J. (2026). An inspiral of a star inside a common envelope with its giant companion. <em>Nature</em>, 659(8141), 628-633. https://doi.org/10.1038/s41586-026-11221-z<br><a href="https://doi.org/10.1038/s41586-026-11221-z" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="clinical" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11305-w" data-headline="Brain region that controls metabolism and sleep cycles shrinks in Alzheimer&#39;s" data-url="https://doi.org/10.1038/s41586-026-11305-w" data-cite="Yu, D., Germann, J., Murtaza, G., Hajdarovic, K. H., Babcock, K. R., Dehkordi, S. K., Jackson, A. C., Delalle, I., Orr, M. E., Zare, H., Singh, R., MacCoss, M. J., Noble, W. S., Vlassenko, A. G., Goyal, M. S., &amp; Webb, A. E. (2026). Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease. Nature. https://doi.org/10.1038/s41586-026-11305-w"
-  data-topicname="Clinical &amp; Disease Research" data-journal="Nature" data-date="Nov 18, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Nature" data-date="18 Nov 2026"
   data-report="reports/2026-11-20.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/CT_and_MRI_scan_of_the_brain_with_melioidosis.jpg/500px-CT_and_MRI_scan_of_the_brain_with_melioidosis.jpg"
   data-title="Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease" data-year="2026" data-doi="10.1038/s41586-026-11305-w" data-acount="16"
   data-authors="Doudou Yu|Jürgen Germann|Ghulam Murtaza|Kaitlyn H. Hajdarovic|Kelsey R. Babcock|Shiva Kazempour Dehkordi|Alexander C. Jackson|Ivana Delalle|Miranda E. Orr|Habil Zare|Ritambhara Singh|Michael J. MacCoss|William Stafford Noble|Andrei G. Vlassenko|Manu S. Goyal|Ashley E. Webb" data-alast="">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Brain region that controls metabolism and sleep cycles shrinks in Alzheimer&#39;s</h3>
       <p class="lede">The hypothalamus is a small region deep in the brain that helps run body functions such as metabolism, hormone release and daily (circadian) rhythms.</p>
-      <div class="meta"><span>Nature · Nov 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 18 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease”<br>Published Nov 18, 2026</p>
+    <p class="orig">Original title: “Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease”<br>Published 18 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The hypothalamus is a small region deep in the brain that helps run body functions such as metabolism, hormone release and daily (circadian) rhythms. Researchers wanted to know how this region changes with normal ageing and with Alzheimer&#39;s disease, both in its overall size and in the kinds of cells it contains. They built an atlas, called HypoAD, that combines two kinds of data. One is detailed MRI brain scans from 458 people. The other is single-nucleus RNA sequencing of 614,403 individual cell nuclei, which shows which genes each cell is using.</p><p>By combining these measurements, the team found that the hypothalamus is not affected evenly. Subregions that regulate metabolism and circadian rhythms looked especially vulnerable. Within these areas, two cell types stood out. One was inhibitory neurons, which are nerve cells that dampen the activity of other cells. The other was microglia, the brain&#39;s resident immune cells.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Changes in sleep patterns, appetite and body weight are common in Alzheimer&#39;s disease, and this work points to particular parts of the hypothalamus and particular cell types that may be involved. The atlas also gives other scientists a shared reference for studying this hard-to-measure brain region in older adults.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Hypothalamus:</dt> <dd>A small structure at the base of the brain that controls hunger, body temperature, hormones and sleep–wake cycles.</dd><dt>Single-nucleus RNA sequencing:</dt> <dd>A method that reads which genes are active in thousands of individual cell nuclei, so researchers can identify cell types and their states.</dd><dt>Circadian rhythm:</dt> <dd>The body&#39;s roughly 24-hour internal clock that governs sleep, alertness and many physiological processes.</dd><dt>Inhibitory neurons:</dt> <dd>Nerve cells that reduce or block activity in other neurons, helping balance brain signalling.</dd><dt>Microglia:</dt> <dd>Immune cells of the brain that clear debris and respond to injury or disease.</dd></dl>
     <h4>Why it was picked</h4><p>A large atlas combining MRI from 458 people with 600,000+ single-nucleus profiles shows which hypothalamic regions and cell types are most vulnerable in ageing and Alzheimer&#39;s disease.</p>
     </div></div>
+    
     <div class="src">Yu, D., Germann, J., Murtaza, G., Hajdarovic, K. H., Babcock, K. R., Dehkordi, S. K., Jackson, A. C., Delalle, I., Orr, M. E., Zare, H., Singh, R., MacCoss, M. J., Noble, W. S., Vlassenko, A. G., Goyal, M. S., &amp; Webb, A. E. (2026). Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11305-w<br><a href="https://doi.org/10.1038/s41586-026-11305-w" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11305-w" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="materials" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1126/science.aeh3114" data-headline="Tiny diamond particles help perovskite solar cells withstand heat and long use" data-url="https://doi.org/10.1126/science.aeh3114" data-cite="Li, B., Zhang, T., Wang, X., Wen, Y., Wang, Y., Yu, X., &amp; Yang, D. (2026). Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells. Science, 394(6826), eaeh3114. https://doi.org/10.1126/science.aeh3114"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-20.html#p5" data-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Perovskite_solar_cell.jpg/960px-Perovskite_solar_cell.jpg"
   data-title="Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells" data-year="2026" data-doi="10.1126/science.aeh3114" data-acount="7"
   data-authors="Biao Li|Tianchi Zhang|Xingtao Wang|Yehui Wen|Yong Wang|Xuegong Yu|Deren Yang" data-alast="">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Tiny diamond particles help perovskite solar cells withstand heat and long use</h3>
       <p class="lede">Halide perovskites are crystals that turn sunlight into electricity very efficiently, partly because their atomic lattice is soft and flexible.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Halide perovskites are crystals that turn sunlight into electricity very efficiently, partly because their atomic lattice is soft and flexible. That same softness is a weakness: under heat and light the lattice deforms, internal strain builds up, and the material slowly degrades. The researchers asked whether adding hard nanodiamond particles to the perovskite could stop this. They report that the nanodiamonds pass mechanical stress from the inside of each crystal grain out to the grain boundaries (the borders between neighbouring crystals). There the stress is spread out and released instead of piling up inside the grains.</p><p>The nanodiamonds also kept neighbouring grains from sliding past one another. This limited distortion of the lattice and reduced the number of defects that formed over long operation. Small test cells (0.09 cm²) reached an independently certified efficiency of 27.6%, and larger minimodules (16.1 cm²) reached 24.3%. The cells kept 80% of their starting efficiency after 5000 hours of continuous operation at 85°C. They kept 98% after 5000 hours of simulated day-night cycles with changing light levels.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>Perovskite solar cells are already very efficient, but poor durability is a major barrier to selling them. This work suggests that mechanically reinforcing the material can make it more stable without giving up efficiency, and the approach also worked on larger minimodules.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Halide perovskite:</dt> <dd>A family of crystalline materials, containing halogen ions such as iodide, used to make cheap, high-efficiency solar cells.</dd><dt>Soft lattice:</dt> <dd>A crystal structure whose atoms are held together loosely enough that it deforms easily under stress or heat.</dd><dt>Elastic field:</dt> <dd>The pattern of internal strain and stress spread through a material.</dd><dt>Grain boundary:</dt> <dd>The interface where two small crystals (grains) in a film meet.</dd><dt>Nanodiamond:</dt> <dd>Diamond particles only nanometres across; very hard and rigid.</dd><dt>Power conversion efficiency (PCE):</dt> <dd>The percentage of incoming light energy that a solar cell turns into electricity.</dd><dt>Maximum power point operation:</dt> <dd>Running a solar cell continuously at the voltage and current that give its highest power output, a standard stress test.</dd></dl>
     <h4>Why it was picked</h4><p>Nanodiamond inclusions stabilise perovskite solar cells, which reach a certified 27.6% efficiency and long operating lifetimes, tackling the field&#39;s main barrier to commercial use.</p>
     </div></div>
+    
     <div class="src">Li, B., Zhang, T., Wang, X., Wen, Y., Wang, Y., Yu, X., &amp; Yang, D. (2026). Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells. <em>Science</em>, 394(6826), eaeh3114. https://doi.org/10.1126/science.aeh3114<br><a href="https://doi.org/10.1126/science.aeh3114" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="ecology" data-editors="1" data-rank="6" data-score="7"
   data-key="https://doi.org/10.1038/s41586-026-11298-6" data-headline="Farming intensity in Indonesia reshuffles which species live where, not just how many" data-url="https://doi.org/10.1038/s41586-026-11298-6" data-cite="Guerrero-Ramírez, N. R., Salecker, J., Simpkins, C. E., Brambach, F., Corre, M. D., Darras, K. F. A., Drescher, J., Grass, I., König, C., Paterno, G. B., Wiegand, K., Azhar, A., Barnes, A. D., Brose, U., Buchori, D., Daniel, R., Hertel, D., Hidayat, P., Jochum, M., ... Kreft, H. (2026). Tropical land-use intensification restructures biodiversity. Nature. https://doi.org/10.1038/s41586-026-11298-6"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="Nov 18, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="18 Nov 2026"
   data-report="reports/2026-11-20.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Studying_Conservation_Ecology_..._%286353805711%29.jpg/960px-Studying_Conservation_Ecology_..._%286353805711%29.jpg"
   data-title="Tropical land-use intensification restructures biodiversity" data-year="2026" data-doi="10.1038/s41586-026-11298-6" data-acount="47"
   data-authors="Nathaly R. Guerrero-Ramírez|Jan Salecker|Craig E. Simpkins|Fabian Brambach|Marife D. Corre|Kevin F. A. Darras|Jochen Drescher|Ingo Grass|Christian König|Gustavo B. Paterno|Kerstin Wiegand|Azru Azhar|Andrew D. Barnes|Ulrich Brose|Damayanti Buchori|Rolf Daniel|Dietrich Hertel|Purnama Hidayat|Malte Jochum|Kasmiatun" data-alast="Holger Kreft">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Farming intensity in Indonesia reshuffles which species live where, not just how many</h3>
       <p class="lede">Most studies of biodiversity in tropical farmland count species at a single spot, missing how farming changes the mix of species across a whole landscape and across many kinds of organisms.</p>
-      <div class="meta"><span>Nature · Nov 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 18 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Tropical land-use intensification restructures biodiversity”<br>Published Nov 18, 2026</p>
+    <p class="orig">Original title: “Tropical land-use intensification restructures biodiversity”<br>Published 18 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Most studies of biodiversity in tropical farmland count species at a single spot, missing how farming changes the mix of species across a whole landscape and across many kinds of organisms. This team surveyed 24 groups of organisms spanning all domains of life, about 40,000 species in total, in Indonesian landscapes. Sites ranged from lowland forest to smallholder farms growing a single cash crop intensively.</p><p>In the single-crop plantations, roughly 78% of combined diversity was lost at the landscape scale and about 50% at the local scale. The researchers expected these farms to become more alike in their species (homogenization), but they found no consistent sign of this. Instead, for organisms living above ground, the pattern shifted. In forest, different sites held largely different species (turnover). In plantations, poorer sites tended to hold a subset of the species found at richer sites (nestedness). The authors suggest this may be an early step of community simplification that could eventually lead to homogenization. Meanwhile, remaining differences among sites can help prop up total regional diversity.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Agricultural expansion is a major threat to tropical biodiversity. This study shows the damage involves both losing species and rearranging communities across the food chain. It points to practical options such as keeping patches of traditional farming, using more sustainable management, and protecting natural habitat alongside farmland.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Multidiversity:</dt> <dd>A combined measure of diversity averaged across many different groups of organisms at once.</dd><dt>Biotic homogenization:</dt> <dd>When different places come to hold increasingly similar sets of species.</dd><dt>Turnover:</dt> <dd>Sites differ because they contain different species that replace one another.</dd><dt>Nestedness:</dt> <dd>Species-poor sites contain mainly a subset of the species found at richer sites.</dd><dt>γ-diversity (gamma diversity):</dt> <dd>The total number of species across a whole region or landscape.</dd><dt>Land-use intensification gradient:</dt> <dd>A series of sites ranging from natural forest to the most intensively managed farmland.</dd></dl>
     <h4>Why it was picked</h4><p>An assessment of about 40,000 species, from soil microbes to vertebrates, in Sumatra shows how agricultural intensification erodes and restructures tropical biodiversity across spatial scales.</p>
     </div></div>
+    
     <div class="src">Guerrero-Ramírez, N. R., Salecker, J., Simpkins, C. E., Brambach, F., Corre, M. D., Darras, K. F. A., Drescher, J., Grass, I., König, C., Paterno, G. B., Wiegand, K., Azhar, A., Barnes, A. D., Brose, U., Buchori, D., Daniel, R., Hertel, D., Hidayat, P., Jochum, M., ... Kreft, H. (2026). Tropical land-use intensification restructures biodiversity. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11298-6<br><a href="https://doi.org/10.1038/s41586-026-11298-6" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11298-6" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -620,7 +654,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="organismal" data-editors="1" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1038/s41586-026-11155-6" data-headline="Homo erectus lived in southern China&#39;s rainforests later than once thought" data-url="https://doi.org/10.1038/s41586-026-11155-6" data-cite="Westaway, K. E., Joannes-Boyau, R., Liao, W., Shao, Q., Yu, W., Quinn, M., Bacon, A., Liang, H., Bourgon, N., Zhao, J., Roberts, P., Kono, R., Pan, Y., Yang, L., Wang, Y., Jin, C., Wu, Z., Murray, S., Zanolli, C., ... Zhang, Y. (2026). Rainforest adaptation in late Homo erectus from southern China. Nature. https://doi.org/10.1038/s41586-026-11155-6"
-  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="Nov 18, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Nature" data-date="18 Nov 2026"
   data-report="reports/2026-11-20.html#p7" data-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Karst_Landscape%2C_China_%28ASTER%29.jpg/960px-Karst_Landscape%2C_China_%28ASTER%29.jpg"
   data-title="Rainforest adaptation in late Homo erectus from southern China" data-year="2026" data-doi="10.1038/s41586-026-11155-6" data-acount="26"
   data-authors="K. E. Westaway|R. Joannes-Boyau|W. Liao|Q. Shao|W. Yu|M. Quinn|A.-M. Bacon|H. Liang|N. Bourgon|J.-x. Zhao|P. Roberts|R. Kono|Y. Pan|L. Yang|Y. Wang|C. Jin|Z. Wu|S. Murray|C. Zanolli|F. Demeter" data-alast="Y. Zhang">
@@ -636,8 +670,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Homo erectus lived in southern China&#39;s rainforests later than once thought</h3>
       <p class="lede">Homo erectus, an early human species, existed for a very long time, from roughly 1.9 million years ago until about 108,000 years ago, and spread from Africa across to eastern Asia.</p>
-      <div class="meta"><span>Nature · Nov 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 18 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -648,7 +682,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Rainforest adaptation in late Homo erectus from southern China”<br>Published Nov 18, 2026</p>
+    <p class="orig">Original title: “Rainforest adaptation in late Homo erectus from southern China”<br>Published 18 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Homo erectus, an early human species, existed for a very long time, from roughly 1.9 million years ago until about 108,000 years ago, and spread from Africa across to eastern Asia. Researchers have long assumed it preferred open landscapes mixing woodland and grassland, partly because of famous fossil sites on Java, but few direct chemical measurements from Asian fossils have tested this. The team studied nine hominin teeth from two linked caves in Guangxi province, southern China. Eight had earlier been identified as H. erectus using both tooth shape and genetic evidence.</p><p>To date the teeth, the researchers combined 43 age measurements from five different dating methods into a single timeline. They then analysed isotopes (versions of chemical elements that differ in weight) and trace elements locked in the teeth to reconstruct the surrounding environment and how the hominins behaved. They conclude that H. erectus was in southern China between about 324,000 and 184,000 years ago. That is clearly younger than the roughly 400,000-year age previously accepted for definite H. erectus fossils in this region. The chemical evidence points to these hominins living in closed rainforest, a habitat often thought to have been used only by our own species, and suggests they moved around over long periods and adapted flexibly to their surroundings.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>The findings question the view that H. erectus was limited to open grassy habitats and was less able than Homo sapiens to cope with dense forest. They also push back the known survival date of this species in southern China, which affects how scientists picture which human species shared Asia and when.</p>
@@ -657,6 +692,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Homo erectus:</dt> <dd>An extinct early human species that walked upright and spread from Africa into Asia. It is one of the longest-lasting human species known.</dd><dt>Hominin:</dt> <dd>Any member of the human lineage, including modern humans and extinct relatives such as H. erectus.</dd><dt>Radiometric dating:</dt> <dd>Working out the age of material by measuring how much of certain radioactive or radiation-affected substances it contains.</dd><dt>Stable carbon isotopes:</dt> <dd>Non-radioactive forms of carbon whose ratios in teeth reflect the kinds of plants at the base of an animal&#39;s diet. This can show whether the landscape was forest or grassland.</dd><dt>Clumped isotopes:</dt> <dd>A measurement of how often heavy isotopes bond together within a mineral. It can give clues about temperature or the environment when the mineral formed.</dd><dt>Trace elements:</dt> <dd>Elements present in tiny amounts in teeth that can reflect diet, water sources and movement across the landscape.</dd></dl>
     <h4>Why it was picked</h4><p>Homo erectus teeth from southern China dated to 324–184 thousand years ago show the species lived in closed rainforests, challenging assumptions about its ecological limits.</p>
     </div></div>
+    
     <div class="src">Westaway, K. E., Joannes-Boyau, R., Liao, W., Shao, Q., Yu, W., Quinn, M., Bacon, A., Liang, H., Bourgon, N., Zhao, J., Roberts, P., Kono, R., Pan, Y., Yang, L., Wang, Y., Jin, C., Wu, Z., Murray, S., Zanolli, C., ... Zhang, Y. (2026). Rainforest adaptation in late Homo erectus from southern China. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11155-6<br><a href="https://doi.org/10.1038/s41586-026-11155-6" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11155-6" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -664,7 +700,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="ecology" data-editors="1" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1038/s41586-026-11322-9" data-headline="Bogong moths steer by the tilt of Earth&#39;s magnetic field, using light" data-url="https://doi.org/10.1038/s41586-026-11322-9" data-cite="Chen, H., Rosberg, L., Dreyer, D., Leberecht, B., Mouritsen, H., Fleischmann, P. N., &amp; Warrant, E. J. (2026). Bogong moths navigate with a light-dependent geomagnetic inclination compass. Nature. https://doi.org/10.1038/s41586-026-11322-9"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="Nov 18, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature" data-date="18 Nov 2026"
   data-report="reports/2026-11-20.html#p8" data-image=""
   data-title="Bogong moths navigate with a light-dependent geomagnetic inclination compass" data-year="2026" data-doi="10.1038/s41586-026-11322-9" data-acount="7"
   data-authors="Hui Chen|Linnea Rosberg|David Dreyer|Bo Leberecht|Henrik Mouritsen|Pauline N. Fleischmann|Eric J. Warrant" data-alast="">
@@ -680,8 +716,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Bogong moths steer by the tilt of Earth&#39;s magnetic field, using light</h3>
       <p class="lede">Bogong moths travel up to about 1,000 km twice a year between where they breed and a limited set of cool resting sites in the Australian Alps, where they spend summer in a dormant state.</p>
-      <div class="meta"><span>Nature · Nov 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 18 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -692,7 +728,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-20&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Bogong moths navigate with a light-dependent geomagnetic inclination compass”<br>Published Nov 18, 2026</p>
+    <p class="orig">Original title: “Bogong moths navigate with a light-dependent geomagnetic inclination compass”<br>Published 18 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Bogong moths travel up to about 1,000 km twice a year between where they breed and a limited set of cool resting sites in the Australian Alps, where they spend summer in a dormant state. Earlier work showed they can use the stars to hold their course, yet they still head the right way under cloudy skies, hinting that they also sense Earth&#39;s magnetic field. This study asked what kind of magnetic compass they use and how it might work. The researchers tethered moths inside a flight arena beneath an artificial night sky whose star positions were scrambled, so the stars gave no useful direction, and then altered the magnetic field around them.</p><p>The moths still flew in their inborn migratory direction using the magnetic field alone. Rotating the field by 180°, or flipping its inclination (the angle at which field lines dip into the ground), made them fly the opposite way. Flipping only the field&#39;s polarity (which end counts as north) did not make them turn. Magnetic orientation also disappeared when violet-to-blue light was removed from the lighting, or when weak radio-frequency noise was added. The authors conclude that the moths use an inclination compass and that their magnetic sense likely depends on light-triggered chemical reactions involving radical pairs.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Light-dependent inclination compasses have mainly been linked to night-migrating birds, so this result suggests a similar mechanism exists in a long-distance migrating insect. It also helps explain how these moths stay on course even when clouds hide the stars.</p>
@@ -701,6 +738,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Inclination compass:</dt> <dd>A compass that reads the angle at which Earth&#39;s magnetic field lines tilt toward the ground. It tells &#39;toward the pole&#39; from &#39;toward the equator&#39; rather than magnetic north from south.</dd><dt>Polarity:</dt> <dd>The direction the magnetic field points, from south to north. An inclination compass ignores it.</dd><dt>Radical pair:</dt> <dd>Two molecules, each carrying an unpaired electron, that can be produced when light is absorbed. How their reactions proceed can be affected by weak magnetic fields.</dd><dt>Aestivation:</dt> <dd>A dormant, inactive period spent through the hot season, similar to hibernation in winter.</dd><dt>Radiofrequency fields:</dt> <dd>Weak, rapidly oscillating electromagnetic fields, here between 150 kHz and 60 MHz, which can disrupt radical-pair-based magnetic sensing.</dd></dl>
     <h4>Why it was picked</h4><p>Shows that migrating Bogong moths carry a light-dependent magnetic inclination compass as a backup to their star compass, a striking finding about how insects navigate.</p>
     </div></div>
+    
     <div class="src">Chen, H., Rosberg, L., Dreyer, D., Leberecht, B., Mouritsen, H., Fleischmann, P. N., &amp; Warrant, E. J. (2026). Bogong moths navigate with a light-dependent geomagnetic inclination compass. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11322-9<br><a href="https://doi.org/10.1038/s41586-026-11322-9" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41586-026-11322-9" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -868,7 +906,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -878,7 +916,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

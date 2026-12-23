@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Sunday 13 December</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Sunday, December 13, 2026 · 21 papers chosen from 505 recent research articles in 37 journals. Top pick: New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo">
+<meta name="description" content="21 papers chosen from 505 recent research articles in 37 journals. Top pick: New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-13.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Sunday, December 13, 2026 · SciDigest">
-<meta property="og:description" content="Sunday, December 13, 2026 · 21 papers chosen from 505 recent research articles in 37 journals. Top pick: New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo">
+<meta property="og:title" content="Daily digest, Sunday 13 December 2026 · SciDigest">
+<meta property="og:description" content="21 papers chosen from 505 recent research articles in 37 journals. Top pick: New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-13.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Sunday, December 13, 2026 · SciDigest">
-<meta name="twitter:description" content="Sunday, December 13, 2026 · 21 papers chosen from 505 recent research articles in 37 journals. Top pick: New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo">
+<meta name="twitter:title" content="Daily digest, Sunday 13 December 2026 · SciDigest">
+<meta name="twitter:description" content="21 papers chosen from 505 recent research articles in 37 journals. Top pick: New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Sunday, December 13, 2026 · 21 papers chosen from 505 recent research articles in 37 journals</div>
+  <h1>Sunday 13 December</h1>
+  <div class="sub">21 papers chosen from 505 recent research articles in 37 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1016/S0140-6736(26)02411-6" data-headline="New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo" data-url="https://doi.org/10.1016/S0140-6736(26)02411-6" data-cite="Dimopoulos, M. A., Gavriatopoulou, M., Kim, K., Min, C., Oriol, A., Moreira, C. C. C., Quach, H., Qiu, L., Xia, Z., Schjesvold, F., Casas-Avilés, I., Xu, Y., Hungria, V., Seval, G. C., Fang, B., Kyriakou, C., Prince, H. M., Zhuang, J., Lin, H., ... Lonial, S. (2026). Iberdomide, daratumumab, and dexamethasone versus daratumumab, bortezomib, and dexamethasone in relapsed or refractory multiple myeloma (EXCALIBER-RRMM): progression-free survival and updated minimal residual disease outcomes from an open-label, randomised, controlled, phase 3 trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)02411-6"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 12, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="12 Dec 2026"
   data-report="reports/2026-12-13.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Bone_Marrow_Biopsy_Needles.jpg/960px-Bone_Marrow_Biopsy_Needles.jpg"
   data-title="Iberdomide, daratumumab, and dexamethasone versus daratumumab, bortezomib, and dexamethasone in relapsed or refractory multiple myeloma (EXCALIBER-RRMM): progression-free survival and updated minimal residual disease outcomes from an open-label, randomised, controlled, phase 3 trial" data-year="2026" data-doi="10.1016/S0140-6736(26)02411-6" data-acount="47"
   data-authors="Meletios A Dimopoulos|Maria Gavriatopoulou|Kihyun Kim|Chang-Ki Min|Albert Oriol|Catarina Campos Costa Moreira|Hang Quach|Lugui Qiu|Zhongjun Xia|Fredrik Schjesvold|Ignacio Casas-Avilés|Yan Xu|Vania Hungria|Güldane C Seval|Baijun Fang|Charalampia Kyriakou|Henry Miles Prince|Junling Zhuang|Hsin-Chen Lin|María-Victoria Mateos" data-alast="Sagar Lonial">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New three-drug combo with iberdomide keeps myeloma at bay longer than a standard combo</h3>
       <p class="lede">Multiple myeloma is a cancer of plasma cells in the bone marrow. It often comes back or stops responding to treatment, which doctors call relapsed or refractory disease.</p>
-      <div class="meta"><span>The Lancet · Dec 12, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 12 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Iberdomide, daratumumab, and dexamethasone versus daratumumab, bortezomib, and dexamethasone in relapsed or refractory multiple myeloma (EXCALIBER-RRMM): progression-free survival and updated minimal residual disease outcomes from an open-label, randomised, controlled, phase 3 trial”<br>Published Dec 12, 2026</p>
+    <p class="orig">Original title: “Iberdomide, daratumumab, and dexamethasone versus daratumumab, bortezomib, and dexamethasone in relapsed or refractory multiple myeloma (EXCALIBER-RRMM): progression-free survival and updated minimal residual disease outcomes from an open-label, randomised, controlled, phase 3 trial”<br>Published 12 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Multiple myeloma is a cancer of plasma cells in the bone marrow. It often comes back or stops responding to treatment, which doctors call relapsed or refractory disease. This phase 3 trial (a large, randomised comparison of treatments) asked whether a combination of iberdomide, daratumumab, and dexamethasone works better than the standard combination of daratumumab, bortezomib, and dexamethasone. It was open-label, so patients and doctors knew which treatment was given.</p><p>The iberdomide combination led to more patients reaching a complete response with no detectable cancer cells left, measured as minimal residual disease (MRD) negativity. This higher rate went along with a significant improvement in progression-free survival, meaning patients lived longer before their disease worsened. The authors describe the side effects as manageable and suggest the iberdomide combination could be a new standard option, even at first relapse.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>People with myeloma usually relapse several times, so treatments that keep the disease under control for longer are needed. The results suggest iberdomide-based treatment could give patients another strong option when the cancer first returns. They also support using MRD, a sensitive test for leftover cancer cells, as an early sign of whether a treatment is working.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Minimal residual disease (MRD):</dt> <dd>A very small number of cancer cells left after treatment that can only be found with highly sensitive tests.</dd><dt>Progression-free survival:</dt> <dd>How long patients live without their cancer getting worse.</dd><dt>Relapsed or refractory:</dt> <dd>Cancer that has come back after treatment or has stopped responding to it.</dd><dt>Iberdomide:</dt> <dd>An oral drug that helps the body&#39;s immune system attack myeloma cells.</dd></dl>
     <h4>Why it was picked</h4><p>Phase 3 randomised trial in The Lancet showing iberdomide-based triplet improves progression-free survival and MRD negativity in relapsed myeloma, a practice-changing result.</p>
     </div></div>
+    
     <div class="src">Dimopoulos, M. A., Gavriatopoulou, M., Kim, K., Min, C., Oriol, A., Moreira, C. C. C., Quach, H., Qiu, L., Xia, Z., Schjesvold, F., Casas-Avilés, I., Xu, Y., Hungria, V., Seval, G. C., Fang, B., Kyriakou, C., Prince, H. M., Zhuang, J., Lin, H., ... Lonial, S. (2026). Iberdomide, daratumumab, and dexamethasone versus daratumumab, bortezomib, and dexamethasone in relapsed or refractory multiple myeloma (EXCALIBER-RRMM): progression-free survival and updated minimal residual disease outcomes from an open-label, randomised, controlled, phase 3 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02411-6<br><a href="https://doi.org/10.1016/S0140-6736(26)02411-6" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="8"
   data-key="https://doi.org/10.1016/j.cell.2026.11.019" data-headline="Redesigned immune cells settle in healthy mouse brains and help clear Alzheimer&#39;s plaques" data-url="https://doi.org/10.1016/j.cell.2026.11.019" data-cite="Xie, W. H., Negahban, M., Goktas, S., Wen, X., Nyberg, W. A., Ding, B., Oberhauser, J., Pennacchio, A. J., Steele, M., Schneider, A. M., Wang, C. H., Kortleve, D., Khan, S. H., Kono, E., Akula, A. V., Jung, H., Dinh, L., Domke, L., Lo, I., ... Yang, A. C. (2026). Engineered T cells extensively populate the healthy brain via calibrated signaling. Cell. https://doi.org/10.1016/j.cell.2026.11.019"
-  data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="Dec 7, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="7 Dec 2026"
   data-report="reports/2026-12-13.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Lab_mouse_mg_3301.jpg/960px-Lab_mouse_mg_3301.jpg"
   data-title="Engineered T cells extensively populate the healthy brain via calibrated signaling" data-year="2026" data-doi="10.1016/j.cell.2026.11.019" data-acount="31"
   data-authors="William H. Xie|Mina Negahban|Sanemnur Goktas|Xinlan Wen|William A. Nyberg|Bella Ding|Jane Oberhauser|Alexander J. Pennacchio|Mitchell Steele|Alexis M. Schneider|Charlotte H. Wang|Dian Kortleve|Safwaan H. Khan|Emilie Kono|Amit V. Akula|Hyuncheol Jung|Linsey Dinh|Lane Domke|Iris Lo|Jeffrey Simms" data-alast="Andrew C. Yang">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Redesigned immune cells settle in healthy mouse brains and help clear Alzheimer&#39;s plaques</h3>
       <p class="lede">The brain normally holds very few T cells, the immune cells that attack infected or abnormal cells. The researchers asked why.</p>
-      <div class="meta"><span>Cell · Dec 7, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 7 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Engineered T cells extensively populate the healthy brain via calibrated signaling”<br>Published Dec 7, 2026 · Also featured on Dec 10, 2026</p>
+    <p class="orig">Original title: “Engineered T cells extensively populate the healthy brain via calibrated signaling”<br>Published 7 Dec 2026 · Also featured on 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The brain normally holds very few T cells, the immune cells that attack infected or abnormal cells. The researchers asked why. They found that the brain acts like a checkpoint on survival: T cells stay only if they are in a stem-like memory state, a long-lived, self-renewing form. To exploit this, they built a CAR (a lab-made receptor that points T cells at a chosen target) called 4X3, whose internal signaling switches (ITAMs) were tuned to keep cells in that state.</p><p>In mice, a single injection into the bloodstream of 4X3 CAR T cells aimed at a brain antigen gave over 200,000 T cells that lasted in healthy brains, without damaging the blood-brain barrier, the tight lining that shields the brain. Standard CARs using the same targeting part failed, even when injected straight into the brain. In Alzheimer&#39;s mouse models, 4X3 cells that targeted amyloid-beta and released a therapeutic payload gathered at plaques, helped clear them, and improved cognitive deficits.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>The work suggests that whether T cells survive in the brain depends on their internal state, not just on reaching the brain or recognizing a target. It offers a possible way to deliver long-lasting cell therapies to the brain with one injection into the blood, which could matter for diseases like Alzheimer&#39;s.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>CAR T cell:</dt> <dd>A T cell engineered with an artificial receptor so it recognizes a specific target molecule.</dd><dt>Stem-like memory T cell:</dt> <dd>A long-lived T cell state that can persist for a long time and renew itself.</dd><dt>ITAM:</dt> <dd>A signaling segment in the receptor&#39;s tail that tells the T cell how strongly to activate.</dd><dt>Blood-brain barrier:</dt> <dd>A tightly sealed layer of blood vessel cells that limits what can pass from blood into the brain.</dd><dt>Amyloid-beta plaques:</dt> <dd>Clumps of protein that build up in the brains of people with Alzheimer&#39;s disease.</dd></dl>
     <h4>Why it was picked</h4><p>Engineered CAR T cells tuned via ITAM signaling durably populate the healthy brain, overcoming a long-held barrier for CNS immunotherapy (already featured, but a standout of the month).</p>
     </div></div>
+    
     <div class="src">Xie, W. H., Negahban, M., Goktas, S., Wen, X., Nyberg, W. A., Ding, B., Oberhauser, J., Pennacchio, A. J., Steele, M., Schneider, A. M., Wang, C. H., Kortleve, D., Khan, S. H., Kono, E., Akula, A. V., Jung, H., Dinh, L., Domke, L., Lo, I., ... Yang, A. C. (2026). Engineered T cells extensively populate the healthy brain via calibrated signaling. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.019<br><a href="https://doi.org/10.1016/j.cell.2026.11.019" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.019" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="physics" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1038/s41567-026-03508-9" data-headline="Free electrons and single light particles shown to be quantum entangled in an electron microscope" data-url="https://doi.org/10.1038/s41567-026-03508-9" data-cite="Henke, J., Jeng, H., Sivis, M., &amp; Ropers, C. (2026). Observation of quantum entanglement between free electrons and photons. Nature Physics. https://doi.org/10.1038/s41567-026-03508-9"
-  data-topicname="Physics" data-journal="Nature Physics" data-date="Dec 9, 2026"
+  data-topicname="Physics" data-journal="Nature Physics" data-date="9 Dec 2026"
   data-report="reports/2026-12-13.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich-edit.jpg/960px-Ernst_Ruska_Electron_Microscope_-_Deutsches_Museum_-_Munich-edit.jpg"
   data-title="Observation of quantum entanglement between free electrons and photons" data-year="2026" data-doi="10.1038/s41567-026-03508-9" data-acount="4"
   data-authors="Jan-Wilke Henke|Hao Jeng|Murat Sivis|Claus Ropers" data-alast="">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Free electrons and single light particles shown to be quantum entangled in an electron microscope</h3>
       <p class="lede">Entanglement is a quantum link between two particles, where the state of one cannot be described without the other.</p>
-      <div class="meta"><span>Nature Physics · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Physics · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Observation of quantum entanglement between free electrons and photons”<br>Published Dec 9, 2026 · Also featured on Dec 10, 2026</p>
+    <p class="orig">Original title: “Observation of quantum entanglement between free electrons and photons”<br>Published 9 Dec 2026 · Also featured on 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Entanglement is a quantum link between two particles, where the state of one cannot be described without the other. It has been seen in atoms, ions, photons and other systems, but never between a free electron (one travelling through space, not bound in an atom) and a photon, a particle of light. The researchers asked whether an electron microscope could produce this kind of link.</p><p>They put an electron into a superposition of two beams, meaning it travels along both paths at once. Each path produces light (called transition radiation) with a different polarization, which is the direction the light wave oscillates. This ties the electron&#39;s path to the photon&#39;s polarization, forming a two-qubit state. Using quantum state tomography, they reconstructed the full description of the pair&#39;s state. They then showed it was entangled by violating a standard mathematical test of separability (the Peres–Horodecki criterion) by more than seven standard deviations, a strong statistical margin.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>This opens a new way to produce entangled states of matter and light using electron microscopes. The authors suggest it could be extended to more complex states and to entanglement among several particles. They propose uses in quantum information and quantum-enhanced imaging.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Quantum entanglement:</dt> <dd>A link between particles in which their properties are correlated in ways that cannot be explained by treating each particle separately.</dd><dt>Free electron:</dt> <dd>An electron moving through space or a vacuum, rather than being held inside an atom or solid.</dd><dt>Transition radiation:</dt> <dd>Light emitted when a charged particle such as an electron crosses a boundary between two materials.</dd><dt>Quantum state tomography:</dt> <dd>A method of measuring a system many times in different ways to reconstruct its complete quantum state.</dd><dt>Peres–Horodecki criterion:</dt> <dd>A mathematical test that shows a two-part quantum state is entangled if it fails the test.</dd></dl>
     <h4>Why it was picked</h4><p>First observation of entanglement between a free electron and the photon it generates, a long-missing fundamental result (already featured, but a standout of the month).</p>
     </div></div>
+    
     <div class="src">Henke, J., Jeng, H., Sivis, M., &amp; Ropers, C. (2026). Observation of quantum entanglement between free electrons and photons. <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03508-9<br><a href="https://doi.org/10.1038/s41567-026-03508-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="cell_molecular" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1038/s41588-026-02881-8" data-headline="Huge genetic study links 147 DNA regions to sleep apnea, many tied to brain" data-url="https://doi.org/10.1038/s41588-026-02881-8" data-cite="García-Marín, L. M., Ceja, Z., Díaz-Torres, S., Parasuraman, A., Xu, J. W., Flores-Ocampo, V., Aman, A. M., Uckac, B., Maya-Martínez, M., Huang, X., Pasquali, C., Aguilar-Roldán, A., Cao, F., Ogonowski, N. S., Siskind, D. J., Lind, P. A., Hickie, I. B., Byrne, E. M., Medland, S. E., ... Rentería, M. E. (2026). Genome-wide analyses identify 147 loci associated with obstructive sleep apnea. Nature Genetics. https://doi.org/10.1038/s41588-026-02881-8"
-  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="Dec 10, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Nature Genetics" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/CLM_Sleep_Co.png/960px-CLM_Sleep_Co.png"
   data-title="Genome-wide analyses identify 147 loci associated with obstructive sleep apnea" data-year="2026" data-doi="10.1038/s41588-026-02881-8" data-acount="26"
   data-authors="Luis M. García-Marín|Zuriel Ceja|Santiago Díaz-Torres|Abishna Parasuraman|Jia Wen Xu|Victor Flores-Ocampo|Asma M. Aman|Bade Uckac|Mateo Maya-Martínez|Xueyan Huang|Camilla Pasquali|Aura Aguilar-Roldán|Fangyuan Cao|Natalia S. Ogonowski|Dan J. Siskind|Penelope A. Lind|Ian B. Hickie|Enda M. Byrne|Sarah E. Medland|Nicholas G. Martin" data-alast="Miguel E. Rentería">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Huge genetic study links 147 DNA regions to sleep apnea, many tied to brain</h3>
       <p class="lede">Obstructive sleep apnea is when the airway collapses during sleep, so breathing stops and sleep is broken up. Its genetic roots were poorly understood, and earlier studies had found only about 49 DNA regions linked to it.</p>
-      <div class="meta"><span>Nature Genetics · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Genome-wide analyses identify 147 loci associated with obstructive sleep apnea”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Genome-wide analyses identify 147 loci associated with obstructive sleep apnea”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Obstructive sleep apnea is when the airway collapses during sleep, so breathing stops and sleep is broken up. Its genetic roots were poorly understood, and earlier studies had found only about 49 DNA regions linked to it. The researchers combined data from several large health databases in five countries. This was a genome-wide association study, which scans DNA across many people to find small DNA differences that are more common in people with a condition. The European-ancestry part had over 230,000 people with sleep apnea and over 1.2 million without. A separate analysis covered African-ancestry people.</p><p>They found 147 separate DNA regions linked to sleep apnea in people of European ancestry, and six in the African-ancestry group. About 16% of the differences in risk between people could be tied to common DNA variants. The genes involved were most active in brain regions and in nerve cells that pass signals between each other. A risk score built from the European data also predicted sleep apnea in people of other ancestries, although only modestly. In Europeans, people in the top tenth of scores had about 2.6 times the odds of sleep apnea of those in the bottom tenth. Statistical tests also hinted that genetic liability to ADHD and depression raises sleep apnea risk. Higher body mass index (BMI) was linked both ways. A signal remained after adjusting for BMI.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Sleep apnea is common and often goes undiagnosed, and it is usually blamed on body weight and airway shape. These results point to brain circuits that control breathing and sleep as part of the story too. That gives researchers new ideas to test, and could eventually help identify who is at higher risk.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>GWAS (genome-wide association study):</dt> <dd>A scan of DNA from many people to find small DNA differences that occur more often in people with a given condition.</dd><dt>Locus (plural loci):</dt> <dd>A region of the genome where DNA variation is linked to a trait.</dd><dt>SNP-based heritability:</dt> <dd>The share of differences in risk between people that can be tied to common single-letter DNA variants.</dd><dt>Polygenic risk score:</dt> <dd>A single number that adds up the small effects of many DNA variants to estimate someone&#39;s genetic risk.</dd><dt>Mendelian randomisation:</dt> <dd>A method that uses DNA variants as natural experiments to test whether one trait may cause another.</dd></dl>
     <h4>Why it was picked</h4><p>Very large GWAS (over 230,000 cases) identifies 147 loci for obstructive sleep apnea, pointing to neural circuit mechanisms and multi-ancestry findings.</p>
     </div></div>
+    
     <div class="src">García-Marín, L. M., Ceja, Z., Díaz-Torres, S., Parasuraman, A., Xu, J. W., Flores-Ocampo, V., Aman, A. M., Uckac, B., Maya-Martínez, M., Huang, X., Pasquali, C., Aguilar-Roldán, A., Cao, F., Ogonowski, N. S., Siskind, D. J., Lind, P. A., Hickie, I. B., Byrne, E. M., Medland, S. E., ... Rentería, M. E. (2026). Genome-wide analyses identify 147 loci associated with obstructive sleep apnea. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02881-8<br><a href="https://doi.org/10.1038/s41588-026-02881-8" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1101/2025.11.08.25339824" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="climate" data-editors="1" data-rank="5" data-score="8"
   data-key="https://doi.org/10.1126/sciadv.aek4194" data-headline="Lakes are warming about ten times faster than at any point in 20,000 years" data-url="https://doi.org/10.1126/sciadv.aek4194" data-cite="Zhang, C., Zhang, Y., Yu, S., Zhang, H., Russell, J. M., Xue, B., Kong, X., Wang, J., Zhang, E., Smol, J. P., &amp; Woolway, R. I. (2026). Modern lake warming at rates unprecedented over the past 20,000 years. Science Advances, 12(50), eaek4194. https://doi.org/10.1126/sciadv.aek4194"
-  data-topicname="Climate &amp; Environment" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sediment_core_from_old_lake_bed_-_geograph.org.uk_-_701154.jpg/500px-Sediment_core_from_old_lake_bed_-_geograph.org.uk_-_701154.jpg"
   data-title="Modern lake warming at rates unprecedented over the past 20,000 years" data-year="2026" data-doi="10.1126/sciadv.aek4194" data-acount="11"
   data-authors="Can Zhang|Yunlin Zhang|Shi-Yong Yu|Haixia Zhang|James M. Russell|Bin Xue|Xiangzhen Kong|Jianjun Wang|Enlou Zhang|John P. Smol|R. Iestyn Woolway" data-alast="">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Lakes are warming about ten times faster than at any point in 20,000 years</h3>
       <p class="lede">Researchers asked whether today&#39;s lake warming is unusual compared with natural changes since the last ice age.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Modern lake warming at rates unprecedented over the past 20,000 years”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Modern lake warming at rates unprecedented over the past 20,000 years”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Researchers asked whether today&#39;s lake warming is unusual compared with natural changes since the last ice age. They combined 73 long sediment records covering 20,000 years, 50 detailed records covering the past century or two, and satellite and instrument data for 1981 to 2020. The sediment records mostly use chemical fingerprints left by microbes in lake mud, which were calibrated against surface temperatures in 365 lakes.</p><p>Global average lake surface temperature rose about 3.6°C as the ice age ended, fell about 1.1°C over the last ~10,000 years, then rose about 1.2°C in the past century. The average warming rate over 20,000 years was about 0.018°C per decade, versus about 0.199°C per decade recently, roughly ten times faster. About 86% of lakes now warm faster than 95% of their own long-term rates. In 2011 to 2020, lake temperatures slightly exceeded the warmest point of the Holocene (the warm period of the last ~12,000 years), though the uncertainty ranges overlap.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>The key point is speed: a change that took thousands of years in the past is now happening within decades. Lake plants, animals and food webs may have little time to adjust, raising the risk of crossing ecological tipping points. The authors argue that lake management should plan around how fast conditions change, not just how large the change is.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Lake surface water temperature:</dt> <dd>The temperature of the top layer of a lake, which strongly shapes the life living in it.</dd><dt>Paleolimnology:</dt> <dd>The study of past lake conditions using clues stored in lake-bottom sediments.</dd><dt>brGDGTs:</dt> <dd>Fat-like molecules made by microbes whose structure shifts with temperature, so they act as a thermometer in sediment layers.</dd><dt>Holocene Thermal Maximum:</dt> <dd>The warmest stretch of the last ~12,000 years, reached around the middle of that period.</dd><dt>Rate of change:</dt> <dd>How many degrees temperature shifts per decade, which is a measure of speed rather than total change.</dd></dl>
     <h4>Why it was picked</h4><p>Global synthesis of 73 paleo records and instrumental data shows modern lake warming is unprecedented over 20,000 years.</p>
     </div></div>
+    
     <div class="src">Zhang, C., Zhang, Y., Yu, S., Zhang, H., Russell, J. M., Xue, B., Kong, X., Wang, J., Zhang, E., Smol, J. P., &amp; Woolway, R. I. (2026). Modern lake warming at rates unprecedented over the past 20,000 years. <em>Science Advances</em>, 12(50), eaek4194. https://doi.org/10.1126/sciadv.aek4194<br><a href="https://doi.org/10.1126/sciadv.aek4194" target="_blank" rel="noopener">Read the original</a> · <a href="https://europepmc.org/article/PMC/PMC13860268" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="therapeutics" data-editors="1" data-rank="6" data-score="8"
   data-key="https://doi.org/10.1016/S0140-6736(26)02365-2" data-headline="New myeloma drug etentamig shrinks cancer more often and delays relapse versus standard treatments" data-url="https://doi.org/10.1016/S0140-6736(26)02365-2" data-cite="Kumar, S., Manteca, M. V. M., Costa, L. J., Midha, S., Pianko, M. J., Dimopoulos, M., Bryant, A., Chen, W., Vaxman, I., Gay, F., Iida, S., Wrobel, T., Moreira, C., McDonald, A., Huang, S., Streetly, M., Chandler, J., Baljevic, M., Ahsan, A., ... Voorhees, P. (2026). Etentamig versus standard available therapies in patients with relapsed or refractory multiple myeloma (CERVINO): interim analysis results from an open-label, randomised, phase 3 trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)02365-2"
-  data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="Dec 11, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Bone_marrow_embolus_%284337750144%29.jpg/960px-Bone_marrow_embolus_%284337750144%29.jpg"
   data-title="Etentamig versus standard available therapies in patients with relapsed or refractory multiple myeloma (CERVINO): interim analysis results from an open-label, randomised, phase 3 trial" data-year="2026" data-doi="10.1016/S0140-6736(26)02365-2" data-acount="31"
   data-authors="Shaji Kumar|Maria Victoria Mateos Manteca|Luciano J Costa|Shonali Midha|Matthew J Pianko|Meletios-Athanasios Dimopoulos|Adam Bryant|Wenming Chen|Iuliana Vaxman|Francesca Gay|Shinsuke Iida|Tomasz Wrobel|Cláudia Moreira|Andrew McDonald|Shang-Yi Huang|Matthew Streetly|Jason Chandler|Muhamed Baljevic|Aarif Ahsan|Akshanth Polepally" data-alast="Peter Voorhees">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New myeloma drug etentamig shrinks cancer more often and delays relapse versus standard treatments</h3>
       <p class="lede">Multiple myeloma is a cancer of antibody-producing plasma cells in the bone marrow. Many patients now get several drug types early, so by their first relapse the cancer may already resist the main treatment classes.</p>
-      <div class="meta"><span>The Lancet · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Etentamig versus standard available therapies in patients with relapsed or refractory multiple myeloma (CERVINO): interim analysis results from an open-label, randomised, phase 3 trial”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Etentamig versus standard available therapies in patients with relapsed or refractory multiple myeloma (CERVINO): interim analysis results from an open-label, randomised, phase 3 trial”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Multiple myeloma is a cancer of antibody-producing plasma cells in the bone marrow. Many patients now get several drug types early, so by their first relapse the cancer may already resist the main treatment classes. This phase 3 trial asked whether etentamig, a drug given by drip every 4 weeks, works better than treatments doctors already use in such patients.</p><p>The researchers randomly assigned 393 patients from 23 countries to etentamig or to one of three standard drug combinations. Everyone knew which treatment they got (open-label). At a median follow-up of about 11 months, 74% of patients on etentamig had a response, versus 46% on standard therapy. Half of the etentamig group had not yet progressed, so the median was not reached, compared with 6.2 months on standard therapy. Side effects were more common with etentamig: serious events occurred in 52% versus 40%, and low neutrophil counts, infections and cytokine release syndrome (an immune overreaction) were more frequent. Deaths from treatment-related adverse events were 3% versus 6%.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Patients whose myeloma has returned after several treatments have limited options, and the available ones often work for only a few months. These results suggest etentamig could offer a longer period without disease worsening. The higher rate of infections and immune reactions means patients would need careful monitoring.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Relapsed or refractory:</dt> <dd>Cancer that has come back after treatment or has stopped responding to it.</dd><dt>Progression-free survival:</dt> <dd>How long patients live without their cancer getting worse.</dd><dt>Overall response:</dt> <dd>The share of patients whose cancer shrinks or falls to a set level on tests.</dd><dt>Cytokine release syndrome:</dt> <dd>A flu-like reaction, sometimes severe, caused by immune cells releasing large amounts of signalling molecules after treatment.</dd><dt>Hazard ratio:</dt> <dd>A measure of relative risk over time; 0.40 means progression or death occurred at about 40% of the rate in the comparison group.</dd></dl>
     <h4>Why it was picked</h4><p>Phase 3 interim data show the bispecific etentamig improves response and progression-free survival in relapsed myeloma.</p>
     </div></div>
+    
     <div class="src">Kumar, S., Manteca, M. V. M., Costa, L. J., Midha, S., Pianko, M. J., Dimopoulos, M., Bryant, A., Chen, W., Vaxman, I., Gay, F., Iida, S., Wrobel, T., Moreira, C., McDonald, A., Huang, S., Streetly, M., Chandler, J., Baljevic, M., Ahsan, A., ... Voorhees, P. (2026). Etentamig versus standard available therapies in patients with relapsed or refractory multiple myeloma (CERVINO): interim analysis results from an open-label, randomised, phase 3 trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02365-2<br><a href="https://doi.org/10.1016/S0140-6736(26)02365-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -622,7 +656,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p10" data-topic="physics" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1126/sciadv.aef9880" data-headline="A single spin in diamond turns quantum coherence into stored work, nearly tripling output" data-url="https://doi.org/10.1126/sciadv.aef9880" data-cite="Kwon, M., Denzler, T., Maier, R., Vorobyov, V., Dasari, D. B. R., Lutz, E., &amp; Wrachtrup, J. (2026). Converting coherence into work with a cyclic quantum engine. Science Advances, 12(50), eaef9880. https://doi.org/10.1126/sciadv.aef9880"
-  data-topicname="Physics" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Physics" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Raw_light_brown_diamond_crystal_cut_in_half_5.jpg/500px-Raw_light_brown_diamond_crystal_cut_in_half_5.jpg"
   data-title="Converting coherence into work with a cyclic quantum engine" data-year="2026" data-doi="10.1126/sciadv.aef9880" data-acount="7"
   data-authors="MinSik Kwon|Tobias Denzler|Rouven Maier|Vadim Vorobyov|Durga Bhaktavatsala Rao Dasari|Eric Lutz|Jörg Wrachtrup" data-alast="">
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A single spin in diamond turns quantum coherence into stored work, nearly tripling output</h3>
       <p class="lede">Engines usually turn heat into work. Theory predicts that a quantum engine could also use quantum coherence, a fragile &#39;both-at-once&#39; state of a particle, as fuel.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Converting coherence into work with a cyclic quantum engine”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Converting coherence into work with a cyclic quantum engine”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Engines usually turn heat into work. Theory predicts that a quantum engine could also use quantum coherence, a fragile &#39;both-at-once&#39; state of a particle, as fuel. Past experiments used coherent fuel or a coherent motor, but never with a quantum battery attached to store the work. The authors built such an engine. Its motor is the electron spin of a nitrogen-vacancy defect in diamond. Its battery is a nearby carbon-13 nucleus spin. The motor runs a four-step cycle like a car engine. Microwave pulses mimic a coherent hot bath, and the motor swaps energy with the battery through a controlled &#39;flip-flop&#39; interaction.</p><p>When the battery had no coherence, the coherent fuel made no difference to the work stored. Once the battery was also coherent, or became so after a few cycles, more work was stored. Over about 8 cycles, work output was almost 200% higher than for the matching engine with incoherent fuel. The advantage then faded as noise and imperfections built up, after roughly 20 cycles. The team also measured entanglement between motor and battery.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>This is the first demonstration of a cyclic engine in which every part, including the battery, stays quantum coherent while coherence is converted to stored work. The two conditions they identified, a coherent motor and battery plus a coherent interaction between them, give a guide for designing quantum batteries and nanoscale machines.</p>
@@ -659,6 +694,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Quantum coherence:</dt> <dd>A state where a particle is in a superposition of energy levels, with a definite phase relationship between them.</dd><dt>Nitrogen-vacancy (NV) center:</dt> <dd>A defect in diamond with an electron spin that can be controlled and read out very precisely.</dd><dt>Ergotropy:</dt> <dd>The maximum energy that can be extracted from a system, which is zero for &#39;passive&#39; states such as thermal states.</dd><dt>Quantum battery:</dt> <dd>A quantum system, here a single nuclear spin, that stores the energy an engine produces.</dd><dt>Flip-flop interaction:</dt> <dd>A coupling in which two spins exchange excitations, so one flips up while the other flips down.</dd></dl>
     <h4>Why it was picked</h4><p>Experimental quantum engine in diamond converts coherence into work with about 200% more output than the classical counterpart.</p>
     </div></div>
+    
     <div class="src">Kwon, M., Denzler, T., Maier, R., Vorobyov, V., Dasari, D. B. R., Lutz, E., &amp; Wrachtrup, J. (2026). Converting coherence into work with a cyclic quantum engine. <em>Science Advances</em>, 12(50), eaef9880. https://doi.org/10.1126/sciadv.aef9880<br><a href="https://doi.org/10.1126/sciadv.aef9880" target="_blank" rel="noopener">Read the original</a> · <a href="https://europepmc.org/article/PMC/PMC13860363" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -666,7 +702,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="chemistry" data-editors="0" data-rank="7" data-score="8"
   data-key="https://doi.org/10.1126/science.aef3421" data-headline="CO2 gas alone can break a special plastic back into its building blocks" data-url="https://doi.org/10.1126/science.aef3421" data-cite="Qiao, R., Luo, H., Wang, Z., Deng, Y., Qu, D., Tian, H., Feringa, B. L., &amp; Zhang, Q. (2026). CO2-driven chemical recycling of dynamic polymers. Science, 394(6829), 1248-1253. https://doi.org/10.1126/science.aef3421"
-  data-topicname="Chemistry" data-journal="Science" data-date="Dec 10, 2026"
+  data-topicname="Chemistry" data-journal="Science" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Pellets_of_reclycle_ABS.jpg/960px-Pellets_of_reclycle_ABS.jpg"
   data-title="CO2-driven chemical recycling of dynamic polymers" data-year="2026" data-doi="10.1126/science.aef3421" data-acount="8"
   data-authors="Ru Qiao|Hongxi Luo|Zhi-Qiang Wang|Yuanxin Deng|Da-Hui Qu|He Tian|Ben L. Feringa|Qi Zhang" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">CO2 gas alone can break a special plastic back into its building blocks</h3>
       <p class="lede">Recycling many plastics back into their starting molecules (monomers) usually needs added solvents and catalysts, which are chemicals that speed up reactions.</p>
-      <div class="meta"><span>Science · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “CO2-driven chemical recycling of dynamic polymers”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “CO2-driven chemical recycling of dynamic polymers”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Recycling many plastics back into their starting molecules (monomers) usually needs added solvents and catalysts, which are chemicals that speed up reactions. The researchers asked whether carbon dioxide could do this job instead. They worked with poly(disulfide)s, plastics whose chains are held together by sulfur-sulfur bonds that can open and re-form. They built these from a ring-shaped monomer with seven atoms in the ring and a secondary amine group (a nitrogen group that can react with CO2).</p><p>When CO2 reacts with the amine along the polymer&#39;s backbone, it disrupts the network of weak attractions that holds the polymer chains together. This raises the system&#39;s energy and pushes the balance toward breaking the plastic down. The depolymerization happened spontaneously, without added solvents or catalysts. The authors describe the result as a CO2-fueled system that can be recycled in a closed loop, meaning the monomers can be turned back into plastic.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>Chemical recycling that avoids extra solvents and catalysts could make plastic recycling simpler and less wasteful. It also shows a new use for CO2 as a trigger for reactions in materials. This is a lab-scale demonstration with one type of polymer, so it is an early step.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Depolymerization:</dt> <dd>Breaking a long polymer chain back into its small monomer units.</dd><dt>Poly(disulfide):</dt> <dd>A polymer whose chains are linked by sulfur-sulfur bonds that can break and re-form.</dd><dt>Carbamation:</dt> <dd>A reaction in which CO2 attaches to an amine group, forming a carbamate.</dd><dt>Nonequilibrium system:</dt> <dd>A system kept away from its resting balance by a continuing input of energy or fuel, here CO2.</dd></dl>
     <h4>Why it was picked</h4><p>Uses CO2 as a chemical fuel to depolymerise dynamic polymers without solvents or catalysts, a novel route to chemical recycling.</p>
     </div></div>
+    
     <div class="src">Qiao, R., Luo, H., Wang, Z., Deng, Y., Qu, D., Tian, H., Feringa, B. L., &amp; Zhang, Q. (2026). CO2-driven chemical recycling of dynamic polymers. <em>Science</em>, 394(6829), 1248-1253. https://doi.org/10.1126/science.aef3421<br><a href="https://doi.org/10.1126/science.aef3421" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p11" data-topic="computing" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.1038/s43588-026-01087-6" data-headline="AI turns a molecule&#39;s spectra and formula into a full 3D structure" data-url="https://doi.org/10.1038/s43588-026-01087-6" data-cite="Du, W., Qin, X., Shen, Y., Wang, L., Liu, C., Wang, S., Jiang, J., &amp; Wang, Y. (2026). Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model. Nature Computational Science. https://doi.org/10.1038/s43588-026-01087-6"
-  data-topicname="Computer Science &amp; IT" data-journal="Nature Computational Science" data-date="Dec 11, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Nature Computational Science" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/IR_spectrometer.jpg/500px-IR_spectrometer.jpg"
   data-title="Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model" data-year="2026" data-doi="10.1038/s43588-026-01087-6" data-acount="8"
   data-authors="Wenjie Du|Xiaohan Qin|Yixi Shen|Ledu Wang|Chuangwei Liu|Song Wang|Jun Jiang|Yang Wang" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">AI turns a molecule&#39;s spectra and formula into a full 3D structure</h3>
       <p class="lede">Chemists use spectroscopy, which measures how molecules absorb or scatter light and radio waves, to learn about a molecule&#39;s structure.</p>
-      <div class="meta"><span>Nature Computational Science · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Computational Science · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Chemists use spectroscopy, which measures how molecules absorb or scatter light and radio waves, to learn about a molecule&#39;s structure. Most computer methods so far only predict a text-style label for the molecule or which atoms are bonded, not its full 3D shape. The researchers asked whether a model could go straight from a molecular formula plus several kinds of spectra (infrared, Raman, ultraviolet-visible and nuclear magnetic resonance) to the complete 3D structure.</p><p>They built SpecDiffMol, which has two parts. A Transformer module first infers which atoms are connected. A diffusion model, which generates structures by gradually refining noisy guesses and is built to respect 3D rotations and shifts, then produces the overall shape and fine details of how the molecule is twisted. Using the connectivity as a starting hint narrows the set of possible structures. On spectra measured automatically in experiments, the model followed a molecule changing between isomers (forms with the same atoms arranged differently) and captured changes in twist angles between bonds.<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>Knowing a molecule&#39;s 3D shape is key to understanding what it does, but working it out from spectra is slow and needs expert effort. If this approach holds up, it could allow faster analysis of molecules as reactions happen, in chemistry, materials science and biology.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Spectroscopy:</dt> <dd>Measuring how a substance interacts with light or radio waves to learn about its structure.</dd><dt>Diffusion model:</dt> <dd>An AI model that builds an output by starting from random noise and refining it step by step.</dd><dt>Conformation:</dt> <dd>The particular 3D shape a molecule takes by twisting around its single bonds.</dd><dt>Dihedral angle:</dt> <dd>The twist angle between two groups of atoms across a bond.</dd><dt>Isomerization:</dt> <dd>A molecule rearranging into a different form with the same atoms.</dd></dl>
     <h4>Why it was picked</h4><p>Diffusion-model framework reconstructs 3D molecular structures from formulae and multimodal spectra, enabling automated structure elucidation.</p>
     </div></div>
+    
     <div class="src">Du, W., Qin, X., Shen, Y., Wang, L., Liu, C., Wang, S., Jiang, J., &amp; Wang, Y. (2026). Multimodal spectroscopy-driven reconstruction of three-dimensional molecular structures using a conditional diffusion model. <em>Nature Computational Science</em>. https://doi.org/10.1038/s43588-026-01087-6<br><a href="https://doi.org/10.1038/s43588-026-01087-6" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.15011037/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p9" data-topic="astronomy" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1038/s41550-026-03023-0" data-headline="Benzene-ring molecule found in a star-forming cloud core, hinting that planets may inherit it" data-url="https://doi.org/10.1038/s41550-026-03023-0" data-cite="Scibelli, S., Caselli, P., Xue, C., Spezzano, S., Asensio, J. F., Megías, A., Jiménez-Serra, I., Kulterer, B., Punanova, A., Qasim, D., Perotti, G., Chu, L., Garrod, R. T., Shirley, Y., Vasyunin, A. I., Pendleton, Y., Remijan, A., &amp; McGuire, B. (2026). Detection of the aromatic molecule benzonitrile towards an accreting prestellar core. Nature Astronomy. https://doi.org/10.1038/s41550-026-03023-0"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="Dec 9, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Nature Astronomy" data-date="9 Dec 2026"
   data-report="reports/2026-12-13.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Stanford-dish-jun22.jpg/960px-Stanford-dish-jun22.jpg"
   data-title="Detection of the aromatic molecule benzonitrile towards an accreting prestellar core" data-year="2026" data-doi="10.1038/s41550-026-03023-0" data-acount="18"
   data-authors="Samantha Scibelli|Paola Caselli|Ci Xue|Silvia Spezzano|Judit Ferrer Asensio|Andrés Megías|Izaskun Jiménez-Serra|Beatrice Kulterer|Anna Punanova|Danna Qasim|Giulia Perotti|Laurie Chu|Robin T. Garrod|Yancy Shirley|Anton I. Vasyunin|Yvonne Pendleton|Anthony Remijan|Brett McGuire" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Benzene-ring molecule found in a star-forming cloud core, hinting that planets may inherit it</h3>
       <p class="lede">Aromatic molecules are built around six-carbon rings and are common in organic chemistry. Astronomers still debate how young planetary systems get them.</p>
-      <div class="meta"><span>Nature Astronomy · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Astronomy · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Detection of the aromatic molecule benzonitrile towards an accreting prestellar core”<br>Published Dec 9, 2026</p>
+    <p class="orig">Original title: “Detection of the aromatic molecule benzonitrile towards an accreting prestellar core”<br>Published 9 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Aromatic molecules are built around six-carbon rings and are common in organic chemistry. Astronomers still debate how young planetary systems get them. Benzene itself is invisible to radio telescopes, so the team searched for benzonitrile, a ring molecule that stands in for it. They looked at L1544, a cold, dense cloud core in Taurus that is about to collapse into a star. They used the 100-metre Green Bank Telescope, whose very fine frequency detail lets it measure gas motions precisely.</p><p>They identified eight clear benzonitrile lines, plus dozens of fainter ones that were used in modelling. Combining all the lines gave a strong detection. The lines are very narrow and slightly redshifted, meaning the gas moves a little away from us. That matches the motion of carbon-chain molecules found in the core&#39;s contracting outer envelope, not the densest centre. Comparing sources, the team found that benzonitrile tracks the amount of large carbon-chain molecules in the surroundings rather than how far along the object is in star formation. They suggest that aromatic material in the envelope could survive the collapse and be carried into new planetary systems. This is an interpretation based on one telescope pointing, not a direct observation of the inheritance.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>Ring-shaped carbon molecules are building blocks of complex organic chemistry, and they have been seen in planet-forming disks and in primitive asteroids like Ryugu. This result points to a possible route from cold clouds to planets, helping explain how such molecules survive star formation.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Benzonitrile:</dt> <dd>A benzene ring with a CN group attached. Radio telescopes can detect it, so it stands in for the undetectable benzene.</dd><dt>Prestellar core:</dt> <dd>A dense, cold clump of gas and dust that is starting to collapse but has not yet formed a star.</dd><dt>Redshifted:</dt> <dd>Gas whose light is shifted to longer wavelengths because it moves slightly away from us, giving a velocity clue.</dd><dt>Carbon-chain molecules:</dt> <dd>Molecules built from long chains of carbon atoms, such as the cyanopolyynes HC5N and HC7N.</dd><dt>Polycyclic aromatic hydrocarbons (PAHs):</dt> <dd>Large molecules made of fused carbon rings, thought to hold a sizeable share of the carbon in space.</dd></dl>
     <h4>Why it was picked</h4><p>Detection of benzonitrile in a prestellar core suggests aromatic molecules are inherited by forming planetary systems from collapsing clouds.</p>
     </div></div>
+    
     <div class="src">Scibelli, S., Caselli, P., Xue, C., Spezzano, S., Asensio, J. F., Megías, A., Jiménez-Serra, I., Kulterer, B., Punanova, A., Qasim, D., Perotti, G., Chu, L., Garrod, R. T., Shirley, Y., Vasyunin, A. I., Pendleton, Y., Remijan, A., &amp; McGuire, B. (2026). Detection of the aromatic molecule benzonitrile towards an accreting prestellar core. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-03023-0<br><a href="https://doi.org/10.1038/s41550-026-03023-0" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41550-026-03023-0" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="materials" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1038/s41565-026-02324-9" data-headline="Pentacene molecules on a flat boron nitride sheet form a long-lived quantum bit" data-url="https://doi.org/10.1038/s41565-026-02324-9" data-cite="Zheng, T., Utama, M. I. B., Gao, X., Kar, M., Yu, X., Kang, S., Cai, H., Ruan, T., Ovetsky, D., Zvi, U., Lao, G., Wang, Y., Raz, O., Chitransh, S., Smith, G. T., Weiss, L. R., Czyz, M. H., Yang, S., Fairhall, A. J., ... Maurer, P. C. (2026). A surface-scaffolded molecular qubit. Nature Nanotechnology. https://doi.org/10.1038/s41565-026-02324-9"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Nanotechnology" data-date="Dec 9, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Nanotechnology" data-date="9 Dec 2026"
   data-report="reports/2026-12-13.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Hexagonal_Boron_Nitride.jpg/960px-Hexagonal_Boron_Nitride.jpg"
   data-title="A surface-scaffolded molecular qubit" data-year="2026" data-doi="10.1038/s41565-026-02324-9" data-acount="28"
   data-authors="Tian-Xing Zheng|M. Iqbal Bakti Utama|Xingyu Gao|Moumita Kar|Xiaofei Yu|Sungsu Kang|Hanyan Cai|Tengyang Ruan|David Ovetsky|Uri Zvi|Guanming Lao|Yu-Xin Wang|Omri Raz|Sanskriti Chitransh|Grant T. Smith|Leah R. Weiss|Magdalena H. Czyz|Shengsong Yang|Alex J. Fairhall|Kenji Watanabe" data-alast="Peter C. Maurer">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Pentacene molecules on a flat boron nitride sheet form a long-lived quantum bit</h3>
       <p class="lede">Quantum bits (qubits) that sit right at a surface can sense nearby spins and fields very well, but usual surface qubits, such as shallow defects in diamond, lose their quantum state quickly because of surface noise.</p>
-      <div class="meta"><span>Nature Nanotechnology · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Nanotechnology · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A surface-scaffolded molecular qubit”<br>Published Dec 9, 2026</p>
+    <p class="orig">Original title: “A surface-scaffolded molecular qubit”<br>Published 9 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Quantum bits (qubits) that sit right at a surface can sense nearby spins and fields very well, but usual surface qubits, such as shallow defects in diamond, lose their quantum state quickly because of surface noise. The researchers asked whether a layer of molecules lying on top of a two-dimensional material, hexagonal boron nitride (hBN), could act as a surface qubit that still keeps its quantum state for a long time.</p><p>They deposited pentacene, a light-emitting organic molecule, onto hBN flakes. A roughly one-molecule-thick cluster of molecules gave a signal that can be read out with light and controlled with microwaves, from 4 K up to room temperature. Swapping hydrogen for heavier deuterium in the molecule raised the spin echo coherence time from 2.5 to 22.4 microseconds at 4 K. With extra pulse sequences and a long-lived pair of spin levels, it reached 214 microseconds. This is longer than shallow diamond defects, and at room temperature it reached 6.4 microseconds. The qubit also detected nearby hydrogen nuclei and unpaired electron spins, which could serve as extra quantum resources.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>A qubit that sits directly on a surface yet stays coherent could make nanoscale sensing of chemical or biological samples easier, and easier to combine with chips. The approach might also work for other molecules on 2D materials, giving a wider family of surface qubits.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Coherence time:</dt> <dd>How long a qubit keeps its quantum state before noise scrambles it; longer is better.</dd><dt>Hexagonal boron nitride (hBN):</dt> <dd>A flat, one-atom-thick-layered insulating material used here as a scaffold for the molecules.</dd><dt>ODMR (optically detected magnetic resonance):</dt> <dd>A method where microwaves flip the spin and the change shows up as a change in emitted light.</dd><dt>Dynamical decoupling:</dt> <dd>A series of precisely timed microwave pulses that cancel out slow noise and so extend coherence.</dd><dt>Deuterium:</dt> <dd>A heavier form of hydrogen whose nuclei disturb the molecule&#39;s spin less.</dd></dl>
     <h4>Why it was picked</h4><p>Surface-scaffolded pentacene molecular qubit on hBN shows spin coherence up to room temperature with nanoscale sensing ability.</p>
     </div></div>
+    
     <div class="src">Zheng, T., Utama, M. I. B., Gao, X., Kar, M., Yu, X., Kang, S., Cai, H., Ruan, T., Ovetsky, D., Zvi, U., Lao, G., Wang, Y., Raz, O., Chitransh, S., Smith, G. T., Weiss, L. R., Czyz, M. H., Yang, S., Fairhall, A. J., ... Maurer, P. C. (2026). A surface-scaffolded molecular qubit. <em>Nature Nanotechnology</em>. https://doi.org/10.1038/s41565-026-02324-9<br><a href="https://doi.org/10.1038/s41565-026-02324-9" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41565-026-02324-9" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p20" data-topic="core_engineering" data-editors="0" data-rank="20" data-score="6"
   data-key="https://doi.org/10.1038/s41928-026-01756-4" data-headline="One-atom-thick semiconductor layer pairs with ferroelectric memory to store data in tiny cells" data-url="https://doi.org/10.1038/s41928-026-01756-4" data-cite="Wu, F., Zhu, K., Chu, J., &amp; Li, W. (2026). Atomically thin channels for ferroelectric 3D NAND. Nature Electronics. https://doi.org/10.1038/s41928-026-01756-4"
-  data-topicname="Core Engineering" data-journal="Nature Electronics" data-date="Dec 11, 2026"
+  data-topicname="Core Engineering" data-journal="Nature Electronics" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Wafer_20110212.jpg/960px-Wafer_20110212.jpg"
   data-title="Atomically thin channels for ferroelectric 3D NAND" data-year="2026" data-doi="10.1038/s41928-026-01756-4" data-acount="4"
   data-authors="Fan Wu|Kaichen Zhu|Junhao Chu|Wenwu Li" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">One-atom-thick semiconductor layer pairs with ferroelectric memory to store data in tiny cells</h3>
       <p class="lede">The question is whether very thin semiconductor channels can improve 3D NAND, the stacked flash memory used for dense data storage.</p>
-      <div class="meta"><span>Nature Electronics · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Electronics · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Atomically thin channels for ferroelectric 3D NAND”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “Atomically thin channels for ferroelectric 3D NAND”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The question is whether very thin semiconductor channels can improve 3D NAND, the stacked flash memory used for dense data storage. In these devices, a channel is the path along which current flows and is read to tell stored 1s from 0s. The researchers combined a single-atom-thick layer of molybdenum disulfide, a two-dimensional semiconductor, with ferroelectrics based on hafnia (hafnium oxide). Ferroelectric materials hold an electrical polarization that can be flipped and then keeps its state, which lets them store information.</p><p>The publisher&#39;s summary says this combination produced ultrathin memory cells with large memory windows. The memory window is the gap between the electrical signals for the two stored states, and a bigger gap makes them easier to tell apart. The authors present this as a promising route toward dense, energy-efficient 3D NAND storage. The summary gives no further numbers or test details.<sup><a href="#ref20">[20]</a></sup></p>
     <h4>Why it matters</h4><p>Data storage needs to pack more bits into less space while using less energy. Thinner channels could let memory layers be stacked more tightly. This work suggests an atom-thin material can work with hafnia-based ferroelectrics, which is a step toward that goal.</p>
@@ -879,6 +924,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>3D NAND:</dt> <dd>A type of flash memory in which memory cells are stacked in many vertical layers to store more data in the same area.</dd><dt>Ferroelectric:</dt> <dd>A material with a built-in electrical polarization that can be switched by a voltage and stays in place afterward, so it can store a bit.</dd><dt>Monolayer molybdenum disulfide:</dt> <dd>A semiconductor sheet only one layer of atoms thick, used here as the channel carrying current.</dd><dt>Memory window:</dt> <dd>The difference in electrical response between a cell&#39;s two stored states; a larger window makes reading more reliable.</dd><dt>Hafnia:</dt> <dd>Hafnium oxide, a material already common in chip manufacturing that can be made ferroelectric.</dd></dl>
     <h4>Why it was picked</h4><p>Monolayer MoS2 channels integrated with hafnia ferroelectrics give a route to dense, energy-efficient 3D NAND memory.</p>
     </div></div>
+    
     <div class="src">Wu, F., Zhu, K., Chu, J., &amp; Li, W. (2026). Atomically thin channels for ferroelectric 3D NAND. <em>Nature Electronics</em>. https://doi.org/10.1038/s41928-026-01756-4<br><a href="https://doi.org/10.1038/s41928-026-01756-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -886,7 +932,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="applied_tech" data-editors="0" data-rank="13" data-score="7"
   data-key="https://doi.org/10.1126/sciadv.aed1031" data-headline="A coin-sized, 1-gram helicopter stays stable on its own and lifts four times its weight" data-url="https://doi.org/10.1126/sciadv.aed1031" data-cite="Johnson, K., Arroyos, V., Yewondwossen, S., Njie, O., Donahoe, G., Arroyos, R., Hernandez-Ramos, K., Ibrahim, M., Iyer, V., &amp; Fuller, S. (2026). A stable coin-sized helicopter design with sufficient lift for autonomy. Science Advances, 12(50), eaed1031. https://doi.org/10.1126/sciadv.aed1031"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Swashplate-Radio-controlled_helicopter-taumelscheibe.jpg/500px-Swashplate-Radio-controlled_helicopter-taumelscheibe.jpg"
   data-title="A stable coin-sized helicopter design with sufficient lift for autonomy" data-year="2026" data-doi="10.1126/sciadv.aed1031" data-acount="10"
   data-authors="Kyle Johnson|Vicente Arroyos|Semayat Yewondwossen|Ousman Njie|Giannah Donahoe|Rogelio Arroyos|Kevin Hernandez-Ramos|Michael Ibrahim|Vikram Iyer|Sawyer Fuller" data-alast="">
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A coin-sized, 1-gram helicopter stays stable on its own and lifts four times its weight</h3>
       <p class="lede">Tiny flying robots around 1 gram could be safe, cheap and easy to power, but they tend to be unstable and can barely lift anything beyond themselves.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A stable coin-sized helicopter design with sufficient lift for autonomy”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “A stable coin-sized helicopter design with sufficient lift for autonomy”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Tiny flying robots around 1 gram could be safe, cheap and easy to power, but they tend to be unstable and can barely lift anything beyond themselves. The researchers asked whether a very small helicopter could stay steady without active control and still have enough spare lift to carry a battery and electronics later.</p><p>They built Coin-Copter, which uses one main rotor motor and a small tail rotor for steering. A flybar, a small stabilizing part like those in larger helicopters, is folded from a single composite sheet and cut by laser, with flexible hinges replacing the complex joints of full-size designs. In tethered tests of versions weighing 0.69 to 1.6 grams, liftoff showed the flybar steadied the aircraft&#39;s tilt. A 1-gram version with a 3.3 cm rotor lifted off at 341 milliwatts of motor power and reached a lift-to-weight ratio of 4.2 at higher power.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Insects-sized robots could someday work in places where larger drones are risky or too costly. Passive stability means less need for heavy sensors and computing just to stay level. The spare lift suggests room for a power source and control electronics, which is the step toward free flight.</p>
@@ -923,6 +970,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Flybar:</dt> <dd>A small weighted bar linked to the rotor that naturally resists tilting and helps keep a helicopter level without active control.</dd><dt>Lift-to-weight ratio:</dt> <dd>How much upward force the rotor makes compared with the vehicle&#39;s weight; above 1 means it can rise and carry extra load.</dd><dt>Flexure:</dt> <dd>A thin bendable section of material that acts like a hinge without separate moving parts.</dd><dt>Tethered liftoff:</dt> <dd>A test where the aircraft takes off while still attached to a cable, which supplies power and limits its movement.</dd></dl>
     <h4>Why it was picked</h4><p>Coin-sized, passively stable helicopter with enough lift to carry its own power and control electronics advances gram-scale robots.</p>
     </div></div>
+    
     <div class="src">Johnson, K., Arroyos, V., Yewondwossen, S., Njie, O., Donahoe, G., Arroyos, R., Hernandez-Ramos, K., Ibrahim, M., Iyer, V., &amp; Fuller, S. (2026). A stable coin-sized helicopter design with sufficient lift for autonomy. <em>Science Advances</em>, 12(50), eaed1031. https://doi.org/10.1126/sciadv.aed1031<br><a href="https://doi.org/10.1126/sciadv.aed1031" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aed1031" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -930,7 +978,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p14" data-topic="cell_molecular" data-editors="0" data-rank="14" data-score="7"
   data-key="https://doi.org/10.1126/science.aei8587" data-headline="Cutting off male hormones makes prostate cells die by iron-driven fat damage, in mice" data-url="https://doi.org/10.1126/science.aei8587" data-cite="Li, W., Zhou, J., Wang, Z., Zandkarimi, F., Samovich, S. N., Hirschhorn, T., Milner, T. A., Xuan, S., Christin, J. R., Laplaca, C. J., Greenberg, A. S., Chute, J. P., Hibshoosh, H., Bayir, H., Kagan, V. E., Stockwell, B. R., &amp; Shen, M. M. (2026). Androgen deprivation induces prostate epithelial ferroptosis. Science, 394(6829), eaei8587. https://doi.org/10.1126/science.aei8587"
-  data-topicname="Cellular &amp; Molecular" data-journal="Science" data-date="Dec 10, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Science" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Digital_microscope.jpg/960px-Digital_microscope.jpg"
   data-title="Androgen deprivation induces prostate epithelial ferroptosis" data-year="2026" data-doi="10.1126/science.aei8587" data-acount="17"
   data-authors="Weiping Li|Jing-Bo Zhou|Zejian Wang|Fereshteh Zandkarimi|Sviatlana N. Samovich|Tal Hirschhorn|Teresa A. Milner|Shouhong Xuan|John R. Christin|Caroline J. Laplaca|Andrew S. Greenberg|John P. Chute|Hanina Hibshoosh|Hülya Bayir|Valerian E. Kagan|Brent R. Stockwell|Michael M. Shen" data-alast="">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Cutting off male hormones makes prostate cells die by iron-driven fat damage, in mice</h3>
       <p class="lede">Prostate cells depend on male sex hormones (androgens) to stay healthy, and prostate cancer is often treated by removing those hormones. This study asked how losing androgens actually kills prostate cells.</p>
-      <div class="meta"><span>Science · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Androgen deprivation induces prostate epithelial ferroptosis”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Androgen deprivation induces prostate epithelial ferroptosis”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Prostate cells depend on male sex hormones (androgens) to stay healthy, and prostate cancer is often treated by removing those hormones. This study asked how losing androgens actually kills prostate cells. The researchers used genetically engineered mice and human prostate tissue grown in the lab to trace the process.</p><p>They found that without androgens, the cells lining the prostate die through ferroptosis, a form of cell death caused by damage to fats in the cell membrane. Androgen signaling normally protects these cells in two ways: a switch inside the cells (a protein called NKX3.1) and a signal from nearby supporting tissue (a protein called pleiotrophin). Together these keep up the production of protective membrane fats and the enzyme GPX4, which holds ferroptosis in check. This was seen in normal prostate and in tumors.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>Hormone-removal therapy is a main treatment for prostate cancer, yet how it kills cells was not fully clear. Knowing that ferroptosis is involved suggests new ways to boost treatment, possibly with drugs or diet changes that push cells toward this kind of death. This is an early idea that still needs testing.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Androgen deprivation:</dt> <dd>Lowering male sex hormone levels or blocking their action, a common prostate cancer treatment.</dd><dt>Ferroptosis:</dt> <dd>A type of cell death driven by damage to fats in cell membranes, which depends on iron.</dd><dt>Luminal epithelial cells:</dt> <dd>The cells that line the inner channels of the prostate.</dd><dt>GPX4:</dt> <dd>An enzyme that repairs damaged membrane fats and so prevents ferroptosis.</dd><dt>Stroma:</dt> <dd>The supporting tissue around the main cells of an organ, which sends them signals.</dd></dl>
     <h4>Why it was picked</h4><p>Shows androgen deprivation kills prostate epithelium via ferroptosis, revealing a mechanism relevant to prostate cancer therapy.</p>
     </div></div>
+    
     <div class="src">Li, W., Zhou, J., Wang, Z., Zandkarimi, F., Samovich, S. N., Hirschhorn, T., Milner, T. A., Xuan, S., Christin, J. R., Laplaca, C. J., Greenberg, A. S., Chute, J. P., Hibshoosh, H., Bayir, H., Kagan, V. E., Stockwell, B. R., &amp; Shen, M. M. (2026). Androgen deprivation induces prostate epithelial ferroptosis. <em>Science</em>, 394(6829), eaei8587. https://doi.org/10.1126/science.aei8587<br><a href="https://doi.org/10.1126/science.aei8587" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1101/2025.08.06.668974" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p15" data-topic="organismal" data-editors="0" data-rank="15" data-score="7"
   data-key="https://doi.org/10.1126/science.aeh5125" data-headline="Monkeys solving packing puzzles show brain cells that track the best score still possible" data-url="https://doi.org/10.1126/science.aeh5125" data-cite="Hong, T., &amp; Stauffer, W. R. (2026). Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex. Science, 394(6829), 1226-1231. https://doi.org/10.1126/science.aeh5125"
-  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Dec 10, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Rhesus_macaque_%28Macaca_mulatta%29_Gokarna_3.jpg/960px-Rhesus_macaque_%28Macaca_mulatta%29_Gokarna_3.jpg"
   data-title="Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex" data-year="2026" data-doi="10.1126/science.aeh5125" data-acount="2"
   data-authors="Tao Hong|William R. Stauffer" data-alast="">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Monkeys solving packing puzzles show brain cells that track the best score still possible</h3>
       <p class="lede">Many real decisions, like picking items to fit a tight budget, require building possible solutions and checking which is best. This is called combinatorial reasoning.</p>
-      <div class="meta"><span>Science · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many real decisions, like picking items to fit a tight budget, require building possible solutions and checking which is best. This is called combinatorial reasoning. Researchers asked how the brain does it, using rhesus macaques given a combinatorial optimization task, where the goal is to find the best combination of options under constraints.</p><p>The monkeys&#39; behavior suggested they used step-by-step, algorithm-like strategies that keep an estimate of the upper bound, meaning the best result still possible given the options checked so far. The team recorded single neurons in the dorsolateral prefrontal cortex, a brain region involved in higher thinking. The activity of these neurons reflected the upper-bound calculations, even when the monkey met a problem for the first time.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>The work links a specific mental calculation used in complex problem solving to activity in identifiable neurons. It offers a starting point for understanding how brains handle hard decisions in real time, such as economic choices.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Combinatorial reasoning:</dt> <dd>Building and comparing combinations of options, often under tight limits, to find the best overall outcome.</dd><dt>Upper bound:</dt> <dd>The best outcome that could still be achieved, given the options examined so far.</dd><dt>Dorsolateral prefrontal cortex:</dt> <dd>A part of the front of the brain involved in planning, complex thinking and behavior.</dd><dt>Single-neuron recording:</dt> <dd>Measuring the electrical activity of individual nerve cells while an animal performs a task.</dd></dl>
     <h4>Why it was picked</h4><p>Single-neuron recordings in macaque prefrontal cortex reveal neural correlates of algorithmic combinatorial reasoning.</p>
     </div></div>
+    
     <div class="src">Hong, T., &amp; Stauffer, W. R. (2026). Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex. <em>Science</em>, 394(6829), 1226-1231. https://doi.org/10.1126/science.aeh5125<br><a href="https://doi.org/10.1126/science.aeh5125" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2026.03.05.709889" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p18" data-topic="ecology" data-editors="0" data-rank="18" data-score="7"
   data-key="https://doi.org/10.1126/science.aed2894" data-headline="Plants sense nitrate with a protein that triggers calcium signals to speed shoot growth" data-url="https://doi.org/10.1126/science.aed2894" data-cite="Yu, Y., Lin, Z., Guo, A., Lin, Z., Liu, D., Zhang, R., Shin, J., Shi, L., Wu, Y., McCormack, M., Li, L., Sheen, J., &amp; Liu, K. (2026). Cytoplasmic NLP7 nitrate sensor activates Ca2+-CPK-TOR circuitry to remodel shoot growth. Science, 394(6829), eaed2894. https://doi.org/10.1126/science.aed2894"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Science" data-date="Dec 10, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Science" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Adenium_seedling_2day_Uthandi_Aug21_D72_20609-21_ZP.jpg/960px-Adenium_seedling_2day_Uthandi_Aug21_D72_20609-21_ZP.jpg"
   data-title="Cytoplasmic NLP7 nitrate sensor activates Ca2+-CPK-TOR circuitry to remodel shoot growth" data-year="2026" data-doi="10.1126/science.aed2894" data-acount="13"
   data-authors="Yongqi Yu|Ziwei Lin|Aping Guo|Zhuoran Lin|Di Liu|Ruiyuan Zhang|Jinwoo Shin|Lin Shi|Yue Wu|Matthew McCormack|Lei Li|Jen Sheen|Kun-hsiang Liu" data-alast="">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Plants sense nitrate with a protein that triggers calcium signals to speed shoot growth</h3>
       <p class="lede">Plants need nitrate to grow leafy shoots, but how a nitrate signal in the roots turns into more shoot growth was unclear.</p>
-      <div class="meta"><span>Science · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Cytoplasmic NLP7 nitrate sensor activates Ca2+-CPK-TOR circuitry to remodel shoot growth”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Cytoplasmic NLP7 nitrate sensor activates Ca2+-CPK-TOR circuitry to remodel shoot growth”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Plants need nitrate to grow leafy shoots, but how a nitrate signal in the roots turns into more shoot growth was unclear. The researchers built a biosensor based on a plant protein called NLP7 and used it to watch nitrate move from root to shoot in real time, in individual cells.</p><p>They found that NLP7 sitting in the cell&#39;s cytoplasm (outside the nucleus) sets off a calcium signal. This activates calcium-sensing enzymes called CPKs. One of them, CPK10, adds a chemical tag to a protein named RAPTOR1, which switches on a growth controller called TOR in the shoot. TOR then reshapes which genes are read and which are translated into proteins. It boosts protein-making, ribosome and chloroplast production and cell growth, and dials down immune and cell-death programs. The team also found short sequence motifs at the start of 424 messenger RNAs that help nitrate and TOR increase their translation.<sup><a href="#ref18">[18]</a></sup></p>
     <h4>Why it matters</h4><p>This fills a gap in how plants turn nitrate availability into shoot growth, which underlies photosynthesis and biomass. Understanding this pathway could eventually help in thinking about how to improve crop productivity and use nitrogen more sustainably.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>NLP7:</dt> <dd>A plant protein that senses nitrate; it works in the nucleus and, as shown here, also in the cytoplasm.</dd><dt>CPK (calcium-sensor protein kinase):</dt> <dd>An enzyme that detects calcium signals and responds by adding phosphate tags to other proteins.</dd><dt>TOR:</dt> <dd>A central growth-control protein complex that tells cells to make proteins and grow when nutrients are available.</dd><dt>Translatome:</dt> <dd>The set of messenger RNAs that are actively being translated into proteins at a given time.</dd><dt>5′ leader:</dt> <dd>The stretch at the start of a messenger RNA that is not turned into protein but can influence how efficiently translation happens.</dd></dl>
     <h4>Why it was picked</h4><p>Uncovers a nitrate-sensing NLP7–Ca2+–CPK–TOR pathway linking root-to-shoot nitrate signaling to shoot growth.</p>
     </div></div>
+    
     <div class="src">Yu, Y., Lin, Z., Guo, A., Lin, Z., Liu, D., Zhang, R., Shin, J., Shi, L., Wu, Y., McCormack, M., Li, L., Sheen, J., &amp; Liu, K. (2026). Cytoplasmic NLP7 nitrate sensor activates Ca2+-CPK-TOR circuitry to remodel shoot growth. <em>Science</em>, 394(6829), eaed2894. https://doi.org/10.1126/science.aed2894<br><a href="https://doi.org/10.1126/science.aed2894" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p19" data-topic="clinical" data-editors="0" data-rank="19" data-score="7"
   data-key="https://doi.org/10.1126/scitranslmed.aeh3325" data-headline="Nanoparticle vaccines showing mixed coronavirus proteins protect animals better than single-protein vaccines against mismatched strains" data-url="https://doi.org/10.1126/scitranslmed.aeh3325" data-cite="Addetia, A., Schäfer, A., Sprouse, K. R., Valdez, A., Taylor, A., Navarro, M., Brown, J. T., Leaf, E. M., Miranda, M. C., Walls, A. C., Lee, J., Catanzaro, N. J., Treichel, C., Willoughby, I., Powers, J., Martinez, D. R., Vesari, B., Ravichandran, R., Seo, A. J., ... Veesler, D. (2026). Phylogeny-driven design of broadly protective sarbecovirus receptor binding domain nanoparticle vaccines. Science Translational Medicine, 18(879), eaeh3325. https://doi.org/10.1126/scitranslmed.aeh3325"
-  data-topicname="Clinical &amp; Disease Research" data-journal="Science Translational Medicine" data-date="Dec 9, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Science Translational Medicine" data-date="9 Dec 2026"
   data-report="reports/2026-12-13.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/COVID-19_vaccines_%282021%29_A.jpg/960px-COVID-19_vaccines_%282021%29_A.jpg"
   data-title="Phylogeny-driven design of broadly protective sarbecovirus receptor binding domain nanoparticle vaccines" data-year="2026" data-doi="10.1126/scitranslmed.aeh3325" data-acount="33"
   data-authors="Amin Addetia|Alexandra Schäfer|Kaitlin R. Sprouse|Adian Valdez|Ashley Taylor|Mary-Jane Navarro|Jack T. Brown|Elizabeth M. Leaf|Marcos C. Miranda|Alexandra C. Walls|Jimin Lee|Nicholas J. Catanzaro|Catherine Treichel|Isabelle Willoughby|John Powers|David R. Martinez|Blue Vesari|Rashmi Ravichandran|Albert J. Seo|Cameron Stewart" data-alast="David Veesler">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Nanoparticle vaccines showing mixed coronavirus proteins protect animals better than single-protein vaccines against mismatched strains</h3>
       <p class="lede">Future coronavirus variants, and related viruses with pandemic potential called sarbecoviruses, could escape vaccines built on one strain.</p>
-      <div class="meta"><span>Science Translational Medicine · Dec 9, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Translational Medicine · 9 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Phylogeny-driven design of broadly protective sarbecovirus receptor binding domain nanoparticle vaccines”<br>Published Dec 9, 2026</p>
+    <p class="orig">Original title: “Phylogeny-driven design of broadly protective sarbecovirus receptor binding domain nanoparticle vaccines”<br>Published 9 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Future coronavirus variants, and related viruses with pandemic potential called sarbecoviruses, could escape vaccines built on one strain. The researchers asked whether a vaccine showing several different versions of the virus&#39;s receptor binding domain (RBD, the part of the spike protein that latches onto cells) could give broader protection. They chose RBDs from different branches of the sarbecovirus family tree and attached them together on tiny protein particles, creating &#39;mosaic&#39; nanoparticle vaccines. They tested these in animals that had never been vaccinated and in animals already vaccinated with the mRNA-1273 vaccine, to mimic people whose immune systems were already primed by earlier SARS-CoV-2 vaccination.</p><p>The mosaic vaccines produced antibodies that neutralized many SARS-CoV-2 variants, including ones not in the vaccine, and also other sarbecoviruses, with the reach depending on the clade (family branch). The antibodies also triggered Fc-dependent effector functions, where antibodies help immune cells attack infected cells. In mice and nonhuman primates challenged with XBB.1.5 (a SARS-CoV-2 variant) and RsSHC014 (a bat-origin sarbecovirus), both not matched to the vaccine, mosaic vaccines did better than a single-RBD vaccine at lowering viral levels and lung damage.<sup><a href="#ref19">[19]</a></sup></p>
     <h4>Why it matters</h4><p>Vaccines that cover many related viruses at once could reduce the need to reformulate shots every time a new variant appears, and could help against a future coronavirus spilling over from animals. Showing that they work in animals that already had mRNA vaccination matters because most people now have prior SARS-CoV-2 immunity.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Receptor binding domain (RBD):</dt> <dd>The part of the coronavirus spike protein that attaches to human cells, and a main target of protective antibodies.</dd><dt>Mosaic nanoparticle vaccine:</dt> <dd>A tiny protein scaffold carrying several different virus proteins at once, so the immune system sees many versions together.</dd><dt>Sarbecovirus:</dt> <dd>The group of coronaviruses that includes SARS-CoV, SARS-CoV-2 and many related bat viruses.</dd><dt>Fc-dependent effector functions:</dt> <dd>Immune actions in which antibodies recruit other immune cells or proteins to destroy viruses or infected cells.</dd><dt>Preimmune:</dt> <dd>Already having immunity from earlier vaccination or infection.</dd></dl>
     <h4>Why it was picked</h4><p>Mosaic RBD nanoparticle vaccines elicit broad sarbecovirus-neutralising antibodies even in preimmune animals, relevant for pandemic preparedness.</p>
     </div></div>
+    
     <div class="src">Addetia, A., Schäfer, A., Sprouse, K. R., Valdez, A., Taylor, A., Navarro, M., Brown, J. T., Leaf, E. M., Miranda, M. C., Walls, A. C., Lee, J., Catanzaro, N. J., Treichel, C., Willoughby, I., Powers, J., Martinez, D. R., Vesari, B., Ravichandran, R., Seo, A. J., ... Veesler, D. (2026). Phylogeny-driven design of broadly protective sarbecovirus receptor binding domain nanoparticle vaccines. <em>Science Translational Medicine</em>, 18(879), eaeh3325. https://doi.org/10.1126/scitranslmed.aeh3325<br><a href="https://doi.org/10.1126/scitranslmed.aeh3325" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/scitranslmed.aeh3325" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1106,7 +1162,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="behavioral" data-editors="0" data-rank="17" data-score="7"
   data-key="https://doi.org/10.1038/s41562-026-02633-y" data-headline="Nonviolence training for Sudanese activists was followed by less violence from the state" data-url="https://doi.org/10.1038/s41562-026-02633-y" data-cite="Amat, C., Pinckney, J., &amp; Kanu, J. (2026). Training activists in nonviolent action reduced state violence in Sudan. Nature Human Behaviour. https://doi.org/10.1038/s41562-026-02633-y"
-  data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Human Behaviour" data-date="Dec 10, 2026"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="Nature Human Behaviour" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p17" data-image=""
   data-title="Training activists in nonviolent action reduced state violence in Sudan" data-year="2026" data-doi="10.1038/s41562-026-02633-y" data-acount="3"
   data-authors="Consuelo Amat|Jonathan Pinckney|Jawhratelkmal Kanu" data-alast="">
@@ -1122,8 +1178,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Nonviolence training for Sudanese activists was followed by less violence from the state</h3>
       <p class="lede">Groups around the world pay to train activists in closed or conflict-affected countries to run nonviolent campaigns, but it is rarely tested whether this works.</p>
-      <div class="meta"><span>Nature Human Behaviour · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Human Behaviour · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1134,7 +1190,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Training activists in nonviolent action reduced state violence in Sudan”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Training activists in nonviolent action reduced state violence in Sudan”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Groups around the world pay to train activists in closed or conflict-affected countries to run nonviolent campaigns, but it is rarely tested whether this works. The researchers ran a randomized controlled trial across 13 states in Sudan. Some districts were assigned to receive the training and others were not, and about 2,400 activists and civic leaders were trained. The team compared surveys taken before and after, a record of local events compiled by citizen journalists, and in-depth interviews.</p><p>Trained participants reported more knowledge, skills and confidence in using nonviolent methods. Districts that received the training also saw less violence by the state. Other results were less clear: attitudes toward using violence, and participants&#39; sense of their own and their group&#39;s ability to get things done, gave mixed results. The training had no significant effect on whether the government made concessions to protesters, or on violence by non-state groups.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>Training programmes for activists cost money and are common, yet there is little hard evidence on whether they work. Random assignment makes it more likely that the differences seen were caused by the training itself. The results suggest nonviolent skills can be taught and may lower some kinds of violence, even in fragile settings.</p>
@@ -1143,6 +1200,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Randomized controlled trial:</dt> <dd>A study where chance decides who gets the intervention and who does not, so the two groups can be fairly compared.</dd><dt>Nonviolent action:</dt> <dd>Ways of pushing for change, such as protests, strikes or boycotts, that do not use physical force.</dd><dt>State violence:</dt> <dd>Violence carried out by the government or its forces, such as against protesters.</dd><dt>Self-efficacy:</dt> <dd>A person&#39;s belief that they can successfully carry out an action and reach their goals.</dd></dl>
     <h4>Why it was picked</h4><p>Randomised trial across 13 Sudanese states with 2,400 activists shows nonviolent action training reduced state violence.</p>
     </div></div>
+    
     <div class="src">Amat, C., Pinckney, J., &amp; Kanu, J. (2026). Training activists in nonviolent action reduced state violence in Sudan. <em>Nature Human Behaviour</em>. https://doi.org/10.1038/s41562-026-02633-y<br><a href="https://doi.org/10.1038/s41562-026-02633-y" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1150,7 +1208,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="earth_water" data-editors="0" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1126/science.aeg9760" data-headline="Seismic waves and rock chemistry reveal a large pool of runnable magma under Toba" data-url="https://doi.org/10.1126/science.aeg9760" data-cite="Magrini, F., Siena, L. D., Forni, F., Diaferia, G., Riel, N., &amp; Kaus, B. J. P. (2026). Petroseismic evidence for eruptible magma underneath Toba. Science, 394(6829), 1238-1242. https://doi.org/10.1126/science.aeg9760"
-  data-topicname="Earth &amp; Water" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Earth &amp; Water" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/2026-12-13.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Crater_Lake_of_Gorely_Volcano_Kamchatka_20100717.jpg/960px-Crater_Lake_of_Gorely_Volcano_Kamchatka_20100717.jpg"
   data-title="Petroseismic evidence for eruptible magma underneath Toba" data-year="2026" data-doi="10.1126/science.aeg9760" data-acount="6"
   data-authors="F. Magrini|L. De Siena|F. Forni|G. Diaferia|N. Riel|B. J. P. Kaus" data-alast="">
@@ -1166,8 +1224,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Seismic waves and rock chemistry reveal a large pool of runnable magma under Toba</h3>
       <p class="lede">Toba, in Sumatra, is a giant volcanic caldera (a huge collapsed crater) that has produced eruptions big enough to disturb the whole planet.</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1178,7 +1236,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Petroseismic evidence for eruptible magma underneath Toba”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “Petroseismic evidence for eruptible magma underneath Toba”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Toba, in Sumatra, is a giant volcanic caldera (a huge collapsed crater) that has produced eruptions big enough to disturb the whole planet. Scientists usually make images of magma systems from earthquake waves and then interpret them by eye, guided by rock chemistry. Here the authors instead combined rock chemistry (petrology) and seismic data in one statistical method, called a probabilistic inversion, which works backward from measurements to the most likely underground conditions.</p><p>The method gave maps of how fast surface waves travel, how much of the rock is molten, and the magma&#39;s chemistry. They found a system of flat magma bodies (sills) 13 to 16 kilometers down, stretching under the northern rim of the caldera and holding about 180 cubic kilometers of magma. A separate, smaller reservoir of about 50 cubic kilometers lies under Martimbang, and the two are divided by solidified remains of magma from the Oldest Toba Tuff eruption. The authors conclude the northern sill is in a state that could erupt, and might feed large eruptions in the future.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Knowing where magma sits and whether it is molten enough to erupt helps scientists judge which volcanoes could be dangerous. This approach also gives numbers rather than only qualitative pictures, and could be applied to other large volcanic systems. The result does not say when, or whether, Toba will erupt.</p>
@@ -1187,6 +1246,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Caldera:</dt> <dd>A large bowl-shaped depression left when a volcano collapses after a huge eruption.</dd><dt>Sill:</dt> <dd>A flat, sheet-like body of magma or rock lying roughly horizontally underground.</dd><dt>Probabilistic inversion:</dt> <dd>A statistical method that works backward from measurements to find the range of underground conditions that could explain them.</dd><dt>Melt fraction:</dt> <dd>The share of a rock body that is liquid rather than solid.</dd><dt>Surface wavespeed:</dt> <dd>How fast seismic waves travelling along Earth&#39;s surface move through the rock beneath, which changes with temperature and melt content.</dd></dl>
     <h4>Why it was picked</h4><p>Joint petrological-seismic inversion reveals roughly 180 km3 of eruptible magma under Toba, informing supervolcano hazard (older, but significant).</p>
     </div></div>
+    
     <div class="src">Magrini, F., Siena, L. D., Forni, F., Diaferia, G., Riel, N., &amp; Kaus, B. J. P. (2026). Petroseismic evidence for eruptible magma underneath Toba. <em>Science</em>, 394(6829), 1238-1242. https://doi.org/10.1126/science.aeg9760<br><a href="https://doi.org/10.1126/science.aeg9760" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1194,7 +1254,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="social_economic" data-editors="0" data-rank="16" data-score="7"
   data-key="https://doi.org/10.1126/science.aee9865" data-headline="Ancient bread buried in the Amazon shows Indigenous baking goes back at least 750 years" data-url="https://doi.org/10.1126/science.aee9865" data-cite="Furquim, L. P., Brandão, K., Jha, D. K., Cangussu, D., Watling, J., Weber, S., Villagran, X., Strauss, A., Silva, C. A. d., Schwab, V. F., Gleixner, G., Fernandes, R., Santos, G. M. d., Neves, E., &amp; Roberts, P. (2026). Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon. Science, 394(6829), 1220-1225. https://doi.org/10.1126/science.aee9865"
-  data-topicname="Social &amp; Economic Sciences" data-journal="Science" data-date="Dec 10, 2026"
+  data-topicname="Social &amp; Economic Sciences" data-journal="Science" data-date="10 Dec 2026"
   data-report="reports/2026-12-13.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Cassava_bread_drying.jpg/960px-Cassava_bread_drying.jpg"
   data-title="Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon" data-year="2026" data-doi="10.1126/science.aee9865" data-acount="15"
   data-authors="Laura Pereira Furquim|Kelly Brandão|Deepak Kumar Jha|Daniel Cangussu|Jennifer Watling|Sadie Weber|Ximena Villagran|André Strauss|Carlos Augusto da Silva|Valérie F. Schwab|Gerd Gleixner|Ricardo Fernandes|Gilton Mendes dos Santos|Eduardo Neves|Patrick Roberts" data-alast="">
@@ -1210,8 +1270,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Ancient bread buried in the Amazon shows Indigenous baking goes back at least 750 years</h3>
       <p class="lede">Bread making is one of the oldest food technologies, dating back about 14,000 years in the Near East. Little was known about it in the Amazon rainforest.</p>
-      <div class="meta"><span>Science · Dec 10, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 10 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1222,7 +1282,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon”<br>Published Dec 10, 2026</p>
+    <p class="orig">Original title: “Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon”<br>Published 10 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Bread making is one of the oldest food technologies, dating back about 14,000 years in the Near East. Little was known about it in the Amazon rainforest. The researchers asked whether Indigenous peoples there made and stored bread in the past, and whether this links to present-day food traditions.</p><p>They examined archaeological bread-like food remains using many methods: radiocarbon dating to find their age, microscopic starch grains and fats left in the food to identify ingredients, carbon isotope measurements, thin-section study of the structure, and 3D X-ray and electron microscope imaging. The results point to a widespread practice of making and burying bread, with different recipes and preparation methods, dating back at least 750 years (about 1200 CE) and continuing through the colonial period.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>This adds the Amazon to the global history of bread making, which has mostly been told from other regions. It also shows a long link between past and present Indigenous food practices, including a method of burying bread to keep it.</p>
@@ -1231,6 +1292,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Radiocarbon dating:</dt> <dd>A way to estimate the age of organic material by measuring how much of a radioactive form of carbon remains.</dd><dt>Starch grains:</dt> <dd>Tiny particles from plants that survive in archaeological remains and can help identify which plants were used.</dd><dt>Lipid residues:</dt> <dd>Traces of fats and oils left in ancient food or containers that reveal what was in them.</dd><dt>Stable isotopes (δ13C):</dt> <dd>Measurements of carbon types in a sample that give clues about the kinds of plants it came from.</dd><dt>Micromorphology:</dt> <dd>Studying the tiny structure of a material in thin slices under a microscope.</dd></dl>
     <h4>Why it was picked</h4><p>Multidisciplinary evidence reveals ancient Indigenous Amazonian bread technology, filling a gap in the global history of food.</p>
     </div></div>
+    
     <div class="src">Furquim, L. P., Brandão, K., Jha, D. K., Cangussu, D., Watling, J., Weber, S., Villagran, X., Strauss, A., Silva, C. A. d., Schwab, V. F., Gleixner, G., Fernandes, R., Santos, G. M. d., Neves, E., &amp; Roberts, P. (2026). Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon. <em>Science</em>, 394(6829), 1220-1225. https://doi.org/10.1126/science.aee9865<br><a href="https://doi.org/10.1126/science.aee9865" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1238,7 +1300,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p21" data-topic="resources" data-editors="0" data-rank="21" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aeg8389" data-headline="New data-driven method finds 49 global biodiversity hotspots, up from 36" data-url="https://doi.org/10.1126/sciadv.aeg8389" data-cite="Liu, X., Lindenmayer, D., Chapman, C. A., Garber, P. A., Li, R., Grueter, C. C., Wu, R., &amp; Yang, Y. (2026). A data-driven framework for rethinking global biodiversity hotspots. Science Advances, 12(50), eaeg8389. https://doi.org/10.1126/sciadv.aeg8389"
-  data-topicname="Resource &amp; Applied Fields" data-journal="Science Advances" data-date="Dec 11, 2026"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Science Advances" data-date="11 Dec 2026"
   data-report="reports/2026-12-13.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/CSIRO_ScienceImage_3830_Tropical_rainforest_canopy_near_Cairns_QLD.jpg/960px-CSIRO_ScienceImage_3830_Tropical_rainforest_canopy_near_Cairns_QLD.jpg"
   data-title="A data-driven framework for rethinking global biodiversity hotspots" data-year="2026" data-doi="10.1126/sciadv.aeg8389" data-acount="8"
   data-authors="Xin Liu|David Lindenmayer|Colin A. Chapman|Paul A. Garber|Rong Li|Cyril C. Grueter|Ruidong Wu|Yin Yang" data-alast="">
@@ -1254,8 +1316,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New data-driven method finds 49 global biodiversity hotspots, up from 36</h3>
       <p class="lede">Biodiversity hotspots are regions that guide where conservation money goes.</p>
-      <div class="meta"><span>Science Advances · Dec 11, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 11 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1266,7 +1328,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-13&amp;n=21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A data-driven framework for rethinking global biodiversity hotspots”<br>Published Dec 11, 2026</p>
+    <p class="orig">Original title: “A data-driven framework for rethinking global biodiversity hotspots”<br>Published 11 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 12 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Biodiversity hotspots are regions that guide where conservation money goes. The original list of 36 relies on expert judgment about which plants are endemic (found only in one place) and on a fixed rule that a region must have lost 70% of its native habitat. The authors asked whether a repeatable, data-based method could do better.</p><p>They used records of 110,028 rare vascular plant species, defined as plants collected from only a few sites worldwide. They combined three goals: protecting irreplaceable species, keeping protected areas connected, and getting the most biodiversity for the land cost. The method recovered all 36 existing hotspots, redrew the boundaries of 21, and added 13 new ones, for 49 in total. Together they cover 27.56% of land. They contain 85% of the rare plants and over 91% of threatened land vertebrates. Only 14 of the 49 hotspots had lost 70% of their native habitat, and no consistent fragmentation level (how broken up the habitat is) emerged.<sup><a href="#ref21">[21]</a></sup></p>
     <h4>Why it matters</h4><p>Hotspots steer large amounts of conservation funding, so how they are chosen matters. The results suggest a region can deserve protection for its species before it has lost most of its habitat. Waiting for a 70% loss could mean more extinctions and costlier restoration. The updatable method could help countries plan toward the global goal of protecting 30% of land.</p>
@@ -1275,6 +1338,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Biodiversity hotspot:</dt> <dd>A region with exceptional numbers of unique species that is a priority for conservation.</dd><dt>Rare vascular plants:</dt> <dd>Plants with roots and vessels (most land plants) that have been collected from only a handful of sites worldwide. Here they stand in for endemic plants.</dd><dt>Irreplaceability:</dt> <dd>How much a place is needed to protect certain species because they are found nowhere else.</dd><dt>Habitat fragmentation:</dt> <dd>The breaking up of natural habitat into smaller, isolated patches.</dd><dt>Kunming-Montreal Global Biodiversity Framework:</dt> <dd>An international agreement that includes a goal to protect 30% of land and sea by 2030.</dd></dl>
     <h4>Why it was picked</h4><p>Data-driven framework using 110,000 rare plant species redefines global biodiversity hotspots, identifying 49 regions to guide conservation investment.</p>
     </div></div>
+    
     <div class="src">Liu, X., Lindenmayer, D., Chapman, C. A., Garber, P. A., Li, R., Grueter, C. C., Wu, R., &amp; Yang, Y. (2026). A data-driven framework for rethinking global biodiversity hotspots. <em>Science Advances</em>, 12(50), eaeg8389. https://doi.org/10.1126/sciadv.aeg8389<br><a href="https://doi.org/10.1126/sciadv.aeg8389" target="_blank" rel="noopener">Read the original</a> · <a href="https://europepmc.org/article/PMC/PMC13860331" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1441,7 +1505,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1451,7 +1515,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

@@ -44,7 +44,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var read = el("a", null, "Read summary"); read.href = root + p.r;
       var orig = el("a", null, "Original paper"); orig.href = p.u; orig.target = "_blank"; orig.rel = "noopener";
       var cite = el("button", null, "Cite"); cite.type = "button"; cite.onclick = function () { window.SciDigestCite.open(info(p)); };
-      var del = el("button", null, "Remove"); del.type = "button"; del.onclick = function () { delete S.saved[k]; app.commit(); render(); app.toast("Removed"); };
+      var del = el("button", null, "Remove"); del.type = "button"; del.onclick = function () {
+        var was = S.saved[k]; delete S.saved[k]; app.commit(); render();
+        app.toast("Removed from Saved", function () { S.saved[k] = was; app.commit(); render(); });
+      };
       [read, orig, cite, del].forEach(function (b) { acts.appendChild(b); });
       tx.appendChild(acts); row.appendChild(im); row.appendChild(tx); list.appendChild(row);
     });

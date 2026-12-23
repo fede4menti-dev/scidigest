@@ -62,6 +62,9 @@ def main(out: Path) -> None:
     long_p["doi"] = "10.1103/PhysRevLett.137.123001"
     long_p["url"] = "https://doi.org/10.1103/PhysRevLett.137.123001"
     long_p["preprint"] = False
+    long_p["abstract"] = ("We report a measurement of the $^{229}\\mathrm{Th}$ nuclear isomer transition in a "
+                          "$\\mathrm{CaF}_2$ crystal with a fractional uncertainty below $10^{-12}$, and use it to bound "
+                          "temporal variation of the fine-structure constant $\\alpha$.")
 
     (data / "2026-12-20.json").write_text(json.dumps(digest("2026-12-20", three), ensure_ascii=False, indent=1), encoding="utf-8")
     (data / "2026-12-21.json").write_text(json.dumps(digest("2026-12-21", pool[3:43]), ensure_ascii=False, indent=1), encoding="utf-8")

@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Sunday 20 December</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Sunday, December 20, 2026 · 23 papers chosen from 518 recent research articles in 38 journals. Top pick: Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight">
+<meta name="description" content="23 papers chosen from 518 recent research articles in 38 journals. Top pick: Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-20.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Sunday, December 20, 2026 · SciDigest">
-<meta property="og:description" content="Sunday, December 20, 2026 · 23 papers chosen from 518 recent research articles in 38 journals. Top pick: Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight">
+<meta property="og:title" content="Daily digest, Sunday 20 December 2026 · SciDigest">
+<meta property="og:description" content="23 papers chosen from 518 recent research articles in 38 journals. Top pick: Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-20.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Sunday, December 20, 2026 · SciDigest">
-<meta name="twitter:description" content="Sunday, December 20, 2026 · 23 papers chosen from 518 recent research articles in 38 journals. Top pick: Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight">
+<meta name="twitter:title" content="Daily digest, Sunday 20 December 2026 · SciDigest">
+<meta name="twitter:description" content="23 papers chosen from 518 recent research articles in 38 journals. Top pick: Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Sunday, December 20, 2026 · 23 papers chosen from 518 recent research articles in 38 journals</div>
+  <h1>Sunday 20 December</h1>
+  <div class="sub">23 papers chosen from 518 recent research articles in 38 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1056/NEJMoa2613896" data-headline="Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight" data-url="https://doi.org/10.1056/NEJMoa2613896" data-cite="Yeung, A. K., Langendonk, J., Aguilera, P., Amster, M., Anderson, K. E., Balwani, M., Barbieri, L., Bonkovsky, H. L., Browne, F., Darani, M., Dawe, R., Haes, P. D., Gouya, L., Griffin, L., Keel, S., Kubisch, I., Moigne, M. L., Levy, C., Mohammad, T. F., ... Ross, G. (2026). Bitopertin for Erythropoietic Protoporphyria and X-Linked Protoporphyria. The New England Journal of Medicine, NEJMoa2613896. https://doi.org/10.1056/NEJMoa2613896"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="Dec 15, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="15 Dec 2026"
   data-report="reports/2026-12-20.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Sunlight_pours_through_arched_windows_-_geograph.org.uk_-_1054548.jpg/500px-Sunlight_pours_through_arched_windows_-_geograph.org.uk_-_1054548.jpg"
   data-title="Bitopertin for Erythropoietic Protoporphyria and X-Linked Protoporphyria" data-year="2026" data-doi="10.1056/NEJMoa2613896" data-acount="28"
   data-authors="Amy K. Yeung|Janneke Langendonk|Paula Aguilera|Mark Amster|Karl E. Anderson|Manisha Balwani|Luca Barbieri|Herbert L. Bonkovsky|Fiona Browne|Manuchehr Darani|Robert Dawe|Petra De Haes|Laurent Gouya|Liezel Griffin|Siobán Keel|Ilja Kubisch|Marie Le Moigne|Cynthia Levy|Tasneem F. Mohammad|Manuel P. Pereira" data-alast="Gayle Ross">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Daily bitopertin pill lets people with a rare light-sensitivity disease spend more time in sunlight</h3>
       <p class="lede">Erythropoietic protoporphyria and X-linked protoporphyria are rare inherited conditions in which a substance called protoporphyrin IX builds up in the body.</p>
-      <div class="meta"><span>The New England Journal of Medicine · Dec 15, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The New England Journal of Medicine · 15 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Bitopertin for Erythropoietic Protoporphyria and X-Linked Protoporphyria”<br>Published Dec 15, 2026</p>
+    <p class="orig">Original title: “Bitopertin for Erythropoietic Protoporphyria and X-Linked Protoporphyria”<br>Published 15 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Erythropoietic protoporphyria and X-linked protoporphyria are rare inherited conditions in which a substance called protoporphyrin IX builds up in the body. In sunlight it causes painful skin reactions, and it can also harm the liver and bile ducts. The researchers tested bitopertin, a drug that blocks a glycine transporter (a protein that moves the amino acid glycine into cells), which is thought to reduce how much of this substance the body makes.</p><p>In this phase 3 trial, 183 people aged 12 and older were randomly given either 60 mg of bitopertin (91 people) or a placebo (92 people) once a day for 24 weeks. Neither patients nor doctors knew who got which. In the final month, the bitopertin group spent about 41 hours in sunlight on pain-free days, compared with about 29 hours for placebo, a gap of 12.2 hours. Blood levels of protoporphyrin IX also fell much more with bitopertin, by about 41 percentage points more than with placebo. Side effects were mostly mild.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>People with these conditions often must avoid daylight to prevent painful reactions, and few treatments address the underlying cause. A drug that lowers the buildup and lets people spend more time outdoors could improve daily life. The results come from a well-designed randomized trial.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Protoporphyrin IX:</dt> <dd>A molecule made on the way to building heme (part of hemoglobin) that becomes harmful to skin in light when it builds up.</dd><dt>Phototoxic reaction:</dt> <dd>A painful skin reaction triggered by sunlight exposure.</dd><dt>Placebo-controlled, double-blind trial:</dt> <dd>A study where some people get an inactive pill and neither patients nor researchers know who got the real drug, to keep results unbiased.</dd><dt>Glycine transporter type 1 inhibitor:</dt> <dd>A drug that blocks a protein carrying glycine into cells, which is thought to reduce heme production and so the buildup.</dd></dl>
     <h4>Why it was picked</h4><p>A randomized, placebo-controlled phase 3 trial of a mechanism-targeted drug for erythropoietic and X-linked protoporphyria, which have had few treatments.</p>
     </div></div>
+    
     <div class="src">Yeung, A. K., Langendonk, J., Aguilera, P., Amster, M., Anderson, K. E., Balwani, M., Barbieri, L., Bonkovsky, H. L., Browne, F., Darani, M., Dawe, R., Haes, P. D., Gouya, L., Griffin, L., Keel, S., Kubisch, I., Moigne, M. L., Levy, C., Mohammad, T. F., ... Ross, G. (2026). Bitopertin for Erythropoietic Protoporphyria and X-Linked Protoporphyria. <em>The New England Journal of Medicine</em>, NEJMoa2613896. https://doi.org/10.1056/NEJMoa2613896<br><a href="https://doi.org/10.1056/NEJMoa2613896" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1056/nejmoa2613896" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="physics" data-editors="1" data-rank="2" data-score="9"
   data-key="https://doi.org/10.1126/sciadv.aeg0297" data-headline="CMS data show three related four-charm-quark particles, hinting they form a family" data-url="https://doi.org/10.1126/sciadv.aeg0297" data-cite="Collaboration, C. (2026). Observation of a family of all-charm tetraquarks. Science Advances, 12(51), eaeg0297. https://doi.org/10.1126/sciadv.aeg0297"
-  data-topicname="Physics" data-journal="Science Advances" data-date="Dec 18, 2026"
+  data-topicname="Physics" data-journal="Science Advances" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Particle_creation.png/500px-Particle_creation.png"
   data-title="Observation of a family of all-charm tetraquarks" data-year="2026" data-doi="10.1126/sciadv.aeg0297" data-acount="1"
   data-authors="CMS Collaboration" data-alast="">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">CMS data show three related four-charm-quark particles, hinting they form a family</h3>
       <p class="lede">Quarks are the building blocks of protons and neutrons, and usually they bind in twos or threes. Particles made of four quarks, called tetraquarks, are rarer.</p>
-      <div class="meta"><span>Science Advances · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Observation of a family of all-charm tetraquarks”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Observation of a family of all-charm tetraquarks”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Quarks are the building blocks of protons and neutrons, and usually they bind in twos or threes. Particles made of four quarks, called tetraquarks, are rarer. Earlier work saw three bumps, named X(6600), X(6900) and X(7100), in the mass of pairs of J/ψ particles (each decaying into two muons). These bumps were candidates for tetraquarks made only of charm quarks. The CMS team asked whether a larger dataset could clarify what these bumps are.</p><p>They analysed proton-proton collisions recorded by the CMS detector, with 3.6 times more J/ψ pairs than in their earlier studies. All three bumps, and the interference between them, each passed the 5 standard deviation threshold that physicists use for a firm observation. Interference means the states share certain basic properties. The squared masses rise in a straight-line pattern, and the widths shrink from one state to the next. This fits tetraquarks made of two spin-1 diquarks in excited states, and argues against other explanations. In a different decay channel, J/ψ plus ψ(2S), X(6900) and X(7100) also appeared.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>Exotic particles like these test how the strong force, which binds quarks, works in situations beyond ordinary matter. A clear pattern across three states gives theorists a concrete structure to check their models against. It also helps decide between competing explanations for what these bumps are.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Tetraquark:</dt> <dd>An exotic particle made of four quarks instead of the usual two or three.</dd><dt>Charm quark:</dt> <dd>A heavy type of quark. The particles here contain only charm quarks and their antiparticles.</dd><dt>J/ψ:</dt> <dd>A particle made of a charm quark and anti-charm quark that can decay into two muons, which are easy to detect.</dd><dt>Diquark:</dt> <dd>A tightly bound pair of quarks that can act like a single building block inside a larger particle.</dd><dt>Statistical significance (SD):</dt> <dd>A measure of how unlikely a signal is to be a chance fluctuation. Above 5 SDs is the usual standard for an observation.</dd><dt>Interference:</dt> <dd>When two signals overlap and affect each other&#39;s shape, which only happens if they share certain properties.</dd></dl>
     <h4>Why it was picked</h4><p>CMS data with 3.6 times more J/ψJ/ψ pairs show all three all-charm tetraquark structures above 5 sigma, and their interference implies shared quantum numbers.</p>
     </div></div>
+    
     <div class="src">Collaboration, C. (2026). Observation of a family of all-charm tetraquarks. <em>Science Advances</em>, 12(51), eaeg0297. https://doi.org/10.1126/sciadv.aeg0297<br><a href="https://doi.org/10.1126/sciadv.aeg0297" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aeg0297" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="applied_tech" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1016/j.cell.2026.11.032" data-headline="New PET scan tracer lights up aging tumor cells in cancer patients" data-url="https://doi.org/10.1016/j.cell.2026.11.032" data-cite="Cotton, J., Reche-Perez, F. J., Zhou, B., Trompak, O., Krueger, M. A., Trautwein, N. F., Kuehn, A., Schütte, S. A., Macedo, J., Maurer, A., Mattern, S., Fuchs, K., Wäschle, A., Gückel, B., Wolter, K., Ehrlichmann, W., Kienzle, G. J., Nies, A. T., Gonzalez-Menendez, I., ... Pichler, B. J. (2026). First-in-class positron emission tomography tracer for in vivo imaging of senescence. Cell. https://doi.org/10.1016/j.cell.2026.11.032"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Cell" data-date="Dec 18, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Cell" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/PET_MRI_Scanner_%28NIH_BioArt_687_-_782345%29.png/960px-PET_MRI_Scanner_%28NIH_BioArt_687_-_782345%29.png"
   data-title="First-in-class positron emission tomography tracer for in vivo imaging of senescence" data-year="2026" data-doi="10.1016/j.cell.2026.11.032" data-acount="28"
   data-authors="Jonathan Cotton|Francisco J. Reche-Perez|Benyuan Zhou|Omelyan Trompak|Marcel A. Krueger|Nils F. Trautwein|Anna Kuehn|Svenja A. Schütte|Jorge Macedo|Andreas Maurer|Sven Mattern|Kerstin Fuchs|Amelie Wäschle|Brigitte Gückel|Katharina Wolter|Walter Ehrlichmann|Gabriele J. Kienzle|Anne T. Nies|Irene Gonzalez-Menendez|Leticia Quintanilla-Martinez" data-alast="Bernd J. Pichler">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New PET scan tracer lights up aging tumor cells in cancer patients</h3>
       <p class="lede">Some cells stop dividing but stay alive and active, a state called senescence. After cancer treatment, these cells can build up inside tumors and release signals that dampen the immune attack on the cancer.</p>
-      <div class="meta"><span>Cell · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “First-in-class positron emission tomography tracer for in vivo imaging of senescence”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “First-in-class positron emission tomography tracer for in vivo imaging of senescence”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Some cells stop dividing but stay alive and active, a state called senescence. After cancer treatment, these cells can build up inside tumors and release signals that dampen the immune attack on the cancer. Drugs that remove or calm such cells are being developed, but doctors need a way to see and measure these cells in a living patient without a biopsy.</p><p>The researchers built a tracer called [18F]FPyGal, a radioactive molecule that senescent cells process because they carry high levels of an enzyme called senescence-associated beta-galactosidase. They tested it in cells and in living animals, then analysed interim results from an early-stage clinical trial in cancer patients. The PET signal matched senescence markers seen in tumor tissue under the microscope, and it showed that the amount of senescence varied a lot between different parts of a tumor after therapy.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>If senescent cells can be measured safely with a scan, doctors could pick which patients might benefit from drugs targeting these cells and check whether the drugs work. It could also show how uneven senescence is within a single tumor, which a single biopsy might miss.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Senescence:</dt> <dd>A state where cells permanently stop dividing but stay alive and can release signaling molecules.</dd><dt>Senolytics:</dt> <dd>Drugs designed to kill senescent cells.</dd><dt>Senomorphics:</dt> <dd>Drugs designed to change the behavior of senescent cells without killing them.</dd><dt>PET tracer:</dt> <dd>A radioactive molecule injected into the body so a PET scanner can show where it collects.</dd><dt>Beta-galactosidase:</dt> <dd>An enzyme that is especially active in senescent cells and is used here as a marker to detect them.</dd></dl>
     <h4>Why it was picked</h4><p>A first-in-class PET tracer images cellular senescence non-invasively, with preclinical data and an interim clinical analysis.</p>
     </div></div>
+    
     <div class="src">Cotton, J., Reche-Perez, F. J., Zhou, B., Trompak, O., Krueger, M. A., Trautwein, N. F., Kuehn, A., Schütte, S. A., Macedo, J., Maurer, A., Mattern, S., Fuchs, K., Wäschle, A., Gückel, B., Wolter, K., Ehrlichmann, W., Kienzle, G. J., Nies, A. T., Gonzalez-Menendez, I., ... Pichler, B. J. (2026). First-in-class positron emission tomography tracer for in vivo imaging of senescence. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.032<br><a href="https://doi.org/10.1016/j.cell.2026.11.032" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.032" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="clinical" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1126/science.aee0783" data-headline="Signals from surrounding tissue help stop prostate cancer cells from switching to a drug-resistant type" data-url="https://doi.org/10.1126/science.aee0783" data-cite="Han, T., Sun, Z., Lange, M., Cho, Y. Z., Mcgillivray, P., Büttner, M., Kastan, N. R., Nandakumar, S., Zhao, H., Salataj, E., Oak, S., Fong, L., Kang, W., Fan, N., Mazzoni, F., Patel, R. A., Zhao, J., Salsabeel, N., Kaur, H., ... Sawyers, C. L. (2026). Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD. Science, 394(6830), eaee0783. https://doi.org/10.1126/science.aee0783"
-  data-topicname="Clinical &amp; Disease Research" data-journal="Science" data-date="Dec 17, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Science" data-date="17 Dec 2026"
   data-report="reports/2026-12-20.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Depth_Coded_Phalloidin_Stained_Actin_Filaments_Cancer_Cell.png/960px-Depth_Coded_Phalloidin_Stained_Actin_Filaments_Cancer_Cell.png"
   data-title="Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD" data-year="2026" data-doi="10.1126/science.aee0783" data-acount="33"
   data-authors="Teng Han|Zhen Sun|Matthew Lange|Y. Zoe Cho|Patrick Mcgillivray|Maren Büttner|Nathaniel R. Kastan|Subhiksha Nandakumar|Huiyong Zhao|Eralda Salataj|Sanyukta Oak|Linda Fong|Wenfei Kang|Ning Fan|Francesca Mazzoni|Radhika A. Patel|Jimmy Zhao|Nazifa Salsabeel|Harmanpreet Kaur|Ninghui Mao" data-alast="Charles L. Sawyers">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Signals from surrounding tissue help stop prostate cancer cells from switching to a drug-resistant type</h3>
       <p class="lede">Some prostate cancers treated with drugs that block the androgen receptor (a hormone sensor that drives tumor growth) escape by changing identity.</p>
-      <div class="meta"><span>Science · Dec 17, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 17 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD”<br>Published Dec 17, 2026</p>
+    <p class="orig">Original title: “Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD”<br>Published 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Some prostate cancers treated with drugs that block the androgen receptor (a hormone sensor that drives tumor growth) escape by changing identity. They shift from ordinary prostate gland cancer to a neuroendocrine type, which looks and behaves like nerve-hormone cells and no longer depends on that receptor. The researchers asked what holds cells back from making this switch.</p><p>They found that cells sense the surrounding scaffold of proteins, called the extracellular matrix, through surface receptors named integrins. This signal keeps a partner pair of proteins, YAP1 and TEAD, active, and they in turn keep a neuroendocrine gene switch called ASCL1 turned off. When integrin signaling is lost, enzymes LATS1/2 shut YAP1/TEAD down, ASCL1 turns on, and neuroendocrine genes follow. Restoring YAP1/TEAD prevented or reversed the change. Blocking both NOTCH and androgen receptor signaling together fully converted the cells in vitro (in lab dishes). The switch also moved FOXA1 and TEAD to new DNA sites and needed FOXA1&#39;s ability to open tightly packed DNA.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Drug-induced switching to neuroendocrine cancer is an increasingly common way prostate tumors escape treatment, and it is hard to treat. Knowing which signals restrain the switch points to possible ways to prevent or reverse it. This could eventually help design therapies that keep tumors from changing identity.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Neuroendocrine prostate cancer (NEPC):</dt> <dd>An aggressive form of prostate cancer whose cells resemble hormone-secreting nerve-like cells and no longer rely on androgen receptor signaling.</dd><dt>Lineage plasticity:</dt> <dd>The ability of a cell to change from one cell type or identity to another.</dd><dt>Extracellular matrix:</dt> <dd>The network of proteins and other molecules outside cells that supports tissue and sends signals to cells.</dd><dt>Integrin:</dt> <dd>A receptor on the cell surface that attaches to the extracellular matrix and relays signals inward.</dd><dt>YAP1/TEAD:</dt> <dd>A protein pair that works together to switch genes on or off; here it helps keep cells in their original prostate gland identity.</dd><dt>Pioneer factor (FOXA1):</dt> <dd>A protein that can open tightly packed DNA so other proteins can switch genes on.</dd></dl>
     <h4>Why it was picked</h4><p>Shows that extracellular matrix–integrin–YAP/TEAD signaling restrains neuroendocrine transition in prostate cancer, a growing route to treatment resistance, and points to ways to prevent or reverse it.</p>
     </div></div>
+    
     <div class="src">Han, T., Sun, Z., Lange, M., Cho, Y. Z., Mcgillivray, P., Büttner, M., Kastan, N. R., Nandakumar, S., Zhao, H., Salataj, E., Oak, S., Fong, L., Kang, W., Fan, N., Mazzoni, F., Patel, R. A., Zhao, J., Salsabeel, N., Kaur, H., ... Sawyers, C. L. (2026). Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD. <em>Science</em>, 394(6830), eaee0783. https://doi.org/10.1126/science.aee0783<br><a href="https://doi.org/10.1126/science.aee0783" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2025.12.30.697072" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="cell_molecular" data-editors="1" data-rank="5" data-score="8"
   data-key="https://doi.org/10.1016/j.cell.2026.11.031" data-headline="Researchers map how yew trees make paclitaxel and rebuild the process in tobacco" data-url="https://doi.org/10.1016/j.cell.2026.11.031" data-cite="Jiang, B., Sun, Y., Chen, L., Wang, Y., Zhang, Y., Liu, X., Du, T., Liang, R., Tang, J., Du, R., Liu, Y., Peng, Y., Wang, H., Pei, H., Fan, R., Lu, R., Cheng, Y., Nan, F., Xie, D., &amp; Yan, J. (2026). Complete biosynthesis of paclitaxel guided by its biosynthetic network. Cell. https://doi.org/10.1016/j.cell.2026.11.031"
-  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 16, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="16 Dec 2026"
   data-report="reports/2026-12-20.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Yew_Tree_farmhouse%2C_Frankby.jpg/960px-Yew_Tree_farmhouse%2C_Frankby.jpg"
   data-title="Complete biosynthesis of paclitaxel guided by its biosynthetic network" data-year="2026" data-doi="10.1016/j.cell.2026.11.031" data-acount="20"
   data-authors="Bin Jiang|Yaping Sun|Linhai Chen|Yue Wang|Yi Zhang|Xuliang Liu|Tingting Du|Ruipeng Liang|Jichun Tang|Ran Du|Yugeng Liu|Yanchun Peng|Huan Wang|Haoran Pei|Renfei Fan|Rui Lu|Yongxian Cheng|Fajun Nan|Daoxin Xie|Jianbin Yan" data-alast="">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <span class="pill rep">Featured before</span></div>
       <h3 class="ct">Researchers map how yew trees make paclitaxel and rebuild the process in tobacco</h3>
       <p class="lede">Paclitaxel is a cancer drug that comes from yew trees (Taxus). Its molecule is very complicated, so scientists have struggled for decades to work out all the steps the tree uses to build it.</p>
-      <div class="meta"><span>Cell · Dec 16, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 16 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Complete biosynthesis of paclitaxel guided by its biosynthetic network”<br>Published Dec 16, 2026 · Also featured on Dec 17, 2026</p>
+    <p class="orig">Original title: “Complete biosynthesis of paclitaxel guided by its biosynthetic network”<br>Published 16 Dec 2026 · Also featured on 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Paclitaxel is a cancer drug that comes from yew trees (Taxus). Its molecule is very complicated, so scientists have struggled for decades to work out all the steps the tree uses to build it. The question here was whether the full set of steps could be identified and then reproduced in another plant.</p><p>The authors mapped the network of chemical reactions behind paclitaxel production in Taxus, worked out the order of the reaction steps, and used that knowledge to rebuild the pathways in tobacco plants. According to the publisher&#39;s description, this gives a foundation for making paclitaxel in a more sustainable way. The abstract gives no yield figures, so how much drug the tobacco system makes is not stated here.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>Paclitaxel currently depends on yew plants, which makes supply slow and resource-heavy. Knowing the full pathway lets researchers try producing the drug in faster-growing host plants instead. It may also help in making related compounds.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Biosynthetic pathway:</dt> <dd>The series of chemical reactions, each helped by an enzyme, that a living organism uses to build a molecule.</dd><dt>Taxus:</dt> <dd>The yew tree genus, the natural source of paclitaxel.</dd><dt>Reconstruction in tobacco:</dt> <dd>Putting the genes for a pathway into tobacco plants so they carry out the same steps.</dd></dl>
     <h4>Why it was picked</h4><p>Complete biosynthesis of paclitaxel reconstructed in tobacco, one of the standout papers of the month and a step toward sustainable supply of the drug; already featured, but exceptional.</p>
     </div></div>
+    
     <div class="src">Jiang, B., Sun, Y., Chen, L., Wang, Y., Zhang, Y., Liu, X., Du, T., Liang, R., Tang, J., Du, R., Liu, Y., Peng, Y., Wang, H., Pei, H., Fan, R., Lu, R., Cheng, Y., Nan, F., Xie, D., &amp; Yan, J. (2026). Complete biosynthesis of paclitaxel guided by its biosynthetic network. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.031<br><a href="https://doi.org/10.1016/j.cell.2026.11.031" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="physics" data-editors="1" data-rank="6" data-score="8"
   data-key="https://doi.org/10.1126/science.adx4103" data-headline="Squeezed Sr2RuO4 keeps well-defined electron excitations even where its metal behaves oddly" data-url="https://doi.org/10.1126/science.adx4103" data-cite="Hunter, A., Putzke, C., Kugler, F. B., Beck, S., Cappelli, E., Margot, F., Straub, M., Alexanian, Y., Teyssier, J., Torre, A. d. l., Plumb, K. W., Watson, M. D., Kim, T. K., Cacho, C., Plumb, N. C., Shi, M., Radović, M., Osiecki, J., Polley, C., ... Baumberger, F. (2026). Non-Landau quasiparticles in strain-tuned Sr2RuO4. Science, 394(6830), 1337-1341. https://doi.org/10.1126/science.adx4103"
-  data-topicname="Physics" data-journal="Science" data-date="Dec 17, 2026"
+  data-topicname="Physics" data-journal="Science" data-date="17 Dec 2026"
   data-report="reports/2026-12-20.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Arpe_laser_4.jpg/960px-Arpe_laser_4.jpg"
   data-title="Non-Landau quasiparticles in strain-tuned Sr2RuO4" data-year="2026" data-doi="10.1126/science.adx4103" data-acount="26"
   data-authors="A. Hunter|C. Putzke|F. B. Kugler|S. Beck|E. Cappelli|F. Margot|M. Straub|Y. Alexanian|J. Teyssier|A. de la Torre|K. W. Plumb|M. D. Watson|T. K. Kim|C. Cacho|N. C. Plumb|M. Shi|M. Radović|J. Osiecki|C. Polley|D. A. Sokolov" data-alast="F. Baumberger">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Squeezed Sr2RuO4 keeps well-defined electron excitations even where its metal behaves oddly</h3>
       <p class="lede">In ordinary metals, electrons act like well-behaved particles called quasiparticles, which stay coherent for a long time.</p>
-      <div class="meta"><span>Science · Dec 17, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 17 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Non-Landau quasiparticles in strain-tuned Sr2RuO4”<br>Published Dec 17, 2026</p>
+    <p class="orig">Original title: “Non-Landau quasiparticles in strain-tuned Sr2RuO4”<br>Published 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>In ordinary metals, electrons act like well-behaved particles called quasiparticles, which stay coherent for a long time. Some metals near a quantum critical point (a sharp change in the electronic state at very low temperature) break this pattern, and it has been debated whether quasiparticles survive there at all. The authors studied strontium ruthenate (Sr2RuO4), a very clean metal, which changes its electron-orbit shape when squeezed along one direction. They cut crystals into a tapered shape with a focused ion beam, so that one constant force produced a smoothly varying strain. A tightly focused laser then mapped the electrons&#39; energy and momentum at different spots, and so at different strains, using photoemission (kicking electrons out with light and measuring them).</p><p>Tuning the crystal through the transition, the quasiparticles stayed sharp and clearly visible. Near the critical strain, their scattering rate (how fast they lose coherence) changed with energy more slowly than the usual Fermi-liquid rule, with an exponent of 1.3 to 1.6 instead of 2. But the measures of interaction strength, effective mass and quasiparticle weight, showed no sign of blowing up. Mass fell by about 25% as strain increased. Calculations with dynamical mean-field theory, a standard method for interacting electrons, reproduced the main trends.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>The result gives direct, particle-level evidence that quasiparticles can survive at a quantum critical point, a question that had been argued over for a long time. It gives theorists a clean benchmark for modelling unusual metals. The strain-gradient method could also let researchers use photoemission on other materials under precisely controlled strain.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Quasiparticle:</dt> <dd>An electron together with the cloud of interactions around it, behaving like a single long-lived particle inside a metal.</dd><dt>Fermi liquid:</dt> <dd>The standard picture of a metal in which quasiparticles scatter at a rate growing with the square of their energy.</dd><dt>Lifshitz transition:</dt> <dd>A change in the shape of a metal&#39;s Fermi surface (the boundary between filled and empty electron states), here from closed to open.</dd><dt>ARPES:</dt> <dd>Angle-resolved photoemission spectroscopy: light knocks electrons out of a material, and their energy and direction reveal their states inside.</dd><dt>Scattering rate:</dt> <dd>How quickly a quasiparticle loses its coherence through interactions; a higher rate gives a broader, blurrier signal.</dd></dl>
     <h4>Why it was picked</h4><p>Direct spectroscopic mapping of non-Landau quasiparticles in strain-tuned Sr2RuO4 addresses a long-standing question about non-Fermi-liquid metals.</p>
     </div></div>
+    
     <div class="src">Hunter, A., Putzke, C., Kugler, F. B., Beck, S., Cappelli, E., Margot, F., Straub, M., Alexanian, Y., Teyssier, J., Torre, A. d. l., Plumb, K. W., Watson, M. D., Kim, T. K., Cacho, C., Plumb, N. C., Shi, M., Radović, M., Osiecki, J., Polley, C., ... Baumberger, F. (2026). Non-Landau quasiparticles in strain-tuned Sr2RuO4. <em>Science</em>, 394(6830), 1337-1341. https://doi.org/10.1126/science.adx4103<br><a href="https://doi.org/10.1126/science.adx4103" target="_blank" rel="noopener">Read the original</a> · <a href="http://arxiv.org/abs/2503.11311" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -622,7 +656,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p7" data-topic="physics" data-editors="0" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1126/science.aek1747" data-headline="Silicon nuclear spins lock into step using only the chip&#39;s own spin-orbit effect" data-url="https://doi.org/10.1126/science.aek1747" data-cite="Walelign, H. Y., Sahu, M. R., &amp; Nichol, J. M. (2026). Phase locking nuclear spins in silicon with spin-orbit coupling. Science, 394(6830), 1363-1366. https://doi.org/10.1126/science.aek1747"
-  data-topicname="Physics" data-journal="Science" data-date="Dec 17, 2026"
+  data-topicname="Physics" data-journal="Science" data-date="17 Dec 2026"
   data-report="reports/2026-12-20.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Gold_Cryostat_8K-4.png/960px-Gold_Cryostat_8K-4.png"
   data-title="Phase locking nuclear spins in silicon with spin-orbit coupling" data-year="2026" data-doi="10.1126/science.aek1747" data-acount="3"
   data-authors="Habitamu Y. Walelign|Manas Ranjan Sahu|John M. Nichol" data-alast="">
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Silicon nuclear spins lock into step using only the chip&#39;s own spin-orbit effect</h3>
       <p class="lede">Nuclear spins, the tiny magnets inside atoms, keep their quantum state for a long time, which suits quantum technology.</p>
-      <div class="meta"><span>Science · Dec 17, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 17 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Phase locking nuclear spins in silicon with spin-orbit coupling”<br>Published Dec 17, 2026</p>
+    <p class="orig">Original title: “Phase locking nuclear spins in silicon with spin-orbit coupling”<br>Published 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Nuclear spins, the tiny magnets inside atoms, keep their quantum state for a long time, which suits quantum technology. But they are hard to control, and usually need outside microwave signals to supply a timing reference (a phase). The researchers asked whether a built-in effect in the material, called spin-orbit coupling, could serve as that reference instead.</p><p>They used a silicon quantum dot (a tiny trap holding a few electrons) cooled below 100 millikelvin. They repeatedly swept the electrons&#39; energy so they pushed on about 8000 silicon-29 nuclear spins. When the wait between sweeps matched the time the nuclei take for one rotation in the magnetic field, the nuclear spins settled into a state that cancelled the spin-orbit effect, with a fixed phase. Changing the wait time shifted this phase in a predictable way. Using this, they watched the nuclei precess freely and measured how quickly they drift out of step, about 3 to 4 milliseconds. Computer simulations of the electrons and nuclei agreed fairly well with the data.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>Controlling nuclear spins without microwaves or other outside timing signals could simplify the tools used for quantum sensors, memories and computers. It also gives a new way to measure how long nuclear spins stay in step, which probes the magnetic surroundings of electron qubits.</p>
@@ -659,6 +694,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Spin-orbit coupling:</dt> <dd>A link between an electron&#39;s spin and its motion, which here acts like a built-in magnetic field.</dd><dt>Nuclear spin ensemble:</dt> <dd>A large group of atomic nuclei whose spins act together like one collective magnet.</dd><dt>Phase locking:</dt> <dd>Getting many oscillating things to swing in step with a fixed timing relationship to a reference.</dd><dt>Landau-Zener sweep:</dt> <dd>A quick change in an electron system&#39;s energy setting that lets it interact with and push on nearby nuclear spins.</dd><dt>Dephasing time:</dt> <dd>How long the nuclear spins stay in step before small differences between them blur the signal.</dd></dl>
     <h4>Why it was picked</h4><p>Silicon-29 nuclear spins are phase-locked using only internal spin-orbit coupling, removing the need for an external phase reference.</p>
     </div></div>
+    
     <div class="src">Walelign, H. Y., Sahu, M. R., &amp; Nichol, J. M. (2026). Phase locking nuclear spins in silicon with spin-orbit coupling. <em>Science</em>, 394(6830), 1363-1366. https://doi.org/10.1126/science.aek1747<br><a href="https://doi.org/10.1126/science.aek1747" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2606.20340" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -666,7 +702,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="chemistry" data-editors="0" data-rank="13" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-80536-2" data-headline="Dirhodium catalyst&#39;s hidden single-rhodium form, not the pair, drives selective reactions" data-url="https://doi.org/10.1038/s41467-026-80536-2" data-cite="Rawat, S., Sarkar, D., Das, P., Mondal, A., &amp; Jindal, G. (2026). Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselectivity. Nature Communications. https://doi.org/10.1038/s41467-026-80536-2"
-  data-topicname="Chemistry" data-journal="Nature Communications" data-date="Dec 19, 2026"
+  data-topicname="Chemistry" data-journal="Nature Communications" data-date="19 Dec 2026"
   data-report="reports/2026-12-20.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/1369432_II_INORGANIC_CHEMISTRY_LABORATORY_%28OLD_CHEMISTRY_DEPARTMENT%29_Oxford_20250617_0001.jpg/960px-1369432_II_INORGANIC_CHEMISTRY_LABORATORY_%28OLD_CHEMISTRY_DEPARTMENT%29_Oxford_20250617_0001.jpg"
   data-title="Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselectivity" data-year="2026" data-doi="10.1038/s41467-026-80536-2" data-acount="5"
   data-authors="Sapna Rawat|Debopam Sarkar|Priyotosh Das|Abhishake Mondal|Garima Jindal" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Dirhodium catalyst&#39;s hidden single-rhodium form, not the pair, drives selective reactions</h3>
       <p class="lede">Dirhodium(II) carboxylates are metal catalysts built from two rhodium atoms joined together.</p>
-      <div class="meta"><span>Nature Communications · Dec 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 19 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselectivity”<br>Published Dec 19, 2026</p>
+    <p class="orig">Original title: “Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselectivity”<br>Published 19 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Dirhodium(II) carboxylates are metal catalysts built from two rhodium atoms joined together. Chemists use them to make molecules with a specific handedness (enantioselectivity), but how added ligands, such as phosphines, steer that handedness has been poorly understood.</p><p>The authors report that in these phosphine-modified systems the two-rhodium unit is not the true catalyst. The Rh–Rh bond breaks, and a single rhodium atom in the +3 oxidation state, bound to a chiral, ring-like (orthometalated) arrangement, forms and does the catalytic work. This finding challenges the commonly assumed mechanism for these catalysts.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Knowing which species actually does the catalysis is key to designing better catalysts and to explaining why they favor one mirror-image product. If the active form is a single-rhodium species, chemists may need to rethink how they design and tune these catalysts for making chiral molecules, which matter in areas such as drug synthesis.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Dirhodium(II) carboxylate:</dt> <dd>A catalyst with two rhodium atoms bonded to each other and held by carboxylate groups.</dd><dt>Enantioselectivity:</dt> <dd>A reaction&#39;s preference for making one of two mirror-image forms of a molecule.</dd><dt>Orthometalation:</dt> <dd>A process where a metal bonds to a carbon on a ligand&#39;s aromatic ring, forming a ring-shaped structure with the metal.</dd><dt>Rh(III) monomer:</dt> <dd>A single rhodium atom in the +3 oxidation state, not paired with another rhodium.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies a chiral Rh(III) monomer as the active species in dirhodium/phosphine catalysis, challenging established mechanistic assumptions.</p>
     </div></div>
+    
     <div class="src">Rawat, S., Sarkar, D., Das, P., Mondal, A., &amp; Jindal, G. (2026). Hidden mononuclear catalysis within dirhodium(II)/phosphine systems revealing mechanism, active species, and stereoselectivity. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80536-2<br><a href="https://doi.org/10.1038/s41467-026-80536-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p14" data-topic="math_stats" data-editors="0" data-rank="14" data-score="6"
   data-key="https://doi.org/10.1038/s41588-026-02848-9" data-headline="When people pick similar mates and parents shape kids&#39; environments, common gene studies give misleading results" data-url="https://doi.org/10.1038/s41588-026-02848-9" data-cite="Border, R., Wang, J., Caggiano, C., Sankararaman, S., Fan, C. C., Kao, W., Lin, M., Wang, S., Schork, A. J., Turley, P., Young, A. S., Benjamin, D. J., Dahl, A. W., &amp; Zaitlen, N. (2026). Simple models of nonrandom mating and environmental transmission bias standard human genetics statistical methods. Nature Genetics. https://doi.org/10.1038/s41588-026-02848-9"
-  data-topicname="Mathematics &amp; Statistics" data-journal="Nature Genetics" data-date="Dec 17, 2026"
+  data-topicname="Mathematics &amp; Statistics" data-journal="Nature Genetics" data-date="17 Dec 2026"
   data-report="reports/2026-12-20.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/MegaBACE_DNA_sequencing_instrument.png/960px-MegaBACE_DNA_sequencing_instrument.png"
   data-title="Simple models of nonrandom mating and environmental transmission bias standard human genetics statistical methods" data-year="2026" data-doi="10.1038/s41588-026-02848-9" data-acount="14"
   data-authors="Richard Border|Jeremy Wang|Christa Caggiano|Sriram Sankararaman|Chun Chieh Fan|Wei-Yi Kao|Mei-Chen Lin|Shi-Heng Wang|Andrew J. Schork|Patrick Turley|Alexander S. Young|Daniel J. Benjamin|Andy W. Dahl|Noah Zaitlen" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">When people pick similar mates and parents shape kids&#39; environments, common gene studies give misleading results</h3>
       <p class="lede">Many statistical tools in human genetics assume people pair up at random and that parents affect children only through the genes they pass on. Real life breaks both assumptions. Earlier work tested these problems one at a time.</p>
-      <div class="meta"><span>Nature Genetics · Dec 17, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Genetics · 17 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Simple models of nonrandom mating and environmental transmission bias standard human genetics statistical methods”<br>Published Dec 17, 2026</p>
+    <p class="orig">Original title: “Simple models of nonrandom mating and environmental transmission bias standard human genetics statistical methods”<br>Published 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many statistical tools in human genetics assume people pair up at random and that parents affect children only through the genes they pass on. Real life breaks both assumptions. Earlier work tested these problems one at a time. This team simulated them together, using a new open-source program called xftsim. They modeled mate choice based on several traits at once and non-genetic parental effects on children. They also checked real data on mate similarity from 8,022 couples in the UK Biobank and about 4.95 million couples in Taiwan. Mate similarity involved many independent dimensions, not just one.</p><p>In the simulations, choosing mates on several traits at once distorted estimates more than choosing on two traits. Estimated heritability and genetic correlations rose well above the true values, even when traits shared no genetic causes. Adding a weak parental effect (5% of trait variation) made things worse, giving genetic correlation estimates above 0.5 with no shared genes. Spurious signals in genome-wide association studies (GWAS), which scan the genome for variants linked to a trait, grew with sample size. In one simulated case, beyond about 1.6 million people, variants linked to other traits outnumbered true hits. For psychiatric disorders, mate similarity alone could explain some of the reported genetic overlap, and for three disorder pairs it could explain all of it.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>Huge genetic studies are often read as showing which genes influence traits and how traits share biology. This work suggests that such readings can be wrong, and that more data can make some errors worse. It gives researchers a tool to test how robust their methods are before trusting results.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Assortative mating:</dt> <dd>People choosing partners who resemble them in some traits, instead of pairing at random.</dd><dt>Vertical transmission:</dt> <dd>Parents shaping their children&#39;s traits through environment, not through inherited DNA.</dd><dt>GWAS:</dt> <dd>A genome-wide association study, which scans many genetic variants to find ones linked to a trait.</dd><dt>Genetic correlation:</dt> <dd>An estimate of how much the same genetic variants influence two different traits.</dd><dt>Off-target association:</dt> <dd>A statistically significant GWAS hit at a variant that actually affects a different trait, not the one studied.</dd></dl>
     <h4>Why it was picked</h4><p>Shows that several widely used human-genetics estimators are biased under nonrandom mating and environmental transmission, which matters for how results are interpreted.</p>
     </div></div>
+    
     <div class="src">Border, R., Wang, J., Caggiano, C., Sankararaman, S., Fan, C. C., Kao, W., Lin, M., Wang, S., Schork, A. J., Turley, P., Young, A. S., Benjamin, D. J., Dahl, A. W., &amp; Zaitlen, N. (2026). Simple models of nonrandom mating and environmental transmission bias standard human genetics statistical methods. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02848-9<br><a href="https://doi.org/10.1038/s41588-026-02848-9" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41588-026-02848-9" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p15" data-topic="computing" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1038/s43588-026-01111-9" data-headline="In a competitive game, players chase big payoffs and lose to opponents who think ahead" data-url="https://doi.org/10.1038/s43588-026-01111-9" data-cite="Griessinger, T., Coricelli, G., &amp; Khamassi, M. (2026). Belief over reward in human and AI competition. Nature Computational Science. https://doi.org/10.1038/s43588-026-01111-9"
-  data-topicname="Computer Science &amp; IT" data-journal="Nature Computational Science" data-date="Dec 18, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Nature Computational Science" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Chess_game_Staunton_No._6_perfil_view_8.jpg/960px-Chess_game_Staunton_No._6_perfil_view_8.jpg"
   data-title="Belief over reward in human and AI competition" data-year="2026" data-doi="10.1038/s43588-026-01111-9" data-acount="3"
   data-authors="Thibaud Griessinger|Giorgio Coricelli|Mehdi Khamassi" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">In a competitive game, players chase big payoffs and lose to opponents who think ahead</h3>
       <p class="lede">People often face a tension in social settings: the action that pays the most right now may not be the smartest one once you consider how an opponent will respond.</p>
-      <div class="meta"><span>Nature Computational Science · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Computational Science · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Belief over reward in human and AI competition”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Belief over reward in human and AI competition”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>People often face a tension in social settings: the action that pays the most right now may not be the smartest one once you consider how an opponent will respond. The researchers built a two-player competitive game where only one player, the one with a &#39;strategic reverse-reward contingency&#39;, faces this trap. For that player, the highest-payoff action is not the best strategic choice. People played against other people, against machines, and machines played against machines.</p><p>The team used computer models to measure how well each player learned strategically, meaning how well they formed beliefs about what the opponent believes and will do. Players in the trap role and the other role had similar strategic learning ability. Even so, trap-role players did worse, and their beliefs and choices were more distorted. They leaned toward the eye-catching high-payoff option, and this limited their learning even when they were strategically sophisticated.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>The results suggest that a pull toward salient rewards can hold back good strategic thinking, even in skilled players. This may help explain how leader-follower patterns arise in competition. It could also guide the design of fairer, more adaptive systems where humans and AI interact.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Strategic reverse-reward contingency:</dt> <dd>A game setup in which one player&#39;s highest-paying action is not the strategically best choice, because the opponent can exploit it.</dd><dt>Strategic learning:</dt> <dd>The ability to learn from play by forming beliefs about what an opponent believes and will do, including several levels of &#39;I think that you think...&#39;.</dd><dt>Belief updating:</dt> <dd>Changing your expectations about an opponent as you see their moves.</dd><dt>Computational modeling:</dt> <dd>Fitting mathematical models to players&#39; choices to estimate hidden mental processes like learning and belief.</dd></dl>
     <h4>Why it was picked</h4><p>Shows that reward-strategy conflicts make both human and AI players underperform even at high strategic sophistication, with implications for human-AI system design.</p>
     </div></div>
+    
     <div class="src">Griessinger, T., Coricelli, G., &amp; Khamassi, M. (2026). Belief over reward in human and AI competition. <em>Nature Computational Science</em>. https://doi.org/10.1038/s43588-026-01111-9<br><a href="https://doi.org/10.1038/s43588-026-01111-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="astronomy" data-editors="0" data-rank="16" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aec6421" data-headline="UV light turns benzene ice into larger ring molecules in lab test of Titan&#39;s sky" data-url="https://doi.org/10.1126/sciadv.aec6421" data-cite="Biswas, S., Mondal, K., Wang, J., Paul, D., &amp; Kaiser, R. I. (2026). Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle. Science Advances, 12(51), eaec6421. https://doi.org/10.1126/sciadv.aec6421"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Science Advances" data-date="Dec 18, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Science Advances" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Dating_Planetary_Core_Formation.png/960px-Dating_Planetary_Core_Formation.png"
   data-title="Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle" data-year="2026" data-doi="10.1126/sciadv.aec6421" data-acount="5"
   data-authors="Souvick Biswas|Koushik Mondal|Jia Wang|Dababrata Paul|Ralf I. Kaiser" data-alast="">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">UV light turns benzene ice into larger ring molecules in lab test of Titan&#39;s sky</h3>
       <p class="lede">Saturn&#39;s moon Titan has icy clouds of benzene (a ring-shaped hydrocarbon) in its southern stratosphere. The researchers wanted to know what happens when sunlight&#39;s ultraviolet (UV) rays hit these ice particles.</p>
-      <div class="meta"><span>Science Advances · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Saturn&#39;s moon Titan has icy clouds of benzene (a ring-shaped hydrocarbon) in its southern stratosphere. The researchers wanted to know what happens when sunlight&#39;s ultraviolet (UV) rays hit these ice particles. They floated single benzene ice crystals in mid-air using sound waves, inside a chamber cooled to mimic Titan&#39;s stratosphere, and shone UV light on them.</p><p>The UV light changed the ice. Inside the crystals, it formed biphenyl and naphthalene, two larger molecules made of linked or fused rings (called PAHs), which had not been detected in this setting before. At the same time, smaller hydrocarbons such as acetylene and vinylacetylene escaped into the gas around the crystals. The authors conclude that benzene ice may help recycle small hydrocarbons and supply building blocks for bigger PAHs.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>Titan has a thick, hydrocarbon-rich atmosphere that is often studied as a stand-in for chemistry on the early Earth. This work suggests that ice particles, not only gases, drive the growth of complex organic molecules there. Heavier products may eventually settle onto Titan&#39;s organic-rich surface.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Benzene:</dt> <dd>A molecule made of six carbon atoms in a ring, with hydrogen atoms attached.</dd><dt>PAH (polycyclic aromatic hydrocarbon):</dt> <dd>A molecule built from several joined carbon rings, such as naphthalene.</dd><dt>Acoustic levitation:</dt> <dd>Holding a small object in mid-air using sound waves, so it touches no container walls.</dd><dt>Stratosphere:</dt> <dd>A layer of an atmosphere above its weather-producing lowest layer, where Titan&#39;s benzene ice clouds were detected.</dd></dl>
     <h4>Why it was picked</h4><p>Lab experiments show UV photochemistry of benzene ice forms biphenyl and naphthalene, relevant to Titan&#39;s atmospheric hydrocarbon cycle.</p>
     </div></div>
+    
     <div class="src">Biswas, S., Mondal, K., Wang, J., Paul, D., &amp; Kaiser, R. I. (2026). Photochemistry of singly levitated benzene ice crystals and implications to Titan’s atmospheric hydrocarbon cycle. <em>Science Advances</em>, 12(51), eaec6421. https://doi.org/10.1126/sciadv.aec6421<br><a href="https://doi.org/10.1126/sciadv.aec6421" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aec6421" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="materials" data-editors="0" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1126/science.aek3450" data-headline="Lead-free ceramic capacitors turn heat swings into electricity, nearly doubling the power of lead-based devices" data-url="https://doi.org/10.1126/science.aek3450" data-cite="Khalil, M., Taxil, G., Gerard, M., Bousri, N., Ni, F., Hirose, S., Nouchokgwe, Y., &amp; Defay, E. (2026). High-specific-power lead-free nonlinear pyroelectric generator. Science, 394(6830), 1342-1345. https://doi.org/10.1126/science.aek3450"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="Dec 17, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="17 Dec 2026"
   data-report="reports/2026-12-20.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/MLCC_cross_section.jpg/960px-MLCC_cross_section.jpg"
   data-title="High-specific-power lead-free nonlinear pyroelectric generator" data-year="2026" data-doi="10.1126/science.aek3450" data-acount="8"
   data-authors="Moiz Khalil|Gaspard Taxil|Mathieu Gerard|Noureddine Bousri|Fan Ni|Sakyo Hirose|Youri Nouchokgwe|Emmanuel Defay" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Lead-free ceramic capacitors turn heat swings into electricity, nearly doubling the power of lead-based devices</h3>
       <p class="lede">Factories and engines give off a lot of mild waste heat that is hard to reuse. One option is a pyroelectric generator, a solid device that makes electricity when its temperature rises and falls over time.</p>
-      <div class="meta"><span>Science · Dec 17, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 17 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “High-specific-power lead-free nonlinear pyroelectric generator”<br>Published Dec 17, 2026</p>
+    <p class="orig">Original title: “High-specific-power lead-free nonlinear pyroelectric generator”<br>Published 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Factories and engines give off a lot of mild waste heat that is hard to reuse. One option is a pyroelectric generator, a solid device that makes electricity when its temperature rises and falls over time. Some versions run through repeated heating and cooling cycles and have reached continuous power at the level of watts. The best of them use lead scandium tantalate, which contains scarce elements and is hard to process, so it is difficult to scale up.</p><p>The researchers built a generator from multilayer capacitors, which are stacks of thin ceramic layers, made of a lead-free material called barium strontium titanate (Ba0.65Sr0.35TiO3). They report that it delivers a continuous active specific power of 87 watts per kilogram. That is nearly twice the figure for the lead-based benchmark device.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Capturing low-grade waste heat could let us get useful electricity from energy that is now simply lost. Using a lead-free material made from more available elements, in a capacitor format, could make such generators easier to manufacture and more acceptable environmentally.</p>
@@ -879,6 +924,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Pyroelectric generator:</dt> <dd>A solid-state device that produces electrical energy when its temperature changes over time.</dd><dt>Nonlinear pyroelectric:</dt> <dd>A material whose electrical response to temperature and electric field is not proportional, which allows energy-harvesting cycles that extract more electricity.</dd><dt>Specific power:</dt> <dd>Power produced per unit mass of the active material, here in watts per kilogram.</dd><dt>Multilayer capacitor:</dt> <dd>A component made of many thin alternating layers of ceramic and metal electrodes stacked together.</dd><dt>Low-grade waste heat:</dt> <dd>Heat at fairly low temperatures that is given off by industry or machines and is hard to turn into useful energy.</dd></dl>
     <h4>Why it was picked</h4><p>A lead-free nonlinear pyroelectric generator with high specific power makes low-grade waste-heat recovery more practical.</p>
     </div></div>
+    
     <div class="src">Khalil, M., Taxil, G., Gerard, M., Bousri, N., Ni, F., Hirose, S., Nouchokgwe, Y., &amp; Defay, E. (2026). High-specific-power lead-free nonlinear pyroelectric generator. <em>Science</em>, 394(6830), 1342-1345. https://doi.org/10.1126/science.aek3450<br><a href="https://doi.org/10.1126/science.aek3450" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -886,7 +932,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="core_engineering" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.1038/s41928-026-01747-5" data-headline="Robot moves ultrathin materials onto wafers ten times faster than hand transfer, with less damage" data-url="https://doi.org/10.1038/s41928-026-01747-5" data-cite="Guo, D., Zhao, B., Gong, Z., He, G., Gu, T., Hou, C., Liu, S., Sun, Y., Guan, H., Fan, L., Zhou, J., Zhang, B., Fu, Q., Zeng, P., Liu, K., Yang, K., Wang, H., Yang, M., Wan, D., ... Lu, J. (2026). An automated robotic platform for wafer-scale two-dimensional material integration. Nature Electronics. https://doi.org/10.1038/s41928-026-01747-5"
-  data-topicname="Core Engineering" data-journal="Nature Electronics" data-date="Dec 17, 2026"
+  data-topicname="Core Engineering" data-journal="Nature Electronics" data-date="17 Dec 2026"
   data-report="reports/2026-12-20.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/4_inch_float_zone_n-type_silicon_wafer_with_amorphous_silicon_thin_film_heterojunction_structure.png/500px-4_inch_float_zone_n-type_silicon_wafer_with_amorphous_silicon_thin_film_heterojunction_structure.png"
   data-title="An automated robotic platform for wafer-scale two-dimensional material integration" data-year="2026" data-doi="10.1038/s41928-026-01747-5" data-acount="23"
   data-authors="Dingli Guo|Bei Zhao|Zheng Gong|Guiming He|Tiancheng Gu|Chongyang Hou|Siyu Liu|Yuanhu Sun|Huiyan Guan|Limin Fan|Jiacheng Zhou|Bingbing Zhang|Qiang Fu|Peiyu Zeng|Kaiyang Liu|Ke Yang|Hanwen Wang|Ming Yang|Dongyang Wan|Xingjian Liu" data-alast="Junpeng Lu">
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Robot moves ultrathin materials onto wafers ten times faster than hand transfer, with less damage</h3>
       <p class="lede">Two-dimensional materials are crystals just one or a few atoms thick, and they are promising for future electronics.</p>
-      <div class="meta"><span>Nature Electronics · Dec 17, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Electronics · 17 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “An automated robotic platform for wafer-scale two-dimensional material integration”<br>Published Dec 17, 2026</p>
+    <p class="orig">Original title: “An automated robotic platform for wafer-scale two-dimensional material integration”<br>Published 17 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Two-dimensional materials are crystals just one or a few atoms thick, and they are promising for future electronics. A big practical problem is moving them from where they are made onto the chips or wafers where they will be used. Doing this by hand is slow, can damage the delicate layers, and gives results that vary from one attempt to the next. The researchers asked whether the transfer could be handed over to a machine.</p><p>They built an automated robotic platform that performs a dry transfer, meaning no liquid bath is used. It relies on a thin interlayer made of polyvinyl alcohol and citric acid. According to the summary, the robot reduced damage to the material, gave more reproducible results, and raised throughput tenfold compared with manual transfer.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>If 2D materials can be placed onto wafers quickly and consistently, it becomes more realistic to use them in electronic devices made at scale. Automation could help move these materials from one-off lab demonstrations toward manufacturing.</p>
@@ -923,6 +970,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Two-dimensional material:</dt> <dd>A crystal only one or a few atoms thick, such as graphene.</dd><dt>Dry transfer:</dt> <dd>Moving a thin material from one surface to another without immersing it in liquid.</dd><dt>Interlayer:</dt> <dd>A thin layer placed between the material and the surface that helps pick it up and set it down.</dd><dt>Wafer:</dt> <dd>A thin, flat slice of material, often silicon, on which electronic chips are built.</dd><dt>Throughput:</dt> <dd>How much can be processed in a given amount of time.</dd></dl>
     <h4>Why it was picked</h4><p>A robotic platform automates wafer-scale 2D material transfer with a tenfold throughput gain and less material damage.</p>
     </div></div>
+    
     <div class="src">Guo, D., Zhao, B., Gong, Z., He, G., Gu, T., Hou, C., Liu, S., Sun, Y., Guan, H., Fan, L., Zhou, J., Zhang, B., Fu, Q., Zeng, P., Liu, K., Yang, K., Wang, H., Yang, M., Wan, D., ... Lu, J. (2026). An automated robotic platform for wafer-scale two-dimensional material integration. <em>Nature Electronics</em>. https://doi.org/10.1038/s41928-026-01747-5<br><a href="https://doi.org/10.1038/s41928-026-01747-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -930,7 +978,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p18" data-topic="applied_tech" data-editors="0" data-rank="18" data-score="6"
   data-key="https://doi.org/10.1038/s41563-026-02833-x" data-headline="New light-based sensor tells cancer-cell exosomes from healthy ones at very low levels" data-url="https://doi.org/10.1038/s41563-026-02833-x" data-cite="Meng, Z., Lou, J., Yang, Y., Wei, H., Zhao, W., Zhan, H., Min, L., Huang, Y., Yan, Z., Zhao, T., Qiu, C., &amp; Chang, C. (2026). Sensitive detection of exosomes with a non-Hermitian MXene optoelectronic biosensor. Nature Materials. https://doi.org/10.1038/s41563-026-02833-x"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Materials" data-date="Dec 18, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Materials" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Optical_Fiber_Biosensor.jpg/960px-Optical_Fiber_Biosensor.jpg"
   data-title="Sensitive detection of exosomes with a non-Hermitian MXene optoelectronic biosensor" data-year="2026" data-doi="10.1038/s41563-026-02833-x" data-acount="12"
   data-authors="Ziqin Meng|Jing Lou|Yuanyuan Yang|Heng Wei|Wenzheng Zhao|Haosu Zhan|Li Min|Yindong Huang|Zhiyuan Yan|Tao Zhao|Cheng-Wei Qiu|Chao Chang" data-alast="">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New light-based sensor tells cancer-cell exosomes from healthy ones at very low levels</h3>
       <p class="lede">Exosomes are tiny bubbles released by cells, and they carry signs of disease such as early cancer. Common optical sensors struggle to detect them.</p>
-      <div class="meta"><span>Nature Materials · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Materials · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Sensitive detection of exosomes with a non-Hermitian MXene optoelectronic biosensor”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Sensitive detection of exosomes with a non-Hermitian MXene optoelectronic biosensor”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Exosomes are tiny bubbles released by cells, and they carry signs of disease such as early cancer. Common optical sensors struggle to detect them. Methods that track how light bends near a surface can&#39;t separate very similar particles at trace levels. Methods that read a molecule&#39;s spectral fingerprint need prior knowledge of the spectra and cope poorly with messy mixtures. The researchers wanted a sensor that could do better.</p><p>They combined spray-coated MXene, an ultrathin conductive 2D material, with a non-Hermitian optical platform. This is a type of light-based device whose behavior is especially sensitive to small changes. With it they told apart exosomes from human stomach cancer cells and from healthy stomach lining cells, even though the two look almost identical optically. The sensor could detect as few as 10^3 particles per millilitre. The authors also say the approach shows promise for clinical use.<sup><a href="#ref18">[18]</a></sup></p>
     <h4>Why it matters</h4><p>Catching cancer early often depends on finding faint biological signals in a sample. A sensor that separates near-identical exosomes at very low concentrations could support simpler, label-free tests. The spray-coating approach could also help make such sensors easier to build.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Exosomes:</dt> <dd>Nanoscale bubbles released by cells that carry molecular cargo and can act as disease markers.</dd><dt>MXene:</dt> <dd>A family of ultrathin 2D materials with useful electrical and optical properties.</dd><dt>Non-Hermitian:</dt> <dd>Describes a physical system that exchanges energy with its surroundings, such as by losing light. Tuned right, this can make it highly responsive to tiny changes.</dd><dt>Limit of detection:</dt> <dd>The smallest amount of a substance a sensor can reliably pick up.</dd><dt>Label-free:</dt> <dd>Detecting a target directly without attaching dyes or tags to it.</dd></dl>
     <h4>Why it was picked</h4><p>A non-Hermitian MXene biosensor detects exosomes down to 10^3 particles per millilitre, which is useful for cancer biomarker detection.</p>
     </div></div>
+    
     <div class="src">Meng, Z., Lou, J., Yang, Y., Wei, H., Zhao, W., Zhan, H., Min, L., Huang, Y., Yan, Z., Zhao, T., Qiu, C., &amp; Chang, C. (2026). Sensitive detection of exosomes with a non-Hermitian MXene optoelectronic biosensor. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02833-x<br><a href="https://doi.org/10.1038/s41563-026-02833-x" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p9" data-topic="cell_molecular" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1016/j.cell.2026.11.026" data-headline="A common gene variant weakens a fat-cell receptor and is linked to poorer metabolic health" data-url="https://doi.org/10.1016/j.cell.2026.11.026" data-cite="Yesian, A. R., Lam, B. Y. H., Wilson, R. B., Kim, H. I., Day, F. R., Williamson, A., Jia, R., Lockhart, S., Rainbow, K., Kaimakis, V., Antypa, M., Saudek, V., Jones, J., Normand, C., Semache, M., Sabbagh, L., Neville, M. J., Araújo-Vilar, D., Jéru, I., ... O’Rahilly, S. (2026). A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction. Cell. https://doi.org/10.1016/j.cell.2026.11.026"
-  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 14, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="14 Dec 2026"
   data-report="reports/2026-12-20.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Adipose_tissue_expandability_hypothesis.png/960px-Adipose_tissue_expandability_hypothesis.png"
   data-title="A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction" data-year="2026" data-doi="10.1016/j.cell.2026.11.026" data-acount="39"
   data-authors="Alexandra R. Yesian|Brian Y.H. Lam|Rachel B. Wilson|Hye In Kim|Felix R. Day|Alice Williamson|Raina Jia|Sam Lockhart|Kara Rainbow|Vasileios Kaimakis|Mairi Antypa|Vladimir Saudek|Julia Jones|Claire Normand|Meriem Semache|Laurent Sabbagh|Matthew J. Neville|David Araújo-Vilar|Isabelle Jéru|Kimberly A. Stevens" data-alast="Stephen O’Rahilly">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A common gene variant weakens a fat-cell receptor and is linked to poorer metabolic health</h3>
       <p class="lede">Fat cells carry a receptor called HCAR2 that detects ketone bodies, molecules the body makes when it burns fat for fuel. The gene sits in a stretch of DNA already linked to blood fat levels and where body fat is stored.</p>
-      <div class="meta"><span>Cell · Dec 14, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 14 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction”<br>Published Dec 14, 2026</p>
+    <p class="orig">Original title: “A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction”<br>Published 14 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Fat cells carry a receptor called HCAR2 that detects ketone bodies, molecules the body makes when it burns fat for fuel. The gene sits in a stretch of DNA already linked to blood fat levels and where body fat is stored. The researchers narrowed that signal to one common change, found in about 17% of people, that swaps a single amino acid in the receptor (p.R311C).</p><p>In cells, the change lowered the amount of receptor reaching the cell surface. In fat tissue from mice carrying the matching mutation, gene activity and fat breakdown (lipolysis) were disturbed. In European population studies, people with the variant had a higher waist-to-hip ratio and more features of metabolic syndrome, a cluster of problems such as high blood fats and blood sugar trouble. The mutant mice were resistant to insulin and had more fat in their livers.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>Metabolic syndrome is very common, and this work points to a specific receptor in fat cells as one contributor. Because the variant is so widespread, it may affect many people. It also suggests that HCAR2 signaling in fat tissue helps keep metabolism healthy.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Missense variant:</dt> <dd>A DNA change that swaps one amino acid in a protein for another.</dd><dt>Ketone body:</dt> <dd>A fuel molecule the body makes from fat, for example during fasting; β-hydroxybutyrate is one.</dd><dt>Adipocyte:</dt> <dd>A fat cell.</dd><dt>Lipolysis:</dt> <dd>The breakdown of stored fat into fatty acids that can be released and used as fuel.</dd><dt>Insulin resistance:</dt> <dd>A state where the body&#39;s cells respond poorly to insulin, making blood sugar harder to control.</dd></dl>
     <h4>Why it was picked</h4><p>Pins a common coding variant (about 17% frequency) in HCAR2 to adipocyte dysfunction and human metabolic dysfunction.</p>
     </div></div>
+    
     <div class="src">Yesian, A. R., Lam, B. Y. H., Wilson, R. B., Kim, H. I., Day, F. R., Williamson, A., Jia, R., Lockhart, S., Rainbow, K., Kaimakis, V., Antypa, M., Saudek, V., Jones, J., Normand, C., Semache, M., Sabbagh, L., Neville, M. J., Araújo-Vilar, D., Jéru, I., ... O’Rahilly, S. (2026). A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.026<br><a href="https://doi.org/10.1016/j.cell.2026.11.026" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.026" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p10" data-topic="organismal" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1016/j.cell.2026.11.033" data-headline="New red glowing sensors let scientists watch glutamate and dopamine in the brain together" data-url="https://doi.org/10.1016/j.cell.2026.11.033" data-cite="Tjahjono, N., Min, J., Chouinard, J. A., Mendonça, P. R. F., Jin, Y., Farrants, H., Okada, D., Oswell, C. S., Inagaki, H., Schreiter, E. R., Corder, G., Lavis, L. D., Andreoni, A., Isacoff, E. Y., &amp; Tian, L. (2026). Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation. Cell. https://doi.org/10.1016/j.cell.2026.11.033"
-  data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="Dec 18, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/GFP_Neurons.png/960px-GFP_Neurons.png"
   data-title="Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation" data-year="2026" data-doi="10.1016/j.cell.2026.11.033" data-acount="15"
   data-authors="Nikki Tjahjono|Ji-You Min|Julie A. Chouinard|Philipe R.F. Mendonça|Yihan Jin|Helen Farrants|Daigo Okada|Corinna S. Oswell|Hidehiko Inagaki|Eric R. Schreiter|Gregory Corder|Luke D. Lavis|Alessio Andreoni|Ehud Y. Isacoff|Lin Tian" data-alast="">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New red glowing sensors let scientists watch glutamate and dopamine in the brain together</h3>
       <p class="lede">Brain cells talk using chemical messengers such as glutamate, which excites neurons, and dopamine, which helps shape motivation.</p>
-      <div class="meta"><span>Cell · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Brain cells talk using chemical messengers such as glutamate, which excites neurons, and dopamine, which helps shape motivation. Watching several of these signals at once has been hard because existing light-based sensors glow in overlapping colors. The researchers built iHaloGluSnFR, a family of glutamate sensors that combine a protein with an added dye, so they glow in red to far-red light. Their speed and glutamate sensitivity can also be tuned.</p><p>The team used the sensors to compare release from different boutons (small release sites) on the same branching axon, and saw that they behaved differently. They could detect release in very small units, and found that calcium and transmitter release were linked in a spatially restricted way. In living animals, they tracked glutamate and dopamine over many days of learning. Learning strengthened the link between the two signals, and this link tracked motivational drive rather than reward consumption.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>Brain circuits work through many chemical signals interacting at once, so tools that can read several signals at the same time give a fuller picture of how the brain computes and learns. Because these sensors use different colors from many existing tools, they can be combined with them in the same experiment. They could help researchers study how learning and motivation work in the intact brain.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Chemigenetic sensor:</dt> <dd>A sensor built from a genetically encoded protein plus a small synthetic dye molecule, which together produce the light signal.</dd><dt>Glutamate:</dt> <dd>The main excitatory chemical messenger between neurons in the brain.</dd><dt>Bouton:</dt> <dd>A small swelling on a neuron&#39;s output fiber (axon) where it releases neurotransmitter.</dd><dt>Quantal resolution:</dt> <dd>Sensitivity high enough to detect the smallest standard packets of transmitter release.</dd><dt>Spectral overlap:</dt> <dd>When the colors of different light-based sensors are too similar to tell apart when used together.</dd></dl>
     <h4>Why it was picked</h4><p>New red-shifted chemigenetic glutamate indicators enable multiplexed imaging and showed glutamate and dopamine signals becoming correlated during learning.</p>
     </div></div>
+    
     <div class="src">Tjahjono, N., Min, J., Chouinard, J. A., Mendonça, P. R. F., Jin, Y., Farrants, H., Okada, D., Oswell, C. S., Inagaki, H., Schreiter, E. R., Corder, G., Lavis, L. D., Andreoni, A., Isacoff, E. Y., &amp; Tian, L. (2026). Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.033<br><a href="https://doi.org/10.1016/j.cell.2026.11.033" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.033" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p19" data-topic="ecology" data-editors="0" data-rank="19" data-score="6"
   data-key="https://doi.org/10.1038/s41564-026-02553-7" data-headline="A bacterium that clings to ocean diatoms appears to kill them and take their nitrogen" data-url="https://doi.org/10.1038/s41564-026-02553-7" data-cite="Morris, M. M., Kimbrel, J. A., Baker, L. J., Tol, H. v., Ramirez, K. N., Dean, M., Parkey, G., Morales, D., Truong, T., Rolison, K., D’haeseleer, P., Navid, A., Weber, P. K., Stuart, R. K., &amp; Mayali, X. (2026). An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning. Nature Microbiology. https://doi.org/10.1038/s41564-026-02553-7"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Microbiology" data-date="Dec 16, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Microbiology" data-date="16 Dec 2026"
   data-report="reports/2026-12-20.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Coscinodiscus_oculus-iridis_%28Ehrenberg%29_Ehrenberg_1840_diatom_shell._Colored_SEM_image.jpg/960px-Coscinodiscus_oculus-iridis_%28Ehrenberg%29_Ehrenberg_1840_diatom_shell._Colored_SEM_image.jpg"
   data-title="An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning" data-year="2026" data-doi="10.1038/s41564-026-02553-7" data-acount="15"
   data-authors="Megan M. Morris|Jeffrey A. Kimbrel|Lydia J. Baker|Helena van Tol|Kara N. Ramirez|Michelle Dean|Genevieve Parkey|Diana Morales|Teresa Truong|Kristina Rolison|Patrik D’haeseleer|Ali Navid|Peter K. Weber|Rhona K. Stuart|Xavier Mayali" data-alast="">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A bacterium that clings to ocean diatoms appears to kill them and take their nitrogen</h3>
       <p class="lede">Tiny algae called diatoms make a large share of the ocean&#39;s food and oxygen through photosynthesis. Scientists know little about the bacteria that may attack them.</p>
-      <div class="meta"><span>Nature Microbiology · Dec 16, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Microbiology · 16 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning”<br>Published Dec 16, 2026</p>
+    <p class="orig">Original title: “An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning”<br>Published 16 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Tiny algae called diatoms make a large share of the ocean&#39;s food and oxygen through photosynthesis. Scientists know little about the bacteria that may attack them. The researchers looked for microbes linked to diatom-killing in lab cultures of two diatom species. They found a bacterium from the Rickettsiales group, which has not been grown on its own and which they named &#39;Candidatus Ectophaeorickettsia&#39;. Its abundance went up along with the killing of both diatom species.</p><p>The team combined gene activity readings, NanoSIMS (a method that tracks where atoms end up inside single cells), metabolic modelling and single-cell imaging. The data suggest the bacterium sticks to the outside of diatoms and can make most of what it needs. Once the diatom dies, it shifts from building its own molecules to consuming what leaks out of the diatom, including carbon fixed by photosynthesis and recently absorbed nitrogen. It belongs to a widespread group of uncultivated bacteria closely related to parasites that live inside cells. The authors suggest this group may be an intermediate step between free-living bacteria and full parasites.<sup><a href="#ref19">[19]</a></sup></p>
     <h4>Why it matters</h4><p>Diatoms support ocean food webs and cycle carbon and nitrogen. A bacterium that kills them and diverts their nitrogen could change how nutrients move through these webs. It also offers a look at how parasitic lifestyles might evolve in bacteria.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Diatom:</dt> <dd>A single-celled photosynthetic alga with a glassy shell, common in the oceans.</dd><dt>Rickettsiales:</dt> <dd>A group of bacteria that includes many parasites living inside other organisms&#39; cells.</dd><dt>Ectosymbiont:</dt> <dd>An organism that lives attached to the outside of another organism.</dd><dt>NanoSIMS:</dt> <dd>An imaging technique that tracks where specific atoms, such as carbon or nitrogen, go inside individual cells.</dd><dt>Auxotrophy:</dt> <dd>A need to get a nutrient from the environment because the organism cannot make it itself.</dd><dt>Algicidal:</dt> <dd>Able to kill algae.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies an uncultivated Rickettsiales ectosymbiont that kills diatoms and siphons nitrogen, an antagonistic interaction among major primary producers.</p>
     </div></div>
+    
     <div class="src">Morris, M. M., Kimbrel, J. A., Baker, L. J., Tol, H. v., Ramirez, K. N., Dean, M., Parkey, G., Morales, D., Truong, T., Rolison, K., D’haeseleer, P., Navid, A., Weber, P. K., Stuart, R. K., &amp; Mayali, X. (2026). An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning. <em>Nature Microbiology</em>. https://doi.org/10.1038/s41564-026-02553-7<br><a href="https://doi.org/10.1038/s41564-026-02553-7" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1106,7 +1162,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p11" data-topic="clinical" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.1056/NEJMoa2612603" data-headline="New lung cancer pill shrinks tumors in 3 of 4 patients with HER2 mutations" data-url="https://doi.org/10.1056/NEJMoa2612603" data-cite="Le, X., Wu, L., Daniele, G., Yang, T., Lu, S., Loong, H., Shinno, Y., Li, L., Novello, S., Fang, Y., Dong, X., Ruiter, G., Zhao, J., Girard, N., Miao, L., Katakura, S., Nishino, K., Demedts, I., Jänne, P. A., ... Prelaj, A. (2026). Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer. The New England Journal of Medicine, 395(24), 2424-2435. https://doi.org/10.1056/NEJMoa2612603"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="Dec 16, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The New England Journal of Medicine" data-date="16 Dec 2026"
   data-report="reports/2026-12-20.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Lung_abscess_-_CT_scan_%287471756882%29.jpg/500px-Lung_abscess_-_CT_scan_%287471756882%29.jpg"
   data-title="Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer" data-year="2026" data-doi="10.1056/NEJMoa2612603" data-acount="29"
   data-authors="Xiuning Le|Lin Wu|Gennaro Daniele|Tsung-Ying Yang|Shun Lu|Herbert Loong|Yuki Shinno|Lin Li|Silvia Novello|Yong Fang|Xiaorong Dong|Gerrina Ruiter|Jun Zhao|Nicolas Girard|Liyun Miao|Seigo Katakura|Kazumi Nishino|Ingel Demedts|Pasi A. Jänne|Koichi Goto" data-alast="Arsela Prelaj">
@@ -1122,8 +1178,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New lung cancer pill shrinks tumors in 3 of 4 patients with HER2 mutations</h3>
       <p class="lede">Some lung cancers are driven by changes (mutations) in a gene called HER2, which pushes cells to grow.</p>
-      <div class="meta"><span>The New England Journal of Medicine · Dec 16, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The New England Journal of Medicine · 16 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1134,7 +1190,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer”<br>Published Dec 16, 2026</p>
+    <p class="orig">Original title: “Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer”<br>Published 16 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Some lung cancers are driven by changes (mutations) in a gene called HER2, which pushes cells to grow. Researchers tested sevabertinib, a pill that blocks the HER2 protein&#39;s growth signal, in people with advanced HER2-mutant non-small-cell lung cancer. This was an open-label phase 1-2 trial, an early-stage study where everyone gets the drug and no comparison group is used. One group (73 people) had never been treated before. Another group (31 people) had brain metastases, and almost all had been treated earlier. The team also analyzed tumor DNA fragments in the blood before treatment and when the cancer grew again, to look for ways the tumors escape the drug.</p><p>In the untreated group, 75% of patients had tumors shrink. Responses lasted a median of 15.1 months, and the cancer took a median of 13.5 months to progress. Diarrhea was the most common side effect, mostly mild or moderate, though 5% had severe cases. Among those with brain metastases, 26% saw brain tumors respond, and progression came sooner, at a median of 4.0 months. In 92 patients with paired blood samples, 29% showed acquired resistance. The most common cause was a new HER2 mutation called T862A (16%), followed by changes in other growth pathways (17%).<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>People with HER2-mutant lung cancer have few targeted treatment options, so a pill that shrinks tumors in most untreated patients is a promising step. Knowing how tumors become resistant can guide the design of follow-up drugs or combination treatments.</p>
@@ -1143,6 +1200,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>HER2 mutation:</dt> <dd>A change in the HER2 gene that makes cells grow and divide when they shouldn&#39;t, driving some lung cancers.</dd><dt>Tyrosine kinase inhibitor:</dt> <dd>A drug that blocks an enzyme cells use to send growth signals.</dd><dt>Circulating tumor DNA (ctDNA):</dt> <dd>Small pieces of tumor DNA floating in the blood, which can be tested to track the cancer&#39;s genetic changes.</dd><dt>Acquired resistance:</dt> <dd>When a cancer that first responded to a drug evolves a way to keep growing despite it.</dd><dt>Progression-free survival:</dt> <dd>How long patients live without their cancer growing or spreading further.</dd></dl>
     <h4>Why it was picked</h4><p>A phase 1-2 NEJM study of sevabertinib in HER2-mutant NSCLC, including previously untreated patients and those with brain metastases, with analysis of acquired resistance.</p>
     </div></div>
+    
     <div class="src">Le, X., Wu, L., Daniele, G., Yang, T., Lu, S., Loong, H., Shinno, Y., Li, L., Novello, S., Fang, Y., Dong, X., Ruiter, G., Zhao, J., Girard, N., Miao, L., Katakura, S., Nishino, K., Demedts, I., Jänne, P. A., ... Prelaj, A. (2026). Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer. <em>The New England Journal of Medicine</em>, 395(24), 2424-2435. https://doi.org/10.1056/NEJMoa2612603<br><a href="https://doi.org/10.1056/NEJMoa2612603" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1150,7 +1208,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p20" data-topic="therapeutics" data-editors="0" data-rank="20" data-score="6"
   data-key="https://doi.org/10.1371/journal.pmed.1005314" data-headline="Exercise-equivalent calorie labels on coffee machines did not change what people bought" data-url="https://doi.org/10.1371/journal.pmed.1005314" data-cite="Daley, A. J., Graham, H., Wang, Y., Bleich, S. N., Jebb, S. A., Roberto, C., Martin, J., &amp; Hemming, K. (2026). The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial. PLOS Medicine. https://doi.org/10.1371/journal.pmed.1005314"
-  data-topicname="Therapeutics &amp; Care" data-journal="PLOS Medicine" data-date="Dec 18, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="PLOS Medicine" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Coffee_vending_machine_2003.jpg/960px-Coffee_vending_machine_2003.jpg"
   data-title="The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial" data-year="2026" data-doi="10.1371/journal.pmed.1005314" data-acount="8"
   data-authors="Amanda J. Daley|Henrietta Graham|Yixin Wang|Sara N. Bleich|Susan A. Jebb|Christina Roberto|James Martin|Karla Hemming" data-alast="">
@@ -1166,8 +1224,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Exercise-equivalent calorie labels on coffee machines did not change what people bought</h3>
       <p class="lede">Calorie labels often do little to change what people buy, possibly because numbers like &#34;250 kilocalories&#34; are hard to interpret.</p>
-      <div class="meta"><span>PLOS Medicine · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>PLOS Medicine · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1178,7 +1236,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Calorie labels often do little to change what people buy, possibly because numbers like &#34;250 kilocalories&#34; are hard to interpret. This team tested a different label that shows calories as physical activity, meaning how much exercise it takes to burn off the drink. They put these labels on hot drink vending machines (cappuccino, hot chocolate, americano and others) in public buildings on a large university campus.</p><p>The trial was a stepped-wedge cluster randomised design. Buildings were randomly assigned to start showing the labels at different times over 34 weeks, so every building ended up with labels and the buildings that had not yet started served as the comparison. Across about 377,600 purchases from 39 machines in 25 buildings, the labels made no clear difference to the average calories per drink. The change was about 1 kilocalorie, well within the range of chance. The labels also did not clearly change the total number of purchases or the number of high-calorie purchases. A subgroup check hinted that the effect might differ by building type, but the abstract gives no details on this.<sup><a href="#ref20">[20]</a></sup></p>
     <h4>Why it matters</h4><p>Governments and businesses are weighing up food labelling as a way to curb overeating and obesity. This large real-world trial suggests that exercise-equivalent labels on hot drink machines are unlikely to cut calories by themselves. It helps narrow down which labelling ideas are worth pursuing.</p>
@@ -1187,6 +1246,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Physical activity calorie equivalent (PACE) label:</dt> <dd>A label that shows how much exercise, such as walking, would be needed to burn off the calories in a food or drink.</dd><dt>Stepped-wedge cluster randomised trial:</dt> <dd>A trial in which groups (here, buildings) are randomly assigned to start the intervention at different times, until all of them have it.</dd><dt>Confidence interval (CI):</dt> <dd>A range of values that likely contains the true effect. Here the range includes zero, so no real effect cannot be ruled out.</dd></dl>
     <h4>Why it was picked</h4><p>A stepped-wedge cluster randomized trial of physical activity calorie labelling on vending machine purchases, relevant to obesity prevention.</p>
     </div></div>
+    
     <div class="src">Daley, A. J., Graham, H., Wang, Y., Bleich, S. N., Jebb, S. A., Roberto, C., Martin, J., &amp; Hemming, K. (2026). The effects of physical activity calorie equivalent labelling on hot beverage vending machine transactions in consumers: A stepped-wedge cluster randomised trial. <em>PLOS Medicine</em>. https://doi.org/10.1371/journal.pmed.1005314<br><a href="https://doi.org/10.1371/journal.pmed.1005314" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1371/journal.pmed.1005314" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1194,7 +1254,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p21" data-topic="behavioral" data-editors="0" data-rank="21" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aef3208" data-headline="People in very different societies move in short bursts, then rest for longer" data-url="https://doi.org/10.1126/sciadv.aef3208" data-cite="Chastin, S. F., Cabanas-Sánchez, V., Gomez, D. M., Maltagliati, S., Micklesfield, L. K., Pontzer, H., Raichlen, D., Rantalainen, T., Rodríguez-Artalejo, F., Sabia, S., Sarmiento, O. L., Sayre, K. M., Sillanpää, E., Wilches-Mogollon, M., Wood, B. M., &amp; Cruz, B. d. P. (2026). Finite time and energy constraints shape human activity patterns. Science Advances, 12(51), eaef3208. https://doi.org/10.1126/sciadv.aef3208"
-  data-topicname="Behavioral &amp; Mental Health" data-journal="Science Advances" data-date="Dec 18, 2026"
+  data-topicname="Behavioral &amp; Mental Health" data-journal="Science Advances" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Social_%26_Behavioral_Sciences_Building%2C_University_of_Utah%2C_SLC%2C_UT%2C_south_corner_2024-09-01.jpg/960px-Social_%26_Behavioral_Sciences_Building%2C_University_of_Utah%2C_SLC%2C_UT%2C_south_corner_2024-09-01.jpg"
   data-title="Finite time and energy constraints shape human activity patterns" data-year="2026" data-doi="10.1126/sciadv.aef3208" data-acount="16"
   data-authors="Sebastien FM. Chastin|Veronica Cabanas-Sánchez|David Martinez Gomez|Silvio Maltagliati|Lisa K. Micklesfield|Herman Pontzer|David Raichlen|Time Rantalainen|Fernando Rodríguez-Artalejo|Severine Sabia|Olga L. Sarmiento|Katherine M. Sayre|Elina Sillanpää|Maria Wilches-Mogollon|Brian M. Wood|Borja del Pozo Cruz" data-alast="">
@@ -1210,8 +1270,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">People in very different societies move in short bursts, then rest for longer</h3>
       <p class="lede">Scientists asked why people organize their daily effort the way they do. They used movement sensors (accelerometers) worn by people in eight populations across four continents, from hunter-gatherers to industrialized societies.</p>
-      <div class="meta"><span>Science Advances · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1222,7 +1282,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Finite time and energy constraints shape human activity patterns”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Finite time and energy constraints shape human activity patterns”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Scientists asked why people organize their daily effort the way they do. They used movement sensors (accelerometers) worn by people in eight populations across four continents, from hunter-gatherers to industrialized societies. The data covered more than 600,000 person-days. From these, the team built and tested a mathematical rule for how activity unfolds over a day.</p><p>They found that effortful movement comes in short bursts, separated by longer stretches of inactivity. The lengths of both bursts and rests follow power-law patterns, meaning short periods are common and long ones are rare, with a steady mathematical relationship between them. The authors say this pattern arises from two simple limits: people have only so much time and only so much energy.<sup><a href="#ref21">[21]</a></sup></p>
     <h4>Why it matters</h4><p>The work suggests that the same basic limits on time and energy shape how people spread effort and rest, whether they hunt for food or work in modern cities. A general rule like this could help researchers study how activity affects health, and how it connects to technology and sustainability.</p>
@@ -1231,6 +1292,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Accelerometer:</dt> <dd>A small wearable sensor that records body movement, often used to track physical activity.</dd><dt>Power law:</dt> <dd>A pattern where small values are very common and large values are rare, following a fixed mathematical relationship.</dd><dt>Dynamical law:</dt> <dd>A rule describing how a behavior changes over time.</dd></dl>
     <h4>Why it was picked</h4><p>Accelerometer data from over 600,000 person-days across eight populations support a general power-law account of how time and energy constraints shape activity.</p>
     </div></div>
+    
     <div class="src">Chastin, S. F., Cabanas-Sánchez, V., Gomez, D. M., Maltagliati, S., Micklesfield, L. K., Pontzer, H., Raichlen, D., Rantalainen, T., Rodríguez-Artalejo, F., Sabia, S., Sarmiento, O. L., Sayre, K. M., Sillanpää, E., Wilches-Mogollon, M., Wood, B. M., &amp; Cruz, B. d. P. (2026). Finite time and energy constraints shape human activity patterns. <em>Science Advances</em>, 12(51), eaef3208. https://doi.org/10.1126/sciadv.aef3208<br><a href="https://doi.org/10.1126/sciadv.aef3208" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aef3208" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1238,7 +1300,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p22" data-topic="earth_water" data-editors="0" data-rank="22" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aeh4781" data-headline="Sulfate in fluids from sinking ocean crust made volcanic arc magmas more oxidized over time" data-url="https://doi.org/10.1126/sciadv.aeh4781" data-cite="Walters, J. B., Marschall, H. R., Klimm, K., Grützner, T., Hezel, D. C., Höfer, H. E., Beaudry, P., Konecke, B., &amp; Wilke, M. (2026). Sulfate-bearing subduction zone fluids drove secular changes in arc magma redox. Science Advances, 12(51), eaeh4781. https://doi.org/10.1126/sciadv.aeh4781"
-  data-topicname="Earth &amp; Water" data-journal="Science Advances" data-date="Dec 18, 2026"
+  data-topicname="Earth &amp; Water" data-journal="Science Advances" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p22" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Diopside_anorthite_application.jpg/960px-Diopside_anorthite_application.jpg"
   data-title="Sulfate-bearing subduction zone fluids drove secular changes in arc magma redox" data-year="2026" data-doi="10.1126/sciadv.aeh4781" data-acount="9"
   data-authors="Jesse B. Walters|Horst R. Marschall|Kevin Klimm|Tobias Grützner|Dominik C. Hezel|Heidi E. Höfer|Patrick Beaudry|Brian Konecke|Max Wilke" data-alast="">
@@ -1254,8 +1316,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Sulfate in fluids from sinking ocean crust made volcanic arc magmas more oxidized over time</h3>
       <p class="lede">Magmas at volcanic arcs, the chains of volcanoes above sinking tectonic plates, are more oxidized than magmas in other settings. Oxidized means they hold more oxygen-rich chemistry.</p>
-      <div class="meta"><span>Science Advances · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1266,7 +1328,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=22"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Sulfate-bearing subduction zone fluids drove secular changes in arc magma redox”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Sulfate-bearing subduction zone fluids drove secular changes in arc magma redox”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Magmas at volcanic arcs, the chains of volcanoes above sinking tectonic plates, are more oxidized than magmas in other settings. Oxidized means they hold more oxygen-rich chemistry. One idea is that fluids released from the sinking slab carry oxidized sulfur, called sulfate, up into the magma source. But nobody knew well what form of sulfur these fluids actually carry.</p><p>The researchers studied an eclogite, a rock squeezed under high pressure, from Syros, Greece. They measured the oxidation state of both its sulfur and its iron. The data showed that oxygen-rich conditions produced a mineral called apatite that contains sulfate. They used these results to test thermodynamic models, which are calculations of which chemical forms are stable. The models predict that seawater alteration of oceanic crust creates oxidizing conditions, so slab fluids worldwide carry sulfate. They also predict that changing seawater chemistry raised the share of sulfate in slab fluids between the Precambrian (the time before about 540 million years ago) and today. This would have made arc magmas steadily more oxidized.<sup><a href="#ref22">[22]</a></sup></p>
     <h4>Why it matters</h4><p>It links the chemistry of ancient oceans to the chemistry of volcanoes and the deep Earth. It also helps explain how sulfur and iron cycle between Earth&#39;s surface and interior as plates sink. The result suggests the oxidation state of arc magmas changed over Earth&#39;s history.</p>
@@ -1275,6 +1338,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Oxygen fugacity (fO2):</dt> <dd>A measure of how oxidizing a rock or magma environment is, meaning how much oxygen is effectively available for chemical reactions.</dd><dt>Subduction zone:</dt> <dd>A place where one tectonic plate sinks beneath another into the Earth&#39;s interior.</dd><dt>Eclogite:</dt> <dd>A dense rock formed when oceanic crust is metamorphosed under very high pressure deep in a subduction zone.</dd><dt>Apatite:</dt> <dd>A phosphate mineral that can take sulfur into its structure, recording the sulfur&#39;s oxidation state.</dd><dt>Slab fluids:</dt> <dd>Water-rich fluids released from the sinking plate that rise into the overlying mantle and feed arc magmas.</dd></dl>
     <h4>Why it was picked</h4><p>Sulfate-bearing slab fluids are shown to have driven secular changes in arc magma redox, linking subduction to sulfur and iron cycling.</p>
     </div></div>
+    
     <div class="src">Walters, J. B., Marschall, H. R., Klimm, K., Grützner, T., Hezel, D. C., Höfer, H. E., Beaudry, P., Konecke, B., &amp; Wilke, M. (2026). Sulfate-bearing subduction zone fluids drove secular changes in arc magma redox. <em>Science Advances</em>, 12(51), eaeh4781. https://doi.org/10.1126/sciadv.aeh4781<br><a href="https://doi.org/10.1126/sciadv.aeh4781" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aeh4781" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1282,7 +1346,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="climate" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1126/sciadv.aem9401" data-headline="Tree rings suggest leaf photosynthesis rose 25% since 1901 as CO2 climbed" data-url="https://doi.org/10.1126/sciadv.aem9401" data-cite="Haagsma, M., Hawkins, L. R., Good, S. P., Swann, A. L. S., Buchovecky, B. G., Liu, A. X., Kooperman, G. J., Cornish, A. E., Zarakas, C. M., Koven, C. D., Randerson, J. T., Voelker, S. L., Zheleva, D., &amp; Still, C. J. (2026). Tree rings show global CO2-driven rise in leaf photosynthesis and decrease in stomatal conductance since 1901. Science Advances, 12(51), eaem9401. https://doi.org/10.1126/sciadv.aem9401"
-  data-topicname="Climate &amp; Environment" data-journal="Science Advances" data-date="Dec 18, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Science Advances" data-date="18 Dec 2026"
   data-report="reports/2026-12-20.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Close-up_of_Tree_Cross-section_Showing_Growth_Rings.jpg/960px-Close-up_of_Tree_Cross-section_Showing_Growth_Rings.jpg"
   data-title="Tree rings show global CO2-driven rise in leaf photosynthesis and decrease in stomatal conductance since 1901" data-year="2026" data-doi="10.1126/sciadv.aem9401" data-acount="14"
   data-authors="Marja Haagsma|Linnia R. Hawkins|Stephen P. Good|Abigail L. S. Swann|Benjamin G. Buchovecky|Amy X. Liu|Gabriel J. Kooperman|Ashley E. Cornish|Claire M. Zarakas|Charles D. Koven|James T. Randerson|Steven L. Voelker|Dragomira Zheleva|Christopher J. Still" data-alast="">
@@ -1298,8 +1362,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Tree rings suggest leaf photosynthesis rose 25% since 1901 as CO2 climbed</h3>
       <p class="lede">Trees are expected to use water more efficiently as carbon dioxide (CO2) rises, but it was unclear whether this came from leaves taking in more carbon, from their pores closing more, or both.</p>
-      <div class="meta"><span>Science Advances · Dec 18, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 18 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1310,7 +1374,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Tree rings show global CO2-driven rise in leaf photosynthesis and decrease in stomatal conductance since 1901”<br>Published Dec 18, 2026</p>
+    <p class="orig">Original title: “Tree rings show global CO2-driven rise in leaf photosynthesis and decrease in stomatal conductance since 1901”<br>Published 18 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Trees are expected to use water more efficiently as carbon dioxide (CO2) rises, but it was unclear whether this came from leaves taking in more carbon, from their pores closing more, or both. The researchers used carbon isotopes (versions of carbon with different weights) preserved in tree rings from 140 tree species worldwide. They fed these data and climate records into a mechanistic photosynthesis model, a model built from the physical and chemical steps of photosynthesis. From this they reconstructed photosynthesis, stomatal conductance (how open the leaf pores are) and transpiration (water loss) since 1901.</p><p>They found that leaf-level photosynthesis rose by about 25%, and this rise explained more than 60% of the gain in water-use efficiency, both the leaf-level and the actual measure. Stomatal conductance fell, as the title notes. The Community Land Model 5, a widely used computer model of land ecosystems, instead predicts a 3% decline in leaf-level photosynthesis, so the tree-ring results and the model disagree.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>Forests take up a large share of the carbon people emit and shape the water cycle. If land models underestimate how much leaf photosynthesis has risen with CO2, their forecasts of the carbon and water cycles could be off. Tree-ring isotopes give a long-term, data-based check on these models.</p>
@@ -1319,6 +1384,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Water-use efficiency (WUE):</dt> <dd>How much carbon a plant takes in for each unit of water it loses.</dd><dt>Stomatal conductance:</dt> <dd>How easily gases pass through the tiny pores (stomata) on leaves, which controls both CO2 uptake and water loss.</dd><dt>Carbon isotopes:</dt> <dd>Forms of carbon with slightly different weights. Their ratio in wood records how the tree was taking in CO2 when each ring grew.</dd><dt>Terrestrial biosphere model:</dt> <dd>A computer simulation of how plants and ecosystems on land exchange carbon and water with the atmosphere.</dd></dl>
     <h4>Why it was picked</h4><p>Tree-ring isotopes across 140 species show a CO2-driven rise in photosynthesis and decline in stomatal conductance since 1901.</p>
     </div></div>
+    
     <div class="src">Haagsma, M., Hawkins, L. R., Good, S. P., Swann, A. L. S., Buchovecky, B. G., Liu, A. X., Kooperman, G. J., Cornish, A. E., Zarakas, C. M., Koven, C. D., Randerson, J. T., Voelker, S. L., Zheleva, D., &amp; Still, C. J. (2026). Tree rings show global CO2-driven rise in leaf photosynthesis and decrease in stomatal conductance since 1901. <em>Science Advances</em>, 12(51), eaem9401. https://doi.org/10.1126/sciadv.aem9401<br><a href="https://doi.org/10.1126/sciadv.aem9401" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aem9401" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1326,7 +1392,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p23" data-topic="social_economic" data-editors="0" data-rank="23" data-score="6"
   data-key="https://doi.org/10.1038/s41467-026-80223-2" data-headline="Fewer Americans visited untrustworthy websites in 2024, but those who did returned more often" data-url="https://doi.org/10.1038/s41467-026-80223-2" data-cite="Dahlke, R., Moore, R. C., &amp; Hancock, J. T. (2026). Exposure to untrustworthy and AI-generated untrustworthy websites in the 2024 U.S. election. Nature Communications. https://doi.org/10.1038/s41467-026-80223-2"
-  data-topicname="Social &amp; Economic Sciences" data-journal="Nature Communications" data-date="Dec 19, 2026"
+  data-topicname="Social &amp; Economic Sciences" data-journal="Nature Communications" data-date="19 Dec 2026"
   data-report="reports/2026-12-20.html#p23" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Brave_Browser_Welcome_Page.png/960px-Brave_Browser_Welcome_Page.png"
   data-title="Exposure to untrustworthy and AI-generated untrustworthy websites in the 2024 U.S. election" data-year="2026" data-doi="10.1038/s41467-026-80223-2" data-acount="3"
   data-authors="Ross Dahlke|Ryan C. Moore|Jeffrey T. Hancock" data-alast="">
@@ -1342,8 +1408,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Fewer Americans visited untrustworthy websites in 2024, but those who did returned more often</h3>
       <p class="lede">Researchers asked how many Americans visited untrustworthy websites during the 2024 U.S. election, and how that compared with the 2020 and 2016 elections.</p>
-      <div class="meta"><span>Nature Communications · Dec 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 19 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1354,7 +1420,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-20&amp;n=23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Exposure to untrustworthy and AI-generated untrustworthy websites in the 2024 U.S. election”<br>Published Dec 19, 2026</p>
+    <p class="orig">Original title: “Exposure to untrustworthy and AI-generated untrustworthy websites in the 2024 U.S. election”<br>Published 19 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Researchers asked how many Americans visited untrustworthy websites during the 2024 U.S. election, and how that compared with the 2020 and 2016 elections. They also looked at websites made by AI that were considered untrustworthy. They used web-browsing data from a national sample of Americans, which records the sites people actually visited.</p><p>Fewer people visited untrustworthy sites in 2024 than in 2020 or 2016. But the people who did visit them went more often than before. Untrustworthy sites generated by AI reached more people than in the past, yet they were still rare overall.<sup><a href="#ref23">[23]</a></sup></p>
     <h4>Why it matters</h4><p>Worries about misinformation online often focus on how widely it spreads. These results suggest exposure was less widespread in 2024 but more concentrated in a smaller group of heavy visitors. They also show that AI-generated untrustworthy sites had not yet become a major part of what Americans saw online.</p>
@@ -1363,6 +1430,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Untrustworthy websites:</dt> <dd>Sites that tend to publish false or misleading information rather than reliable news.</dd><dt>AI-generated websites:</dt> <dd>Sites whose content is produced by artificial intelligence tools instead of being written by people.</dd><dt>Web-browsing data:</dt> <dd>Records of which websites people visited, collected from a sample of participants rather than based on what they remember.</dd></dl>
     <h4>Why it was picked</h4><p>National web-browsing data show fewer people visited untrustworthy sites in the 2024 US election than in 2020 or 2016, and AI-generated sites remained rare.</p>
     </div></div>
+    
     <div class="src">Dahlke, R., Moore, R. C., &amp; Hancock, J. T. (2026). Exposure to untrustworthy and AI-generated untrustworthy websites in the 2024 U.S. election. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-80223-2<br><a href="https://doi.org/10.1038/s41467-026-80223-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1529,7 +1597,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1539,7 +1607,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

@@ -77,7 +77,7 @@ def test_end_to_end_with_mocked_claude(tmp_path, monkeypatch):
     assert 'id="p1" data-topic="astronomy"' in html and 'id="p2" data-topic="cell_molecular"' in html
     assert html.index('id="p1"') < html.index("More by topic") < html.index('id="p2"')
     assert "More by topic" in html and "Cellular &amp; Molecular" in html
-    assert "&lt;b&gt;safe&lt;/b&gt;" in html                            # escaped
+    assert "<b>safe</b>" not in html and "Plain headline safe" in html   # markup never reaches the page
     assert "<em>Nature</em>" in html and 'id="ref2"' in html            # references
     assert any("FULLTEXT_MARKER" in p for p in PROMPTS)
     assert html.count('class="pill full"') == 1                          # only the paper with full text
@@ -104,13 +104,13 @@ def test_site_publish_json_contract(tmp_path):
     d = json.loads((site / "data" / f"{day['date']}.json").read_text())
     assert d == json.loads((site / "data" / "latest.json").read_text())
     assert set(d) == {"format", "kind", "id", "title", "date", "period_start", "period_end", "generated_at",
-                      "scanned", "journals", "ai_summaries", "headlines_v", "intro", "papers"}
+                      "scanned", "journals", "ai_summaries", "headlines_v", "model", "intro", "papers"}
     assert d["kind"] == "daily" and d["id"] == d["date"]
     p = d["papers"][0]
     assert set(p) == {"rank", "headline", "original_title", "journal", "field", "significance", "reason",
                       "summary", "why_it_matters", "limitations", "key_terms", "based_on", "authors",
                       "published", "doi", "url", "citation", "free_copy", "featured_on", "image", "image_query",
-                      "category", "category_name", "editors_pick", "preprint"}
+                      "category", "category_name", "editors_pick", "preprint", "abstract"}
     assert "*" not in p["citation"] and isinstance(p["significance"], int)
     assert (site / "reports" / f"{day['date']}.html").exists() and (site / "index.html").exists()
     assert "never sell or share personal data" in (site / "privacy.html").read_text()
@@ -171,7 +171,7 @@ def test_missing_report_pages_are_rebuilt_from_json(tmp_path):
     main(args)
     assert page.exists()
     rebuilt = (site / "reports" / "2020-01-01.html").read_text()
-    assert "Daily Science Digest" in rebuilt and "doi.org/10.9999/test.0001" in rebuilt
+    assert "Wednesday 1 January" in rebuilt and "doi.org/10.9999/test.0001" in rebuilt
 
 
 def test_gitignore_does_not_hide_site_reports():
@@ -219,7 +219,7 @@ def test_weekly_and_monthly_reviews(tmp_path):
     w = json.loads((site / "data" / "weekly-2026-11-22.json").read_text())
     assert idx["weekly"][0]["id"] == "weekly-2026-11-22" and w["kind"] == "weekly"
     assert (w["period_start"], w["period_end"]) == ("2026-11-16", "2026-11-22")
-    assert w["title"] == "Weekly Review: Nov 16 to Nov 22, 2026"
+    assert w["title"] == "Weekly Review: 16 to 22 Nov 2026"
     assert len(w["papers"]) == 2 and all(p["featured_on"] == ["2026-11-16", "2026-11-22"] for p in w["papers"])
     assert "From the daily digest of" in (site / "reports" / "weekly-2026-11-22.html").read_text()
     assert not idx["monthly"]
@@ -246,8 +246,8 @@ def test_due_reviews():
 def test_paper_dates_shown(tmp_path):
     site = _run(tmp_path, "2026-11-18")
     html = (site / "reports" / "2026-11-18.html").read_text()
-    assert "Published Nov 18, 2026" in html and "Published Nov 17, 2026" in html
-    assert "Wednesday, November 18, 2026" in html
+    assert "Published 18 Nov 2026" in html and "Published 17 Nov 2026" in html
+    assert "Wednesday 18 November" in html
 
 
 def test_topic_picks_and_quota(monkeypatch):
@@ -420,7 +420,7 @@ def test_website_share_previews_sitemap_and_install(tmp_path):
     assert "Today&#39;s top picks" in home or "Today's top picks" in home
     assert home.count("data-install") >= 2 and "Start reading" in home and "#start" in home
     rep = (site / "reports" / "2026-11-18.html").read_text()
-    assert 'content="Daily Science Digest, Wednesday, November 18, 2026 · SciDigest"' in rep
+    assert 'content="Daily digest, Wednesday 18 November 2026 · SciDigest"' in rep
     sm = (site / "sitemap.xml").read_text()
     assert "reports/2026-11-18.html" in sm and "idea.html" in sm
     assert "Sitemap:" in (site / "robots.txt").read_text() and (site / "og-image.png").exists()
@@ -475,3 +475,15 @@ def test_published_site_passes_grammar_and_metadata_checks():
     bad = [x for rows in r["files"].values() for _, _, ps in rows for x in ps
            if x.startswith(("grammar", "malformed DOI", "missing", "citation", "image without", "doubled"))]
     assert bad == [], bad[:5]
+
+
+def test_tex_and_markup_in_titles_become_readable_text():
+    from scidigest.texfmt import tex_to_text as t
+    assert t(r"UV Absorption Spectroscopy of $^{229}\mathrm{Th}$") == "UV Absorption Spectroscopy of ²²⁹Th"
+    assert t(r"a ${\mathrm{Nb}}_{3}\mathrm{Sn}$ cavity") == "a Nb₃Sn cavity"
+    assert t(r"${^{27}\mathrm{A}\mathrm{l}}^{+}$ clock") == "²⁷Al⁺ clock"
+    assert t(r"the maximizer in $d\ge2$") == "the maximizer in d≥2"
+    assert t(r"constant $\alpha$ below $10^{-12}$") == "constant α below 10⁻¹²"
+    assert t("Collaboration<sup>‡</sup>, L.") == "Collaboration‡, L."
+    assert t("costs $5 and $10 each") == "costs $5 and $10 each"      # money is left alone
+    assert t("") == "" and t(None) == ""

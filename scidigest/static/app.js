@@ -88,20 +88,56 @@
   function ask(title, message, okLabel, danger) { return modal(title, message, okLabel, "Cancel", danger); }
   function tell(title, message) { return modal(title, message, "OK"); }
 
-  function toast(msg) {
+  // A short message at the bottom. With undo, it shows an Undo button and stays a little longer.
+  var toastTimer;
+  function toast(msg, undo) {
     var old = $(".toast"); if (old) old.remove();
-    var t = el("div", "toast", msg); t.setAttribute("role", "status");
+    clearTimeout(toastTimer);
+    document.dispatchEvent(new Event("scidigest:toast"));   // the small privacy notice makes room
+    var t = el("div", "toast" + (undo ? " has-undo" : ""));
+    t.setAttribute("role", "status");
+    t.appendChild(el("span", null, msg));
+    if (undo) {
+      var u = el("button", "undo", "Undo"); u.type = "button";
+      u.onclick = function () { clearTimeout(toastTimer); t.remove(); undo(); };
+      t.appendChild(u);
+    }
     document.body.appendChild(t);
-    setTimeout(function () { t.remove(); }, 3200);
+    toastTimer = setTimeout(function () { t.remove(); }, undo ? 6000 : 3200);
   }
 
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    var ta = el("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+
+  // Copies text. Resolves true when it worked; when the browser blocks copying, it shows the text in a
+  // small pop-up, already selected, so it can be copied by hand, and resolves false.
+  function copyFallback(text) {
+    var ta = el("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
     ta.remove();
-    return Promise.resolve();
+    return ok;
+  }
+  function copyByHand(text) {
+    var d = el("dialog", "mini"), body = el("div", "mb"), foot = el("div", "mf");
+    body.appendChild(el("h2", null, "Copy this"));
+    body.appendChild(el("p", null, "Your browser didn't allow copying automatically. Select the text and copy it."));
+    var box = el("textarea", "copybox"); box.value = text; box.setAttribute("readonly", ""); box.rows = Math.min(6, Math.ceil(text.length / 40) + 1);
+    body.appendChild(box);
+    var ok = el("button", "primary", "Done"); ok.type = "button"; foot.appendChild(ok);
+    d.appendChild(body); d.appendChild(foot); document.body.appendChild(d);
+    function done() { if (d.open) d.close(); if (d.parentNode) d.parentNode.removeChild(d); }
+    ok.onclick = done; d.addEventListener("close", function () { if (d.parentNode) d.parentNode.removeChild(d); });
+    d.addEventListener("click", function (e) { if (e.target === d) done(); });
+    d.showModal(); box.focus(); box.select();
+  }
+  function copy(text) {
+    var fail = function () { if (copyFallback(text)) return true; copyByHand(text); return false; };
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, fail);
+      }
+    } catch (e) {}
+    return Promise.resolve(fail());
   }
 
   function api(path, method, body) {
@@ -311,7 +347,7 @@
     var code = el("div", "code", result.recovery_code); wrap.appendChild(code);
     var row = el("div", "btnlist");
     var c = el("button", "listbtn", "Copy recovery code"); c.type = "button";
-    c.onclick = function () { copy(result.recovery_code).then(function () { toast("Recovery code copied"); }); };
+    c.onclick = function () { copy(result.recovery_code).then(function (ok) { if (ok) toast("Recovery code copied"); }); };
     var done = el("button", "primary", "I've saved it"); done.type = "button";
     done.onclick = function () { signedIn(result, message); };
     row.appendChild(c); row.appendChild(done); wrap.appendChild(row);
@@ -605,15 +641,19 @@
     ev.preventDefault();
     var k = c.dataset.key, act = btn.dataset.act;
     if (act === "save") {
-      if (S.saved[k]) { delete S.saved[k]; toast("Removed from Saved"); } else { S.saved[k] = cardInfo(c); toast("Saved. Find it in the Saved tab."); }
+      if (S.saved[k]) {
+        var was = S.saved[k];
+        delete S.saved[k];
+        toast("Removed from Saved", function () { S.saved[k] = was; commit(); markCards(); toast("Back in Saved"); });
+      } else { S.saved[k] = cardInfo(c); toast("Saved. Find it in the Saved tab."); }
       commit(); markCards();
     } else if (act === "cite") {
       if (window.SciDigestCite) window.SciDigestCite.open(window.SciDigestCite.fromCard(c));
-      else copy(c.dataset.cite).then(function () { toast("Citation copied (APA)"); });
+      else copy(c.dataset.cite).then(function (ok) { if (ok) toast("Citation copied (APA)"); });
     } else if (act === "share") {
       var link = new URL(ROOT + c.dataset.report, location.href).href;
       if (navigator.share) navigator.share({ title: c.dataset.headline, text: c.dataset.headline, url: link }).catch(function () {});
-      else copy(link).then(function () { toast("Link copied"); });
+      else copy(link).then(function (ok) { if (ok) toast("Link copied"); });
     }
   });
   // Tapping outside an expanded card (or pressing Esc) closes it, like a pop-up.
@@ -679,6 +719,76 @@
     if (location.hash === "#start") { var first = readable()[0]; if (first) openCard(first); }
   }
 
+  // Reading progress: "4 of 20 read" with a bar, and an estimated reading time for what's left.
+  function updateProgress() {
+    var box = $("#progress"); if (!box || !main) return;
+    var cards = $$("article.card", main); if (!cards.length) return;
+    var read = cards.filter(function (c) { return S.read[c.dataset.key]; }).length;
+    var words = 0;
+    cards.forEach(function (c) { if (!S.read[c.dataset.key]) words += ($(".full", c) || c).textContent.split(/\s+/).length; });
+    var mins = Math.max(1, Math.round(words / 230));
+    $("#prog-text").textContent = read + " of " + cards.length + " read" + (read < cards.length ? " · about " + mins + " min left" : " · all done");
+    $("#prog-bar").style.width = Math.round(100 * read / cards.length) + "%";
+    box.hidden = false;
+  }
+  updateProgress();
+  $$("article.card > details").forEach(function (d) { d.addEventListener("toggle", function () { setTimeout(updateProgress, 0); }); });
+
+  // Keyboard shortcuts on paper pages: J/K next/previous paper, O to open/close, S to save, C to cite,
+  // / to search, ? for the list. Ignored while typing or when a pop-up is open.
+  var kIndex = -1;
+  function kMove(step) {
+    var list = readable(); if (!list.length) return;
+    var open = $("article.card.open");
+    var cur = open ? list.indexOf(open) : kIndex;
+    var next = cur < 0 ? (step > 0 ? 0 : list.length - 1) : Math.max(0, Math.min(list.length - 1, cur + step));
+    $$(".card.kfocus").forEach(function (c) { c.classList.toggle("kfocus", false); });
+    kIndex = next;
+    if (open) openCard(list[next]);
+    else {
+      list[next].classList.add("kfocus");
+      list[next].scrollIntoView({ block: "center", behavior: "smooth" });
+      var sm = $("summary", list[next]); if (sm) sm.focus({ preventScroll: true });
+    }
+  }
+  function kCurrent() { return $("article.card.open") || $(".card.kfocus") || null; }
+  function showShortcuts() {
+    var d = el("dialog", "mini"), body = el("div", "mb"), foot = el("div", "mf");
+    body.appendChild(el("h2", null, "Keyboard shortcuts"));
+    var ul = el("ul", "keys");
+    [["J", "Next paper"], ["K", "Previous paper"], ["O", "Open or close the paper"], ["S", "Save or unsave"],
+     ["C", "Cite"], ["/", "Search"], ["Esc", "Close"], ["?", "Show this list"]]
+      .forEach(function (k) { var li = el("li"); li.appendChild(el("kbd", null, k[0])); li.appendChild(document.createTextNode(k[1])); ul.appendChild(li); });
+    body.appendChild(ul);
+    var ok = el("button", "primary", "Close"); ok.type = "button"; foot.appendChild(ok);
+    d.appendChild(body); d.appendChild(foot); document.body.appendChild(d);
+    var done = function () { if (d.open) d.close(); };
+    ok.onclick = done;
+    d.addEventListener("close", function () { if (d.parentNode) d.parentNode.removeChild(d); });
+    d.addEventListener("click", function (e) { if (e.target === d) done(); });
+    d.showModal(); ok.focus();
+  }
+  $$("[data-shortcuts]").forEach(function (b) { b.addEventListener("click", showShortcuts); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.defaultPrevented) return;
+    var t = ev.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable) || $("dialog[open]")) return;
+    var k = ev.key;
+    if (k === "/") { ev.preventDefault(); location.href = ROOT + "search.html"; return; }
+    if (k === "?") { ev.preventDefault(); showShortcuts(); return; }
+    if (!main) return;
+    if (k === "j" || k === "J") { ev.preventDefault(); kMove(1); }
+    else if (k === "k" || k === "K") { ev.preventDefault(); kMove(-1); }
+    else if (k === "o" || k === "O") {
+      var c = kCurrent(); if (!c) { kMove(1); c = kCurrent(); }
+      if (c) { ev.preventDefault(); if (c.classList.contains("open")) closeCards(); else openCard(c); }
+    } else if (k === "s" || k === "S") {
+      var c2 = kCurrent(); if (c2) { ev.preventDefault(); $(".qsave", c2).click(); }
+    } else if (k === "c" || k === "C") {
+      var c3 = kCurrent(); if (c3 && window.SciDigestCite) { ev.preventDefault(); window.SciDigestCite.open(window.SciDigestCite.fromCard(c3)); }
+    }
+  });
+
   // ------------------------------------------------------------- shared API for other pages
   window.SciDigestApp = {
     state: S, commit: commit, server: server, token: function () { return S.ideaToken; },
@@ -729,11 +839,17 @@
   // ------------------------------------------------------------- storage notice (first visit)
   var NOTICE_KEY = "scidigest-notice";
   if (!load(NOTICE_KEY) && C.page !== "legal") {
-    var n = el("div", "notice"); n.setAttribute("role", "region"); n.setAttribute("aria-label", "Privacy notice");
-    var t = el("p", null, "SciDigest uses no cookies, ads or tracking. Your settings are saved only on this device. ");
-    var more = el("a", null, "Learn more"); more.href = ROOT + "cookies.html"; t.appendChild(more);
+    // Information only (nothing to consent to), so it stays small and goes away once the reader has
+    // scrolled a bit or seen a message, instead of covering the page.
+    var n = el("div", "notice privacy"); n.setAttribute("role", "region"); n.setAttribute("aria-label", "Privacy notice");
+    var t = el("p", null, "No cookies, ads or tracking. Settings stay on this device. ");
+    var more = el("a", null, "How it works"); more.href = ROOT + "cookies.html"; t.appendChild(more);
     var ok = el("button", null, "OK"); ok.type = "button";
-    ok.onclick = function () { save(NOTICE_KEY, 1); n.parentNode.removeChild(n); };
+    var seen = function () { save(NOTICE_KEY, 1); if (n.parentNode) n.parentNode.removeChild(n); window.removeEventListener("scroll", onScroll); };
+    var onScroll = function () { if (window.scrollY > 600) seen(); };
+    ok.onclick = seen;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("scidigest:toast", seen);
     n.appendChild(t); n.appendChild(ok); document.body.appendChild(n);
   }
 

@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Thursday 19 November</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Thursday, November 19, 2026 · 8 papers chosen from 74 recent research articles in 8 journals. Top pick: Molecular recorder traces family tree of over a million mouse embryo cells">
+<meta name="description" content="8 papers chosen from 74 recent research articles in 8 journals. Top pick: Molecular recorder traces family tree of over a million mouse embryo cells">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-11-19.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Thursday, November 19, 2026 · SciDigest">
-<meta property="og:description" content="Thursday, November 19, 2026 · 8 papers chosen from 74 recent research articles in 8 journals. Top pick: Molecular recorder traces family tree of over a million mouse embryo cells">
+<meta property="og:title" content="Daily digest, Thursday 19 November 2026 · SciDigest">
+<meta property="og:description" content="8 papers chosen from 74 recent research articles in 8 journals. Top pick: Molecular recorder traces family tree of over a million mouse embryo cells">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-11-19.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Thursday, November 19, 2026 · SciDigest">
-<meta name="twitter:description" content="Thursday, November 19, 2026 · 8 papers chosen from 74 recent research articles in 8 journals. Top pick: Molecular recorder traces family tree of over a million mouse embryo cells">
+<meta name="twitter:title" content="Daily digest, Thursday 19 November 2026 · SciDigest">
+<meta name="twitter:description" content="8 papers chosen from 74 recent research articles in 8 journals. Top pick: Molecular recorder traces family tree of over a million mouse embryo cells">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Thursday, November 19, 2026 · 8 papers chosen from 74 recent research articles in 8 journals</div>
+  <h1>Thursday 19 November</h1>
+  <div class="sub">8 papers chosen from 74 recent research articles in 8 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="organismal" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1126/science.ael0508" data-headline="Molecular recorder traces family tree of over a million mouse embryo cells" data-url="https://doi.org/10.1126/science.ael0508" data-cite="Yu, Q., Kim, H., Seidel, S., Acosta-Clark, J. F., Martin, B. K., O’Connor, K., Daza, R. M., Gasperini, M., Nathans, J. F., Lam, M., Gamo, E., VijayKumar, S., Kuo, L., Lalanne, J., Simeonov, K. P., Pepper, M., Trapnell, C., Gray, J. M., Choi, J., ... Shendure, J. (2026). A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis. Science, 394(6826), eael0508. https://doi.org/10.1126/science.ael0508"
-  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/MIT_7.22_-_7.72_Developmental_Biology%2C_Fall_2005_-_Developmental_BiologyLung_Mesenchyme.jpg/500px-MIT_7.22_-_7.72_Developmental_Biology%2C_Fall_2005_-_Developmental_BiologyLung_Mesenchyme.jpg"
   data-title="A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis" data-year="2026" data-doi="10.1126/science.ael0508" data-acount="21"
   data-authors="Qi Yu|Haedong Kim|Sophie Seidel|James F. Acosta-Clark|Beth K. Martin|Kyle O’Connor|Riza M. Daza|Molly Gasperini|Jenny F. Nathans|Maggie Lam|Elena Gamo|Shruthi VijayKumar|Lauren Kuo|Jean-Benoît Lalanne|Kamen P. Simeonov|Marion Pepper|Cole Trapnell|Jesse M. Gray|Junhong Choi|Chengxiang Qiu" data-alast="Jay Shendure">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Molecular recorder traces family tree of over a million mouse embryo cells</h3>
       <p class="lede">How does a single fertilized egg give rise to all the cell types of a mammal? Watching this directly is hard because development happens deep inside tissues we cannot easily see into.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>How does a single fertilized egg give rise to all the cell types of a mammal? Watching this directly is hard because development happens deep inside tissues we cannot easily see into. The researchers used a tool called DNA Typewriter, which writes a running record of events into a cell&#39;s DNA in a fixed order, so that later cells carry a readable history of their ancestry. They let it record in a mouse embryo for almost two weeks, from the fertilized egg (zygote) through the stage when organs are forming, and then read both the recorded DNA edits and the active genes of each cell.</p><p>From one embryo they built a family tree of about 1.28 million cells, rooted at the zygote and calibrated in time. A burst of edits clearly tagged the two cells made by the very first cell division, letting the two halves of the embryo act as built-in repeats of each other. They measured how some cell families came to dominate during gastrulation, the stage when the main body layers form. Closely related cells on the tree usually shared the same cell type far more often than chance, and sister cells of different types pointed to final steps of specialization. By tracking which cell types appeared together within branches over time, they recovered a dated order in which cell types separated, and their inferred identities for ancestral cells matched known developmental routes.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>Building a complete, timed family tree of mammalian development has long been out of reach, and this work shows it can be done at the scale of a whole embryo. Such maps can reveal when and from which ancestors different tissues arise, a basic question for understanding development and its disorders.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>DNA Typewriter:</dt> <dd>A molecular recording system that adds edits to a stretch of DNA one after another in order, so cells inherit a readable log of their lineage.</dd><dt>Cell lineage / phylogeny:</dt> <dd>The family tree showing which cells descended from which ancestors.</dd><dt>Parsimony:</dt> <dd>A tree-building principle that prefers the tree needing the fewest changes to explain the data.</dd><dt>Transcriptionally profiled:</dt> <dd>Each cell&#39;s active genes were measured, which identifies its cell type.</dd><dt>Gastrulation:</dt> <dd>An early embryo stage when cells reorganize into the main layers that form the body.</dd><dt>Clonal dominance:</dt> <dd>When descendants of a few ancestor cells make up an outsized share of the tissue.</dd><dt>Heterotypic siblings:</dt> <dd>Closely related sister cells that ended up as different cell types.</dd><dt>Clade:</dt> <dd>A branch of the tree: one ancestor and all its descendants.</dd></dl>
     <h4>Why it was picked</h4><p>A first zygote-rooted, time-calibrated lineage tree of 1.28 million cells from a single mouse embryo, a long-sought map of mammalian development.</p>
     </div></div>
+    
     <div class="src">Yu, Q., Kim, H., Seidel, S., Acosta-Clark, J. F., Martin, B. K., O’Connor, K., Daza, R. M., Gasperini, M., Nathans, J. F., Lam, M., Gamo, E., VijayKumar, S., Kuo, L., Lalanne, J., Simeonov, K. P., Pepper, M., Trapnell, C., Gray, J. M., Choi, J., ... Shendure, J. (2026). A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis. <em>Science</em>, 394(6826), eael0508. https://doi.org/10.1126/science.ael0508<br><a href="https://doi.org/10.1126/science.ael0508" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/science.ael0508" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="organismal" data-editors="1" data-rank="2" data-score="9"
   data-key="https://doi.org/10.1126/science.aef8963" data-headline="A small patch of the brain&#39;s &#39;listening&#39; area helps plan spoken words" data-url="https://doi.org/10.1126/science.aef8963" data-cite="Silva, A. B., Leonard, M. K., Hullett, P. W., Levy, D. F., Wang, C., Xu, D., Bhaya-Grossman, I., &amp; Chang, E. F. (2026). A neural code for generative speech production in human Wernicke’s area. Science, 394(6826), eaef8963. https://doi.org/10.1126/science.aef8963"
-  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/The_neuroscience_imaging_lab.JPG/960px-The_neuroscience_imaging_lab.JPG"
   data-title="A neural code for generative speech production in human Wernicke’s area" data-year="2026" data-doi="10.1126/science.aef8963" data-acount="8"
   data-authors="Alexander B. Silva|Matthew K. Leonard|Patrick W. Hullett|Deborah F. Levy|Catherine Wang|Duo Xu|Ilina Bhaya-Grossman|Edward F. Chang" data-alast="">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A small patch of the brain&#39;s &#39;listening&#39; area helps plan spoken words</h3>
       <p class="lede">Wernicke&#39;s area, a region toward the back of the left temporal lobe (the side of the brain near the ear), has long been viewed as the hub for understanding speech.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A neural code for generative speech production in human Wernicke’s area”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “A neural code for generative speech production in human Wernicke’s area”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Wernicke&#39;s area, a region toward the back of the left temporal lobe (the side of the brain near the ear), has long been viewed as the hub for understanding speech. That leaves a puzzle: people with damage there often have serious trouble speaking, not just understanding. The researchers asked whether part of this region actually takes part in producing speech. They used three kinds of evidence from people: recordings made directly from the brain surface, mild electrical stimulation of the cortex to see what disrupts speech, and analysis of where brain injuries were located in people with speech problems.</p><p>They found a distinct subregion, the left posterior superior temporal gyrus (lpSTG), that switches on before a person starts talking. Interfering with it disrupted speech, which suggests it is needed for speaking rather than just active alongside it. Its activity reflected properties of the whole word about to be said, not basic sound features or mouth and tongue movements. This signal differed from nearby activity that responds to hearing one&#39;s own voice. It could also be used to decode the words that people with paralysis were trying to say.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>The work helps explain why damage to a so-called comprehension area also impairs speaking. It points to a dedicated speech-generating zone within auditory cortex. Because its signals carry information about intended words, it could be a useful target for brain-computer interfaces that restore communication to paralysed people.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Wernicke&#39;s area:</dt> <dd>A region at the back of the left temporal lobe traditionally linked to understanding spoken language.</dd><dt>Left posterior superior temporal gyrus (lpSTG):</dt> <dd>The rear part of the upper fold of the left temporal lobe; the specific subzone identified here as involved in producing speech.</dd><dt>Cortical stimulation:</dt> <dd>Applying small electrical currents to the brain surface to briefly disrupt a region and test whether it is needed for a task.</dd><dt>Lesion analysis:</dt> <dd>Studying people with brain damage to link the location of the injury to the abilities they have lost.</dd><dt>Auditory feedback:</dt> <dd>The brain&#39;s response to hearing one&#39;s own voice while speaking.</dd><dt>Decode:</dt> <dd>Using recorded brain activity to work out what a person intends to say.</dd></dl>
     <h4>Why it was picked</h4><p>Direct brain recordings, stimulation and lesion analysis resolve a classic paradox by finding a Wernicke&#39;s-area subregion that is causally needed for generating speech, with potential use in speech-decoding devices for paralysis.</p>
     </div></div>
+    
     <div class="src">Silva, A. B., Leonard, M. K., Hullett, P. W., Levy, D. F., Wang, C., Xu, D., Bhaya-Grossman, I., &amp; Chang, E. F. (2026). A neural code for generative speech production in human Wernicke’s area. <em>Science</em>, 394(6826), eaef8963. https://doi.org/10.1126/science.aef8963<br><a href="https://doi.org/10.1126/science.aef8963" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="climate" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1126/science.aeg4265" data-headline="Organic nitrogen falling from the air feeds the oceans more than thought" data-url="https://doi.org/10.1126/science.aeg4265" data-cite="Yu, X., Li, Y., Shi, G., Yu, L., Wang, Y., Lai, S., Zhou, Y., Zhang, Y., Sun, N., Zhang, B., Hu, Y., Li, Z., Jiang, Y., Li, W., Fu, T., &amp; Yu, J. Z. (2026). Atmospheric organic nitrogen is a major nutrient source to global oceans. Science, 394(6826), 901-906. https://doi.org/10.1126/science.aeg4265"
-  data-topicname="Climate &amp; Environment" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg/960px-ISS-66_Atmospheric_plume_from_2022_Hunga_Tonga_eruption_-_edited.jpg"
   data-title="Atmospheric organic nitrogen is a major nutrient source to global oceans" data-year="2026" data-doi="10.1126/science.aeg4265" data-acount="16"
   data-authors="Xu Yu|Yumin Li|Guitao Shi|Liuqian Yu|Yujue Wang|Senchao Lai|Yang Zhou|Yingyi Zhang|Ningning Sun|Bo Zhang|Ye Hu|Zhe Li|Yue Jiang|Wenshuai Li|Tzung-May Fu|Jian Zhen Yu" data-alast="">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Organic nitrogen falling from the air feeds the oceans more than thought</h3>
       <p class="lede">Nitrogen is a key nutrient for ocean life, and some of it reaches the sea from the air.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Atmospheric organic nitrogen is a major nutrient source to global oceans”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Atmospheric organic nitrogen is a major nutrient source to global oceans”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Nitrogen is a key nutrient for ocean life, and some of it reaches the sea from the air. Most of this airborne supply is inorganic nitrogen (such as nitrate and ammonium), but some comes as organic nitrogen, meaning nitrogen built into carbon-containing molecules. That organic portion has been poorly measured. The researchers collected airborne particles over the sea on 21 research cruises that crossed several ocean basins and reached high latitudes in both hemispheres. They measured the organic nitrogen in these samples, then used the measurements to tune and check a computer model of atmospheric chemistry, which they had updated with better descriptions of where organic nitrogen comes from and how it is removed from the air.</p><p>The model estimates that about 12.8 teragrams (million tonnes) of organic nitrogen settles onto the oceans each year, with a wide uncertainty range of roughly 4 to 23 teragrams. That is about 27% of all nitrogen deposited from the air to the sea (range 11–40%). Around 70% of this organic nitrogen comes from land sources and about 30% from the ocean itself. In regions where a shortage of nitrogen limits growth, such as the central Atlantic and the seas around Indonesia, organic nitrogen makes up about half of the nitrogen arriving from the atmosphere.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>If roughly a quarter of airborne nitrogen reaching the oceans is organic, budgets that leave it out underestimate how much nutrient the air delivers to marine ecosystems. This is especially relevant in nitrogen-starved waters, where extra nitrogen can control how much plankton grows. Because most of the organic nitrogen comes from land, human activity on land may affect distant oceans through this route.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Atmospheric nitrogen deposition:</dt> <dd>Nitrogen compounds in the air that settle onto land or sea, either as dry particles or carried down by rain.</dd><dt>Organic nitrogen (ON):</dt> <dd>Nitrogen that is part of carbon-based molecules, as opposed to simple inorganic forms like nitrate or ammonium.</dd><dt>Aerosols:</dt> <dd>Tiny solid or liquid particles suspended in the air.</dd><dt>Teragram (Tg):</dt> <dd>A trillion grams, which equals one million tonnes.</dd><dt>N-limited region:</dt> <dd>An ocean area where a lack of nitrogen is the main factor holding back the growth of algae and other organisms.</dd><dt>Atmospheric chemistry model:</dt> <dd>A computer simulation of how chemicals are emitted, transformed, moved, and removed in the atmosphere.</dd></dl>
     <h4>Why it was picked</h4><p>Measurements from 21 research cruises combined with global modeling show organic nitrogen makes up about 27% of atmospheric nitrogen deposition to the oceans, reshaping marine nutrient budgets.</p>
     </div></div>
+    
     <div class="src">Yu, X., Li, Y., Shi, G., Yu, L., Wang, Y., Lai, S., Zhou, Y., Zhang, Y., Sun, N., Zhang, B., Hu, Y., Li, Z., Jiang, Y., Li, W., Fu, T., &amp; Yu, J. Z. (2026). Atmospheric organic nitrogen is a major nutrient source to global oceans. <em>Science</em>, 394(6826), 901-906. https://doi.org/10.1126/science.aeg4265<br><a href="https://doi.org/10.1126/science.aeg4265" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="materials" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1126/science.aej5001" data-headline="A molecular &#39;glue&#39; layer helps large perovskite solar panels hold together" data-url="https://doi.org/10.1126/science.aej5001" data-cite="Yang, C., Hou, T., Xu, Y., Robinson, C., Stein, J. S., Guo, Y., Chang, Q., Li, H., Yu, L., Qin, Y., Mohammed, O. F., Huang, Y., You, S., &amp; Zheng, X. (2026). Molecular adhesion for durable metal halide perovskite modules. Science, 394(6826), eaej5001. https://doi.org/10.1126/science.aej5001"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/U.S._Department_of_Energy_-_Science_-_395_056_001_%2815023674023%29.jpg/960px-U.S._Department_of_Energy_-_Science_-_395_056_001_%2815023674023%29.jpg"
   data-title="Molecular adhesion for durable metal halide perovskite modules" data-year="2026" data-doi="10.1126/science.aej5001" data-acount="14"
   data-authors="Chenglin Yang|Tian Hou|Yafeng Xu|Charles Robinson|Joshua S. Stein|Yingtong Guo|Qingchao Chang|Hong Li|Lang Yu|Yuanyuan Qin|Omar F. Mohammed|Yuelong Huang|Shuai You|Xiaopeng Zheng" data-alast="">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A molecular &#39;glue&#39; layer helps large perovskite solar panels hold together</h3>
       <p class="lede">Perovskite solar cells convert sunlight to electricity efficiently and cheaply, but they tend to degrade, partly because the layers inside them can weaken or come apart at their boundaries.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Molecular adhesion for durable metal halide perovskite modules”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Molecular adhesion for durable metal halide perovskite modules”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Perovskite solar cells convert sunlight to electricity efficiently and cheaply, but they tend to degrade, partly because the layers inside them can weaken or come apart at their boundaries. This study tackled the hidden bottom boundary where the perovskite light-absorbing layer sits on the layer that carries positive charges (holes). The researchers inserted a thin molecular layer made from an aromatic (ring-shaped, carbon-based) molecule that can attach at two sites. It interacts with the hole-carrying layer below and forms strong chemical bonds, tying the two layers together.</p><p>The authors report that this layer makes the perovskite stick better and relieves built-up mechanical strain, so devices cope better with stresses from heating and cooling. They built panels far larger than typical lab cells: 900 cm² submodules reached 22.7% efficiency, and full-size 7200 cm² modules reached 21.3%. The best full-size module kept steady performance through 105 days outdoors, with measurements taken by an independent testing center (PACT).<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>A key obstacle to selling perovskite solar panels is making them last, not just making them efficient in small lab samples. This work shows that strengthening one internal interface can deliver both good efficiency and early outdoor stability at commercial panel sizes, with independent verification.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Perovskite (metal halide):</dt> <dd>A family of crystalline materials, containing metal and halogen ions, that absorb light well and can be made into cheap, efficient solar cells.</dd><dt>Hole-selective layer:</dt> <dd>A layer that lets positive charge carriers (holes) pass to the electrode while blocking electrons.</dd><dt>Buried interface:</dt> <dd>The boundary under the perovskite layer, hidden beneath it and hard to reach once the device is built.</dd><dt>Dual-site-binding ligand:</dt> <dd>A molecule with two parts that can each attach to a surface, letting it link two materials.</dd><dt>Thermomechanical stress:</dt> <dd>Strain from materials expanding and contracting as temperature changes, which can crack or separate layers.</dd><dt>Aperture area:</dt> <dd>The part of a panel that actually collects light, used when calculating efficiency.</dd><dt>Power conversion efficiency:</dt> <dd>The percentage of incoming sunlight energy turned into electrical energy.</dd></dl>
     <h4>Why it was picked</h4><p>A molecular adhesion layer gives full-size perovskite solar modules over 21% efficiency, with independently verified stability over 105 days outdoors, a key step toward commercialization.</p>
     </div></div>
+    
     <div class="src">Yang, C., Hou, T., Xu, Y., Robinson, C., Stein, J. S., Guo, Y., Chang, Q., Li, H., Yu, L., Qin, Y., Mohammed, O. F., Huang, Y., You, S., &amp; Zheng, X. (2026). Molecular adhesion for durable metal halide perovskite modules. <em>Science</em>, 394(6826), eaej5001. https://doi.org/10.1126/science.aej5001<br><a href="https://doi.org/10.1126/science.aej5001" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="physics" data-editors="1" data-rank="5" data-score="7"
   data-key="https://doi.org/10.1126/science.aeh0182" data-headline="Twisted laser light makes a trapped ion spin in measurable steps" data-url="https://doi.org/10.1126/science.aeh0182" data-cite="Tang, Y., Tollefsen, R., Yadav, N., Zuerch, M. W., &amp; Häffner, H. (2026). Angular momentum transfer from an optical vortex to an atomic rotor. Science, 394(6826), 890-894. https://doi.org/10.1126/science.aeh0182"
-  data-topicname="Physics" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Physics" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/CollageFisica.jpg/500px-CollageFisica.jpg"
   data-title="Angular momentum transfer from an optical vortex to an atomic rotor" data-year="2026" data-doi="10.1126/science.aeh0182" data-acount="5"
   data-authors="Yu-Lung Tang|Ryan Tollefsen|Neha Yadav|Michael W. Zuerch|Hartmut Häffner" data-alast="">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Twisted laser light makes a trapped ion spin in measurable steps</h3>
       <p class="lede">Light can carry angular momentum, a measure of rotation, in two ways. One is spin, tied to the beam&#39;s polarization, and it is well known to govern which atomic transitions are allowed.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Angular momentum transfer from an optical vortex to an atomic rotor”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Angular momentum transfer from an optical vortex to an atomic rotor”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Light can carry angular momentum, a measure of rotation, in two ways. One is spin, tied to the beam&#39;s polarization, and it is well known to govern which atomic transitions are allowed. The other is orbital angular momentum (OAM), which comes from a beam whose wavefront twists like a corkscrew (a &#39;vortex&#39; beam). How OAM actually exchanges with matter is still debated. This experiment asked whether OAM from a vortex laser can be handed over directly to the rotational motion of a single trapped calcium ion (40Ca+), set up so that it behaves as a quantum rotor that can only rotate in fixed, discrete amounts.</p><p>The team drove a weak transition of the ion called an electric quadrupole transition and looked at &#39;rotational sidebands&#39;, which are extra spectral lines that appear when the light changes the ion&#39;s rotation as well as its internal state. They saw the beam&#39;s OAM converted coherently into quantized rotation of the ion. Different sidebands followed different selection rules, meaning different patterns of which changes are permitted. The authors read this as evidence that the light&#39;s angular momentum takes different routes into matter depending on scale: some goes into the electron&#39;s internal state and some into the motion of the whole ion. They say this also explains unusual selection rules reported in earlier trapped-ion experiments.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>The result helps settle an open question about how light&#39;s twisting wavefront interacts with atoms, and it brings earlier puzzling observations into one framework. A clearer picture of how light&#39;s angular momentum is shared out could help researchers who use twisted light to control atoms and quantum systems.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Orbital angular momentum (OAM):</dt> <dd>Angular momentum carried by light whose wavefronts spiral around the beam axis, separate from the spin linked to polarization.</dd><dt>Optical vortex:</dt> <dd>A laser beam with a corkscrew-shaped wavefront and a dark center, which carries OAM.</dd><dt>Trapped-ion quantum rotor:</dt> <dd>A single charged atom held by electromagnetic fields and set up so its rotation can only take discrete, quantized values.</dd><dt>Electric quadrupole transition:</dt> <dd>A weaker type of atomic transition than the usual dipole kind, more sensitive to how the light field varies across space.</dd><dt>Rotational sidebands:</dt> <dd>Extra spectral lines next to the main transition that correspond to the ion also gaining or losing rotational quanta.</dd><dt>Selection rules:</dt> <dd>Rules stating which changes in a quantum system&#39;s state are allowed when it absorbs light.</dd></dl>
     <h4>Why it was picked</h4><p>Directly observes coherent transfer of orbital angular momentum from twisted light into the quantized rotation of a trapped ion, settling a debated question about light-matter interaction.</p>
     </div></div>
+    
     <div class="src">Tang, Y., Tollefsen, R., Yadav, N., Zuerch, M. W., &amp; Häffner, H. (2026). Angular momentum transfer from an optical vortex to an atomic rotor. <em>Science</em>, 394(6826), 890-894. https://doi.org/10.1126/science.aeh0182<br><a href="https://doi.org/10.1126/science.aeh0182" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="clinical" data-editors="1" data-rank="6" data-score="7"
   data-key="https://doi.org/10.1038/s41591-026-04783-y" data-headline="Gut inflammation after a myeloma CAR T therapy often persists and can be fatal" data-url="https://doi.org/10.1038/s41591-026-04783-y" data-cite="Mikkilineni, L., Hamilton, M. P., Jensen, A., Lim, K. J., Galarza-Fortuna, G. M., Kumar, A. D., Ferreri, C. J., Portuguese, A. J., Hosoya, H., Dong, S., Abdallah, N. H., Song, J., Gonzalez, R., Shestakova, A., Chowla, N., Chen, Z. E., Godara, A., Mohyuddin, G. R., Brondfield, M. N., ... Wolf, J. L. (2026). Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy. Nature Medicine. https://doi.org/10.1038/s41591-026-04783-y"
-  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="Nov 19, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="Nature Medicine" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Contact_in_Oncology_first_bill.jpg/960px-Contact_in_Oncology_first_bill.jpg"
   data-title="Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy" data-year="2026" data-doi="10.1038/s41591-026-04783-y" data-acount="41"
   data-authors="Lekha Mikkilineni|Mark P. Hamilton|Alexandria Jensen|Kenneth JC Lim|Gliceida M. Galarza-Fortuna|Anupama D. Kumar|Christopher J. Ferreri|Andrew J. Portuguese|Hitomi Hosoya|Sharlene Dong|Nadine H. Abdallah|Jinming Song|Rebecca Gonzalez|Anna Shestakova|Navreet Chowla|Zongming Eric Chen|Amandeep Godara|Ghulam Rehman Mohyuddin|Max N. Brondfield|Dana Balitzer" data-alast="Jeffrey L. Wolf">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Gut inflammation after a myeloma CAR T therapy often persists and can be fatal</h3>
       <p class="lede">CAR T cell therapy reprograms a patient&#39;s own immune cells to attack cancer. One version targets BCMA, a protein found on the cancer cells of multiple myeloma, a blood cancer.</p>
-      <div class="meta"><span>Nature Medicine · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Medicine · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>CAR T cell therapy reprograms a patient&#39;s own immune cells to attack cancer. One version targets BCMA, a protein found on the cancer cells of multiple myeloma, a blood cancer. Some patients given this treatment later develop inflammation of the intestines, called immune effector cell-associated enterocolitis. This study set out to describe that complication across several hospitals.</p><p>The researchers pulled together a case series, meaning a collection of patients who had the complication, drawn from multiple treatment centers. At the most recent check-up, the enterocolitis had cleared in only about a third of patients (32%). Some deaths were judged to be caused directly by complications of the gut inflammation.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>BCMA-directed CAR T cells are an important option for patients with multiple myeloma, so doctors need to know about serious side effects that can appear afterward. The findings suggest this gut complication is often long-lasting and sometimes deadly, which argues for watching for it closely and finding better treatments.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>CAR T cell therapy:</dt> <dd>A treatment that takes a patient&#39;s T cells (a type of immune cell), engineers them to recognize a target on cancer cells, and returns them to the body.</dd><dt>BCMA:</dt> <dd>B-cell maturation antigen, a protein on the surface of myeloma cells that these CAR T cells are designed to recognize.</dd><dt>Enterocolitis:</dt> <dd>Inflammation of the small intestine and colon, which can cause symptoms such as diarrhea.</dd><dt>Case series:</dt> <dd>A study that describes a group of patients who share a condition, without a comparison group.</dd><dt>Disease resolution:</dt> <dd>The condition clearing up completely.</dd></dl>
     <h4>Why it was picked</h4><p>A large multicenter case series reveals a serious, often unresolved and sometimes fatal gut complication of BCMA-directed CAR-T therapy, which matters for patient safety.</p>
     </div></div>
+    
     <div class="src">Mikkilineni, L., Hamilton, M. P., Jensen, A., Lim, K. J., Galarza-Fortuna, G. M., Kumar, A. D., Ferreri, C. J., Portuguese, A. J., Hosoya, H., Dong, S., Abdallah, N. H., Song, J., Gonzalez, R., Shestakova, A., Chowla, N., Chen, Z. E., Godara, A., Mohyuddin, G. R., Brondfield, M. N., ... Wolf, J. L. (2026). Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04783-y<br><a href="https://doi.org/10.1038/s41591-026-04783-y" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -620,7 +654,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="organismal" data-editors="1" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1126/science.adx5757" data-headline="Early-life stress primes a brain pathway that worsens pain in female mice" data-url="https://doi.org/10.1126/science.adx5757" data-cite="Borruto, A. M., Kohlund, T., Rettig, L., Renesse, M. v., Hammer, C. A., Leonhardt, N., Kurpiers, B., Calpe-López, C., Benn, L., Friederich, H., Kuner, T., Spanagel, R., &amp; Wieland, S. (2026). A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress. Science, 394(6826), 864-869. https://doi.org/10.1126/science.adx5757"
-  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Arc_TY3_HIV_capsid_comparison.png/960px-Arc_TY3_HIV_capsid_comparison.png"
   data-title="A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress" data-year="2026" data-doi="10.1126/science.adx5757" data-acount="13"
   data-authors="Anna Maria Borruto|Tabea Kohlund|Lukas Rettig|Martin von Renesse|Christian Alexander Hammer|Nikolas Leonhardt|Barbara Kurpiers|Claudia Calpe-López|Luca Benn|Hans-Christoph Friederich|Thomas Kuner|Rainer Spanagel|Sebastian Wieland" data-alast="">
@@ -636,8 +670,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Early-life stress primes a brain pathway that worsens pain in female mice</h3>
       <p class="lede">Children who experience adversity are more likely to develop chronic pain and anxiety as adults, and this link appears stronger in women. This mouse study asked what brain wiring might carry that risk forward in time.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -648,7 +682,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Children who experience adversity are more likely to develop chronic pain and anxiety as adults, and this link appears stronger in women. This mouse study asked what brain wiring might carry that risk forward in time. Researchers combined an early-life stressor (social isolation) with a later nerve injury and tracked a specific connection between the paraventricular thalamus (a relay hub involved in arousal and threat) and the central amygdala (a region handling fear and the emotional side of pain).</p><p>In female mice, but not males, the two hits combined to strengthen signalling along this pathway, and the pathway became active in anticipation of an unpleasant event rather than only during it. These females showed greater sensitivity to touch and more avoidance behaviour. Using chemogenetics — engineered receptors that let researchers switch neurons on or off with a drug — damping the pathway reversed these behaviours, but only in animals that had experienced both stress and injury. Turning the pathway on artificially produced the symptoms: steady activation caused touch hypersensitivity, while brief bursts caused avoidance. The authors describe this as a hidden, &#39;primed&#39; state created by early stress that stays silent until an injury reveals it.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>It offers a concrete circuit-level explanation for why early adversity can translate into chronic pain and anxiety years later, and why the effect may differ by sex. It also suggests that treatments might need to target the combination of past stress plus current injury, rather than either alone. Studies like this are a reminder that sex differences in pain are biological as well as social.</p>
@@ -657,6 +692,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Paraventricular thalamus:</dt> <dd>A small brain relay region involved in arousal, stress and signalling threat or salience.</dd><dt>Central amygdala:</dt> <dd>An amygdala region that handles fear responses and the emotional, unpleasant aspect of pain.</dd><dt>Chemogenetics:</dt> <dd>A technique where neurons are genetically engineered to carry a custom receptor, so a specific drug can silence or activate just those cells.</dd><dt>Synaptic gain:</dt> <dd>How strongly a connection between neurons amplifies incoming signals; higher gain means a bigger output for the same input.</dd><dt>Mechanical hypersensitivity:</dt> <dd>Exaggerated pain or withdrawal in response to light touch or pressure.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies a female-specific thalamus-to-amygdala circuit in mice through which early-life stress primes vulnerability to chronic pain, offering a mechanism for a known sex difference.</p>
     </div></div>
+    
     <div class="src">Borruto, A. M., Kohlund, T., Rettig, L., Renesse, M. v., Hammer, C. A., Leonhardt, N., Kurpiers, B., Calpe-López, C., Benn, L., Friederich, H., Kuner, T., Spanagel, R., &amp; Wieland, S. (2026). A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress. <em>Science</em>, 394(6826), 864-869. https://doi.org/10.1126/science.adx5757<br><a href="https://doi.org/10.1126/science.adx5757" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -664,7 +700,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="physics" data-editors="1" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1126/science.aee9889" data-headline="Hollow shells with one opening use turbulence to sort and trap particles" data-url="https://doi.org/10.1126/science.aee9889" data-cite="Sabato, M., Chong, S., Li, Y., Xu, Z., Gao, D., Falk, M. J., Sacanna, S., &amp; Irvine, W. T. M. (2026). Quiet within, chaos without: Turbulence shelters drive selective particle capture and release. Science, 394(6826), 884-889. https://doi.org/10.1126/science.aee9889"
-  data-topicname="Physics" data-journal="Science" data-date="Nov 19, 2026"
+  data-topicname="Physics" data-journal="Science" data-date="19 Nov 2026"
   data-report="reports/2026-11-19.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Thermal_Boundary_Layer_Thickness_formed_by_heated_fluid_flow_along_a_plate.jpg/960px-Thermal_Boundary_Layer_Thickness_formed_by_heated_fluid_flow_along_a_plate.jpg"
   data-title="Quiet within, chaos without: Turbulence shelters drive selective particle capture and release" data-year="2026" data-doi="10.1126/science.aee9889" data-acount="8"
   data-authors="Matteo Sabato|Sarah Chong|Yaocheng Li|Zhe Xu|Daqian Gao|Martin J. Falk|Stefano Sacanna|William T. M. Irvine" data-alast="">
@@ -680,8 +716,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Hollow shells with one opening use turbulence to sort and trap particles</h3>
       <p class="lede">Turbulent flow looks random, but its swirls (eddies) pass energy from large scales down to small ones in an organised way that is not in thermal equilibrium.</p>
-      <div class="meta"><span>Science · Nov 19, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 19 Nov 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -692,7 +728,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-11-19&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Quiet within, chaos without: Turbulence shelters drive selective particle capture and release”<br>Published Nov 19, 2026</p>
+    <p class="orig">Original title: “Quiet within, chaos without: Turbulence shelters drive selective particle capture and release”<br>Published 19 Nov 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 19 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Turbulent flow looks random, but its swirls (eddies) pass energy from large scales down to small ones in an organised way that is not in thermal equilibrium. In a gas at equilibrium, basic physics laws prevent you from passively extracting useful work from random molecular motion. The authors asked whether turbulence, which is not bound by those laws, could instead be used to move particles in a chosen direction without pumping any fluid. They designed &#39;turbulence shelters&#39;: hollow shells with a single hole that let in only eddies of certain sizes, so the inside stays calmer than the churning flow outside.</p><p>This difference in how strongly the fluid fluctuates inside versus outside pushed particles in a consistent direction, even though there was no overall net flow of fluid into or out of the shell. Shelters built over a thousandfold range of sizes produced different particle concentrations inside compared with outside. Which particles were captured or released depended on their shape, their inertia (how hard they are to speed up or slow down), random thermal jiggling, and electric charge effects. At the smallest scale, shelters could tell apart particles whose sizes differed by only tens of nanometres, regardless of what the particles were made of.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>The work suggests a new way to filter or sort particles that relies on the shape of a container and the energy already present in turbulent surroundings, rather than on pumps or membranes. Because separation at the microscale depended on size rather than material, it could apply to particles that are chemically similar but slightly different in size.</p>
@@ -701,6 +738,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Turbulence:</dt> <dd>Chaotic fluid motion made of many swirling eddies of different sizes.</dd><dt>Energy cascade:</dt> <dd>The process by which energy in turbulence moves from large eddies to progressively smaller ones.</dd><dt>Nonequilibrium:</dt> <dd>A system with a steady flow of energy through it, so it does not settle into the balanced state that ordinary thermodynamics laws describe.</dd><dt>Turbulence shelter:</dt> <dd>A hollow shell with one opening that admits only some eddy sizes, creating a quieter interior.</dd><dt>Inertia:</dt> <dd>A particle&#39;s resistance to changes in its motion, which depends mainly on its mass.</dd><dt>Zero mean fluid flux:</dt> <dd>No net flow of fluid in or out on average, even though the fluid is moving locally.</dd></dl>
     <h4>Why it was picked</h4><p>Introduces &#39;turbulence shelters&#39; that use geometry to harness turbulent fluctuations for selective particle capture across three orders of magnitude in size, a new design principle for filtration.</p>
     </div></div>
+    
     <div class="src">Sabato, M., Chong, S., Li, Y., Xu, Z., Gao, D., Falk, M. J., Sacanna, S., &amp; Irvine, W. T. M. (2026). Quiet within, chaos without: Turbulence shelters drive selective particle capture and release. <em>Science</em>, 394(6826), 884-889. https://doi.org/10.1126/science.aee9889<br><a href="https://doi.org/10.1126/science.aee9889" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -868,7 +906,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -878,7 +916,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

@@ -7,30 +7,31 @@
 <meta name="description" content="Check whether a research question has already been studied, see the most important related papers and get a review of the question.">
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -65,8 +66,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -160,7 +162,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -176,6 +178,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -185,6 +189,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -217,7 +225,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
@@ -238,14 +246,19 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .samplechip{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.78rem;background:var(--accent-bg);color:var(--accent);margin-bottom:10px}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .examples button{border:1px solid var(--glass-border);background:var(--glass);color:var(--soft);padding:7px 12px;border-radius:999px;font:inherit;font-size:.82rem;cursor:pointer;text-align:left}
-.status{display:flex;gap:12px;align-items:center;margin-top:18px}
+.status{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:18px}.status #status-text{flex:1 1 220px}.status #status-time{font-variant-numeric:tabular-nums;min-width:3ch}
 .spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--accent-bg);border-top-color:var(--accent);animation:spin 1s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .error{margin-top:16px;background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:.92rem}
 .result{display:grid;gap:16px;margin-top:20px}
 .verdict{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.vchip{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.82rem;text-transform:capitalize}
-.v-well{background:var(--warn-bg);color:var(--warn)}.v-partly{background:rgba(59,130,246,.14);color:#2563eb}.v-new{background:var(--ok-bg);color:var(--ok)}
+.vchip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+.vicon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex:none}
+.v-well .vicon{background:currentColor}.v-partly .vicon{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.vfact{color:var(--soft);font-size:.92rem;font-variant-numeric:tabular-nums}
+.coverage ul.b li{color:var(--soft);font-size:.92rem}
+.v-well{background:var(--warn-bg);color:var(--warn)}.v-partly{background:rgba(59,130,246,.14);color:#1d4ed8}.v-new{background:var(--accent-bg);color:var(--accent)}
+html[data-theme=dark] .v-partly{color:#93c5fd}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .v-partly{color:#93c5fd}}
 .score{display:flex;flex-direction:column}.score .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.score .v{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
 .panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 12px}
 .q{display:grid;gap:12px}
@@ -290,7 +303,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
     <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="idea.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="idea.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -299,7 +312,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
     <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="idea.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="idea.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 
@@ -334,7 +347,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
   <p class="small" style="margin:10px 0 0">Without an account: the sample reports only. With a free account: 2 Idea Checks a day on your own questions. Your question is sent to the SciDigest server, to the OpenAlex and Europe PMC paper databases, and to Anthropic's Claude to write the report. Don't include personal or confidential information. <a href="privacy.html">Privacy</a></p>
 </form>
 
-<div class="status hidden" id="status" role="status"><div class="spinner"></div><span id="status-text"></span></div>
+<div class="status hidden" id="status"><div class="spinner" aria-hidden="true"></div><span id="status-text" role="status"></span><span id="status-time" class="small" aria-hidden="true"></span><button type="button" class="secondary" id="cancel">Cancel</button></div>
 <div class="error hidden" id="error" role="alert"></div>
 <div class="result" id="result"></div>
 <section class="panel flat hidden" id="history" style="margin-top:20px"></section>
@@ -491,7 +504,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -501,7 +514,7 @@ ol.steps{margin:0;padding-left:20px}ol.steps li{margin-bottom:6px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "idea", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "idea", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="cite.js" defer></script>
 <script src="app.js" defer></script>
 <script>
@@ -555,9 +568,13 @@ document.addEventListener("DOMContentLoaded",function(){
   function panel(title){var p=el("section","panel flat");if(title)p.appendChild(el("h2",null,title));out.appendChild(p);return p}
   function link(href,text){var a=el("a",null,text);a.href=href;a.target="_blank";a.rel="noopener";return a}
 
-  var steps=["Planning searches…","Searching OpenAlex and Europe PMC…","Reading the most relevant papers…","Reviewing your question…","Writing your report…"],timer;
-  function busy(on,list){go.disabled=on;statusEl.classList.toggle("hidden",!on);clearInterval(timer);
-    if(on){var i=0;statusText.textContent=list[0];timer=setInterval(function(){i=Math.min(i+1,list.length-1);statusText.textContent=list[i]},9000)}}
+  // Honest progress: the server doesn't report its stages, so say what happens and show the time taken.
+  var steps=["Searching OpenAlex and Europe PMC, then writing your report. This usually takes 20 to 60 seconds."],timer,controller=null;
+  var statusTime=document.getElementById("status-time"),cancelBtn=document.getElementById("cancel");
+  function busy(on,list){go.disabled=on;statusEl.classList.toggle("hidden",!on);clearInterval(timer);statusTime.textContent="";
+    cancelBtn.hidden=!controller;
+    if(on){var t0=Date.now();statusText.textContent=list[0];timer=setInterval(function(){statusTime.textContent=Math.round((Date.now()-t0)/1000)+" s"},1000)}}
+  cancelBtn.addEventListener("click",function(){if(controller){controller.abort()}});
   function fail(msg){errEl.textContent=msg;errEl.classList.remove("hidden")}
 
   function paperRow(p,parent){
@@ -572,10 +589,14 @@ document.addEventListener("DOMContentLoaded",function(){
     parent.appendChild(d)}
 
   function renderReport(r){
-    out.innerHTML="";
+    out.innerHTML="";out.dataset.q=r.question||q.value.trim();
+    // The verdict is words + a shape + colour (never colour alone), and never claims "novel": the search only
+    // covers what it retrieved, which the coverage panel below says plainly.
     var top=panel(),v=el("div","verdict"),cls=r.verdict==="already well researched"?"v-well":r.verdict==="partly researched"?"v-partly":"v-new";
-    v.appendChild(el("span","vchip "+cls,r.verdict));
-    [["Novelty",r.novelty_score],["Question quality",r.overall_score]].forEach(function(x){var s=el("div","score");s.appendChild(el("span","l",x[0]));s.appendChild(el("span","v",x[1]+"/10"));v.appendChild(s)});
+    var chip=el("span","vchip "+cls);chip.appendChild(el("span","vicon"));chip.appendChild(document.createTextNode(verdictLabel(r.verdict)));v.appendChild(chip);
+    var close=(r.related||[]).filter(function(p){return p.relevance==="directly addresses it"||p.relevance==="closely related"}).length;
+    v.appendChild(el("span","vfact",close+" closely related paper"+(close===1?"":"s")+" found"));
+    v.appendChild(el("span","vfact","Question "+r.overall_score+"/10"));
     if(r.sample&&!app.signedIn()){top.appendChild(el("span","samplechip","Sample report · checked in advance"))}
     top.appendChild(v);if(r.cached){var cn=el("p","small","Answered from a recent identical check, so it was instant and free.");cn.style.margin="8px 0 0";top.appendChild(cn)}var sm=el("p",null,r.summary);sm.style.margin="12px 0 0";top.appendChild(sm);
 
@@ -604,8 +625,16 @@ document.addEventListener("DOMContentLoaded",function(){
     var ip=panel("Suggested version");ip.appendChild(el("p","improved",r.improved_question));
     var again=el("button","secondary","Check this version");again.type="button";
     again.addEventListener("click",function(){q.value=r.improved_question;window.scrollTo({top:0,behavior:"smooth"});q.dispatchEvent(new Event("input"))});ip.appendChild(again);
-    var s=r.search||{};out.appendChild(el("p","small","Searched "+(s.sources||[]).join(" and ")+" with: "+(s.queries||[]).map(function(x){return "“"+x+"”"}).join(", ")+
-      ". "+(s.papers_considered||0)+" papers reviewed. A search can miss work, so treat “little prior research” as a starting point, not proof. Summaries are AI-written; check the papers themselves."))}
+    // Coverage: what was searched and what the verdict can and can't tell you. Shown right under the verdict.
+    var s=r.search||{},cov=el("section","panel flat coverage");cov.appendChild(el("h2",null,"What was searched"));
+    var cl=el("ul","b");
+    cl.appendChild(el("li",null,(s.sources&&s.sources.length?s.sources.join(" and "):"The paper databases")+", with "+((s.queries||[]).length||"a few")+" search phrases: "+(s.queries||[]).map(function(x){return "“"+x+"”"}).join(", ")+"."));
+    cl.appendChild(el("li",null,(s.papers_considered||0)+" of the best-matching papers were read closely (title and abstract). Full texts weren't read."));
+    if(s.failures&&s.failures.length)cl.appendChild(el("li",null,"One database didn't answer this time, so fewer papers were searched than usual."));
+    cl.appendChild(el("li",null,"A search can miss work that uses different words. “Little prior work found” means nothing turned up in these results, not that nobody has studied it."));
+    cov.appendChild(cl);cov.appendChild(el("p","small","This report was written by AI"+(r.generated_at?" on "+new Date(r.generated_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"")+". Check the papers themselves before relying on it."));
+    out.insertBefore(cov,top.nextSibling)}
+  function verdictLabel(v){return v==="already well researched"?"Well explored":v==="partly researched"?"Partly explored":v?"Little prior work found":""}
 
   var STOP="a an the of in on for to and or with without by from into about is are was were be been does do did can could should would will may might how what which who whom whose why when where whether this that these those it its their there than then as at if not no more most less very".split(" ");
   function keywords(text){var seen={};return text.toLowerCase().replace(/[^a-z0-9\- ]+/g," ").split(/\s+/).filter(function(w){
@@ -650,8 +679,12 @@ document.addEventListener("DOMContentLoaded",function(){
     hist.classList.remove("hidden");hist.appendChild(el("h2",null,"Your recent checks"));
     if(ideas.some(function(i){return i.kw&&i.kw.length}))hist.appendChild(el("p","watch","Watching: new papers in the daily digest that match these ideas get a \u201cYour idea\u201d tag."));
     ideas.slice(0,8).forEach(function(i){var b=el("button","hist");b.type="button";
-      b.appendChild(el("span","hq",i.q));b.appendChild(el("span","hm",(i.verdict||"")+" · novelty "+i.novelty+"/10 · quality "+i.overall+"/10 · "+new Date(i.at).toLocaleDateString()));
-      b.onclick=function(){q.value=i.q;q.dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:"smooth"})};hist.appendChild(b)})}
+      b.appendChild(el("span","hq",i.q));b.appendChild(el("span","hm",[verdictLabel(i.verdict),i.overall?"question "+i.overall+"/10":"",new Date(i.at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})].filter(Boolean).join(" · ")));
+      b.onclick=function(){
+        if(signedOutMode()){app.toast("Sign in to check this idea again.");return}
+        q.value=i.q;q.dispatchEvent(new Event("input"));
+        if(out.dataset.q!==i.q){out.innerHTML="";errEl.classList.add("hidden")}   // don't leave another idea's report on screen
+        window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){q.focus({preventScroll:true})},300)};hist.appendChild(b)})}
   renderHistory();
   form.addEventListener("submit",function(ev){ev.preventDefault();if(signedOutMode()){app.openSettings();return}runCheck(q.value.trim(),false)});
   function runCheck(question,sample){
@@ -663,15 +696,21 @@ document.addEventListener("DOMContentLoaded",function(){
     var headers={"Content-Type":"application/json"},tok=app.token();if(tok)headers["X-App-Token"]=tok;var at=app.authToken();if(at)headers.Authorization="Bearer "+at;
     var payload=sample?{question:question,level:"undergraduate",time:"term"}:
       {question:question,level:levelEl.value,time:timeEl.value,paper:fromPaper?{title:fromPaper.title,url:fromPaper.url,summary:fromPaper.summary}:undefined};
-    fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify(payload)})
+    controller=window.AbortController?new AbortController():null;cancelBtn.hidden=!controller;
+    var cancelled=false;
+    fetch(url+"/check",{method:"POST",headers:headers,body:JSON.stringify(payload),signal:controller?controller.signal:undefined})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){
         if(d.needs_purchase){fail(d.error);var bb=document.createElement("button");bb.className="primary";bb.type="button";bb.textContent="Buy "+d.billing.pack_size+" more checks for "+d.billing.price;bb.style.marginTop="10px";bb.onclick=function(){app.buyChecks(bb)};errEl.appendChild(document.createElement("br"));errEl.appendChild(bb);return null}
         if(d.needs_account){fail(d.error);var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Sign in or create an account";b.style.marginTop="10px";b.onclick=app.openSettings;errEl.appendChild(document.createElement("br"));errEl.appendChild(b);applyAccess();return null}
         throw new Error(d.error||("The idea checker answered with an error ("+r.status+")."))}return d})})
       .then(function(r){if(!r)return;renderReport(r);showQuota(r.quota);
         if(!(r.sample&&!app.signedIn())){app.addIdea({q:question,verdict:r.verdict,novelty:r.novelty_score,overall:r.overall_score,improved:r.improved_question,kw:((r.search&&r.search.queries)||[]).slice(0,4),from:fromPaper&&!sample?fromPaper.headline:undefined,at:Date.now()});renderHistory()}})
-      .catch(function(e){fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check the address in Settings.":e.message)})
-      .then(function(){busy(false);out.scrollIntoView&&out.firstChild&&out.scrollIntoView({behavior:"smooth",block:"start"})})}
+      .catch(function(e){
+        if(e&&e.name==="AbortError"){cancelled=true;app.toast("Check cancelled.");return}
+        fail(e.message==="Failed to fetch"?"Couldn't reach the idea checker. Check your connection and try again.":e.message);
+        var rb=document.createElement("button");rb.className="secondary";rb.type="button";rb.textContent="Try again";rb.style.marginTop="10px";
+        rb.onclick=function(){runCheck(question,sample)};errEl.appendChild(document.createElement("br"));errEl.appendChild(rb)})
+      .then(function(){controller=null;busy(false);if(!cancelled&&out.firstChild&&errEl.classList.contains("hidden"))out.scrollIntoView({behavior:"smooth",block:"start"})})}
 });
 </script>
 </body></html>

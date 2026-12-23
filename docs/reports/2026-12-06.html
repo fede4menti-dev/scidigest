@@ -3,33 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Science Digest</title>
+<title>Sunday 6 December</title>
 <style>
 :root{
-  --bg:#edf1f5;--ink:#0f1419;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
+  --bg:#f3f4f6;--ink:#111418;--soft:#3f4a57;--muted:#5e6977;--line:rgba(15,23,42,.08);
   --accent:#0b6e65;--accent-ink:#fff;--accent-bg:rgba(13,122,112,.12);
   --warn:#94500a;--warn-bg:rgba(245,158,11,.16);--ok:#11602f;--ok-bg:rgba(34,197,94,.15);--ph:rgba(15,23,42,.06);
-  --glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.82);--glass-border:rgba(255,255,255,.7);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 10px 30px rgba(30,41,59,.08);
-  --blur:saturate(180%) blur(22px);
-  --glow1:rgba(45,212,191,.38);--glow2:rgba(167,139,250,.32);--glow3:rgba(251,191,36,.22);--glow4:rgba(56,189,248,.26);
+  --glass:rgba(255,255,255,.86);--glass-strong:#fff;--glass-border:rgba(15,23,42,.08);
+  --glass-shadow:0 1px 2px rgba(15,23,42,.05);
+  --blur:saturate(140%) blur(12px);
+  --glow1:rgba(45,212,191,.10);--glow2:rgba(167,139,250,.07);--glow3:rgba(251,191,36,.05);--glow4:rgba(56,189,248,.07);
   --shadow:0 20px 60px rgba(15,23,42,.22);
+  --read-font:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6);}}
 :root[data-theme="dark"]{
-  --bg:#080a0d;--ink:#eef1f4;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
+  --bg:#111317;--ink:#e7e9ec;--soft:#c0c7d0;--muted:#8b94a0;--line:rgba(255,255,255,.08);
   --accent:#5eead4;--accent-ink:#04201c;--accent-bg:rgba(94,234,212,.14);
   --warn:#fbbf24;--warn-bg:rgba(251,191,36,.14);--ok:#86efac;--ok-bg:rgba(134,239,172,.12);--ph:rgba(255,255,255,.05);
-  --glass:rgba(24,28,34,.55);--glass-strong:rgba(22,26,32,.86);--glass-border:rgba(255,255,255,.10);
-  --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow1:rgba(20,184,166,.24);--glow2:rgba(139,92,246,.24);--glow3:rgba(245,158,11,.10);--glow4:rgba(14,165,233,.18);
+  --glass:rgba(28,31,37,.92);--glass-strong:#1c1f25;--glass-border:rgba(255,255,255,.08);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.3);
+  --glow1:rgba(20,184,166,.07);--glow2:rgba(139,92,246,.05);--glow3:rgba(245,158,11,.03);--glow4:rgba(14,165,233,.05);
   --shadow:0 20px 60px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{background:var(--bg);font-size:16px}
@@ -64,8 +65,9 @@ a{color:var(--accent)}
 @media (min-width:760px){.navpill{display:inline-flex}.tabbar{display:none!important}}
 /* mobile tab bar */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:0;padding:5px;border-radius:26px;width:min(440px,calc(100vw - 20px))}
-.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.64rem;font-weight:600;text-decoration:none;cursor:pointer}
+.tabbar a,.tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:10.5px;line-height:1.3;font-weight:600;text-decoration:none;cursor:pointer}
 .tabbar svg{width:22px;height:22px}
+.tl-short{display:none}@media (max-width:359px){.tabbar .tl-long{display:none}.tabbar .tl-short{display:inline}}
 .tabbar [aria-current=page]{color:var(--accent);background:var(--accent-bg)}
 .getapp{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px;border:0;border-radius:999px;padding:8px 14px;
   background:var(--accent);color:var(--accent-ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -159,7 +161,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}.opt:active{transform:scale(.99)}
 .opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
 .field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -175,6 +177,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
 @media (min-width:760px){.toast{bottom:28px}}
+.toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
+.toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
@@ -184,6 +188,10 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .sitefoot a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;border-radius:10px}.sitefoot a:hover{color:var(--ink);text-decoration:underline}
 .sitefoot p{margin:0;max-width:720px}
 .notice{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:9;width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;font-size:.88rem;color:var(--ink)}
+.notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
+dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
+dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+.copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .notice .linkbtn{background:none;color:var(--soft);font-weight:500;padding:8px 4px}
@@ -191,20 +199,20 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--soft)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
-<meta name="description" content="Sunday, December 6, 2026 · 21 papers chosen from 498 recent research articles in 38 journals. Top pick: New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects">
+<meta name="description" content="21 papers chosen from 498 recent research articles in 38 journals. Top pick: New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects">
 <link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-12-06.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
-<meta property="og:title" content="Daily Science Digest, Sunday, December 6, 2026 · SciDigest">
-<meta property="og:description" content="Sunday, December 6, 2026 · 21 papers chosen from 498 recent research articles in 38 journals. Top pick: New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects">
+<meta property="og:title" content="Daily digest, Sunday 6 December 2026 · SciDigest">
+<meta property="og:description" content="21 papers chosen from 498 recent research articles in 38 journals. Top pick: New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects">
 <meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-12-06.html">
 <meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Daily Science Digest, Sunday, December 6, 2026 · SciDigest">
-<meta name="twitter:description" content="Sunday, December 6, 2026 · 21 papers chosen from 498 recent research articles in 38 journals. Top pick: New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects">
+<meta name="twitter:title" content="Daily digest, Sunday 6 December 2026 · SciDigest">
+<meta name="twitter:description" content="21 papers chosen from 498 recent research articles in 38 journals. Top pick: New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects">
 <meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -216,7 +224,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 <meta name="theme-color" content="#0f766e">
 <script>
 /* Images: retry once after a short pause (Wikimedia sometimes refuses a burst of requests), then fall back to the placeholder. */
-function sdImgErr(img){if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else if(img.parentNode){img.parentNode.removeChild(img)}}
+function sdImgErr(img){img.style.visibility="hidden";if(!img.dataset.retry){img.dataset.retry="1";var s=img.src;img.onload=function(){img.style.visibility=""};setTimeout(function(){img.src=s+(s.indexOf("?")<0?"?":"&")+"retry=1"},1800)}else{var c=img.closest&&img.closest("article.card"),cr=c&&c.querySelector(".credit");if(cr)cr.hidden=true;if(img.parentNode)img.parentNode.removeChild(img)}}
 </script>
 <style>
 h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.025em;margin:4px 0 6px}
@@ -258,6 +266,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -270,6 +283,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -280,7 +296,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -300,7 +316,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -314,7 +335,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
     <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
   </nav>
 </header>
@@ -323,14 +344,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Home</a>
     <a href="../search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</a>
     <a href="../saved.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Saved</a>
-    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>Idea Check</a>
+    <a href="../idea.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span class="tl-long">Idea Check</span><span class="tl-short" aria-hidden="true">Ideas</span></a>
   <button type="button" data-open-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
 </nav>
 <nav aria-label="Breadcrumb"><a class="back" href="../index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>All digests</a></nav>
 <main id="main">
 <header class="page-head">
-  <h1>Daily Science Digest</h1>
-  <div class="sub">Sunday, December 6, 2026 · 21 papers chosen from 498 recent research articles in 38 journals</div>
+  <h1>Sunday 6 December</h1>
+  <div class="sub">21 papers chosen from 498 recent research articles in 38 journals</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   
   
 </header>
@@ -356,7 +378,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <div class="grid editors-grid">
 <article class="card tap" id="p1" data-topic="clinical" data-editors="1" data-rank="1" data-score="9"
   data-key="https://doi.org/10.1016/S0140-6736(26)02337-8" data-headline="New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects" data-url="https://doi.org/10.1016/S0140-6736(26)02337-8" data-cite="Li, Z., Huang, Z., Liu, Y., Xie, S., Wang, H., Wu, J., Huang, S., Ji, Y., Liu, Y., Cui, W., Luo, H., Wang, Y., Liu, H., Su, X., Guo, W., Li, Q., Fang, Y., Chu, Q., Hu, J., ... Lu, S. (2026). SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China. The Lancet. https://doi.org/10.1016/S0140-6736(26)02337-8"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 4, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p1" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Lung_abscess_-_CT_scan_%287471756882%29.jpg/500px-Lung_abscess_-_CT_scan_%287471756882%29.jpg"
   data-title="SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China" data-year="2026" data-doi="10.1016/S0140-6736(26)02337-8" data-acount="53"
   data-authors="Ziming Li|Zhangzhou Huang|Yutao Liu|Shaonan Xie|Haiyong Wang|Jingxun Wu|Siyuan Huang|Yinghua Ji|Yu Liu|Wei Cui|Hui Luo|Yongsheng Wang|Haifeng Liu|Xiaomei Su|Wei Guo|Qingfeng Li|Yong Fang|Qian Chu|Jinlong Hu|Zhongmin Zhang" data-alast="Shun Lu">
@@ -372,8 +394,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects</h3>
       <p class="lede">Some lung cancers are driven by changes in a gene called EGFR. Drugs called EGFR inhibitors work for a while, but the cancer eventually grows again.</p>
-      <div class="meta"><span>The Lancet · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -384,7 +406,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Some lung cancers are driven by changes in a gene called EGFR. Drugs called EGFR inhibitors work for a while, but the cancer eventually grows again. This phase 3 trial in China asked whether a new drug, SYS6010, does better than standard chemotherapy after that happens. SYS6010 is an antibody-drug conjugate: an antibody that targets EGFR, linked to a cell-killing drug.</p><p>At 65 hospitals, 399 adults were randomly assigned to SYS6010 or pemetrexed plus platinum chemotherapy, with both groups knowing which they got. In this planned interim analysis, with follow-up of about 8 months, cancer took longer to grow on SYS6010 (median 10.1 months) than on chemotherapy (5.7 months), as judged by a blinded review panel. The risk of progression or death was about 64% lower with SYS6010. Serious side effects (grade 3 or worse) were more common with SYS6010 (65% vs 34%), mostly low counts of white blood cells and platelets. One treatment-related death occurred, in the chemotherapy group.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>People whose EGFR-mutated lung cancer stops responding to targeted pills have limited options, and chemotherapy is a common next step. This trial suggests an antibody-drug conjugate could hold the cancer back for longer, giving doctors a possible new choice.</p>
@@ -393,6 +416,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Antibody-drug conjugate:</dt> <dd>A medicine that uses an antibody to find cancer cells and deliver a toxic drug directly to them.</dd><dt>EGFR tyrosine kinase inhibitor (TKI):</dt> <dd>A pill that blocks the EGFR protein, which drives growth in some lung cancers.</dd><dt>Progression-free survival:</dt> <dd>The length of time a patient lives without the cancer getting worse.</dd><dt>Hazard ratio:</dt> <dd>A measure comparing risk between groups over time; 0.36 means about a third of the risk of progression or death.</dd><dt>Neutropenia:</dt> <dd>A low level of neutrophils, white blood cells that fight infection.</dd></dl>
     <h4>Why it was picked</h4><p>A randomised phase 3 trial of an EGFR-targeting antibody-drug conjugate against chemotherapy in EGFR-TKI-resistant lung cancer, which has few options after resistance develops.</p>
     </div></div>
+    
     <div class="src">Li, Z., Huang, Z., Liu, Y., Xie, S., Wang, H., Wu, J., Huang, S., Ji, Y., Liu, Y., Cui, W., Luo, H., Wang, Y., Liu, H., Su, X., Guo, W., Li, Q., Fang, Y., Chu, Q., Hu, J., ... Lu, S. (2026). SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02337-8<br><a href="https://doi.org/10.1016/S0140-6736(26)02337-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -400,7 +424,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p2" data-topic="cell_molecular" data-editors="1" data-rank="2" data-score="9"
   data-key="https://doi.org/10.1016/j.cell.2026.11.010" data-headline="Human centromeres stay in place across generations but change their chemical tags when cells are reprogrammed" data-url="https://doi.org/10.1016/j.cell.2026.11.010" data-cite="Dong, S., Xing, X., Cechova, M., Loucks, H., Vijayalingam, S., Neilson, A., Sentmanat, M., Zhang, L., Tufan, T., Markovic, C., Macias-Velasco, J. F., Seng, C., Liu, T., Dong, Z., Miao, B., Zhang, W., Tomlinson, C., Schmidt, H., Shang, R., ... Wang, T. (2026). Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres. Cell. https://doi.org/10.1016/j.cell.2026.11.010"
-  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 4, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p2" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Philadelphia_chromosome_detection.jpg/500px-Philadelphia_chromosome_detection.jpg"
   data-title="Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres" data-year="2026" data-doi="10.1016/j.cell.2026.11.010" data-acount="30"
   data-authors="Shihua Dong|Xiaoyun Xing|Monika Cechova|Hailey Loucks|Selvamani Vijayalingam|Amber Neilson|Monica Sentmanat|Ling Zhang|Turan Tufan|Christopher Markovic|Juan F. Macias-Velasco|Chanrung Seng|Tianjie Liu|Zheng Dong|Benpeng Miao|Wenjin Zhang|Chad Tomlinson|Heather Schmidt|Renjie Shang|Edward A. Belter Jr" data-alast="Ting Wang">
@@ -416,8 +440,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Human centromeres stay in place across generations but change their chemical tags when cells are reprogrammed</h3>
       <p class="lede">Centromeres are the chromosome regions that let cells pull copies of each chromosome apart during division. They are made of long repeating DNA, so they have been very hard to read and study.</p>
-      <div class="meta"><span>Cell · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="AI-estimated significance 9/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 9 out of 10" title="How significant the AI judged this paper: 9/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -428,7 +452,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Centromeres are the chromosome regions that let cells pull copies of each chromosome apart during division. They are made of long repeating DNA, so they have been very hard to read and study. The researchers used complete, gap-free genome sequences of both chromosome sets from a three-generation family. They paired these with long-read measurements of chemical marks on DNA and chromatin in blood cells, in stem cells made from them (iPSCs), and in cells grown from those stem cells.</p><p>A small region inside each centromere, called the centromeric dip region (CDR), has low DNA methylation and marks where the centromere&#39;s core protein sits. The CDRs stayed in the same positions, yet their marks changed a lot. Turning blood cells into stem cells weakened the low-methylation pattern of the CDRs. Growing the stem cells into other cell types restored it, along with open chromatin, nucleosome layout and the centromere protein CENP-A. These changes did not depend much on the state of the X chromosome. New DNA changes arising in the stem cells were common in the repeat DNA around centromeres but rare in the functional core.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>The work shows that centromere position is stable while its chemical marking is flexible. It also offers a method to follow each parent&#39;s copy of the centromere separately. This could help researchers understand how centromeres stay working through inheritance and cell reprogramming, and why their DNA is protected.</p>
@@ -437,6 +462,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Centromere:</dt> <dd>The chromosome region that attaches to the machinery pulling copies apart during cell division.</dd><dt>Telomere-to-telomere (T2T) assembly:</dt> <dd>A complete genome sequence from one chromosome end to the other, with no gaps, including repetitive regions.</dd><dt>Centromeric dip region (CDR):</dt> <dd>A short stretch within the centromere where DNA methylation is low, linked to where the centromere is defined.</dd><dt>iPSC:</dt> <dd>Induced pluripotent stem cell: an adult cell reprogrammed to a stem-cell-like state that can become many cell types.</dd><dt>CENP-A:</dt> <dd>A special histone protein that marks the functional centromere.</dd><dt>DNA methylation:</dt> <dd>A chemical tag on DNA that can change how the DNA is packaged and used.</dd></dl>
     <h4>Why it was picked</h4><p>Telomere-to-telomere assemblies from a three-generation pedigree show how human centromeres stay stable across inheritance yet change epigenetically during cell-fate transitions.</p>
     </div></div>
+    
     <div class="src">Dong, S., Xing, X., Cechova, M., Loucks, H., Vijayalingam, S., Neilson, A., Sentmanat, M., Zhang, L., Tufan, T., Markovic, C., Macias-Velasco, J. F., Seng, C., Liu, T., Dong, Z., Miao, B., Zhang, W., Tomlinson, C., Schmidt, H., Shang, R., ... Wang, T. (2026). Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.010<br><a href="https://doi.org/10.1016/j.cell.2026.11.010" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.010" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -444,7 +470,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p3" data-topic="cell_molecular" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1016/j.cell.2026.11.016" data-headline="Nine parallel gene-knockout screens reveal many new human genes that flu viruses need" data-url="https://doi.org/10.1016/j.cell.2026.11.016" data-cite="Rao, V. N., Trimarco, J. D., Leonard, R. A., Spurrier, M. A., Skavicus, S., Beruvides, S. L., Luo, Z., Yousefi, M., Ooi, Y. S., Wang, L., Ko, D. C., &amp; Heaton, N. S. (2026). A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening. Cell. https://doi.org/10.1016/j.cell.2026.11.016"
-  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="Dec 4, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Cell" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Influenza_Virus.jpg/960px-Influenza_Virus.jpg"
   data-title="A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening" data-year="2026" data-doi="10.1016/j.cell.2026.11.016" data-acount="12"
   data-authors="Vishwas N. Rao|Joseph D. Trimarco|Rebecca A. Leonard|M. Ariel Spurrier|Samantha Skavicus|Steven L. Beruvides|Zhaochen Luo|Meisam Yousefi|Yaw Shin Ooi|Liuyang Wang|Dennis C. Ko|Nicholas S. Heaton" data-alast="">
@@ -460,8 +486,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Nine parallel gene-knockout screens reveal many new human genes that flu viruses need</h3>
       <p class="lede">Flu viruses cannot copy themselves alone. They borrow machinery from the cells they infect.</p>
-      <div class="meta"><span>Cell · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -472,7 +498,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Flu viruses cannot copy themselves alone. They borrow machinery from the cells they infect. Earlier genome-wide screens tried to find which human genes the virus needs, but their lists overlapped very little, so it was unclear which genes truly matter. The researchers asked whether running many screens side by side, under the same conditions, would give a clearer and more consistent picture.</p><p>They ran nine whole-genome CRISPR screens in parallel, each using a different flu strain. CRISPR-Cas9 was used to switch off human genes one at a time, to see which losses make cells resist infection. They confirmed dozens of host factors not reported before, and because the screens were run together, they could compare how much each factor mattered across strains and subtypes. A follow-up study of one gene, RPRD1B, showed it helps regulate the innate immune response. Finally, they combined their data with earlier flu CRISPR screens to build a large meta-analysis of predicted and confirmed host dependencies.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Knowing which human genes flu relies on gives researchers a shared, more reliable list to study how the virus replicates and causes disease. It could also point to targets for drugs that act on the host rather than the virus, which may be harder for flu to evade by mutating.</p>
@@ -481,6 +508,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>CRISPR-Cas9 screen:</dt> <dd>An experiment that switches off genes across the genome, one per cell, to see which ones affect a trait such as surviving infection.</dd><dt>Host-dependency factor:</dt> <dd>A gene or protein of the host cell that a virus needs in order to replicate.</dd><dt>Innate immune response:</dt> <dd>The body&#39;s fast, general first defense against infection, which does not target a specific germ.</dd><dt>Meta-analysis:</dt> <dd>A combined analysis of results from many separate studies to find patterns that hold across them.</dd><dt>Host-directed antiviral:</dt> <dd>A treatment that targets the host cell&#39;s machinery instead of the virus itself.</dd></dl>
     <h4>Why it was picked</h4><p>Nine parallel CRISPR screens with diverse influenza strains give a validated atlas of shared and strain-specific host factors, resolving earlier inconsistent screens.</p>
     </div></div>
+    
     <div class="src">Rao, V. N., Trimarco, J. D., Leonard, R. A., Spurrier, M. A., Skavicus, S., Beruvides, S. L., Luo, Z., Yousefi, M., Ooi, Y. S., Wang, L., Ko, D. C., &amp; Heaton, N. S. (2026). A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.016<br><a href="https://doi.org/10.1016/j.cell.2026.11.016" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/j.cell.2026.11.016" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -488,7 +516,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p4" data-topic="chemistry" data-editors="1" data-rank="4" data-score="8"
   data-key="https://doi.org/10.1038/s41586-026-11500-9" data-headline="Light can move a pyridine&#39;s nitrogen atom, rearranging its ring substituents" data-url="https://doi.org/10.1038/s41586-026-11500-9" data-cite="Regli, C. C., Pinard, C., Arpa, E., Grimm, J. A. A., &amp; Leonori, D. (2026). Photochemical isomerization of alkyl pyridines. Nature. https://doi.org/10.1038/s41586-026-11500-9"
-  data-topicname="Chemistry" data-journal="Nature" data-date="Dec 3, 2026"
+  data-topicname="Chemistry" data-journal="Nature" data-date="3 Dec 2026"
   data-report="reports/2026-12-06.html#p4" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Graduated_chemical_glassware_%28Alessandri_1895.2%29.png/500px-Graduated_chemical_glassware_%28Alessandri_1895.2%29.png"
   data-title="Photochemical isomerization of alkyl pyridines" data-year="2026" data-doi="10.1038/s41586-026-11500-9" data-acount="5"
   data-authors="Colin C. Regli|Camille Pinard|Enrique Arpa|Joyce A. A. Grimm|Daniele Leonori" data-alast="">
@@ -504,8 +532,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Light can move a pyridine&#39;s nitrogen atom, rearranging its ring substituents</h3>
       <p class="lede">Pyridines are six-membered rings of five carbons and one nitrogen, found in many drugs and chemicals. Chemists normally set where groups sit on the ring either while building it or by modifying a ready-made ring.</p>
-      <div class="meta"><span>Nature · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -516,7 +544,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Photochemical isomerization of alkyl pyridines”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “Photochemical isomerization of alkyl pyridines”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Pyridines are six-membered rings of five carbons and one nitrogen, found in many drugs and chemicals. Chemists normally set where groups sit on the ring either while building it or by modifying a ready-made ring. Turning one positional isomer (same atoms, different arrangement) directly into another has barely been tried, because it needs reactive intermediates that can reshuffle the ring in a controlled direction.</p><p>The authors treated pyridines carrying alkyl groups (carbon chains) with acid and then shone light on them. The light made the ring shrink into strained two-ring cations containing nitrogen (aziridinium ions). These rearranged and then reopened into a different pyridine isomer, effectively shifting the nitrogen relative to the substituents. Experiments and calculations point to a pathway through aza-benzvalenium intermediates, with the final product set by the energy barriers for reopening the ring. When the 3 and 5 positions held alkyl groups of different sizes, the reaction strongly moved the smaller group next to the nitrogen.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>This gives chemists a new way to make pyridine substitution patterns that are hard to reach with standard methods. Being able to rearrange an existing pyridine, rather than rebuilding it, could simplify making related compounds. It also shows that excited-state (light-driven) and ground-state behaviour of pyridinium ions complement each other.</p>
@@ -525,6 +554,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Pyridine:</dt> <dd>A six-membered aromatic ring made of five carbons and one nitrogen.</dd><dt>Constitutional isomer:</dt> <dd>A compound with the same atoms as another but connected in a different arrangement.</dd><dt>Aziridinium ion:</dt> <dd>A strained, positively charged three-membered ring containing nitrogen.</dd><dt>Cycloreversion:</dt> <dd>A ring-opening step that breaks a ring back into a different structure; its energy barrier affects which product forms.</dd><dt>Pyridinium:</dt> <dd>A pyridine that has picked up a proton and carries a positive charge.</dd></dl>
     <h4>Why it was picked</h4><p>Photochemical conversion of one alkyl pyridine isomer directly into another is a new strategy for editing aromatic ring substitution patterns.</p>
     </div></div>
+    
     <div class="src">Regli, C. C., Pinard, C., Arpa, E., Grimm, J. A. A., &amp; Leonori, D. (2026). Photochemical isomerization of alkyl pyridines. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11500-9<br><a href="https://doi.org/10.1038/s41586-026-11500-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -532,7 +562,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p5" data-topic="therapeutics" data-editors="1" data-rank="5" data-score="8"
   data-key="https://doi.org/10.1016/S0140-6736(26)01764-2" data-headline="Ketamine during surgery did not clearly prevent long-lasting pain, and it caused more side-effects" data-url="https://doi.org/10.1016/S0140-6736(26)01764-2" data-cite="Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S. A., Evered, L., Sidiropoulos, S., Phillips, N., Silva, A. D., Braat, S., Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S., Evered, L., Sidiropoulos, S., ... Olliff, S. (2026). Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)01764-2"
-  data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="Dec 3, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="The Lancet" data-date="3 Dec 2026"
   data-report="reports/2026-12-06.html#p5" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Operating_theatre.jpg/960px-Operating_theatre.jpg"
   data-title="Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial" data-year="2026" data-doi="10.1016/S0140-6736(26)01764-2" data-acount="137"
   data-authors="Philip J Peyton|Kate Leslie|David A Story|Paul S Myles|Matthew T V Chan|Stephan A Schug|Lisbeth Evered|Sofia Sidiropoulos|Nadine Phillips|Anurika De Silva|Sabine Braat|Philip J Peyton|Kate Leslie|David A Story|Paul S Myles|Matthew T V Chan|Stephan Schug|Lisbeth Evered|Sofia Sidiropoulos|Nadine Phillips" data-alast="Sue Olliff">
@@ -548,8 +578,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Ketamine during surgery did not clearly prevent long-lasting pain, and it caused more side-effects</h3>
       <p class="lede">Some patients keep having pain for months after major surgery. Earlier small studies hinted that ketamine, an anaesthetic and painkiller already used during operations, might stop short-term pain from turning into long-term pain.</p>
-      <div class="meta"><span>The Lancet · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -560,7 +590,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Some patients keep having pain for months after major surgery. Earlier small studies hinted that ketamine, an anaesthetic and painkiller already used during operations, might stop short-term pain from turning into long-term pain. The ROCKet team tested this in a large trial across 36 hospitals in Australia, New Zealand and Hong Kong. About 4,800 adults having major surgery (such as abdominal, chest, joint or spine operations) were randomly given either ketamine through a drip, starting before the first cut and continuing for up to 72 hours, or a salt-water placebo. Neither patients nor staff knew who got which.</p><p>Three months later, pain in the surgical area (or death) was found in 22.6% of the ketamine group and 24.6% of the placebo group. That gap was small and not statistically significant, so chance could explain it. Moderate or severe pain showed a similar, also non-significant, difference (14.9% vs 16.4%). Side-effects such as unusual or unpleasant mental sensations were about twice as common with ketamine (28.0% vs 13.0%), and clinicians stopped the infusion early in 17.0% of ketamine patients versus 7.6% of placebo patients. Serious complications, readmissions and reoperations did not differ clearly between groups.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>Ketamine is widely used around surgery, and some doctors hoped it would also cut the risk of lasting pain. This large, well-controlled trial suggests it does not reliably do so, which helps clinicians weigh benefits against its side-effects. It also shows how small trials can look more promising than a larger one confirms.</p>
@@ -569,6 +600,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Chronic post-surgical pain:</dt> <dd>Pain in the area of an operation that continues for months after the surgery, well beyond normal healing.</dd><dt>Ketamine:</dt> <dd>A drug that blocks a type of nerve receptor (NMDA) and is used for anaesthesia and pain relief.</dd><dt>Psychomimetic side-effects:</dt> <dd>Unwanted effects that mimic mental disturbances, such as hallucinations or feeling detached.</dd><dt>Placebo-controlled randomised trial:</dt> <dd>A study where people are assigned by chance to the real drug or a dummy treatment, so the two groups can be compared fairly.</dd><dt>Risk ratio:</dt> <dd>The risk in one group divided by the risk in another; 1 means no difference, below 1 means lower risk.</dd></dl>
     <h4>Why it was picked</h4><p>A multicentre randomised trial tests whether ketamine prevents chronic post-surgical pain, a common problem, using a widely available essential medicine.</p>
     </div></div>
+    
     <div class="src">Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S. A., Evered, L., Sidiropoulos, S., Phillips, N., Silva, A. D., Braat, S., Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S., Evered, L., Sidiropoulos, S., ... Olliff, S. (2026). Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01764-2<br><a href="https://doi.org/10.1016/S0140-6736(26)01764-2" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/s0140-6736(26)01764-2" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -576,7 +608,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p6" data-topic="organismal" data-editors="1" data-rank="6" data-score="8"
   data-key="https://doi.org/10.1126/science.aeh1762" data-headline="A brain pathway in rats helps them update guesses about hidden reward states" data-url="https://doi.org/10.1126/science.aeh1762" data-cite="DeMaegd, M. L., Hocker, D., Gurnani, H., Adler-Wachter, M., Schindler, J., Schiereck, S. S., Savin, C., &amp; Constantinople, C. M. (2026). A corticostriatal circuit updates subjective beliefs about latent task states. Science, 394(6828), eaeh1762. https://doi.org/10.1126/science.aeh1762"
-  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/2026-12-06.html#p6" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Arc_%28Activity-regulated_cytoskeleton-associated_protein%29_5%E2%80%99_UTR_mRNA_01.jpg/500px-Arc_%28Activity-regulated_cytoskeleton-associated_protein%29_5%E2%80%99_UTR_mRNA_01.jpg"
   data-title="A corticostriatal circuit updates subjective beliefs about latent task states" data-year="2026" data-doi="10.1126/science.aeh1762" data-acount="8"
   data-authors="Margaret L. DeMaegd|David Hocker|Harsha Gurnani|Mitzi Adler-Wachter|Jonathan Schindler|Shannon S. Schiereck|Cristina Savin|Christine M. Constantinople" data-alast="">
@@ -592,8 +624,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A brain pathway in rats helps them update guesses about hidden reward states</h3>
       <p class="lede">Animals often have to guess about things they cannot see directly, such as which of two hidden situations is currently paying out rewards. The researchers asked how brain circuits hold and revise those guesses.</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="AI-estimated significance 8/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 8 out of 10" title="How significant the AI judged this paper: 8/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -604,7 +636,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A corticostriatal circuit updates subjective beliefs about latent task states”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “A corticostriatal circuit updates subjective beliefs about latent task states”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Animals often have to guess about things they cannot see directly, such as which of two hidden situations is currently paying out rewards. The researchers asked how brain circuits hold and revise those guesses. They worked with rats doing a task in which the reward state was hidden and had to be inferred from experience.</p><p>They recorded and stimulated neurons in the orbitofrontal cortex (a front brain region involved in decisions) that send signals to one part of the caudate putamen, a deep brain area. These neurons carried the rat&#39;s belief about the hidden state while it was deciding. When the reward arrived, they carried evidence for revising that belief. Interfering with this pathway at the time of updating disrupted the rats&#39; behavior and the hidden-state signals in the orbitofrontal cortex on later trials.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Much of everyday decision-making depends on guessing hidden states of the world and revising those guesses. This work points to a specific brain circuit that may do this job, at least in rats. It could guide research into conditions where updating beliefs goes wrong.</p>
@@ -613,6 +646,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Latent task state:</dt> <dd>A hidden condition of the task that cannot be observed directly and must be inferred, such as which reward rule is currently active.</dd><dt>Orbitofrontal cortex (OFC):</dt> <dd>A region at the front of the brain involved in evaluating options and making decisions.</dd><dt>Caudate putamen:</dt> <dd>A deep brain structure involved in action selection and learning; in this study, different sub-regions (CPi and CPr) were targeted.</dd><dt>Projection-specific perturbation:</dt> <dd>Disrupting only the neurons that send signals along one particular pathway, leaving other neurons alone.</dd></dl>
     <h4>Why it was picked</h4><p>Recording and perturbation in rats identify an orbitofrontal-to-striatum circuit that represents and updates beliefs about hidden task states.</p>
     </div></div>
+    
     <div class="src">DeMaegd, M. L., Hocker, D., Gurnani, H., Adler-Wachter, M., Schindler, J., Schiereck, S. S., Savin, C., &amp; Constantinople, C. M. (2026). A corticostriatal circuit updates subjective beliefs about latent task states. <em>Science</em>, 394(6828), eaeh1762. https://doi.org/10.1126/science.aeh1762<br><a href="https://doi.org/10.1126/science.aeh1762" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2026.03.12.711369" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -621,10 +655,10 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
   <h2 class="by-topic">More by topic</h2>
   <section class="topic-section"><div class="grid">
 <article class="card tap" id="p9" data-topic="physics" data-editors="0" data-rank="9" data-score="7"
-  data-key="https://doi.org/10.1103/gl6b-2lbg" data-headline="Quarks and gluons in a lead nucleus&#39;s outer nucleons look less altered than those deeper inside" data-url="https://doi.org/10.1103/gl6b-2lbg" data-cite="Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector. Physical Review Letters, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg"
-  data-topicname="Physics" data-journal="Physical Review Letters" data-date="Dec 3, 2026"
+  data-key="https://doi.org/10.1103/gl6b-2lbg" data-headline="Quarks and gluons in a lead nucleus&#39;s outer nucleons look less altered than those deeper inside" data-url="https://doi.org/10.1103/gl6b-2lbg" data-cite="Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear Pb+Pb Collisions with the ATLAS Detector. Physical Review Letters, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg"
+  data-topicname="Physics" data-journal="Physical Review Letters" data-date="3 Dec 2026"
   data-report="reports/2026-12-06.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Particle_detector_in_revision.jpg/960px-Particle_detector_in_revision.jpg"
-  data-title="Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector" data-year="2026" data-doi="10.1103/gl6b-2lbg" data-acount="2928"
+  data-title="Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear Pb+Pb Collisions with the ATLAS Detector" data-year="2026" data-doi="10.1103/gl6b-2lbg" data-acount="2928"
   data-authors="G. Aad|E. Aakvaag|B. Abbott|S. Abdelhameed|K. Abeling|N. J. Abicht|S. H. Abidi|M. Aboelela|A. Aboulhorma|H. Abramowicz|Y. Abulaiti|B. S. Acharya|A. Ackermann|C. Adam Bourdarios|L. Adamczyk|S. V. Addepalli|M. J. Addison|J. Adelman|A. Adiguzel|T. Adye" data-alast="ATLAS Publications Committee">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
@@ -638,8 +672,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Quarks and gluons in a lead nucleus&#39;s outer nucleons look less altered than those deeper inside</h3>
       <p class="lede">Protons and neutrons inside a big nucleus like lead behave a bit differently from free ones: the share of momentum carried by their inner constituents (quarks and gluons, called partons) is modified.</p>
-      <div class="meta"><span>Physical Review Letters · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Physical Review Letters · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -650,7 +684,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear Pb+Pb Collisions with the ATLAS Detector”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Protons and neutrons inside a big nucleus like lead behave a bit differently from free ones: the share of momentum carried by their inner constituents (quarks and gluons, called partons) is modified. The question here is whether that modification depends on where a nucleon sits in the nucleus, near the centre or toward the edge.</p><p>The ATLAS team used lead-lead collisions at the LHC where the nuclei pass close by without touching. One nucleus emits a photon that hits the other, and the collision produces sprays of particles called jets. The researchers split these events by whether neutrons flew out along the beam direction, which hints at how far from the centre the photon struck. Events with no neutron emission, thought to probe outer nucleons, had a different shape in the distribution of parton momentum fractions than events with neutrons, with a significance of 6.0 sigma. The outer-nucleon pattern matches parton distributions without the usual nuclear modifications.<sup><a href="#ref9">[9]</a></sup></p>
     <h4>Why it matters</h4><p>It gives direct experimental evidence that nuclear modifications of partons depend on the radial position of a nucleon within the nucleus. That helps refine models of nuclear structure and of how partons behave in heavy-ion collisions.</p>
@@ -659,14 +694,15 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Ultraperipheral collision:</dt> <dd>A collision in which two nuclei pass each other without touching, so one interacts mainly through the photon it emits.</dd><dt>Parton distribution:</dt> <dd>A description of how the momentum of a proton or neutron is shared among its quarks and gluons.</dd><dt>Impact parameter:</dt> <dd>How far from the centre of the target nucleus an interaction happens.</dd><dt>Jet:</dt> <dd>A narrow spray of particles produced when a quark or gluon is knocked out in a high-energy collision.</dd><dt>Significance (sigma):</dt> <dd>A measure of how unlikely a result is to be a chance fluctuation; 6.0 sigma is very strong.</dd></dl>
     <h4>Why it was picked</h4><p>ATLAS reports observation of position-dependent modifications of nuclear parton distributions in photonuclear Pb+Pb collisions, a result about nuclear structure.</p>
     </div></div>
-    <div class="src">Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector. <em>Physical Review Letters</em>, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg<br><a href="https://doi.org/10.1103/gl6b-2lbg" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1103/gl6b-2lbg" target="_blank" rel="noopener">Free to read: Published version</a></div>
+    
+    <div class="src">Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear Pb+Pb Collisions with the ATLAS Detector. <em>Physical Review Letters</em>, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg<br><a href="https://doi.org/10.1103/gl6b-2lbg" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1103/gl6b-2lbg" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
 </article>
 
 <article class="card tap" id="p10" data-topic="chemistry" data-editors="0" data-rank="10" data-score="7"
   data-key="https://doi.org/10.1038/s41557-026-02313-4" data-headline="Engineered cells build proteins with rigid, unnatural amino acids that resist enzymes and heat" data-url="https://doi.org/10.1038/s41557-026-02313-4" data-cite="Ding, W., Wei, L., Chen, Y., Lao, L., Ma, S., Miao, D., Hu, L., Yan, Z., Liu, C., &amp; Lin, S. (2026). Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape. Nature Chemistry. https://doi.org/10.1038/s41557-026-02313-4"
-  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="Dec 4, 2026"
+  data-topicname="Chemistry" data-journal="Nature Chemistry" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p10" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/1K6F_Crystal_Structure_Of_The_Collagen_Triple_Helix_Model_Pro-_Pro-Gly103_02.png/960px-1K6F_Crystal_Structure_Of_The_Collagen_Triple_Helix_Model_Pro-_Pro-Gly103_02.png"
   data-title="Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape" data-year="2026" data-doi="10.1038/s41557-026-02313-4" data-acount="10"
   data-authors="Wenlong Ding|Leiting Wei|Yulin Chen|Lihui Lao|Suze Ma|Dan Miao|Linzhen Hu|Zhijian Yan|Chao Liu|Shixian Lin" data-alast="">
@@ -682,8 +718,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Engineered cells build proteins with rigid, unnatural amino acids that resist enzymes and heat</h3>
       <p class="lede">Natural proteins are built from 20 standard amino acids, and their backbones can only twist in certain ways. A chart called the Ramachandran plot maps these allowed backbone angles.</p>
-      <div class="meta"><span>Nature Chemistry · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Chemistry · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -694,7 +730,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Natural proteins are built from 20 standard amino acids, and their backbones can only twist in certain ways. A chart called the Ramachandran plot maps these allowed backbone angles. Scientists can already change the side chains of proteins by teaching cells to use new amino acids, but changing the backbone itself inside living cells has been much harder. The authors asked whether cells could be programmed to insert amino acids that force the backbone into shapes natural proteins cannot reach.</p><p>They started with a small unnatural amino acid, α-aminoisobutyric acid (Aib), and used it as a stepping stone to evolve new enzymes (synthetases) that load such amino acids onto tRNA, the adapter molecules that carry them to the ribosome. This let cells place a range of backbone-restricting amino acids at chosen positions, including ring-shaped versions and mirror-image (D-form) versions with an extra methyl group. Adding these residues made proteins much more resistant to protein-cutting enzymes and more stable against unfolding. Examples included versions of the diabetes and obesity hormone GLP-1 that resist breakdown, and human growth hormone variants with very high stability that contain disulfide bonds joining one normal and one mirror-image amino acid.<sup><a href="#ref10">[10]</a></sup></p>
     <h4>Why it matters</h4><p>Many protein drugs are broken down quickly in the body, so making them tougher could help them last longer. This method lets living cells make such modified proteins directly, instead of needing chemical synthesis. It also opens up protein shapes that evolution never explored.</p>
@@ -703,6 +740,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Ramachandran landscape:</dt> <dd>A map of the backbone twist angles a protein chain can adopt; natural amino acids only reach parts of it.</dd><dt>α,α-disubstituted amino acid:</dt> <dd>An amino acid with two groups attached to its central carbon instead of one, which stiffens the backbone.</dd><dt>Aminoacyl-tRNA synthetase:</dt> <dd>An enzyme that attaches a specific amino acid to its tRNA so the ribosome can add it to a growing protein.</dd><dt>Genetic code expansion:</dt> <dd>Reprogramming cells so they can build proteins that include amino acids beyond the standard 20.</dd><dt>Mixed-chirality disulfide bond:</dt> <dd>A sulfur-sulfur link between a normal L-form amino acid and a mirror-image D-form one.</dd></dl>
     <h4>Why it was picked</h4><p>Genetic encoding of backbone-constrained amino acids expands protein structural space and yields protease-resistant GLP-1 analogues.</p>
     </div></div>
+    
     <div class="src">Ding, W., Wei, L., Chen, Y., Lao, L., Ma, S., Miao, D., Hu, L., Yan, Z., Liu, C., &amp; Lin, S. (2026). Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02313-4<br><a href="https://doi.org/10.1038/s41557-026-02313-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -710,7 +748,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p18" data-topic="computing" data-editors="0" data-rank="18" data-score="6"
   data-key="https://doi.org/10.1038/s42256-026-01338-1" data-headline="AI models that handle images and text organize emotions in a human-like way" data-url="https://doi.org/10.1038/s42256-026-01338-1" data-cite="Du, C., Lu, Y., Huang, Z., Sun, Y., Zhou, Z., Qin, S., &amp; He, H. (2026). Multimodal large language models converge towards the human-like geometry of abstract emotion. Nature Machine Intelligence. https://doi.org/10.1038/s42256-026-01338-1"
-  data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="Dec 4, 2026"
+  data-topicname="Computer Science &amp; IT" data-journal="Nature Machine Intelligence" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p18" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/MRI_Scan_General_Illustration.jpg/500px-MRI_Scan_General_Illustration.jpg"
   data-title="Multimodal large language models converge towards the human-like geometry of abstract emotion" data-year="2026" data-doi="10.1038/s42256-026-01338-1" data-acount="7"
   data-authors="Changde Du|Yizhuo Lu|Zhongyu Huang|Yi Sun|Zisen Zhou|Shaozheng Qin|Huiguang He" data-alast="">
@@ -726,8 +764,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">AI models that handle images and text organize emotions in a human-like way</h3>
       <p class="lede">The researchers asked whether multimodal large language models, which are AI systems that process several kinds of input such as text and images, form their own internal picture of emotions.</p>
-      <div class="meta"><span>Nature Machine Intelligence · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Machine Intelligence · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -738,7 +776,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=18"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Multimodal large language models converge towards the human-like geometry of abstract emotion”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Multimodal large language models converge towards the human-like geometry of abstract emotion”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The researchers asked whether multimodal large language models, which are AI systems that process several kinds of input such as text and images, form their own internal picture of emotions. They looked at how these models represent emotion concepts internally and compared that to patterns of human brain activity.</p><p>According to the short description available, the models developed representations that capture both emotion categories (such as separate named emotions) and emotion dimensions (continuous scales along which feelings vary). These representations lined up closely with patterns of activity in the human brain. The description gives no numbers or details of the methods, so the strength of the match is not clear from it.<sup><a href="#ref18">[18]</a></sup></p>
     <h4>Why it matters</h4><p>It suggests that AI systems trained on large amounts of data may arrive at an organization of emotion concepts similar to the one our brains use. That could help researchers study how emotion knowledge is structured, in both machines and people.</p>
@@ -747,6 +786,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Multimodal large language model:</dt> <dd>An AI system trained to work with more than one type of data, such as text and images, and to produce language answers.</dd><dt>Emotion categories:</dt> <dd>Distinct named emotions like anger, joy or fear.</dd><dt>Emotion dimensions:</dt> <dd>Continuous scales, such as pleasant to unpleasant, that describe how feelings differ.</dd><dt>Representation:</dt> <dd>The way information is encoded inside an AI model or the brain.</dd></dl>
     <h4>Why it was picked</h4><p>Multimodal language models develop emotion representations that align with human brain activity patterns, relevant to how AI represents abstract concepts.</p>
     </div></div>
+    
     <div class="src">Du, C., Lu, Y., Huang, Z., Sun, Y., Zhou, Z., Qin, S., &amp; He, H. (2026). Multimodal large language models converge towards the human-like geometry of abstract emotion. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01338-1<br><a href="https://doi.org/10.1038/s42256-026-01338-1" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.21203/rs.3.rs-8859558/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -754,7 +794,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p11" data-topic="astronomy" data-editors="0" data-rank="11" data-score="7"
   data-key="https://doi.org/10.1126/science.adp0865" data-headline="Mars had on-and-off habitable conditions for billions of years, and some may remain underground" data-url="https://doi.org/10.1126/science.adp0865" data-cite="Ehlmann, B. L., &amp; Wordsworth, R. D. (2026). Mars’ dynamic habitability, past and present. Science, 394(6828), 1072-1081. https://doi.org/10.1126/science.adp0865"
-  data-topicname="Astronomy &amp; Planetary Science" data-journal="Science" data-date="Dec 3, 2026"
+  data-topicname="Astronomy &amp; Planetary Science" data-journal="Science" data-date="3 Dec 2026"
   data-report="reports/2026-12-06.html#p11" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Mars_Rover_Opportunity_Mission_Status.jpg/500px-Mars_Rover_Opportunity_Mission_Status.jpg"
   data-title="Mars’ dynamic habitability, past and present" data-year="2026" data-doi="10.1126/science.adp0865" data-acount="2"
   data-authors="B. L. Ehlmann|R. D. Wordsworth" data-alast="">
@@ -770,8 +810,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Mars had on-and-off habitable conditions for billions of years, and some may remain underground</h3>
       <p class="lede">This is a review paper, meaning the authors gather and summarize existing evidence rather than report one new experiment. They ask how suitable Mars has been for life over time.</p>
-      <div class="meta"><span>Science · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -782,7 +822,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Mars’ dynamic habitability, past and present”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “Mars’ dynamic habitability, past and present”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>This is a review paper, meaning the authors gather and summarize existing evidence rather than report one new experiment. They ask how suitable Mars has been for life over time. They argue that Mars&#39; habitability has not been steady but has switched on and off. Large swings in how much the planet&#39;s axis tilts (its obliquity), plus random events like asteroid impacts and volcanic eruptions, shifted the climate over spans of about ten thousand to a million years.</p><p>The review describes evidence that for at least 2 billion years after forming, Mars at times had rivers, lakes, groundwater and hot water systems. During warmer spells, the surface was intermittently habitable. Today Mars has water ice, signs of recent short-lived surface meltwater, and possibly underground water reservoirs. Loss of gas and water to space and into the crust has made the surface less habitable. Small pockets might still be suitable, and the subsurface may stay habitable for longer. The authors say that direct measurements on Mars, analysis of returned samples and searches for life are needed to understand its history.<sup><a href="#ref11">[11]</a></sup></p>
     <h4>Why it matters</h4><p>It shows that asking whether Mars was habitable is not a yes-or-no question, because conditions changed repeatedly over time. It also points future missions toward places such as underground water and local niches where life could have lasted longest. This helps decide where to look for signs of life and which samples to bring home.</p>
@@ -791,6 +832,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Obliquity:</dt> <dd>The tilt of a planet&#39;s rotation axis, which affects how sunlight reaches different latitudes and seasons.</dd><dt>Habitability:</dt> <dd>Whether conditions, such as liquid water and suitable temperatures, could allow life to survive.</dd><dt>Hydrothermal activity:</dt> <dd>Hot water circulating through rock, often heated by volcanic or impact-related heat.</dd><dt>Volatiles:</dt> <dd>Substances that easily turn to gas, such as water and carbon dioxide.</dd><dt>Aquifer:</dt> <dd>An underground layer of rock or sediment that holds water.</dd></dl>
     <h4>Why it was picked</h4><p>A review of Mars&#39; dynamic habitability links obliquity cycles, impacts and volcanism to episodic past and possibly present habitable conditions.</p>
     </div></div>
+    
     <div class="src">Ehlmann, B. L., &amp; Wordsworth, R. D. (2026). Mars’ dynamic habitability, past and present. <em>Science</em>, 394(6828), 1072-1081. https://doi.org/10.1126/science.adp0865<br><a href="https://doi.org/10.1126/science.adp0865" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -798,7 +840,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p12" data-topic="materials" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1038/s41563-026-02805-1" data-headline="Two linked spins in an ultrathin crystal become entangled at room temperature" data-url="https://doi.org/10.1038/s41563-026-02805-1" data-cite="Gao, X., Dikshit, S., Ge, Z., Vaidya, S., Xie, Z., Ju, P., &amp; Li, T. (2026). Room-temperature quantum entanglement in a van der Waals material. Nature Materials. https://doi.org/10.1038/s41563-026-02805-1"
-  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="Dec 4, 2026"
+  data-topicname="Materials &amp; Nanoscience" data-journal="Nature Materials" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Boron-nitride-%28hexagonal%29-side-3D-balls.png/960px-Boron-nitride-%28hexagonal%29-side-3D-balls.png"
   data-title="Room-temperature quantum entanglement in a van der Waals material" data-year="2026" data-doi="10.1038/s41563-026-02805-1" data-acount="7"
   data-authors="Xingyu Gao|Saakshi Dikshit|Zhun Ge|Sumukh Vaidya|Zhiyan Xie|Peng Ju|Tongcang Li" data-alast="">
@@ -814,8 +856,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Two linked spins in an ultrathin crystal become entangled at room temperature</h3>
       <p class="lede">Entanglement is a quantum link between two particles that can power quantum sensors and computers. Until now it was missing in two-dimensional layered (van der Waals) materials.</p>
-      <div class="meta"><span>Nature Materials · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Materials · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -826,7 +868,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Room-temperature quantum entanglement in a van der Waals material”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Room-temperature quantum entanglement in a van der Waals material”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Entanglement is a quantum link between two particles that can power quantum sensors and computers. Until now it was missing in two-dimensional layered (van der Waals) materials. The team asked whether two spins, tiny magnetic properties of an electron and an atomic nucleus, could be entangled at room temperature in hexagonal boron nitride, a layered crystal. They made carbon-related defects by implanting carbon-13 ions and heating the crystal. They studied one defect that contains an electron spin tightly coupled to a carbon-13 nuclear spin, and controlled both with microwave and radio pulses.</p><p>Using a pulse sequence that cancels environmental noise, they stretched the electron spin&#39;s coherence (how long it holds its quantum state) from 141 nanoseconds to 38 microseconds. They then prepared all four maximally entangled two-spin states, called Bell states, and checked them by reconstructing the full quantum state. One state matched the ideal case with a fidelity (a 0-to-1 measure of closeness) of up to 0.89. Finally, they used the nuclear spin as a memory to hold information while sensing oscillating magnetic fields. This allowed a signal near 15 MHz to be tracked for about 1 millisecond, with a frequency linewidth of about 0.7 kHz.<sup><a href="#ref12">[12]</a></sup></p>
     <h4>Why it matters</h4><p>Entangled spins in an atomically thin material could lead to very small quantum sensors that work without cooling. Such sensors could probe other 2D materials, such as magnets, at very fine scales. It also shows that these defects can serve as small quantum memories.</p>
@@ -835,6 +878,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Quantum entanglement:</dt> <dd>A link between two quantum objects so their states cannot be described separately, even though each is measured individually.</dd><dt>Bell state:</dt> <dd>A maximally entangled state of two qubits.</dd><dt>Hexagonal boron nitride (hBN):</dt> <dd>A layered, graphene-like crystal that can be thinned to a few atoms thick and hosts the spin defects used here.</dd><dt>Dynamical decoupling:</dt> <dd>A series of timed pulses that cancel slowly changing noise so a spin keeps its quantum state longer.</dd><dt>Fidelity:</dt> <dd>A score from 0 to 1 for how closely a measured quantum state matches the intended ideal state.</dd><dt>Quantum memory:</dt> <dd>A long-lived quantum system, here the nuclear spin, that temporarily stores information from a shorter-lived one.</dd></dl>
     <h4>Why it was picked</h4><p>Room-temperature entanglement generation and quantum memory in hexagonal boron nitride, a van der Waals material, is a step toward practical quantum sensing.</p>
     </div></div>
+    
     <div class="src">Gao, X., Dikshit, S., Ge, Z., Vaidya, S., Xie, Z., Ju, P., &amp; Li, T. (2026). Room-temperature quantum entanglement in a van der Waals material. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02805-1<br><a href="https://doi.org/10.1038/s41563-026-02805-1" target="_blank" rel="noopener">Read the original</a> · <a href="http://arxiv.org/abs/2509.23170" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -842,7 +886,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p19" data-topic="core_engineering" data-editors="0" data-rank="19" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aek4545" data-headline="A 16.7-kg folding-wing aircraft flies stably while changing shape, far heavier than earlier morphing drones" data-url="https://doi.org/10.1126/sciadv.aek4545" data-cite="Zhou, X., Huang, R., Fan, Z., &amp; Hu, H. (2026). Morphing flight beyond miniature drones. Science Advances, 12(49), eaek4545. https://doi.org/10.1126/sciadv.aek4545"
-  data-topicname="Core Engineering" data-journal="Science Advances" data-date="Dec 4, 2026"
+  data-topicname="Core Engineering" data-journal="Science Advances" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p19" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/E-2_Folding_Wing_4.JPG/960px-E-2_Folding_Wing_4.JPG"
   data-title="Morphing flight beyond miniature drones" data-year="2026" data-doi="10.1126/sciadv.aek4545" data-acount="4"
   data-authors="Xinghua Zhou|Rui Huang|Zimin Fan|Haiyan Hu" data-alast="">
@@ -858,8 +902,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">A 16.7-kg folding-wing aircraft flies stably while changing shape, far heavier than earlier morphing drones</h3>
       <p class="lede">Birds constantly reshape their wings to suit different flight conditions. Copying this in larger aircraft is hard, because the bending of flexible structures can make a plane unstable as it gets bigger.</p>
-      <div class="meta"><span>Science Advances · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -870,7 +914,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=19"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Morphing flight beyond miniature drones”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Morphing flight beyond miniature drones”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Birds constantly reshape their wings to suit different flight conditions. Copying this in larger aircraft is hard, because the bending of flexible structures can make a plane unstable as it gets bigger. Until now, flight tests of morphing aircraft were limited to mini-drones under 1 kg, so the physics at larger scales was poorly understood.</p><p>The researchers built a framework combining a computer model of a flexible, multi-part aircraft with unsteady airflow calculations, plus real flight tests. The model tracks changing mass distribution, structural bending and the wing-folding motion. Guided by simulations, they designed a 16.7-kg folding-wing aircraft and flew it stably. When the wings folded, the aircraft lost height and sped up, turning stored height energy into motion energy. Unfolding reversed this trend, but it was not a simple mirror image of folding.<sup><a href="#ref19">[19]</a></sup></p>
     <h4>Why it matters</h4><p>Showing that a much larger aircraft can change shape in flight without becoming unstable moves bird-inspired designs beyond tiny drones. The modeling framework and flight data give engineers a starting point for designing and studying larger morphing aircraft.</p>
@@ -879,6 +924,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Morphing flight:</dt> <dd>Changing the shape of an aircraft&#39;s wings during flight, as birds do, to adapt to different conditions.</dd><dt>Aeroelastic effects:</dt> <dd>Interactions between airflow and a flexible structure, where bending changes the forces on it and can cause instability.</dd><dt>Flexible multibody model:</dt> <dd>A computer model that treats the aircraft as several connected parts that can move and bend.</dd><dt>Nonreciprocal dynamics:</dt> <dd>Behavior where the reverse action (unfolding) is not just the folding process played backward.</dd></dl>
     <h4>Why it was picked</h4><p>A framework combining modelling, simulation and flight tests takes morphing flight beyond sub-kilogram drones by addressing aeroelastic instability.</p>
     </div></div>
+    
     <div class="src">Zhou, X., Huang, R., Fan, Z., &amp; Hu, H. (2026). Morphing flight beyond miniature drones. <em>Science Advances</em>, 12(49), eaek4545. https://doi.org/10.1126/sciadv.aek4545<br><a href="https://doi.org/10.1126/sciadv.aek4545" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aek4545" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -886,7 +932,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p20" data-topic="applied_tech" data-editors="0" data-rank="20" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aeh4545" data-headline="Thin fiber steered by focused ultrasound bends, releases drugs and sends out tiny robots" data-url="https://doi.org/10.1126/sciadv.aeh4545" data-cite="Chen, Z., Wang, W., Tian, M., Luo, Y., Chen, K., Ma, Z., &amp; Yang, G. (2026). Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy. Science Advances, 12(49), eaeh4545. https://doi.org/10.1126/sciadv.aeh4545"
-  data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="Dec 4, 2026"
+  data-topicname="Applied &amp; Emerging Tech" data-journal="Science Advances" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p20" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/A_medical_ultrasound_linear_array_probe%2C_scan_head%2C_transducer.jpg/960px-A_medical_ultrasound_linear_array_probe%2C_scan_head%2C_transducer.jpg"
   data-title="Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy" data-year="2026" data-doi="10.1126/sciadv.aeh4545" data-acount="7"
   data-authors="Zhengkun Chen|Weiquan Wang|Mingzhen Tian|Yucheng Luo|Keke Chen|Zhichao Ma|Guang-Zhong Yang" data-alast="">
@@ -902,8 +948,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Thin fiber steered by focused ultrasound bends, releases drugs and sends out tiny robots</h3>
       <p class="lede">Doctors increasingly use thin tools threaded through body channels, such as vessels or airways, to diagnose and treat disease. Reaching deep, narrow, winding passages is hard. Most steerable tools use pull wires or magnets.</p>
-      <div class="meta"><span>Science Advances · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -914,7 +960,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Doctors increasingly use thin tools threaded through body channels, such as vessels or airways, to diagnose and treat disease. Reaching deep, narrow, winding passages is hard. Most steerable tools use pull wires or magnets. These researchers built a fiber robot less than a millimeter wide that is instead steered by a beam of focused ultrasound, which is sound waves concentrated onto one small spot.</p><p>The single ultrasound source did several jobs. It bent the fiber tip by up to 71.5° with a measured force of 1.41 millinewton. When the transducer&#39;s driving voltage went above a set threshold, it triggered release of a cargo, either a drug for direct treatment of a lesion or tiny microbots. The microbots could then be steered with sound toward distant targets in small, twisting vessels. The team tested this in phantoms (artificial models of tissue and vessels) and in organs taken from animals or people, not in living patients.<sup><a href="#ref20">[20]</a></sup></p>
     <h4>Why it matters</h4><p>Tools that reach narrow, winding passages without bulky wires or magnets could make minimally invasive diagnosis and treatment possible in places that are hard to reach today. Using one ultrasound source for steering, release and delivery could keep the system simpler.</p>
@@ -923,6 +970,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Endoluminal intervention:</dt> <dd>A procedure done from inside a hollow body channel, such as a blood vessel or airway, using a thin tool.</dd><dt>Focused ultrasound:</dt> <dd>Sound waves concentrated onto a small focal point so their energy acts on one spot.</dd><dt>Phantom:</dt> <dd>An artificial model that imitates body tissue or vessels for testing devices.</dd><dt>Ex vivo:</dt> <dd>Done in organs or tissue taken out of the body.</dd><dt>Microbot:</dt> <dd>A very small robot that here is released from the fiber and steered by sound.</dd></dl>
     <h4>Why it was picked</h4><p>A single-focused-ultrasound-driven fiber robot navigates narrow luminal pathways for endoluminal intervention and targeted therapy.</p>
     </div></div>
+    
     <div class="src">Chen, Z., Wang, W., Tian, M., Luo, Y., Chen, K., Ma, Z., &amp; Yang, G. (2026). Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy. <em>Science Advances</em>, 12(49), eaeh4545. https://doi.org/10.1126/sciadv.aeh4545<br><a href="https://doi.org/10.1126/sciadv.aeh4545" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aeh4545" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -930,7 +978,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p13" data-topic="cell_molecular" data-editors="0" data-rank="13" data-score="7"
   data-key="https://doi.org/10.1126/sciadv.aef2120" data-headline="3D structure of a cancer-linked DNA-shifting protein complex reveals a possible weak spot" data-url="https://doi.org/10.1126/sciadv.aef2120" data-cite="Pinto, C. A., Guan, Y., Brion, A., Werderer, M., Forciniti, C., Schnitzler, C., Eberling, P., Crucifix, C., Poterszman, A., Schultz, P., Concordet, J., Papai, G., &amp; Ben-Shem, A. (2026). Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome. Science Advances, 12(49), eaef2120. https://doi.org/10.1126/sciadv.aef2120"
-  data-topicname="Cellular &amp; Molecular" data-journal="Science Advances" data-date="Dec 4, 2026"
+  data-topicname="Cellular &amp; Molecular" data-journal="Science Advances" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p13" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/DNA_Helix_CPK.jpg/960px-DNA_Helix_CPK.jpg"
   data-title="Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome" data-year="2026" data-doi="10.1126/sciadv.aef2120" data-acount="13"
   data-authors="Cindy Arias Pinto|Yongsheng Guan|Alice Brion|Maximilien Werderer|Camilla Forciniti|Charlotte Schnitzler|Pascal Eberling|Corinne Crucifix|Arnaud Poterszman|Patrick Schultz|Jean-Paul Concordet|Gabor Papai|Adam Ben-Shem" data-alast="">
@@ -946,8 +994,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">3D structure of a cancer-linked DNA-shifting protein complex reveals a possible weak spot</h3>
       <p class="lede">Our DNA is wound around protein spools called nucleosomes. Protein machines called SWI/SNF remodelers use the cell&#39;s energy molecule, ATP, to slide these spools along DNA.</p>
-      <div class="meta"><span>Science Advances · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -958,7 +1006,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Our DNA is wound around protein spools called nucleosomes. Protein machines called SWI/SNF remodelers use the cell&#39;s energy molecule, ATP, to slide these spools along DNA. One version, called noncanonical BAF (ncBAF), differs from the others, and no one knew its structure or how it slides nucleosomes. The researchers purified ncBAF from human cells while it was attached to a nucleosome and worked out its 3D structure.</p><p>The structure shows the motor part gripping the DNA tightly in one position, then loosening its hold as it moves to a second position, where only an arginine amino acid &#39;anchor&#39; keeps contact. This gradual release may explain why the DNA is pushed in only one direction. Another part of the complex helps peel DNA off the histone spool. The nucleosome sits between the motor and two other subunits, BCL7 and BRD9. An end helix of BRD9 binds strongly to a charged patch on the nucleosome surface. When the team mutated this helix in rhabdoid cancer cells, the cells grew and survived much worse.<sup><a href="#ref13">[13]</a></sup></p>
     <h4>Why it matters</h4><p>Some cancers depend on ncBAF when their other SWI/SNF remodelers are disrupted. Seeing how ncBAF grips a nucleosome points to a specific spot, the BRD9 helix, that a future drug might target. It also gives a clearer picture of how these machines move DNA.</p>
@@ -967,6 +1016,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>nucleosome:</dt> <dd>A unit of DNA packaging: DNA wrapped around a core of histone proteins.</dd><dt>ncBAF:</dt> <dd>A form of the SWI/SNF remodeler family that differs in its makeup from the other forms.</dd><dt>chromatin remodeler:</dt> <dd>A protein machine that uses ATP energy to slide or reshape nucleosomes so DNA can be accessed.</dd><dt>synthetic lethality:</dt> <dd>A situation where losing either of two genes or proteins is tolerated, but losing both kills the cell.</dd><dt>acidic patch:</dt> <dd>A negatively charged area on the nucleosome surface that many proteins use as a docking site.</dd></dl>
     <h4>Why it was picked</h4><p>The first structure of endogenous human noncanonical BAF bound to a nucleosome shows how its motor slides nucleosomes.</p>
     </div></div>
+    
     <div class="src">Pinto, C. A., Guan, Y., Brion, A., Werderer, M., Forciniti, C., Schnitzler, C., Eberling, P., Crucifix, C., Poterszman, A., Schultz, P., Concordet, J., Papai, G., &amp; Ben-Shem, A. (2026). Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome. <em>Science Advances</em>, 12(49), eaef2120. https://doi.org/10.1126/sciadv.aef2120<br><a href="https://doi.org/10.1126/sciadv.aef2120" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aef2120" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -974,7 +1024,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p14" data-topic="organismal" data-editors="0" data-rank="14" data-score="7"
   data-key="https://doi.org/10.1016/j.cell.2026.11.009" data-headline="Brain nerve cells guide young mouse guts to mature when solid food begins" data-url="https://doi.org/10.1016/j.cell.2026.11.009" data-cite="Zhao, X., Liu, S., Yang, R., Xi, H., Lu, W., Wang, J., Li, H., Wang, Y., Xu, H., &amp; He, D. (2026). A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk. Cell. https://doi.org/10.1016/j.cell.2026.11.009"
-  data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="Dec 2, 2026"
+  data-topicname="Organismal &amp; Systems" data-journal="Cell" data-date="2 Dec 2026"
   data-report="reports/2026-12-06.html#p14" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/1931-01-05_Mickey_Mouse_Comic.jpg/960px-1931-01-05_Mickey_Mouse_Comic.jpg"
   data-title="A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk" data-year="2026" data-doi="10.1016/j.cell.2026.11.009" data-acount="10"
   data-authors="Xiaoran Zhao|Shaorui Liu|Ruodi Yang|Huiting Xi|Wenjun Lu|Jiawei Wang|Hui Li|Yinsheng Wang|Heping Xu|Danyang He" data-alast="">
@@ -990,8 +1040,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Brain nerve cells guide young mouse guts to mature when solid food begins</h3>
       <p class="lede">Young mammals must change how their intestines work when they switch from milk to solid food.</p>
-      <div class="meta"><span>Cell · Dec 2, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Cell · 2 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1002,7 +1052,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk”<br>Published Dec 2, 2026</p>
+    <p class="orig">Original title: “A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk”<br>Published 2 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Young mammals must change how their intestines work when they switch from milk to solid food. Scientists know the brain and gut talk to each other in adults, but it was unclear whether the brain helps the gut develop early in life. The researchers asked whether nerve cells in a brainstem region called the dorsal motor nucleus of the vagus (DMV) help guide this change.</p><p>They removed DMV neurons, or disrupted their development by deleting a gene called Kdm6b in vagal nerve cells. Either way, fibroblasts (supportive gut cells that form a niche around the lining) failed to differentiate properly, and the gut lining cells then matured poorly. The effect relied on acetylcholine, a chemical messenger. Deleting the acetylcholine receptor Chrnb1 in fibroblasts impaired their development, while restoring acetylcholine signaling rescued fibroblasts in mice with disrupted DMV neurons.<sup><a href="#ref14">[14]</a></sup></p>
     <h4>Why it matters</h4><p>The work shows the brain-gut connection shapes how the gut develops after birth, not only how it works in adults. It may also help explain why digestive problems often accompany neurodevelopmental disorders, since the gene Kdm6b is linked to those conditions.</p>
@@ -1011,6 +1062,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Dorsal motor nucleus of the vagus (DMV):</dt> <dd>A cluster of nerve cells in the brainstem that sends signals through the vagus nerve to organs like the gut.</dd><dt>Fibroblast niche:</dt> <dd>A group of supportive connective-tissue cells that creates the surroundings telling nearby gut lining cells how to develop.</dd><dt>Kdm6b:</dt> <dd>A gene for a histone demethylase, an enzyme that changes how DNA is packaged and which genes are active; it is linked to neurodevelopmental disorders.</dd><dt>Cholinergic signaling:</dt> <dd>Communication between cells using the chemical messenger acetylcholine.</dd><dt>Epithelial maturation:</dt> <dd>The development of the gut&#39;s inner lining cells into the adult form able to digest and absorb food.</dd></dl>
     <h4>Why it was picked</h4><p>Shows that vagal DMV neurons instruct a fibroblast niche that drives postnatal intestinal maturation, a new role for the brain-gut axis in development.</p>
     </div></div>
+    
     <div class="src">Zhao, X., Liu, S., Yang, R., Xi, H., Lu, W., Wang, J., Li, H., Wang, Y., Xu, H., &amp; He, D. (2026). A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.009<br><a href="https://doi.org/10.1016/j.cell.2026.11.009" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1018,7 +1070,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p15" data-topic="ecology" data-editors="0" data-rank="15" data-score="7"
   data-key="https://doi.org/10.1038/s41559-026-03234-8" data-headline="Arctic algae held steady through deep winter darkness, probably by cutting losses and eating a little" data-url="https://doi.org/10.1038/s41559-026-03234-8" data-cite="Hoppe, C. J. M., Toseland, A., Müller, O., Kraberg, A., Schulz, K., Lebreton, B., Fong, A. A., Olsen, L. M., Torstensson, A., Leijonmalm, P. S., Chamberlain, E., Droste, E. S., Balmonte, J. P., Eggers, S. L., Schmidt, K., Boulton, W., Koch, B. P., Zeppenfeld, S., Gradinger, R., ... Rost, B. (2026). Phytoplankton overwintering strategies in the central Arctic Ocean. Nature Ecology &amp; Evolution. https://doi.org/10.1038/s41559-026-03234-8"
-  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="Dec 4, 2026"
+  data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Sampling_Melt_Ponds_%287163119505%29.jpg/960px-Sampling_Melt_Ponds_%287163119505%29.jpg"
   data-title="Phytoplankton overwintering strategies in the central Arctic Ocean" data-year="2026" data-doi="10.1038/s41559-026-03234-8" data-acount="22"
   data-authors="Clara J. M. Hoppe|Andrew Toseland|Oliver Müller|Alexandra Kraberg|Kirstin Schulz|Benoit Lebreton|Allison A. Fong|Lasse M. Olsen|Anders Torstensson|Pauline Snoeijs Leijonmalm|Emelia Chamberlain|Elise S. Droste|John Paul Balmonte|Sarah Lena Eggers|Katrin Schmidt|William Boulton|Boris P. Koch|Sebastian Zeppenfeld|Rolf Gradinger|Katja Metfies" data-alast="Björn Rost">
@@ -1034,8 +1086,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Arctic algae held steady through deep winter darkness, probably by cutting losses and eating a little</h3>
       <p class="lede">Tiny algae called phytoplankton feed the Arctic ocean food web, but they cannot photosynthesize during the months-long polar night.</p>
-      <div class="meta"><span>Nature Ecology &amp; Evolution · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Ecology &amp; Evolution · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1046,7 +1098,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Phytoplankton overwintering strategies in the central Arctic Ocean”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Phytoplankton overwintering strategies in the central Arctic Ocean”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's full text. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Tiny algae called phytoplankton feed the Arctic ocean food web, but they cannot photosynthesize during the months-long polar night. The researchers used samples and measurements from the MOSAiC expedition, when a research ship drifted with the sea ice for a full year. They tracked chlorophyll (a green pigment used to estimate algae amounts), cell counts, carbon-uptake rates and gene activity from autumn into spring.</p><p>Algae amounts dropped sharply at the start of the polar night, then stayed very low but stable from January to mid-March. The authors suggest that losses from grazing, sinking and viral infection became much smaller, since few algae remained to be found, and that the water column stayed mixed above a deep layer. Gene activity hinted that algae kept making photosynthesis machinery and may have taken up organic matter from sea ice for small gains. These are interpretations, since the team could not directly measure grazing rates or growth.<sup><a href="#ref15">[15]</a></sup></p>
     <h4>Why it matters</h4><p>How algae survive the dark sets how much life can bloom when light returns in spring, and that feeds the whole Arctic food web. As the Arctic warms and sea ice changes, winter survival could shift, so knowing the baseline matters for predicting spring productivity.</p>
@@ -1055,6 +1108,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Phytoplankton:</dt> <dd>Microscopic drifting organisms that photosynthesize, forming the base of the ocean food web.</dd><dt>Polar night:</dt> <dd>The winter period when the sun stays below the horizon and little light reaches the ocean.</dd><dt>Mixotrophy:</dt> <dd>Getting energy both from photosynthesis and by taking up or eating organic material.</dd><dt>Metatranscriptomics:</dt> <dd>Reading which genes are active across all organisms in a water sample.</dd><dt>Chlorophyll a:</dt> <dd>The main photosynthetic pigment, used here as a stand-in for the amount of algae.</dd></dl>
     <h4>Why it was picked</h4><p>Year-round drifting Arctic expedition data reveal how phytoplankton survive the polar night, a long-standing question.</p>
     </div></div>
+    
     <div class="src">Hoppe, C. J. M., Toseland, A., Müller, O., Kraberg, A., Schulz, K., Lebreton, B., Fong, A. A., Olsen, L. M., Torstensson, A., Leijonmalm, P. S., Chamberlain, E., Droste, E. S., Balmonte, J. P., Eggers, S. L., Schmidt, K., Boulton, W., Koch, B. P., Zeppenfeld, S., Gradinger, R., ... Rost, B. (2026). Phytoplankton overwintering strategies in the central Arctic Ocean. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03234-8<br><a href="https://doi.org/10.1038/s41559-026-03234-8" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41559-026-03234-8" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1062,7 +1116,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p7" data-topic="clinical" data-editors="0" data-rank="7" data-score="7"
   data-key="https://doi.org/10.1016/S0140-6736(26)02024-6" data-headline="Higher oxytocin doses did not lower caesarean rates in first-time mothers having labour induced" data-url="https://doi.org/10.1016/S0140-6736(26)02024-6" data-cite="Parry-Smith, W., Elsmore, A., Summers, H., Cheed, V., Duncan, D., Ewer, A., Hinshaw, K., Middleton, L., Jackson, L., Johnston, T. A., Russell, S., Sanders, J., Siddall, K., Stubbs, C., Toland, J., Watkins, K., Kenyon, S., Ahmed, A., Akinro, O., ... Zaher, S. (2026). High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial. The Lancet. https://doi.org/10.1016/S0140-6736(26)02024-6"
-  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="Dec 3, 2026"
+  data-topicname="Clinical &amp; Disease Research" data-journal="The Lancet" data-date="3 Dec 2026"
   data-report="reports/2026-12-06.html#p7" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Lincoln_Prison_and_Hospital_Maternity_Ward_-_geograph.org.uk_-_3253563.jpg/500px-Lincoln_Prison_and_Hospital_Maternity_Ward_-_geograph.org.uk_-_3253563.jpg"
   data-title="High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial" data-year="2026" data-doi="10.1016/S0140-6736(26)02024-6" data-acount="100"
   data-authors="William Parry-Smith|Amy Elsmore|Hannah Summers|Versha Cheed|Daisy Duncan|Andrew Ewer|Kim Hinshaw|Lee Middleton|Louise Jackson|Tracey A Johnston|Samatha Russell|Julia Sanders|Kate Siddall|Clive Stubbs|Jack Toland|Karen Watkins|Sara Kenyon|Amna Ahmed|Omotayo Akinro|Maha Albarri" data-alast="Summia Zaher">
@@ -1078,8 +1132,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Higher oxytocin doses did not lower caesarean rates in first-time mothers having labour induced</h3>
       <p class="lede">Oxytocin is a hormone drug often given to start or speed up contractions when labour is induced. Doctors are unsure which dose works best.</p>
-      <div class="meta"><span>The Lancet · Dec 3, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>The Lancet · 3 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1090,7 +1144,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial”<br>Published Dec 3, 2026</p>
+    <p class="orig">Original title: “High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial”<br>Published 3 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Oxytocin is a hormone drug often given to start or speed up contractions when labour is induced. Doctors are unsure which dose works best. This trial asked whether a higher dose would cut caesarean section rates without harming mothers or babies, compared with the standard dose.</p><p>Researchers randomly assigned 976 first-time mothers at 16 UK maternity units to a high dose (start 4, up to 64 mU/min) or standard dose (start 2, up to 32 mU/min). Neither the women nor the staff knew which they got. Caesarean section happened in 45% of the high-dose group and 40% of the standard-dose group, a difference that could be due to chance. The high-dose group received about 47% more oxytocin overall and had more uterine tachysystole (overly frequent contractions): 43% versus 35%. Serious adverse events affected 6% of the high-dose group and 4% of the standard group. Recruitment stopped early because the high dose was unlikely to show benefit.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>Oxytocin is widely used in induced labour, yet the best dose has been unclear. These results give no support for choosing a higher-dose regimen, which did not reduce caesareans and brought more over-frequent contractions. This helps guide safer, evidence-based care.</p>
@@ -1099,6 +1154,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Induction of labour:</dt> <dd>Starting labour artificially instead of waiting for it to begin on its own.</dd><dt>Nulliparous:</dt> <dd>Having never given birth before.</dd><dt>Uterine tachysystole:</dt> <dd>Contractions of the womb that come too often, which can stress the baby.</dd><dt>Randomised controlled trial:</dt> <dd>A study where participants are assigned by chance to different treatments so the groups can be fairly compared.</dd></dl>
     <h4>Why it was picked</h4><p>A double-blind multicentre RCT across 16 UK units addresses a common clinical question: oxytocin dosing during induction of labour and caesarean rates.</p>
     </div></div>
+    
     <div class="src">Parry-Smith, W., Elsmore, A., Summers, H., Cheed, V., Duncan, D., Ewer, A., Hinshaw, K., Middleton, L., Jackson, L., Johnston, T. A., Russell, S., Sanders, J., Siddall, K., Stubbs, C., Toland, J., Watkins, K., Kenyon, S., Ahmed, A., Akinro, O., ... Zaher, S. (2026). High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02024-6<br><a href="https://doi.org/10.1016/S0140-6736(26)02024-6" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1016/s0140-6736(26)02024-6" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1106,7 +1162,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p8" data-topic="therapeutics" data-editors="0" data-rank="8" data-score="7"
   data-key="https://doi.org/10.1001/jama.2026.17871" data-headline="RSV shots and antibodies cut hospital stays in older adults and infants, though protection may fade" data-url="https://doi.org/10.1001/jama.2026.17871" data-cite="Senerth, E., Sheikholeslamian, S. M., Babatunde, I., Falk, J., Watson, M. A., Saini, H., Tangri, N., Lipson, R. A., Sivakumaran, K., Wharton, M., Ulrich, A. K., Moat, L. E., Stoddart, C. J., Walensky, R. P., Basta, N. E., &amp; Morgan, R. L. (2026). RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season. JAMA, 336(21), 1943. https://doi.org/10.1001/jama.2026.17871"
-  data-topicname="Therapeutics &amp; Care" data-journal="JAMA" data-date="Dec 1, 2026"
+  data-topicname="Therapeutics &amp; Care" data-journal="JAMA" data-date="1 Dec 2026"
   data-report="reports/2026-12-06.html#p8" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Vero_Cell_COVID-19_vaccine_vial%2C_cotton_swab_and_syringe.jpg/960px-Vero_Cell_COVID-19_vaccine_vial%2C_cotton_swab_and_syringe.jpg"
   data-title="RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season" data-year="2026" data-doi="10.1001/jama.2026.17871" data-acount="16"
   data-authors="Emily Senerth|Seyyedeh Mahsa Sheikholeslamian|Ifeoluwa Babatunde|Jordan Falk|Michelle A. Watson|Harseerat Saini|Neha Tangri|Rachel A. Lipson|Kapeena Sivakumaran|Melinda Wharton|Angela K. Ulrich|Leah E. Moat|Clare J. Stoddart|Rochelle P. Walensky|Nicole E. Basta|Rebecca L. Morgan" data-alast="">
@@ -1122,8 +1178,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">RSV shots and antibodies cut hospital stays in older adults and infants, though protection may fade</h3>
       <p class="lede">RSV is a common virus that infects the airways and can cause serious illness, especially in older adults and babies.</p>
-      <div class="meta"><span>JAMA · Dec 1, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>JAMA · 1 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1134,7 +1190,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season”<br>Published Dec 1, 2026</p>
+    <p class="orig">Original title: “RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season”<br>Published 1 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>RSV is a common virus that infects the airways and can cause serious illness, especially in older adults and babies. This review pulled together recent studies on RSV vaccines and antibody injections licensed in the US, plus studies on how RSV spreads. The authors searched four large research databases for studies published from August 2025 to June 2026 and checked each one for risk of bias. They found 75 studies: 12 randomized trials, 49 observational studies, and 14 describing RSV patterns.</p><p>In older adults, vaccination was linked to fewer RSV hospitalizations (about 83% effectiveness, with a wide uncertainty range). Protection looked higher in the first season than later in one study, but another study found no clear difference between one and two seasons. For babies, vaccination during pregnancy had effectiveness estimates of roughly 51% to 70% against RSV hospitalization. The antibody nirsevimab ranged from about 64% to 93%, depending on timing. No Guillain-Barré syndrome (a rare nerve disorder) cases appeared in three trials, but one study in older adults hinted at a possible raised risk in the 42 days after vaccination. No comparative study linked vaccination in pregnancy to preterm birth or other pregnancy problems.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>RSV can put people in the hospital, so knowing how well the shots work and how long protection lasts helps guide who should be immunized and when. The hint that protection may weaken after the first season matters for planning future vaccination schedules. The safety findings match earlier reviews, which supports ongoing monitoring of rare side effects.</p>
@@ -1143,6 +1200,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Vaccine effectiveness (VE):</dt> <dd>How much a vaccine lowers the chance of an outcome, such as hospitalization, in real-world use compared with being unvaccinated.</dd><dt>Monoclonal antibody (nirsevimab):</dt> <dd>A lab-made antibody given as an injection to give babies ready-made protection against RSV, instead of making their own immune response.</dd><dt>Guillain-Barré syndrome (GBS):</dt> <dd>A rare condition in which the immune system attacks nerves, causing weakness.</dd><dt>Self-controlled case series:</dt> <dd>A study design that compares the risk of an event in the same people during time windows just after vaccination versus other times.</dd><dt>Confidence interval (CI):</dt> <dd>The range of values that the true result plausibly falls within; wider ranges mean less certainty.</dd></dl>
     <h4>Why it was picked</h4><p>A systematic review of RSV vaccine and antibody effectiveness and safety for the 2026-2027 season is timely as the respiratory season begins.</p>
     </div></div>
+    
     <div class="src">Senerth, E., Sheikholeslamian, S. M., Babatunde, I., Falk, J., Watson, M. A., Saini, H., Tangri, N., Lipson, R. A., Sivakumaran, K., Wharton, M., Ulrich, A. K., Moat, L. E., Stoddart, C. J., Walensky, R. P., Basta, N. E., &amp; Morgan, R. L. (2026). RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season. <em>JAMA</em>, 336(21), 1943. https://doi.org/10.1001/jama.2026.17871<br><a href="https://doi.org/10.1001/jama.2026.17871" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1150,7 +1208,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p21" data-topic="earth_water" data-editors="0" data-rank="21" data-score="6"
   data-key="https://doi.org/10.1126/sciadv.aee1203" data-headline="Steeper seafloor slopes make coastal bays lose more sediment as seas rise, models suggest" data-url="https://doi.org/10.1126/sciadv.aee1203" data-cite="Zhang, X., Xu, Y., Donatelli, C., &amp; Fagherazzi, S. (2026). Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise. Science Advances, 12(49), eaee1203. https://doi.org/10.1126/sciadv.aee1203"
-  data-topicname="Earth &amp; Water" data-journal="Science Advances" data-date="Dec 4, 2026"
+  data-topicname="Earth &amp; Water" data-journal="Science Advances" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p21" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/The_Wash_coast_in_winter_-_Tidal_creek_in_the_frozen_salt_marsh_-_geograph.org.uk_-_2804699.jpg/960px-The_Wash_coast_in_winter_-_Tidal_creek_in_the_frozen_salt_marsh_-_geograph.org.uk_-_2804699.jpg"
   data-title="Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise" data-year="2026" data-doi="10.1126/sciadv.aee1203" data-acount="4"
   data-authors="Xiaohe Zhang|Yiyang Xu|Carmine Donatelli|Sergio Fagherazzi" data-alast="">
@@ -1166,8 +1224,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Steeper seafloor slopes make coastal bays lose more sediment as seas rise, models suggest</h3>
       <p class="lede">Coastal bays with large mudflats and salt marshes need a steady supply of sediment so the land can build upward as sea level rises.</p>
-      <div class="meta"><span>Science Advances · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="AI-estimated significance 6/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Science Advances · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 6 out of 10" title="How significant the AI judged this paper: 6/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1178,7 +1236,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Coastal bays with large mudflats and salt marshes need a steady supply of sediment so the land can build upward as sea level rises. Rising seas let more water flow in and out of a bay with each tide (the tidal prism), which speeds up tidal currents. The researchers asked which features of a bay decide whether faster currents carry sediment out to sea.</p><p>They used computer models to simulate sea-level rise in six bays along the US East Coast, ranging from places with small tides to places with large tides. The slope of the bay floor explained over 90% of the differences in sediment gain or loss per unit area. Steeper bays had stronger outgoing-tide forces on the bed and exported more sediment. Dense marsh vegetation carved deeper channels, which made outgoing flows dominate and cut sediment retention. Mud was also eroded more easily under higher water in heavily vegetated areas.<sup><a href="#ref21">[21]</a></sup></p>
     <h4>Why it matters</h4><p>Marshes and tidal flats protect coasts and shelter wildlife, but they only survive if enough sediment reaches them. This work points to bays with large marshes and deep channels as especially at risk, which could help managers decide where to focus protection efforts.</p>
@@ -1187,6 +1246,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Tidal prism:</dt> <dd>The volume of water that enters and leaves a bay between low and high tide.</dd><dt>Bathymetric slope:</dt> <dd>How steeply the floor of a bay or water body drops off.</dd><dt>Sediment budget:</dt> <dd>The balance between sediment arriving in an area and sediment leaving it.</dd><dt>Ebb flow:</dt> <dd>The outgoing tidal current as the water level falls.</dd><dt>Accretion:</dt> <dd>The gradual build-up of sediment that raises the height of a marsh or tidal flat.</dd></dl>
     <h4>Why it was picked</h4><p>Numerical models of six US East Coast bays show how sea-level rise drives sediment loss, with implications for marsh and tidal flat survival.</p>
     </div></div>
+    
     <div class="src">Zhang, X., Xu, Y., Donatelli, C., &amp; Fagherazzi, S. (2026). Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise. <em>Science Advances</em>, 12(49), eaee1203. https://doi.org/10.1126/sciadv.aee1203<br><a href="https://doi.org/10.1126/sciadv.aee1203" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/sciadv.aee1203" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
 </details>
@@ -1194,7 +1254,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p16" data-topic="climate" data-editors="0" data-rank="16" data-score="7"
   data-key="https://doi.org/10.1038/s41467-026-79786-x" data-headline="Swings from wet to dry hurt US corn and soybeans more than dry-to-wet swings help" data-url="https://doi.org/10.1038/s41467-026-79786-x" data-cite="Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. Nature Communications. https://doi.org/10.1038/s41467-026-79786-x"
-  data-topicname="Climate &amp; Environment" data-journal="Nature Communications" data-date="Dec 5, 2026"
+  data-topicname="Climate &amp; Environment" data-journal="Nature Communications" data-date="5 Dec 2026"
   data-report="reports/2026-12-06.html#p16" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Corn_shows_the_effect_of_drought.jpg/960px-Corn_shows_the_effect_of_drought.jpg"
   data-title="Crop yield response to drought-pluvial volatility over the contiguous United States" data-year="2026" data-doi="10.1038/s41467-026-79786-x" data-acount="6"
   data-authors="Yichan Li|Linyin Cheng|Yaqian He|Brad G. Peter|Di Yang|Song Feng" data-alast="">
@@ -1210,8 +1270,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Swings from wet to dry hurt US corn and soybeans more than dry-to-wet swings help</h3>
       <p class="lede">Droughts and floods each threaten crops, but little is known about what happens when a field gets both in quick succession.</p>
-      <div class="meta"><span>Nature Communications · Dec 5, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Communications · 5 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1222,7 +1282,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Crop yield response to drought-pluvial volatility over the contiguous United States”<br>Published Dec 5, 2026</p>
+    <p class="orig">Original title: “Crop yield response to drought-pluvial volatility over the contiguous United States”<br>Published 5 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Droughts and floods each threaten crops, but little is known about what happens when a field gets both in quick succession. This study asked how swings between very wet (pluvial) and very dry conditions affect yields of corn and soybeans across the contiguous United States.</p><p>The authors compared yield outcomes across these kinds of transitions. They found that a shift from a wet period into drought cut yields by more than a shift from drought into a wet period raised them. In other words, the harm from a wet-to-dry swing outweighed the gain from recovery after a dry spell.<sup><a href="#ref16">[16]</a></sup></p>
     <h4>Why it matters</h4><p>Climate change may make swings between wet and dry extremes more common in some regions. If sudden wet-to-dry swings cost more than recovery rains give back, farmers and planners may need to prepare for volatility and not just for droughts or floods on their own.</p>
@@ -1231,6 +1292,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Pluvial:</dt> <dd>A period of unusually heavy rain or very wet conditions.</dd><dt>Drought-pluvial volatility:</dt> <dd>Rapid swings between very dry and very wet conditions.</dd><dt>Compound effects:</dt> <dd>The combined impact of two events happening in sequence, which can differ from the impact of each one alone.</dd></dl>
     <h4>Why it was picked</h4><p>Finds that pluvial-to-drought transitions cause greater US corn and soybean yield losses than drought-to-pluvial recovery compensates, which matters for climate risk.</p>
     </div></div>
+    
     <div class="src">Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79786-x<br><a href="https://doi.org/10.1038/s41467-026-79786-x" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1238,7 +1300,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 
 <article class="card tap" id="p17" data-topic="resources" data-editors="0" data-rank="17" data-score="7"
   data-key="https://doi.org/10.1038/s41477-026-02498-z" data-headline="Researchers take both key steps toward clonal seed production in barley" data-url="https://doi.org/10.1038/s41477-026-02498-z" data-cite="Advances in achieving synthetic apomixis in barley. (2026). Nature Plants. https://doi.org/10.1038/s41477-026-02498-z"
-  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Plants" data-date="Dec 4, 2026"
+  data-topicname="Resource &amp; Applied Fields" data-journal="Nature Plants" data-date="4 Dec 2026"
   data-report="reports/2026-12-06.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Barley_field_1.jpg/960px-Barley_field_1.jpg"
   data-title="Advances in achieving synthetic apomixis in barley" data-year="2026" data-doi="10.1038/s41477-026-02498-z" data-acount="0"
   data-authors="" data-alast="">
@@ -1254,8 +1316,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         </div>
       <h3 class="ct">Researchers take both key steps toward clonal seed production in barley</h3>
       <p class="lede">Hybrid crops often yield more than their parents, but farmers usually have to buy fresh hybrid seed each year, because the hybrid&#39;s useful traits get shuffled in the next generation.</p>
-      <div class="meta"><span>Nature Plants · Dec 4, 2026</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="AI-estimated significance 7/10"><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></div>
+      <div class="meta"><span>Nature Plants · 4 Dec 2026</span>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance 7 out of 10" title="How significant the AI judged this paper: 7/10. Not a measure of quality."><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="on" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i><i class="" aria-hidden="true"></i></span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -1266,7 +1328,8 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <a class="act build" href="../idea.html?from=2026-12-06&amp;n=17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span>Build on this</span></a>
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
-    <p class="orig">Original title: “Advances in achieving synthetic apomixis in barley”<br>Published Dec 4, 2026</p>
+    <p class="orig">Original title: “Advances in achieving synthetic apomixis in barley”<br>Published 4 Dec 2026</p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 5 Dec 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Hybrid crops often yield more than their parents, but farmers usually have to buy fresh hybrid seed each year, because the hybrid&#39;s useful traits get shuffled in the next generation. Apomixis is a natural way some plants make seeds that are genetic copies of the mother plant. If it could be built into crops, hybrids could be copied cheaply and reliably.</p><p>The authors say that engineering apomixis takes two steps. First, the plant&#39;s egg-forming cell division (meiosis, which shuffles genes) has to be switched to ordinary cell division (mitosis, which makes copies). Second, the egg cell has to develop into an embryo without being fertilised, a process called parthenogenesis. They report that they showed both steps in barley. The abstract gives no details on methods or how well each step worked.<sup><a href="#ref17">[17]</a></sup></p>
     <h4>Why it matters</h4><p>Barley is an important cereal crop. Showing both required steps in it is a move toward seeds that keep hybrid traits from one generation to the next, which could make hybrid breeding cheaper.</p>
@@ -1275,6 +1338,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Apomixis:</dt> <dd>A way of making seeds without fertilisation, so the offspring are genetic clones of the mother plant.</dd><dt>Meiosis:</dt> <dd>The special cell division that makes egg and sperm cells and shuffles genes.</dd><dt>Mitosis:</dt> <dd>Ordinary cell division that produces genetically identical copies.</dd><dt>Parthenogenesis:</dt> <dd>Development of an embryo from an egg cell without fertilisation by sperm.</dd><dt>Hybrid:</dt> <dd>Offspring of two different parent lines, often more vigorous than either parent.</dd></dl>
     <h4>Why it was picked</h4><p>Demonstrates both steps needed for synthetic apomixis in barley, which could allow cost-effective propagation of hybrid crops.</p>
     </div></div>
+    
     <div class="src">Advances in achieving synthetic apomixis in barley. (2026). <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02498-z<br><a href="https://doi.org/10.1038/s41477-026-02498-z" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1285,7 +1349,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <section>
   <h2>References</h2>
   <div class="flat refs-wrap">
-  <ol class="refs"><li id="ref1" value="1">Li, Z., Huang, Z., Liu, Y., Xie, S., Wang, H., Wu, J., Huang, S., Ji, Y., Liu, Y., Cui, W., Luo, H., Wang, Y., Liu, H., Su, X., Guo, W., Li, Q., Fang, Y., Chu, Q., Hu, J., ... Lu, S. (2026). SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02337-8</li><li id="ref2" value="2">Dong, S., Xing, X., Cechova, M., Loucks, H., Vijayalingam, S., Neilson, A., Sentmanat, M., Zhang, L., Tufan, T., Markovic, C., Macias-Velasco, J. F., Seng, C., Liu, T., Dong, Z., Miao, B., Zhang, W., Tomlinson, C., Schmidt, H., Shang, R., ... Wang, T. (2026). Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.010</li><li id="ref3" value="3">Rao, V. N., Trimarco, J. D., Leonard, R. A., Spurrier, M. A., Skavicus, S., Beruvides, S. L., Luo, Z., Yousefi, M., Ooi, Y. S., Wang, L., Ko, D. C., &amp; Heaton, N. S. (2026). A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.016</li><li id="ref4" value="4">Regli, C. C., Pinard, C., Arpa, E., Grimm, J. A. A., &amp; Leonori, D. (2026). Photochemical isomerization of alkyl pyridines. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11500-9</li><li id="ref5" value="5">Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S. A., Evered, L., Sidiropoulos, S., Phillips, N., Silva, A. D., Braat, S., Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S., Evered, L., Sidiropoulos, S., ... Olliff, S. (2026). Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01764-2</li><li id="ref6" value="6">DeMaegd, M. L., Hocker, D., Gurnani, H., Adler-Wachter, M., Schindler, J., Schiereck, S. S., Savin, C., &amp; Constantinople, C. M. (2026). A corticostriatal circuit updates subjective beliefs about latent task states. <em>Science</em>, 394(6828), eaeh1762. https://doi.org/10.1126/science.aeh1762</li><li id="ref7" value="7">Parry-Smith, W., Elsmore, A., Summers, H., Cheed, V., Duncan, D., Ewer, A., Hinshaw, K., Middleton, L., Jackson, L., Johnston, T. A., Russell, S., Sanders, J., Siddall, K., Stubbs, C., Toland, J., Watkins, K., Kenyon, S., Ahmed, A., Akinro, O., ... Zaher, S. (2026). High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02024-6</li><li id="ref8" value="8">Senerth, E., Sheikholeslamian, S. M., Babatunde, I., Falk, J., Watson, M. A., Saini, H., Tangri, N., Lipson, R. A., Sivakumaran, K., Wharton, M., Ulrich, A. K., Moat, L. E., Stoddart, C. J., Walensky, R. P., Basta, N. E., &amp; Morgan, R. L. (2026). RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season. <em>JAMA</em>, 336(21), 1943. https://doi.org/10.1001/jama.2026.17871</li><li id="ref9" value="9">Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear $\mathrm{Pb}+\mathrm{Pb}$ Collisions with the ATLAS Detector. <em>Physical Review Letters</em>, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg</li><li id="ref10" value="10">Ding, W., Wei, L., Chen, Y., Lao, L., Ma, S., Miao, D., Hu, L., Yan, Z., Liu, C., &amp; Lin, S. (2026). Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02313-4</li><li id="ref11" value="11">Ehlmann, B. L., &amp; Wordsworth, R. D. (2026). Mars’ dynamic habitability, past and present. <em>Science</em>, 394(6828), 1072-1081. https://doi.org/10.1126/science.adp0865</li><li id="ref12" value="12">Gao, X., Dikshit, S., Ge, Z., Vaidya, S., Xie, Z., Ju, P., &amp; Li, T. (2026). Room-temperature quantum entanglement in a van der Waals material. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02805-1</li><li id="ref13" value="13">Pinto, C. A., Guan, Y., Brion, A., Werderer, M., Forciniti, C., Schnitzler, C., Eberling, P., Crucifix, C., Poterszman, A., Schultz, P., Concordet, J., Papai, G., &amp; Ben-Shem, A. (2026). Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome. <em>Science Advances</em>, 12(49), eaef2120. https://doi.org/10.1126/sciadv.aef2120</li><li id="ref14" value="14">Zhao, X., Liu, S., Yang, R., Xi, H., Lu, W., Wang, J., Li, H., Wang, Y., Xu, H., &amp; He, D. (2026). A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.009</li><li id="ref15" value="15">Hoppe, C. J. M., Toseland, A., Müller, O., Kraberg, A., Schulz, K., Lebreton, B., Fong, A. A., Olsen, L. M., Torstensson, A., Leijonmalm, P. S., Chamberlain, E., Droste, E. S., Balmonte, J. P., Eggers, S. L., Schmidt, K., Boulton, W., Koch, B. P., Zeppenfeld, S., Gradinger, R., ... Rost, B. (2026). Phytoplankton overwintering strategies in the central Arctic Ocean. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03234-8</li><li id="ref16" value="16">Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79786-x</li><li id="ref17" value="17">Advances in achieving synthetic apomixis in barley. (2026). <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02498-z</li><li id="ref18" value="18">Du, C., Lu, Y., Huang, Z., Sun, Y., Zhou, Z., Qin, S., &amp; He, H. (2026). Multimodal large language models converge towards the human-like geometry of abstract emotion. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01338-1</li><li id="ref19" value="19">Zhou, X., Huang, R., Fan, Z., &amp; Hu, H. (2026). Morphing flight beyond miniature drones. <em>Science Advances</em>, 12(49), eaek4545. https://doi.org/10.1126/sciadv.aek4545</li><li id="ref20" value="20">Chen, Z., Wang, W., Tian, M., Luo, Y., Chen, K., Ma, Z., &amp; Yang, G. (2026). Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy. <em>Science Advances</em>, 12(49), eaeh4545. https://doi.org/10.1126/sciadv.aeh4545</li><li id="ref21" value="21">Zhang, X., Xu, Y., Donatelli, C., &amp; Fagherazzi, S. (2026). Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise. <em>Science Advances</em>, 12(49), eaee1203. https://doi.org/10.1126/sciadv.aee1203</li></ol>
+  <ol class="refs"><li id="ref1" value="1">Li, Z., Huang, Z., Liu, Y., Xie, S., Wang, H., Wu, J., Huang, S., Ji, Y., Liu, Y., Cui, W., Luo, H., Wang, Y., Liu, H., Su, X., Guo, W., Li, Q., Fang, Y., Chu, Q., Hu, J., ... Lu, S. (2026). SYS6010 versus chemotherapy in EGFR tyrosine kinase inhibitor-resistant, EGFR-mutated advanced non-small-cell lung cancer (SYNSTAR01): interim analysis of a multicentre, open-label, randomised, phase 3 trial in China. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02337-8</li><li id="ref2" value="2">Dong, S., Xing, X., Cechova, M., Loucks, H., Vijayalingam, S., Neilson, A., Sentmanat, M., Zhang, L., Tufan, T., Markovic, C., Macias-Velasco, J. F., Seng, C., Liu, T., Dong, Z., Miao, B., Zhang, W., Tomlinson, C., Schmidt, H., Shang, R., ... Wang, T. (2026). Pedigree T2T genomes reveal stability and epigenetic plasticity of human centromeres. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.010</li><li id="ref3" value="3">Rao, V. N., Trimarco, J. D., Leonard, R. A., Spurrier, M. A., Skavicus, S., Beruvides, S. L., Luo, Z., Yousefi, M., Ooi, Y. S., Wang, L., Ko, D. C., &amp; Heaton, N. S. (2026). A compendium of influenza virus host-dependency factors revealed by parallel CRISPR screening. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.016</li><li id="ref4" value="4">Regli, C. C., Pinard, C., Arpa, E., Grimm, J. A. A., &amp; Leonori, D. (2026). Photochemical isomerization of alkyl pyridines. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11500-9</li><li id="ref5" value="5">Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S. A., Evered, L., Sidiropoulos, S., Phillips, N., Silva, A. D., Braat, S., Peyton, P. J., Leslie, K., Story, D. A., Myles, P. S., Chan, M. T. V., Schug, S., Evered, L., Sidiropoulos, S., ... Olliff, S. (2026). Perioperative ketamine for prevention of chronic post-surgical pain: a multicentre randomised controlled clinical trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01764-2</li><li id="ref6" value="6">DeMaegd, M. L., Hocker, D., Gurnani, H., Adler-Wachter, M., Schindler, J., Schiereck, S. S., Savin, C., &amp; Constantinople, C. M. (2026). A corticostriatal circuit updates subjective beliefs about latent task states. <em>Science</em>, 394(6828), eaeh1762. https://doi.org/10.1126/science.aeh1762</li><li id="ref7" value="7">Parry-Smith, W., Elsmore, A., Summers, H., Cheed, V., Duncan, D., Ewer, A., Hinshaw, K., Middleton, L., Jackson, L., Johnston, T. A., Russell, S., Sanders, J., Siddall, K., Stubbs, C., Toland, J., Watkins, K., Kenyon, S., Ahmed, A., Akinro, O., ... Zaher, S. (2026). High-dose or low-dose oxytocin for induction of labour in nulliparous women in the UK (iHOLDs): a double-blind, randomised controlled trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02024-6</li><li id="ref8" value="8">Senerth, E., Sheikholeslamian, S. M., Babatunde, I., Falk, J., Watson, M. A., Saini, H., Tangri, N., Lipson, R. A., Sivakumaran, K., Wharton, M., Ulrich, A. K., Moat, L. E., Stoddart, C. J., Walensky, R. P., Basta, N. E., &amp; Morgan, R. L. (2026). RSV Immunization Effectiveness and Safety for the 2026-2027 Respiratory Season. <em>JAMA</em>, 336(21), 1943. https://doi.org/10.1001/jama.2026.17871</li><li id="ref9" value="9">Aad, G., Aakvaag, E., Abbott, B., Abdelhameed, S., Abeling, K., Abicht, N. J., Abidi, S. H., Aboelela, M., Aboulhorma, A., Abramowicz, H., Abulaiti, Y., Acharya, B. S., Ackermann, A., Bourdarios, C. A., Adamczyk, L., Addepalli, S. V., Addison, M. J., Adelman, J., Adiguzel, A., ... Committee, A. P. (2026). Observation of Position-Dependent Modifications of Nuclear Parton Distributions in Photonuclear Pb+Pb Collisions with the ATLAS Detector. <em>Physical Review Letters</em>, 137(23), 232301. https://doi.org/10.1103/gl6b-2lbg</li><li id="ref10" value="10">Ding, W., Wei, L., Chen, Y., Lao, L., Ma, S., Miao, D., Hu, L., Yan, Z., Liu, C., &amp; Lin, S. (2026). Genetic encoding of backbone-constrained amino acids expands the protein Ramachandran landscape. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02313-4</li><li id="ref11" value="11">Ehlmann, B. L., &amp; Wordsworth, R. D. (2026). Mars’ dynamic habitability, past and present. <em>Science</em>, 394(6828), 1072-1081. https://doi.org/10.1126/science.adp0865</li><li id="ref12" value="12">Gao, X., Dikshit, S., Ge, Z., Vaidya, S., Xie, Z., Ju, P., &amp; Li, T. (2026). Room-temperature quantum entanglement in a van der Waals material. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02805-1</li><li id="ref13" value="13">Pinto, C. A., Guan, Y., Brion, A., Werderer, M., Forciniti, C., Schnitzler, C., Eberling, P., Crucifix, C., Poterszman, A., Schultz, P., Concordet, J., Papai, G., &amp; Ben-Shem, A. (2026). Insight into mechanism and vulnerability from structure of endogenous human noncanonical BAF bound to nucleosome. <em>Science Advances</em>, 12(49), eaef2120. https://doi.org/10.1126/sciadv.aef2120</li><li id="ref14" value="14">Zhao, X., Liu, S., Yang, R., Xi, H., Lu, W., Wang, J., Li, H., Wang, Y., Xu, H., &amp; He, D. (2026). A vagal brain-gut axis orchestrates postnatal intestinal maturation through neuro-fibroblast crosstalk. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.009</li><li id="ref15" value="15">Hoppe, C. J. M., Toseland, A., Müller, O., Kraberg, A., Schulz, K., Lebreton, B., Fong, A. A., Olsen, L. M., Torstensson, A., Leijonmalm, P. S., Chamberlain, E., Droste, E. S., Balmonte, J. P., Eggers, S. L., Schmidt, K., Boulton, W., Koch, B. P., Zeppenfeld, S., Gradinger, R., ... Rost, B. (2026). Phytoplankton overwintering strategies in the central Arctic Ocean. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03234-8</li><li id="ref16" value="16">Li, Y., Cheng, L., He, Y., Peter, B. G., Yang, D., &amp; Feng, S. (2026). Crop yield response to drought-pluvial volatility over the contiguous United States. <em>Nature Communications</em>. https://doi.org/10.1038/s41467-026-79786-x</li><li id="ref17" value="17">Advances in achieving synthetic apomixis in barley. (2026). <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02498-z</li><li id="ref18" value="18">Du, C., Lu, Y., Huang, Z., Sun, Y., Zhou, Z., Qin, S., &amp; He, H. (2026). Multimodal large language models converge towards the human-like geometry of abstract emotion. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01338-1</li><li id="ref19" value="19">Zhou, X., Huang, R., Fan, Z., &amp; Hu, H. (2026). Morphing flight beyond miniature drones. <em>Science Advances</em>, 12(49), eaek4545. https://doi.org/10.1126/sciadv.aek4545</li><li id="ref20" value="20">Chen, Z., Wang, W., Tian, M., Luo, Y., Chen, K., Ma, Z., &amp; Yang, G. (2026). Focused ultrasound–driven fiber robot for endoluminal intervention and targeted therapy. <em>Science Advances</em>, 12(49), eaeh4545. https://doi.org/10.1126/sciadv.aeh4545</li><li id="ref21" value="21">Zhang, X., Xu, Y., Donatelli, C., &amp; Fagherazzi, S. (2026). Bathymetric slope and tidal prism drive sediment loss in coastal bays under sea-level rise. <em>Science Advances</em>, 12(49), eaee1203. https://doi.org/10.1126/sciadv.aee1203</li></ol>
   </div>
 </section>
 <p class="ainote">Summaries are paraphrased by AI from each paper's abstract, plus its full text when a free, legal copy was available. Preprints have not been peer reviewed. Images are open-access figures from the paper or free-licensed illustrations, credited on each card. Check the original paper before citing it in your own work.</p>
@@ -1441,7 +1505,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 22, 2026</p>
+        <p class="help">Version 1.5 · Updated Dec 23, 2026</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1451,7 +1515,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 22, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 23, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

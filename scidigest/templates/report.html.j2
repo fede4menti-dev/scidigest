@@ -46,6 +46,11 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .card.open .ct{display:block;font-size:1.35rem}
 .lede{color:var(--soft);font-size:.93rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.8rem;margin-top:12px}
+.dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
+.ailabel a{color:var(--soft)}
+details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
+details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
 .more{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:var(--accent-bg);font-weight:600;font-size:.82rem;margin-top:12px;padding:6px 12px;border-radius:999px;transition:gap .22s,background .22s,color .22s}
 .more::after{content:"›";font-size:1.1rem;line-height:1}
@@ -58,6 +63,9 @@ div.full{padding:0 18px 20px;max-width:780px}
   .cols .side{padding:2px 0 0 22px;border-left:1px solid var(--line)}
   .cols .side h4:first-child{margin-top:0}}
 div.full p{margin:0 0 12px}
+/* The AI summary reads like an article: a serif face and a comfortable line length */
+.cols .main p{font-family:var(--read-font);font-size:1.08rem;line-height:1.65;max-width:68ch}
+.cols .main h4{font-family:inherit}
 div.full h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:20px 0 6px}
 div.full dl{margin:0;font-size:.93rem}div.full dt{font-weight:600;display:inline}div.full dd{display:inline;margin:0}div.full dd::after{content:"";display:block;margin-bottom:6px}
 .orig{color:var(--muted);font-size:.85rem;font-style:italic}
@@ -68,7 +76,7 @@ sup a{text-decoration:none;font-size:.7rem}
 .refs{font-size:.85rem;color:var(--soft);padding-left:20px}.refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .ainote{color:var(--muted);font-size:.8rem;margin-top:30px;max-width:760px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-article.card{scroll-margin-top:12px}
+article.card{scroll-margin-top:12px}@media (min-width:760px){article.card{scroll-margin-top:84px}}
 .nextbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .nextbar .pos{color:var(--muted);font-size:.85rem}
 .nextbtn{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;font-size:.95rem;padding:11px 18px;border-radius:14px;cursor:pointer}
@@ -88,7 +96,12 @@ article.card{scroll-margin-top:12px}
 .card.is-saved .act[data-act=save] svg{fill:currentColor}
 .card.is-saved .kicker::after{content:"Saved";padding:2px 8px;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 html[data-dimread] .card.is-read:not(.open){opacity:.62}
+.card.open .thumb:not(:has(img)){display:none}   /* no photo: don't repeat the topic as a banner */
 html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
+.progress{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.pbar{flex:0 0 120px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.keyhint{min-height:0;font-size:.82rem;color:var(--soft)}@media (pointer:coarse){.keyhint{display:none}}
+.card.kfocus{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body><div class="wrap">
@@ -97,6 +110,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <header class="page-head">
   <h1>{{ title }}</h1>
   <div class="sub">{{ subtitle }}</div>
+  <div class="progress" id="progress" hidden><span id="prog-text"></span><span class="pbar" aria-hidden="true"><i id="prog-bar"></i></span><button type="button" class="linkbtn keyhint" data-shortcuts>Keyboard shortcuts</button></div>
   {% if intro %}<p class="intro">{{ intro }}</p>{% endif %}
   {% if not ai %}<div class="note">Summaries here are the publishers' abstracts, not plain-language rewrites.</div>{% endif %}
 </header>
@@ -130,7 +144,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <h3 class="ct">{{ e.s.headline }}</h3>
       <p class="lede">{{ e.intro }}</p>
       <div class="meta"><span>{{ e.article.journal }} · {{ e.published_label|replace("Published ", "") }}</span>
-        <span class="dots" role="img" aria-label="AI-estimated significance {{ e.pick.score }} out of 10" title="AI-estimated significance {{ e.pick.score }}/10">{% for i in range(10) %}<i class="{{ 'on' if i < e.pick.score }}" aria-hidden="true"></i>{% endfor %}</span></div>
+        <span class="dotwrap"><span class="dl" aria-hidden="true">AI rating</span><span class="dots" role="img" aria-label="AI-estimated significance {{ e.pick.score }} out of 10" title="How significant the AI judged this paper: {{ e.pick.score }}/10. Not a measure of quality.">{% for i in range(10) %}<i class="{{ 'on' if i < e.pick.score }}" aria-hidden="true"></i>{% endfor %}</span></span></div>
       <div class="more">Read more</div>
     </div>
   </summary>
@@ -142,6 +156,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “{{ e.article.title }}”<br>{{ e.published_label }}{% if e.featured_label %} · {{ e.featured_label }}{% endif %}</p>
+    {% if ai %}<p class="ailabel"><span class="aitag">AI summary</span> Written {% if written %}on {{ written }} {% endif %}by {{ model_label }} from the paper's {{ "full text" if e.s.based_on == "full text" else "abstract" }}. It can contain mistakes: check the original. <a href="{{ contact_url }}{% if contact_url.startswith('mailto:') %}?subject={{ ('Problem with a summary: ' ~ e.s.headline)|urlencode }}{% endif %}" target="_blank" rel="noopener">Report a problem</a></p>{% endif %}
     <div class="cols"><div class="main">
     {% for para in e.s.summary.split("\n") if para.strip() %}<p>{{ para }}{% if loop.last %}<sup><a href="#ref{{ e.n }}">[{{ e.n }}]</a></sup>{% endif %}</p>{% endfor %}
     <h4>Why it matters</h4><p>{{ e.s.why_it_matters }}</p>
@@ -150,6 +165,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     {% if e.s.key_terms %}<h4>Key terms</h4><dl>{% for t in e.s.key_terms %}<dt>{{ t.term }}:</dt> <dd>{{ t.meaning }}</dd>{% endfor %}</dl>{% endif %}
     {% if e.pick.reason %}<h4>Why it was picked</h4><p>{{ e.pick.reason }}</p>{% endif %}
     </div></div>
+    {% if e.abstract %}<details class="abstract"><summary>From the paper: the authors' abstract</summary><p>{{ e.abstract }}</p></details>{% endif %}
     <div class="src">{{ e.citation|md_italics }}<br><a href="{{ e.url }}" target="_blank" rel="noopener">Read the original</a>{% if e.free %} · <a href="{{ e.free.url }}" target="_blank" rel="noopener">Free to read: {{ e.free.version }}</a>{% endif %}</div>
   </div>
 </details>

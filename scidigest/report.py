@@ -43,11 +43,11 @@ def build_entries(picks, summaries, free=None, featured=None):
 # ------------------------------------------------------------- formatting
 
 def long_date(d: date) -> str:
-    return f"{d:%A}, {d:%B} {d.day}, {d.year}"
+    return f"{d:%A} {d.day} {d:%B} {d.year}"
 
 
 def short_date(d: date, with_year: bool = True) -> str:
-    return f"{d:%b} {d.day}, {d.year}" if with_year else f"{d:%b} {d.day}"
+    return f"{d.day} {d:%b} {d.year}" if with_year else f"{d.day} {d:%b}"
 
 
 def iso_to_date(s: str | None) -> date | None:
@@ -63,6 +63,8 @@ def iso_to_date(s: str | None) -> date | None:
 
 
 def period_label(start: date, end: date) -> str:
+    if start.year == end.year and start.month == end.month:
+        return f"{start.day} to {short_date(end)}"
     if start.year == end.year:
         return f"{short_date(start, with_year=False)} to {short_date(end)}"
     return f"{short_date(start)} to {short_date(end)}"
@@ -74,9 +76,9 @@ def headings(digest: dict) -> tuple[str, str]:
     n = len(digest["papers"])
     if kind == "daily":
         d = date.fromisoformat(digest["date"])
-        sub = (f"{long_date(d)} · {n} papers chosen from {digest['scanned']} recent research articles "
+        sub = (f"{n} papers chosen from {digest['scanned']} recent research articles "
                f"in {len(digest['journals'])} journal{'s' if len(digest['journals']) != 1 else ''}")
-        return digest.get("title") or "Daily Science Digest", sub
+        return f"{d:%A} {d.day} {d:%B}", sub
     start, end = date.fromisoformat(digest["period_start"]), date.fromisoformat(digest["period_end"])
     span = "week" if kind == "weekly" else "month"
     when = "" if kind == "weekly" else f"{period_label(start, end)} · "   # weekly titles already show the dates
@@ -107,8 +109,11 @@ def _italicize_journal(citation: str, journal: str) -> str:
 
 def entries_from_json(digest: dict) -> list[dict]:
     is_review = digest.get("kind", "daily") != "daily"
+    from .texfmt import tex_to_text
     out = []
     for p in digest["papers"]:
+        p = {**p, **{k: tex_to_text(p.get(k)) for k in ("headline", "original_title", "summary", "why_it_matters",
+                                                         "limitations", "citation", "reason") if p.get(k)}}
         free = p.get("free_copy")
         pub = iso_to_date(p.get("published"))
         featured = [d for d in (iso_to_date(x) for x in p.get("featured_on") or []) if d]
@@ -136,6 +141,7 @@ def entries_from_json(digest: dict) -> list[dict]:
             "topic_name": p.get("category_name") or p["field"],
             "editors_pick": p.get("editors_pick", True),
             "preprint": p.get("preprint", False),
+            "abstract": tex_to_text(p.get("abstract") or ""),
             "cite": {"authors": p.get("authors") or [], "doi": p.get("doi") or "", "year": pub.year if pub else ""},
         })
     return out
@@ -186,14 +192,35 @@ def _context(digest: dict) -> dict:
     return dict(**site_context(root="../", active="report"), report_id=digest.get("id") or digest["date"], entries=entries, editors=[e for e in entries if e["editors_pick"]],
                 by_topic=list(groups.items()), topics=topics, title=title, subtitle=subtitle,
                 intro=digest.get("intro", ""), ai=digest["ai_summaries"],
-                is_review=digest.get("kind", "daily") != "daily")
+                is_review=digest.get("kind", "daily") != "daily",
+                written=_written_label(digest), model_label=_model_label(digest.get("model", "")))
+
+
+def _written_label(digest: dict) -> str:
+    """The date the summaries were written, for the AI label (reviews reuse the dailies' summaries)."""
+    d = iso_to_date(digest.get("generated_at"))
+    if digest.get("kind", "daily") != "daily":
+        return ""
+    return short_date(d) if d else ""
+
+
+def _model_label(model: str) -> str:
+    """'claude-sonnet-5-5' -> 'Claude Sonnet 5.5'."""
+    if not model:
+        return "Claude"
+    parts = model.split("-")
+    if parts[0] != "claude":
+        return model
+    name = " ".join(p.capitalize() for p in parts[1:] if not p.isdigit())
+    ver = ".".join(p for p in parts[1:] if p.isdigit())
+    return f"Claude {name} {ver}".strip()
 
 
 def html_from_json(digest: dict) -> str:
     ctx = _context(digest)
     first = ctx["entries"][0]["s"]["headline"] if ctx["entries"] else ""
     when = long_date(date.fromisoformat(digest["date"])) if digest.get("kind", "daily") == "daily" else ""
-    ctx.update(meta_title=f"{ctx['title']}{', ' + when if when else ''} · SciDigest",
+    ctx.update(meta_title=(f"Daily digest, {when} · SciDigest" if when else f"{ctx['title']} · SciDigest"),
                meta_desc=(f"{ctx['subtitle']}. Top pick: {first}" if first else ctx["subtitle"])[:300],
                meta_path=f"reports/{ctx['report_id']}.html")
     return _env().get_template("report.html.j2").render(**ctx)

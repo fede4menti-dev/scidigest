@@ -298,11 +298,26 @@ export async function checkIdea(question, deps, context = {}) {
   const sources = new Set();
   const failures = [];
   const jobs = [];
-  for (const q of queries) {
-    jobs.push(searchOpenAlex(q, deps).then((r) => { sources.add("OpenAlex"); return r; }));
-    jobs.push(searchEuropePMC(q, deps).then((r) => { sources.add("Europe PMC"); return r; }));
-  }
-  const settled = await Promise.allSettled(jobs);
+  // OpenAlex rate-limits bursts from shared cloud servers (HTTP 429) when there's no API key, so its
+  // queries go one at a time, each retried once after a short pause. Europe PMC runs in parallel.
+  const wait = deps.sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const openAlexOne = async (q) => {
+    try { return await searchOpenAlex(q, deps); } catch (e) {
+      if (!/429/.test(e.message)) throw e;
+      await wait(1200);
+      return searchOpenAlex(q, deps);
+    }
+  };
+  const openAlexSeq = (async () => {
+    const out = [];
+    for (const q of queries) {
+      try { out.push({ status: "fulfilled", value: await openAlexOne(q) }); sources.add("OpenAlex"); }
+      catch (e) { out.push({ status: "rejected", reason: e }); }
+    }
+    return out;
+  })();
+  for (const q of queries) jobs.push(searchEuropePMC(q, deps).then((r) => { sources.add("Europe PMC"); return r; }));
+  const settled = [...(await openAlexSeq), ...(await Promise.allSettled(jobs))];
   const lists = [];
   for (const s of settled) {
     if (s.status === "fulfilled") lists.push(s.value);

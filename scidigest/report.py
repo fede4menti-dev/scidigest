@@ -165,7 +165,7 @@ def site_context(root: str, active: str = "home") -> dict:
     # Without a contact email, "Contact" opens the built-in feedback form (no personal details shown).
     contact_url = f"mailto:{email}" if email else "#feedback"
     return dict(payments=payments, taxonomy=as_json(), topic_names={t: v["name"] for t, v in TOPICS.items()}, root=root,
-                active=active, idea_url=os.environ.get("SCIDIGEST_IDEA_URL", "").strip(),
+                active=active, idea_url=os.environ.get("SCIDIGEST_IDEA_URL", "/api").strip(),   # /api = the site's own proxy
                 build=datetime.now(timezone.utc).strftime("%-d %b %Y"),
                 operator=os.environ.get("SCIDIGEST_OPERATOR", "").strip() or "the SciDigest maintainer",
                 contact_url=contact_url, contact_label=email or "the feedback form",

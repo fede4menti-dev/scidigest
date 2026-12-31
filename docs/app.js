@@ -789,6 +789,50 @@
     }
   });
 
+  // ------------------------------------------------------------- feedback form
+  // "Contact" and "Report a problem" open this form. Messages go to the SciDigest server (no email
+  // address or account needed), so no personal contact details have to be published on the site.
+  function openFeedback(kind, about) {
+    var d = el("dialog", "mini feedback"), body = el("div", "mb"), foot = el("div", "mf");
+    body.appendChild(el("h2", null, kind === "summary" ? "Report a problem with this summary" : "Contact and feedback"));
+    if (about) body.appendChild(el("p", "fbabout", "\u201c" + about + "\u201d"));
+    var lab = el("label", "field"); lab.appendChild(el("span", null, kind === "summary" ? "What's wrong?" : "Your message"));
+    var ta = el("textarea"); ta.rows = 5; ta.maxLength = 3000;
+    ta.placeholder = kind === "summary" ? "For example: the summary says it was tested in people, but the paper used mice." : "Questions, ideas, problems, anything.";
+    lab.appendChild(ta); body.appendChild(lab);
+    var lab2 = el("label", "field"); lab2.appendChild(el("span", null, "Your email, if you'd like a reply (optional)"));
+    var em = el("input"); em.type = "email"; em.autocomplete = "email"; lab2.appendChild(em); body.appendChild(lab2);
+    var msg = el("p", "help"); msg.setAttribute("role", "status"); body.appendChild(msg);
+    var cancel = el("button", "secondary", "Cancel"); cancel.type = "button";
+    var send = el("button", "primary", "Send"); send.type = "button";
+    foot.appendChild(cancel); foot.appendChild(send);
+    d.appendChild(body); d.appendChild(foot); document.body.appendChild(d);
+    var done = function () { if (d.open) d.close(); };
+    cancel.onclick = done;
+    d.addEventListener("close", function () { if (d.parentNode) d.parentNode.removeChild(d); });
+    d.addEventListener("click", function (e) { if (e.target === d) done(); });
+    send.onclick = function () {
+      var text = ta.value.trim();
+      if (text.length < 5) { msg.textContent = "Please write a few words."; ta.focus(); return; }
+      var url = server();
+      if (!url) { msg.textContent = "Feedback can't be sent from this copy of the site."; return; }
+      send.disabled = true; msg.textContent = "Sending…";
+      fetch(url + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: (about ? "[" + about + "] " : "") + text, kind: kind || "feedback", page: location.pathname + location.hash, reply_to: em.value.trim() }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Couldn't send it. Please try again."); }); })
+        .then(function () { done(); toast("Thanks! Your message was sent."); },
+              function (e) { send.disabled = false; msg.textContent = e.message === "Failed to fetch" ? "Couldn't send it: check your connection and try again." : e.message; });
+    };
+    d.showModal(); ta.focus();
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href="#feedback"]');
+    if (!a) return;
+    ev.preventDefault();
+    var dlg = a.closest("dialog"); if (dlg && dlg.open && dlg.classList.contains("settings")) dlg.close();
+    openFeedback(a.getAttribute("data-feedback-kind") || "feedback", a.getAttribute("data-feedback-about") || "");
+  });
+
   // ------------------------------------------------------------- shared API for other pages
   window.SciDigestApp = {
     state: S, commit: commit, server: server, token: function () { return S.ideaToken; },
@@ -796,6 +840,7 @@
     signedIn: function () { return !!account; },
     api: api,
     buyChecks: buyChecks,
+    openFeedback: openFeedback,
     openSettings: function () { var b = $("[data-open-settings]"); if (b) b.click(); },
     toast: toast, copy: copy, el: el, ask: ask, tell: tell,
     addIdea: function (entry) {

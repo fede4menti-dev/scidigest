@@ -157,7 +157,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
-.field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
+.field input,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .seg{display:flex;background:var(--ph);border-radius:12px;padding:3px;gap:3px}
 .seg label{position:relative;flex:1;text-align:center;padding:8px;border-radius:10px;font-size:.88rem;cursor:pointer;color:var(--soft)}
@@ -185,6 +185,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
 dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
 dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+dialog.feedback{width:min(520px,calc(100vw - 24px))}dialog.feedback textarea{width:100%;resize:vertical;min-height:110px}
+.fbabout{font-size:.86rem;color:var(--soft);font-style:italic;margin:4px 0 10px!important}
 .copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}

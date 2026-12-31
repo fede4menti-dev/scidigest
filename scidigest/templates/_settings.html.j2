@@ -96,7 +96,7 @@
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
         <p class="help">Version 1.5 · Updated {{ build }}</p>
         <div class="btnlist" style="margin-top:12px">
-          <a class="listbtn" href="{{ contact_url }}" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
+          <a class="listbtn" href="{{ contact_url }}"{% if contact_url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
         </div>
       </section>
@@ -104,6 +104,6 @@
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={{ {"root": root, "ideaUrl": idea_url, "topics": topic_names, "page": active, "build": build, "legalVersion": legal_version, "appstoreUrl": appstore_url}|tojson }};</script>
+<script>window.SCIDIGEST={{ {"root": root, "ideaUrl": idea_url, "siteUrl": site_url, "topics": topic_names, "page": active, "build": build, "legalVersion": legal_version, "appstoreUrl": appstore_url}|tojson }};</script>
 <script src="{{ root }}cite.js" defer></script>
 <script src="{{ root }}app.js" defer></script>

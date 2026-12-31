@@ -52,7 +52,10 @@ jobs:
           SCIDIGEST_TOP: ${{ vars.SCIDIGEST_TOP || '6' }}
           SCIDIGEST_MIN_SCORE: ${{ vars.SCIDIGEST_MIN_SCORE || '6' }}
           # Your idea checker's address, so the website's Idea Check page uses it by default.
-          SCIDIGEST_IDEA_URL: ${{ vars.IDEA_CHECKER_URL }}
+          # Idea Check goes through /api on the site itself (see site/functions), unless a repository
+          # variable IDEA_CHECKER_URL names another server.
+          SCIDIGEST_IDEA_URL: ${{ vars.IDEA_CHECKER_URL || '/api' }}
+          SCIDIGEST_SITE_URL: ${{ vars.SCIDIGEST_SITE_URL || 'https://scidigest.pages.dev/' }}
           # Business details shown in the privacy policy and terms (repository variables).
           SCIDIGEST_OPERATOR: ${{ vars.SCIDIGEST_OPERATOR }}
           # Set to 1 only once Stripe payments are live: switches the legal pages to the paid-checks wording.

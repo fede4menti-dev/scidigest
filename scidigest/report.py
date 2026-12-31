@@ -162,15 +162,16 @@ def site_context(root: str, active: str = "home") -> dict:
     from datetime import datetime, timezone
     payments = os.environ.get("SCIDIGEST_PAYMENTS", "").strip() == "1"
     email = os.environ.get("SCIDIGEST_CONTACT_EMAIL", "").strip()
-    contact_url = f"mailto:{email}" if email else "https://github.com/fede4menti-dev/scidigest/issues/new"
+    # Without a contact email, "Contact" opens the built-in feedback form (no personal details shown).
+    contact_url = f"mailto:{email}" if email else "#feedback"
     return dict(payments=payments, taxonomy=as_json(), topic_names={t: v["name"] for t, v in TOPICS.items()}, root=root,
                 active=active, idea_url=os.environ.get("SCIDIGEST_IDEA_URL", "").strip(),
-                build=datetime.now(timezone.utc).strftime("%b %d, %Y"),
+                build=datetime.now(timezone.utc).strftime("%-d %b %Y"),
                 operator=os.environ.get("SCIDIGEST_OPERATOR", "").strip() or "the SciDigest maintainer",
-                contact_url=contact_url, contact_label=email or "open an issue on GitHub",
+                contact_url=contact_url, contact_label=email or "the feedback form",
                 legal_updated=LEGAL_UPDATED, legal_version=LEGAL_VERSION,
                 site_url=(os.environ.get("SCIDIGEST_SITE_URL", "").strip()
-                          or "https://fede4menti-dev.github.io/scidigest/").rstrip("/") + "/",
+                          or "https://scidigest.pages.dev/").rstrip("/") + "/",
                 appstore_url=os.environ.get("SCIDIGEST_APPSTORE_URL", "").strip(),
                 meta_title="SciDigest: science, explained daily",
                 meta_desc=("The most important new research from Nature, Science, Cell, NEJM and 40 more "

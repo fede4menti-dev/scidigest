@@ -163,7 +163,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
-.field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
+.field input,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .seg{display:flex;background:var(--ph);border-radius:12px;padding:3px;gap:3px}
 .seg label{position:relative;flex:1;text-align:center;padding:8px;border-radius:10px;font-size:.88rem;cursor:pointer;color:var(--soft)}
@@ -191,6 +191,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
 dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
 dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+dialog.feedback{width:min(520px,calc(100vw - 24px))}dialog.feedback textarea{width:100%;resize:vertical;min-height:110px}
+.fbabout{font-size:.86rem;color:var(--soft);font-style:italic;margin:4px 0 10px!important}
 .copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
@@ -200,20 +202,25 @@ dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
 <meta name="description" content="8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
-<link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/reports/2026-11-20.html">
+<link rel="canonical" href="https://scidigest.pages.dev/reports/2026-11-20.html">
+<script>
+/* The old github.io copy of the site sends visitors to the main address, keeping the page they asked for. */
+(function(){var s="https://scidigest.pages.dev/";if(location.hostname.slice(-10)===".github.io"&&s.indexOf(".github.io")<0){
+location.replace(s.replace(/\/$/,"")+location.pathname.replace(/^\/[^\/]+\//,"/")+location.search+location.hash)}})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
 <meta property="og:title" content="Daily digest, Friday 20 November 2026 · SciDigest">
 <meta property="og:description" content="8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
-<meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/reports/2026-11-20.html">
-<meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta property="og:url" content="https://scidigest.pages.dev/reports/2026-11-20.html">
+<meta property="og:image" content="https://scidigest.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Daily digest, Friday 20 November 2026 · SciDigest">
 <meta name="twitter:description" content="8 papers chosen from 442 recent research articles in 17 journals. Top pick: Vaccinating whole communities against malaria each season cut infection rates">
-<meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta name="twitter:image" content="https://scidigest.pages.dev/og-image.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../icon-192.png">
@@ -407,7 +414,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Seasonal mass vaccination with R21/Matrix-M against malaria in The Gambia and Burkina Faso: an open-label, cluster-randomised, controlled trial”<br>Published 19 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Vaccinating whole communities against malaria each season cut infection rates">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Malaria in parts of West Africa spreads mostly during a rainy season, so researchers asked whether vaccinating entire communities just before that season could lower how many people carry the parasite. They tested a malaria vaccine called R21/Matrix-M in The Gambia and Burkina Faso. They used a cluster-randomised trial, in which whole groups such as villages, not individuals, are randomly assigned to receive the intervention or serve as controls. The trial was open-label, meaning participants and researchers knew who got the vaccine.</p><p>The publisher&#39;s summary reports that this seasonal mass vaccination lowered malaria prevalence, the share of people infected at a given time, in both countries. The authors propose it as an extra control tool where transmission is seasonal. In areas with low to moderate malaria it might speed progress toward elimination. In high-transmission areas it might further reduce the disease burden.<sup><a href="#ref1">[1]</a></sup></p>
     <h4>Why it matters</h4><p>Malaria vaccines have mainly been given to young children. Vaccinating whole communities at the right time of year could add a new layer of protection on top of bed nets and drugs. That approach may help countries move closer to getting rid of malaria.</p>
@@ -453,7 +460,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Closest relatives of poxviruses prevail in human and animal guts worldwide”<br>Published 18 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Newly found gut viruses are poxviruses&#39; closest known relatives">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Large double-stranded DNA viruses are common in soil and water but have rarely been spotted inside animal digestive systems. Researchers sifting through genetic data from gut samples found a whole new group of such viruses, which they call egoviruses, with big linear DNA genomes. These viruses turn up worldwide and almost only in the guts of humans, farm animals and wild animals, and one human-associated type is found across continents, suggesting a long shared history with the human gut microbiome.</p><p>By comparing egovirus genes with those of single-celled organisms, the team concluded that the viruses probably infect not animal cells but gut-dwelling protists: ciliates that help cows and other ruminants digest food, and parabasalids that affect immunity and gut ecology. Family-tree analysis places egoviruses as the nearest known relatives of poxviruses (the group that includes smallpox). Unlike the brick-shaped poxvirus particle, egoviruses are predicted to build many-layered icosahedral (20-sided) shells, which the authors argue is the older, ancestral shape. They propose that poxvirus ancestors first infected oxygen-free single-celled organisms inside ancient animal guts before switching to infecting animal cells themselves.<sup><a href="#ref2">[2]</a></sup></p>
     <h4>Why it matters</h4><p>Poxviruses cause serious human and animal disease, but where they came from has been unclear. This work points to a possible origin in gut-dwelling single-celled organisms and shows that a large, previously unrecognised family of DNA viruses is a routine part of gut ecosystems worldwide.</p>
@@ -499,7 +506,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “An inspiral of a star inside a common envelope with its giant companion”<br>Published 18 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Astronomers watch a star spiral inside its giant partner&#39;s outer layers">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Many tight pairs of stars, including the compact stellar remnants that orbit each other closely, are thought to start out much farther apart. A leading idea is &#34;common envelope evolution&#34;: when one star swells into a giant, its companion ends up orbiting inside the giant&#39;s puffy outer layers. Friction-like drag then makes the companion spiral inward. This spiralling had been predicted but never directly seen. The team studied AT 2025abao, an eruption in the Andromeda Galaxy. It involved a giant star of about 7 solar masses, late in its life (an asymptotic giant branch, or AGB, star), and a companion. They used spectra (light split into its wavelengths) taken both before and after the outburst.</p><p>The data fit best with a companion of roughly 0.7 solar masses sinking through the giant&#39;s churning outer envelope. For about seven years, the system slowly got brighter, powered by energy released by the drag. That energy escaped efficiently as light, as models of heat carried by convection predicted. The companion then merged with the giant&#39;s core. The merger threw off the outermost tenth of the envelope at about ten times the speed needed to escape the star. From this, the authors estimated how efficiently lost orbital energy can push away the shared envelope. That efficiency, called α, came out between roughly 0.01 and 0.4.<sup><a href="#ref3">[3]</a></sup></p>
     <h4>Why it matters</h4><p>Common envelope evolution is a key step in how close binaries form, and models of it rely on poorly known numbers such as the energy-efficiency factor α. This event gives one of the first direct observational looks at the inspiral phase and a measured range for α. It also shows that sky surveys could be used to find and study more such events.</p>
@@ -545,7 +552,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Hypothalamic volume and cell-type changes in ageing and Alzheimer’s disease”<br>Published 18 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Brain region that controls metabolism and sleep cycles shrinks in Alzheimer&#39;s">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>The hypothalamus is a small region deep in the brain that helps run body functions such as metabolism, hormone release and daily (circadian) rhythms. Researchers wanted to know how this region changes with normal ageing and with Alzheimer&#39;s disease, both in its overall size and in the kinds of cells it contains. They built an atlas, called HypoAD, that combines two kinds of data. One is detailed MRI brain scans from 458 people. The other is single-nucleus RNA sequencing of 614,403 individual cell nuclei, which shows which genes each cell is using.</p><p>By combining these measurements, the team found that the hypothalamus is not affected evenly. Subregions that regulate metabolism and circadian rhythms looked especially vulnerable. Within these areas, two cell types stood out. One was inhibitory neurons, which are nerve cells that dampen the activity of other cells. The other was microglia, the brain&#39;s resident immune cells.<sup><a href="#ref4">[4]</a></sup></p>
     <h4>Why it matters</h4><p>Changes in sleep patterns, appetite and body weight are common in Alzheimer&#39;s disease, and this work points to particular parts of the hypothalamus and particular cell types that may be involved. The atlas also gives other scientists a shared reference for studying this hard-to-measure brain region in older adults.</p>
@@ -591,7 +598,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Elastic-field reorganization stabilizes soft-lattice perovskites for durable solar cells”<br>Published 19 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Tiny diamond particles help perovskite solar cells withstand heat and long use">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Halide perovskites are crystals that turn sunlight into electricity very efficiently, partly because their atomic lattice is soft and flexible. That same softness is a weakness: under heat and light the lattice deforms, internal strain builds up, and the material slowly degrades. The researchers asked whether adding hard nanodiamond particles to the perovskite could stop this. They report that the nanodiamonds pass mechanical stress from the inside of each crystal grain out to the grain boundaries (the borders between neighbouring crystals). There the stress is spread out and released instead of piling up inside the grains.</p><p>The nanodiamonds also kept neighbouring grains from sliding past one another. This limited distortion of the lattice and reduced the number of defects that formed over long operation. Small test cells (0.09 cm²) reached an independently certified efficiency of 27.6%, and larger minimodules (16.1 cm²) reached 24.3%. The cells kept 80% of their starting efficiency after 5000 hours of continuous operation at 85°C. They kept 98% after 5000 hours of simulated day-night cycles with changing light levels.<sup><a href="#ref5">[5]</a></sup></p>
     <h4>Why it matters</h4><p>Perovskite solar cells are already very efficient, but poor durability is a major barrier to selling them. This work suggests that mechanically reinforcing the material can make it more stable without giving up efficiency, and the approach also worked on larger minimodules.</p>
@@ -637,7 +644,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Tropical land-use intensification restructures biodiversity”<br>Published 18 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Farming intensity in Indonesia reshuffles which species live where, not just how many">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Most studies of biodiversity in tropical farmland count species at a single spot, missing how farming changes the mix of species across a whole landscape and across many kinds of organisms. This team surveyed 24 groups of organisms spanning all domains of life, about 40,000 species in total, in Indonesian landscapes. Sites ranged from lowland forest to smallholder farms growing a single cash crop intensively.</p><p>In the single-crop plantations, roughly 78% of combined diversity was lost at the landscape scale and about 50% at the local scale. The researchers expected these farms to become more alike in their species (homogenization), but they found no consistent sign of this. Instead, for organisms living above ground, the pattern shifted. In forest, different sites held largely different species (turnover). In plantations, poorer sites tended to hold a subset of the species found at richer sites (nestedness). The authors suggest this may be an early step of community simplification that could eventually lead to homogenization. Meanwhile, remaining differences among sites can help prop up total regional diversity.<sup><a href="#ref6">[6]</a></sup></p>
     <h4>Why it matters</h4><p>Agricultural expansion is a major threat to tropical biodiversity. This study shows the damage involves both losing species and rearranging communities across the food chain. It points to practical options such as keeping patches of traditional farming, using more sustainable management, and protecting natural habitat alongside farmland.</p>
@@ -683,7 +690,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Rainforest adaptation in late Homo erectus from southern China”<br>Published 18 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Homo erectus lived in southern China&#39;s rainforests later than once thought">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Homo erectus, an early human species, existed for a very long time, from roughly 1.9 million years ago until about 108,000 years ago, and spread from Africa across to eastern Asia. Researchers have long assumed it preferred open landscapes mixing woodland and grassland, partly because of famous fossil sites on Java, but few direct chemical measurements from Asian fossils have tested this. The team studied nine hominin teeth from two linked caves in Guangxi province, southern China. Eight had earlier been identified as H. erectus using both tooth shape and genetic evidence.</p><p>To date the teeth, the researchers combined 43 age measurements from five different dating methods into a single timeline. They then analysed isotopes (versions of chemical elements that differ in weight) and trace elements locked in the teeth to reconstruct the surrounding environment and how the hominins behaved. They conclude that H. erectus was in southern China between about 324,000 and 184,000 years ago. That is clearly younger than the roughly 400,000-year age previously accepted for definite H. erectus fossils in this region. The chemical evidence points to these hominins living in closed rainforest, a habitat often thought to have been used only by our own species, and suggests they moved around over long periods and adapted flexibly to their surroundings.<sup><a href="#ref7">[7]</a></sup></p>
     <h4>Why it matters</h4><p>The findings question the view that H. erectus was limited to open grassy habitats and was less able than Homo sapiens to cope with dense forest. They also push back the known survival date of this species in southern China, which affects how scientists picture which human species shared Asia and when.</p>
@@ -729,7 +736,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “Bogong moths navigate with a light-dependent geomagnetic inclination compass”<br>Published 18 Nov 2026</p>
-    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Report a problem</a></p>
+    <p class="ailabel"><span class="aitag">AI summary</span> Written on 20 Nov 2026 by Claude from the paper's abstract. It can contain mistakes: check the original. <a href="#feedback" data-feedback-kind="summary" data-feedback-about="Bogong moths steer by the tilt of Earth&#39;s magnetic field, using light">Report a problem</a></p>
     <div class="cols"><div class="main">
     <p>Bogong moths travel up to about 1,000 km twice a year between where they breed and a limited set of cool resting sites in the Australian Alps, where they spend summer in a dormant state. Earlier work showed they can use the stars to hold their course, yet they still head the right way under cloudy skies, hinting that they also sense Earth&#39;s magnetic field. This study asked what kind of magnetic compass they use and how it might work. The researchers tethered moths inside a flight arena beneath an artificial night sky whose star positions were scrambled, so the stars gave no useful direction, and then altered the magnetic field around them.</p><p>The moths still flew in their inborn migratory direction using the magnetic field alone. Rotating the field by 180°, or flipping its inclination (the angle at which field lines dip into the ground), made them fly the opposite way. Flipping only the field&#39;s polarity (which end counts as north) did not make them turn. Magnetic orientation also disappeared when violet-to-blue light was removed from the lighting, or when weak radio-frequency noise was added. The authors conclude that the moths use an inclination compass and that their magnetic sense likely depends on light-triggered chemical reactions involving radical pairs.<sup><a href="#ref8">[8]</a></sup></p>
     <h4>Why it matters</h4><p>Light-dependent inclination compasses have mainly been linked to night-migrating birds, so this result suggests a similar mechanism exists in a long-distance migrating insect. It also helps explain how these moths stay on course even when clouds hide the stars.</p>
@@ -761,7 +768,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../terms.html">Terms</a>
     <a href="../cookies.html">Cookies &amp; storage</a>
     <a href="../credits.html">Credits &amp; licenses</a>
-    <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact</a>
+    <a href="#feedback">Contact</a>
   </nav>
   <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
 </footer>
@@ -884,9 +891,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <details class="advanced">
         <summary><h3 id="s-idea">Advanced: server for Idea Check and accounts</h3></summary>
       <section aria-labelledby="s-idea">
-        <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
+        <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="/api"></label>
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
-        <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
+        <p class="help" style="margin-top:4px">Leave the address empty to use this site's server.</p>
       </section>
       </details>
 
@@ -906,9 +913,9 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 30, 2026</p>
+        <p class="help">Version 1.5 · Updated 31 Dec 2026</p>
         <div class="btnlist" style="margin-top:12px">
-          <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
+          <a class="listbtn" href="#feedback">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
         </div>
       </section>
@@ -916,7 +923,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "report", "root": "../", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "31 Dec 2026", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

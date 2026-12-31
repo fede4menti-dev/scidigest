@@ -156,7 +156,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <button type="button" class="act" data-act="cite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Cite</span></button>
     </div>
     <p class="orig">Original title: “{{ e.article.title }}”<br>{{ e.published_label }}{% if e.featured_label %} · {{ e.featured_label }}{% endif %}</p>
-    {% if ai %}<p class="ailabel"><span class="aitag">AI summary</span> Written {% if written %}on {{ written }} {% endif %}by {{ model_label }} from the paper's {{ "full text" if e.s.based_on == "full text" else "abstract" }}. It can contain mistakes: check the original. <a href="{{ contact_url }}{% if contact_url.startswith('mailto:') %}?subject={{ ('Problem with a summary: ' ~ e.s.headline)|urlencode }}{% endif %}" target="_blank" rel="noopener">Report a problem</a></p>{% endif %}
+    {% if ai %}<p class="ailabel"><span class="aitag">AI summary</span> Written {% if written %}on {{ written }} {% endif %}by {{ model_label }} from the paper's {{ "full text" if e.s.based_on == "full text" else "abstract" }}. It can contain mistakes: check the original. <a href="{{ contact_url }}{% if contact_url.startswith('mailto:') %}?subject={{ ('Problem with a summary: ' ~ e.s.headline)|urlencode }}{% endif %}" data-feedback-kind="summary" data-feedback-about="{{ e.s.headline }}">Report a problem</a></p>{% endif %}
     <div class="cols"><div class="main">
     {% for para in e.s.summary.split("\n") if para.strip() %}<p>{{ para }}{% if loop.last %}<sup><a href="#ref{{ e.n }}">[{{ e.n }}]</a></sup>{% endif %}</p>{% endfor %}
     <h4>Why it matters</h4><p>{{ e.s.why_it_matters }}</p>

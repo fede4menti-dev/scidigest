@@ -163,7 +163,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .opt .n{font-weight:600;font-size:.93rem}.opt .c{color:var(--muted);font-size:.8rem}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-bg)}.opt:has(input:checked) .c{color:var(--soft)}
 .field{display:block;margin-bottom:10px}.field span{display:block;font-size:.82rem;color:var(--soft);margin-bottom:4px}
-.field input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
+.field input,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:.92rem}
 .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .seg{display:flex;background:var(--ph);border-radius:12px;padding:3px;gap:3px}
 .seg label{position:relative;flex:1;text-align:center;padding:8px;border-radius:10px;font-size:.88rem;cursor:pointer;color:var(--soft)}
@@ -191,6 +191,8 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .notice.privacy{font-size:13px;line-height:1.4;padding:8px 8px 8px 14px;gap:8px}.notice.privacy button{padding:8px 14px;min-height:36px}
 dialog.mini kbd{display:inline-block;min-width:1.8em;text-align:center;font:600 .8rem ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;margin-right:8px;color:var(--ink)}
 dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--soft)}
+dialog.feedback{width:min(520px,calc(100vw - 24px))}dialog.feedback textarea{width:100%;resize:vertical;min-height:110px}
+.fbabout{font-size:.86rem;color:var(--soft);font-style:italic;margin:4px 0 10px!important}
 .copybox{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--glass);color:var(--ink);font:inherit;font-size:.88rem;resize:none}
 .notice p{margin:0;flex:1}.notice a{font-weight:600}
 .notice button{flex:none;border:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
@@ -200,20 +202,25 @@ dialog.mini .keys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 </style>
 <meta name="description" content="Search every paper SciDigest has explained, by topic, journal or keyword.">
-<link rel="canonical" href="https://fede4menti-dev.github.io/scidigest/search.html">
+<link rel="canonical" href="https://scidigest.pages.dev/search.html">
+<script>
+/* The old github.io copy of the site sends visitors to the main address, keeping the page they asked for. */
+(function(){var s="https://scidigest.pages.dev/";if(location.hostname.slice(-10)===".github.io"&&s.indexOf(".github.io")<0){
+location.replace(s.replace(/\/$/,"")+location.pathname.replace(/^\/[^\/]+\//,"/")+location.search+location.hash)}})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
 <meta property="og:title" content="Search · SciDigest">
 <meta property="og:description" content="Search every paper SciDigest has explained, by topic, journal or keyword.">
-<meta property="og:url" content="https://fede4menti-dev.github.io/scidigest/search.html">
-<meta property="og:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta property="og:url" content="https://scidigest.pages.dev/search.html">
+<meta property="og:image" content="https://scidigest.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SciDigest: science, explained daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Search · SciDigest">
 <meta name="twitter:description" content="Search every paper SciDigest has explained, by topic, journal or keyword.">
-<meta name="twitter:image" content="https://fede4menti-dev.github.io/scidigest/og-image.png">
+<meta name="twitter:image" content="https://scidigest.pages.dev/og-image.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -300,7 +307,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <a href="terms.html">Terms</a>
     <a href="cookies.html">Cookies &amp; storage</a>
     <a href="credits.html">Credits &amp; licenses</a>
-    <a href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact</a>
+    <a href="#feedback">Contact</a>
   </nav>
   <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
 </footer>
@@ -423,9 +430,9 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
       <details class="advanced">
         <summary><h3 id="s-idea">Advanced: server for Idea Check and accounts</h3></summary>
       <section aria-labelledby="s-idea">
-        <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://scidigest-idea-checker.yourname.workers.dev"></label>
+        <label class="field"><span>Server address</span><input type="url" id="idea-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="/api"></label>
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
-        <p class="help" style="margin-top:4px">Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.</p>
+        <p class="help" style="margin-top:4px">Leave the address empty to use this site's server.</p>
       </section>
       </details>
 
@@ -445,9 +452,9 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated Dec 30, 2026</p>
+        <p class="help">Version 1.5 · Updated 31 Dec 2026</p>
         <div class="btnlist" style="margin-top:12px">
-          <a class="listbtn" href="https://github.com/fede4menti-dev/scidigest/issues/new" target="_blank" rel="noopener">Contact, feedback or report a problem</a>
+          <a class="listbtn" href="#feedback">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
         </div>
       </section>
@@ -455,7 +462,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "Dec 30, 2026", "ideaUrl": "", "legalVersion": "2026-11-30", "page": "search", "root": "", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "31 Dec 2026", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "search", "root": "", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="cite.js" defer></script>
 <script src="app.js" defer></script>
 <script>

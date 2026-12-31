@@ -1,6 +1,6 @@
 /* Offline support: pages and data are fetched fresh when online and fall back to the last
    copy when offline. Version bumps clear old caches. */
-const CACHE = "scidigest-v23";
+const CACHE = "scidigest-v24";
 const CORE = ["./", "index.html", "search.html", "saved.html", "idea.html", "privacy.html", "terms.html", "cookies.html", "credits.html", "app.js", "cite.js",
               "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "data/index.json", "data/search.json"];
 
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
     fetch(req, { cache: "no-cache" }).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? offlinePage(url) : Response.error())))
+    }).catch(() => fromCache(req, url).then((hit) => hit ? clean(hit) : (req.mode === "navigate" ? offlinePage(url) : Response.error())))
   );
 });
 
@@ -36,4 +36,21 @@ Pages you've opened before still work offline.</p><p><a href="${new URL("index.h
 <a href="${new URL("saved.html", self.registration.scope).href}">Your saved papers</a></p>
 <p><button onclick="location.reload()">Try again</button></p></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
+// Cloudflare Pages serves "idea.html" as "/idea" through a redirect. A page answered from the cache must
+// not be marked as redirected, or the browser refuses it for a navigation, so copy it into a plain response.
+function clean(res) {
+  if (!res.redirected) return res;
+  return res.blob().then((body) => new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers }));
+}
+
+// A page may be cached as "/reports/x.html" or, on Cloudflare Pages, as "/reports/x": try both.
+function fromCache(req, url) {
+  return caches.match(req, { ignoreSearch: true }).then((hit) => {
+    if (hit) return hit;
+    const p = url.pathname;
+    const alt = p.endsWith(".html") ? p.slice(0, -5).replace(/\/index$/, "/") : (p.endsWith("/") ? p + "index.html" : p + ".html");
+    return caches.match(new URL(alt, url.origin).href, { ignoreSearch: true });
+  });
 }

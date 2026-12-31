@@ -1,5 +1,10 @@
 <meta name="description" content="{{ meta_desc }}">
 <link rel="canonical" href="{{ site_url }}{{ meta_path }}">
+<script>
+/* The old github.io copy of the site sends visitors to the main address, keeping the page they asked for. */
+(function(){var s="{{ site_url }}";if(location.hostname.slice(-10)===".github.io"&&s.indexOf(".github.io")<0){
+location.replace(s.replace(/\/$/,"")+location.pathname.replace(/^\/[^\/]+\//,"/")+location.search+location.hash)}})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SciDigest">
 <meta property="og:title" content="{{ meta_title }}">

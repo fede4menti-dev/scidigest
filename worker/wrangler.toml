@@ -3,5 +3,9 @@ main = "src/index.js"
 compatibility_date = "2025-09-01"
 compatibility_flags = ["nodejs_compat"]
 
+# No public workers.dev address: the site reaches this worker only through the service binding in
+# site/wrangler.toml (https://scidigest.pages.dev/api/...), so its account subdomain is never exposed.
+workers_dev = false
+
 # Secrets are set by .github/workflows/deploy-idea-checker.yml:
 #   ANTHROPIC_API_KEY, OPENALEX_API_KEY (optional), APP_TOKEN (optional)

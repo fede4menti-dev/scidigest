@@ -1,6 +1,8 @@
 // Screenshots of the live site for store listings and launch posts.
 //   node design/audit/launch_shots.js [https://scidigest.pages.dev/]
-// Writes launch/assets/*.png (full resolution) for Product Hunt, app stores and posts.
+// Writes launch/assets/phone-*.png, desktop-*.png and store-desktop-*.png. The thumbnail, social card and
+// feature graphic are made from the icon and og-image (see the launch kit); manifest screenshots are
+// webp copies of phone-1..3 and desktop-2..3 in scidigest/static.
 const {chromium} = require('playwright');
 const path = require('path');
 const fs = require('fs');
@@ -38,6 +40,10 @@ async function shoot(b, {name, w, h, dpr, scheme = 'light', url, act}) {
     {name: 'desktop-2-paper', w: 1270, h: 760, dpr: 1, url: '', act: openFirst},
     {name: 'desktop-3-idea-check', w: 1270, h: 760, dpr: 1, url: 'idea.html', act: sample},
     {name: 'desktop-4-digest-dark', w: 1270, h: 760, dpr: 1, scheme: 'dark', url: '', act: async p => { await p.locator('a.seeall').first().click(); await p.waitForTimeout(1200); }},
+    // Microsoft Store desktop screenshots must be at least 1366x768: 1920x1080
+    {name: 'store-desktop-1-home', w: 1920, h: 1080, dpr: 1, url: ''},
+    {name: 'store-desktop-2-paper', w: 1920, h: 1080, dpr: 1, url: '', act: openFirst},
+    {name: 'store-desktop-3-idea-check', w: 1920, h: 1080, dpr: 1, url: 'idea.html', act: sample},
   ];
   for (const s of shots) { try { await shoot(b, s); } catch (e) { console.log('failed', s.name, e.message.split('\n')[0]); } }
   await b.close();

@@ -174,8 +174,8 @@ def site_context(root: str, active: str = "home") -> dict:
                           or "https://scidigest.pages.dev/").rstrip("/") + "/",
                 appstore_url=os.environ.get("SCIDIGEST_APPSTORE_URL", "").strip(),
                 meta_title="SciDigest: science, explained daily",
-                meta_desc=("The most important new research from Nature, Science, Cell, NEJM and 40 more "
-                           "journals, explained in plain language every day. Free, no ads, no tracking."),
+                meta_desc=("The most important new research from nearly 40 journals, including Nature, Science, Cell and NEJM, "
+                           "explained in plain language every day. Free, no ads, no tracking."),
                 meta_path="")
 
 

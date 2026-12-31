@@ -1,6 +1,7 @@
 // Offline tests: Claude and the paper databases are faked.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { fakeGuardNS, memKV } from "./helpers.js";
 import { writeFileSync } from "node:fs";
 import { abstractFromInverted, checkIdea, cleanContext, mergeResults, IdeaError, SAMPLE_QUESTIONS } from "../src/checker.js";
 import { handle } from "../src/index.js";
@@ -118,7 +119,7 @@ test("one database down still works; both down gives 503", async () => {
 });
 
 test("HTTP handler: routes, token, rate limit, errors", async () => {
-  const env = { ANTHROPIC_API_KEY: "k", APP_TOKEN: "t" };
+  const env = { GUARD: fakeGuardNS(), DATA: memKV(), ANTHROPIC_API_KEY: "k", APP_TOKEN: "t" };
   const deps = { claude: fakeClaude([]), fetch: fakeFetch([]), rateLimited: () => false };
   const post = (body, headers = { "X-App-Token": "t" }) =>
     new Request("https://w.dev/check", { method: "POST", body, headers: { "Content-Type": "application/json", ...headers } });
@@ -163,7 +164,7 @@ test("HTTP handler: a different level gets its own cached report", async () => {
   const store = new Map();
   const kv = { get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
                put: async (k, v) => { store.set(k, v); } };
-  const env = { ANTHROPIC_API_KEY: "k", DATA: kv };
+  const env = { GUARD: fakeGuardNS(), ANTHROPIC_API_KEY: "k", DATA: kv };
   const log = [];
   const deps = { claude: fakeClaude(log), fetch: fakeFetch([]), rateLimited: () => false };
   const post = (body) => new Request("https://w.dev/check", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
@@ -180,7 +181,7 @@ test("HTTP handler: sample questions work without an account; other questions ne
   const store = new Map();
   const kv = { get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
                put: async (k, v) => { store.set(k, v); } };
-  const env = { ANTHROPIC_API_KEY: "k", DATA: kv, REQUIRE_ACCOUNT_FOR_CHECKS: "1" };
+  const env = { GUARD: fakeGuardNS(), ANTHROPIC_API_KEY: "k", DATA: kv, REQUIRE_ACCOUNT_FOR_CHECKS: "1" };
   const deps = { claude: fakeClaude([]), fetch: fakeFetch([]), rateLimited: () => false };
   const post = (body) => new Request("https://w.dev/check", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
   const sample = SAMPLE_QUESTIONS[0];
@@ -204,11 +205,11 @@ test("cost controls: monthly budget, cheaper max_tokens, usage counted even on f
   assert.equal(costMicros("some-new-model", { input_tokens: 1000, output_tokens: 0 }), 10_000, "unknown models priced high");
 
   const calls = [], spent = [];
-  const fakeClient = { beta: { messages: { create: async (req) => {
+  const fakeClient = { messages: { create: async (req) => {
     calls.push(req.max_tokens);
     return { model: "claude-sonnet-5-5", stop_reason: calls.length === 2 ? "max_tokens" : "end_turn",
              usage: { input_tokens: 1000, output_tokens: 500 }, content: [{ type: "text", text: "{}" }] };
-  } } } };
+  } } };
   const claude = makeClaude(fakeClient, "claude-sonnet-5-5", (m) => spent.push(m));
   await claude("s", "p", { type: "object" }, "low");
   await assert.rejects(claude("s", "p", { type: "object" }, "medium"), /cut off/);
@@ -217,9 +218,8 @@ test("cost controls: monthly budget, cheaper max_tokens, usage counted even on f
 
   const store = new Map();
   const kv = { get: async (k) => (store.has(k) ? store.get(k) : null), put: async (k, v) => { store.set(k, v); } };
-  store.set(`spend:${new Date().toISOString().slice(0, 7)}`, String(5_000_001));
   let claudeCalled = false;
-  const env = { ANTHROPIC_API_KEY: "k", DATA: kv };
+  const env = { GUARD: fakeGuardNS(), ANTHROPIC_API_KEY: "k", DATA: kv, MONTHLY_BUDGET_USD: "0.1" };   // below one check's worst case
   const deps = { claude: async () => { claudeCalled = true; return {}; }, fetch: fakeFetch([]), rateLimited: () => false };
   const res = await handle(new Request("https://w.dev/check", { method: "POST", body: JSON.stringify({ question: "Does exercise improve memory in older adults?" }), headers: { "Content-Type": "application/json" } }), env, deps);
   assert.equal(res.status, 429);
@@ -231,7 +231,7 @@ test("signups per network are limited and feedback is stored without an email", 
   const store = new Map();
   const kv = { get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
                put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); } };
-  const env = { DATA: kv };
+  const env = { GUARD: fakeGuardNS(), DATA: kv };
   const deps = { authLimited: () => false };
   const post = (path, body) => new Request("https://w.dev" + path, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" } });
   const codes = [];
@@ -247,4 +247,48 @@ test("signups per network are limited and feedback is stored without an email", 
   assert.equal(JSON.parse(store.get(saved[0])).message, "The search page is great");
   for (let i = 0; i < 5; i++) await handle(post("/feedback", { message: "more feedback " + i }), env, deps);
   assert.equal((await handle(post("/feedback", { message: "one too many" }), env, deps)).status, 429);
+});
+
+test("the guard can't be raced: concurrent checks respect the running limit, the budget and the daily cap", async () => {
+  const { GuardCore, memoryStorage } = await import("../src/guard.js");
+  const env = { GUARD: fakeGuardNS(), DATA: memKV(), ANTHROPIC_API_KEY: "k", DAILY_CHECK_LIMIT: "100", MONTHLY_BUDGET_USD: "1" };
+  let inFlight = 0, maxInFlight = 0, aiCalls = 0;
+  const slowClaude = async (system, prompt, schema) => {
+    aiCalls++; inFlight++; maxInFlight = Math.max(maxInFlight, inFlight);
+    await new Promise((r) => setTimeout(r, 30));
+    inFlight--;
+    return fakeClaude([])(system, prompt, schema);
+  };
+  const deps = { claude: slowClaude, fetch: fakeFetch([]), rateLimited: () => false, testSpend: 1 };
+  const post = (i) => handle(new Request("https://w.dev/check", { method: "POST",
+    body: JSON.stringify({ question: `Does exercise number ${i} improve memory in older adults?` }),
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": `10.0.0.${i % 250}` } }), env, deps);
+  const codes = (await Promise.all(Array.from({ length: 40 }, (_, i) => post(i)))).map((r) => r.status);
+  assert.ok(maxInFlight <= 3, `at most 3 checks call the AI at once (saw ${maxInFlight})`);
+  assert.equal(codes.filter((c) => c === 200).length, aiCalls / 2, "every 200 is one check of 2 AI calls");
+  assert.ok(codes.filter((c) => c === 503).length > 0, "the rest are told it's busy");
+
+  // Budget: $1 with a ~$0.17 worst case per check books at most 5 at a time, whatever the concurrency.
+  const g = new GuardCore(memoryStorage());
+  const lim = { ip: "x", user: "", sample: false, paid: false, worstMicros: 170_000, budgetMicros: 1_000_000,
+                dailyCap: 100, perUser: 2, perIpHour: 1000, maxRunning: 1000 };
+  const res = await Promise.all(Array.from({ length: 20 }, () => g.reserve(lim)));
+  assert.equal(res.filter((r) => r.ok).length, 5);
+  // An unsettled reservation (the visitor closed the page) keeps its worst case booked.
+  assert.equal((await g.usage()).spentMicros, 850_000);
+  // Settling with the real cost frees the difference; a failed check with no AI call gives the slot back.
+  await g.settle(res[0].id, 20_000);
+  await g.settle(res[1].id, 0);
+  const u = await g.usage();
+  assert.equal(u.spentMicros, 850_000 - 170_000 + 20_000 - 170_000);
+  assert.equal(u.today, 4);
+});
+
+test("no storage or guard means no AI call at all", async () => {
+  let called = false;
+  const deps = { claude: async () => { called = true; return {}; }, fetch: fakeFetch([]), rateLimited: () => false };
+  const req = () => new Request("https://w.dev/check", { method: "POST", body: JSON.stringify({ question: SAMPLE_QUESTIONS[0] }), headers: { "Content-Type": "application/json" } });
+  assert.equal((await handle(req(), { ANTHROPIC_API_KEY: "k" }, deps)).status, 503);
+  assert.equal((await handle(req(), { ANTHROPIC_API_KEY: "k", DATA: memKV() }, deps)).status, 503);
+  assert.equal(called, false);
 });

@@ -162,10 +162,10 @@ def audit_site(site: Path) -> dict:
     return {"total": total, "flagged": flagged, "files": out}
 
 
-if __name__ == "__main__":       # python -m scidigest.audit docs
+if __name__ == "__main__":       # python -m scidigest.audit public
     import sys
     from collections import Counter
-    r = audit_site(Path(sys.argv[1] if len(sys.argv) > 1 else "docs"))
+    r = audit_site(Path(sys.argv[1] if len(sys.argv) > 1 else "public"))
     kinds = Counter(re.sub(r"[:'(].*", "", x).strip() for rows in r["files"].values() for _, _, ps in rows for x in ps)
     print(f"{r['flagged']} of {r['total']} papers flagged")
     for k, n in kinds.most_common():

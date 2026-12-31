@@ -21,6 +21,9 @@ import { checkIdea, cleanContext, isSample, IdeaError } from "./checker.js";
 import { AccountError, deleteAccount, getMe, login, putData, readToken, resetPassword, saveAccount, signup,
          userFromToken } from "./accounts.js";
 import { billingConfig, createCheckout, handleWebhook, priceLabel, publicBillingInfo } from "./billing.js";
+import { Guard, guardClient } from "./guard.js";
+
+export { Guard };   // the Durable Object class (see wrangler.toml)
 
 // IDEA_CHECK_MODEL (variable): "claude-sonnet-5-5" (default) or "claude-opus-5-5".
 const MODELS = ["claude-opus-5-5", "claude-sonnet-5-5"];
@@ -41,7 +44,10 @@ export function costMicros(model, usage = {}) {
   const input = (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0) + (usage.cache_read_input_tokens || 0);
   return Math.ceil(input * pin + (usage.output_tokens || 0) * pout);   // micro-dollars (1e-6 USD)
 }
-const month = () => new Date().toISOString().slice(0, 7);
+const MAX_RUNNING = 3;               // at most this many Idea Checks call the AI at the same time
+// Worst case for one check: the plan call (4,000 output tokens) plus the report call (10,000), with a
+// generous allowance for input. Booked before the calls and corrected afterwards (see guard.js).
+const worstMicros = (model) => costMicros(model, { input_tokens: 14_000, output_tokens: 14_000 });
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -69,15 +75,17 @@ const authLimited = limiter(AUTH_PER_IP_PER_10MIN, 600_000);
 
 // onUsage(micros) is called after every API call, whether or not the answer is usable, so failed and
 // cut-off calls count towards the monthly budget too.
+export const makeClient = (apiKey) => new Anthropic({ apiKey, maxRetries: 0 });
+
 export function makeClaude(client, model = "claude-sonnet-5-5", onUsage = () => {}) {
   if (!MODELS.includes(model)) model = "claude-sonnet-5-5";
   return async function claude(system, prompt, schema, effort) {
-    const resp = await client.beta.messages.create({
+    // No model fallbacks and no automatic retries: every call that can cost money is one call on one
+    // known model, so its cost is always counted (see makeClient).
+    const resp = await client.messages.create({
       model,
       // Caps what one call can cost. The query plan is short; the report fits easily in 10,000 tokens.
       max_tokens: effort === "low" ? 4000 : 10000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default", // if a safety classifier declines, retry on a suitable model
       system,
       output_config: { effort, format: { type: "json_schema", schema } },
       messages: [{ role: "user", content: prompt }],
@@ -118,105 +126,96 @@ async function handleCheck(request, env, deps) {
     if (cached) return json({ ...cached, cached: true, sample });   // free: no AI call
   }
 
+  // Every limit that protects money lives in the Guard (one Durable Object): without it, or without
+  // KV storage, Idea Check refuses to call the AI at all.
+  const guard = deps.guard || guardClient(env);
+  if (!kv || !guard) return json({ error: "Idea Check isn't fully set up on this server yet." }, 503);
+
   // Full AI reports for signed-in readers: CHECKS_PER_ACCOUNT_PER_DAY free checks a day (default 2),
   // then checks they bought (see billing.js). REQUIRE_ACCOUNT_FOR_CHECKS = "1" turns this on.
-  let quotaKey = null, perUser = 0, usePaid = false, userId = null, token = "";
+  let perUser = Number(env.CHECKS_PER_ACCOUNT_PER_DAY || 2), userId = null, token = "";
   if (env.REQUIRE_ACCOUNT_FOR_CHECKS === "1" && !sample) {   // sample questions are open to everyone
     token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    if (!kv || !token) return json({ error: "Sign in (Settings → Account) to get the full AI report. Without an account you can still see related papers.", needs_account: true }, 401);
+    if (!token) return json({ error: "Sign in (Settings → Account) to get the full AI report. Without an account you can still see related papers.", needs_account: true }, 401);
     let claims;
     try { claims = await readToken(kv, token); } catch { return json({ error: "Please sign in again to use Idea Check.", needs_account: true }, 401); }
     userId = claims.sub;
-    perUser = Number(env.CHECKS_PER_ACCOUNT_PER_DAY || 2);
-    quotaKey = `uq:${claims.sub}:${today()}`;
-    if (Number((await kv.get(quotaKey)) || 0) >= perUser) {
-      const user = await userFromToken(kv, token);
-      if ((user.credits || 0) > 0) {
-        usePaid = true;
-      } else {
-        const bill = billingConfig(env);
-        return json({
-          error: bill.enabled
-            ? `You've used today's ${perUser} free idea checks. Buy ${bill.size} more for ${priceLabel(bill)}, or come back tomorrow.`
-            : `You've used today's ${perUser} free idea checks. They reset tomorrow.`,
-          needs_purchase: bill.enabled, billing: publicBillingInfo(env),
-        }, bill.enabled ? 402 : 429);
-      }
-    }
   }
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if ((deps.rateLimited || ideaLimited)(ip)) {
     return json({ error: `Limit reached: ${PER_IP_PER_HOUR} checks per hour. Please try again later.` }, 429);
   }
-  // Hard monthly budget for the AI, counted from real usage (micro-dollars in KV). Checked before any call.
-  const budgetMicros = Math.round(Number(env.MONTHLY_BUDGET_USD || 5) * 1_000_000);
-  const spendKey = `spend:${month()}`;
-  if (kv && budgetMicros > 0) {
-    const spent = Number((await kv.get(spendKey)) || 0);
-    if (spent >= budgetMicros) {
-      return json({ error: "Idea Check has used this month's budget. It will be back on the 1st of next month. The sample reports still work." }, 429);
-    }
-  }
-  // The site-wide daily cap protects against free use; paid checks are already covered by the buyer.
-  const dailyLimit = Number(env.DAILY_CHECK_LIMIT || 30);
-  const counterKey = `count:${today()}`;
-  if (kv && !usePaid && !sample) {
-    const used = Number((await kv.get(counterKey)) || 0);
-    if (used >= dailyLimit) {
-      return json({ error: "Idea Check has reached today's limit for the whole site. Please try again tomorrow." }, 429);
-    }
-  }
-
-  const addSpend = async (micros) => {
-    if (!kv || !micros) return;
-    const now = Number((await kv.get(spendKey)) || 0);
-    await kv.put(spendKey, String(now + micros), { expirationTtl: 400 * 86_400 });
+  const model = MODELS.includes(env.IDEA_CHECK_MODEL) ? env.IDEA_CHECK_MODEL : "claude-sonnet-5-5";
+  const limits = {
+    ip, user: userId, sample, paid: false, worstMicros: worstMicros(model),
+    budgetMicros: Math.round(Number(env.MONTHLY_BUDGET_USD || 5) * 1_000_000),
+    dailyCap: Number(env.DAILY_CHECK_LIMIT || 30), perUser, perIpHour: PER_IP_PER_HOUR, maxRunning: MAX_RUNNING,
   };
-  const report = await checkIdea(body.question, {
-    claude: deps.claude || makeClaude(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), env.IDEA_CHECK_MODEL || "claude-sonnet-5-5", addSpend),
-    fetch: deps.fetch || fetch,
-    openAlexKey: env.OPENALEX_API_KEY,
-  }, ctx);
-  let quota = null;
-  if (kv) {
-    await kv.put(cacheKey, JSON.stringify(report), { expirationTtl: (sample ? 365 : CACHE_DAYS) * 86_400 });
-    if (usePaid) {
-      const user = await userFromToken(kv, token);        // charge only after a successful report
-      user.credits = Math.max(0, (user.credits || 0) - 1);
-      await saveAccount(kv, user);
-      quota = { free_left: 0, credits: user.credits };
-    } else if (!sample) {
-      const used = Number((await kv.get(counterKey)) || 0);
-      await kv.put(counterKey, String(used + 1), { expirationTtl: 3 * 86_400 });
-      if (quotaKey) {
-        const mine = Number((await kv.get(quotaKey)) || 0) + 1;
-        await kv.put(quotaKey, String(mine), { expirationTtl: 2 * 86_400 });
-        const user = await userFromToken(kv, token);
-        quota = { free_left: Math.max(0, perUser - mine), credits: user.credits || 0 };
-      }
+  let slot = await guard.reserve(limits);
+  let usePaid = false;
+  if (!slot.ok && slot.code === "quota") {
+    const user = await userFromToken(kv, token);
+    const bill = billingConfig(env);
+    if (bill.enabled && (user.credits || 0) > 0) {   // a bought check: still within the monthly budget
+      usePaid = true;
+      slot = await guard.reserve({ ...limits, paid: true });
+    } else {
+      return json({
+        error: bill.enabled
+          ? `You've used today's ${perUser} free idea checks. Buy ${bill.size} more for ${priceLabel(bill)}, or come back tomorrow.`
+          : `You've used today's ${perUser} free idea checks. They reset tomorrow.`,
+        needs_purchase: bill.enabled, billing: publicBillingInfo(env),
+      }, bill.enabled ? 402 : 429);
     }
+  }
+  if (!slot.ok) return json({ error: slot.error }, slot.status);
+
+  let spent = 0;
+  let report;
+  try {
+    report = await checkIdea(body.question, {
+      claude: deps.claude || makeClaude(makeClient(env.ANTHROPIC_API_KEY), model, (m) => { spent += m; }),
+      fetch: deps.fetch || fetch,
+      openAlexKey: env.OPENALEX_API_KEY,
+    }, ctx);
+  } finally {
+    // Replace the booked worst case with the real cost (a failed check keeps what it really cost).
+    await guard.settle(slot.id, deps.claude ? (deps.testSpend ?? 1) : spent).catch(() => {});
+  }
+  let quota = null;
+  await kv.put(cacheKey, JSON.stringify(report), { expirationTtl: (sample ? 365 : CACHE_DAYS) * 86_400 });
+  if (usePaid) {
+    const user = await userFromToken(kv, token);        // charge only after a successful report
+    user.credits = Math.max(0, (user.credits || 0) - 1);
+    await saveAccount(kv, user);
+    quota = { free_left: 0, credits: user.credits };
+  } else if (userId) {
+    const u = await guard.usage(userId);
+    const user = await userFromToken(kv, token);
+    quota = { free_left: Math.max(0, perUser - u.mine), credits: user.credits || 0 };
   }
   return json(quota ? { ...report, quota, sample } : { ...report, sample });
 }
 
 // Feedback from the site's "Contact" form: kept in KV (keys "fb:…", 180 days) and readable in the
 // Cloudflare dashboard (Workers & Pages → KV → the DATA namespace). No email address is needed.
-async function handleFeedback(request, env) {
+async function handleFeedback(request, env, deps = {}) {
   const kv = env.DATA;
   if (!kv) return json({ error: "Feedback isn't set up on this server yet." }, 503);
   const body = await request.json().catch(() => ({}));
   const message = String(body.message || "").trim().slice(0, 3000);
   if (message.length < 5) return json({ error: "Please write a few words." }, 400);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const fbKey = `fbq:${ip}:${today()}`;
-  const sent = Number((await kv.get(fbKey)) || 0);
-  if (sent >= FEEDBACK_PER_IP_PER_DAY) return json({ error: "Thanks! You've sent several messages today. Please try again tomorrow." }, 429);
+  const g = deps.guard || guardClient(env);
+  if (!g) return json({ error: "Feedback isn't fully set up on this server yet." }, 503);
+  if (!(await g.bump(`fb:${ip}`, FEEDBACK_PER_IP_PER_DAY)).ok) {
+    return json({ error: "Thanks! You've sent several messages today. Please try again tomorrow." }, 429);
+  }
   const entry = { message, page: String(body.page || "").slice(0, 300), kind: String(body.kind || "feedback").slice(0, 40),
                   reply_to: String(body.reply_to || "").trim().slice(0, 200), at: new Date().toISOString() };
   const id = `fb:${entry.at}:${crypto.randomUUID().slice(0, 8)}`;
   await kv.put(id, JSON.stringify(entry), { expirationTtl: 180 * 86_400 });
-  await kv.put(fbKey, String(sent + 1), { expirationTtl: 2 * 86_400 });
   return json({ ok: true });
 }
 
@@ -231,12 +230,17 @@ async function handleAccount(request, env, url, deps) {
   if (path.startsWith("/auth/")) {
     if ((deps.authLimited || authLimited)(ip)) return json({ error: "Too many attempts. Wait a few minutes and try again." }, 429);
     if (path === "/auth/signup" && request.method === "POST") {
-      const suKey = `su:${ip}:${today()}`;
-      const made = Number((await kv.get(suKey)) || 0);
-      if (made >= SIGNUPS_PER_IP_PER_DAY) return json({ error: "Too many new accounts from this network today. Try again tomorrow." }, 429);
-      const res = await signup(kv, body);
-      await kv.put(suKey, String(made + 1), { expirationTtl: 2 * 86_400 });
-      return json(res, 201);
+      const g = deps.guard || guardClient(env);
+      if (!g) return json({ error: "Accounts aren't fully set up on this server yet." }, 503);
+      if (!(await g.bump(`su:${ip}`, SIGNUPS_PER_IP_PER_DAY)).ok) {
+        return json({ error: "Too many new accounts from this network today. Try again tomorrow." }, 429);
+      }
+      try {
+        return json(await signup(kv, body), 201);
+      } catch (e) {
+        await g.bump(`su:${ip}`, SIGNUPS_PER_IP_PER_DAY, -1);   // a refused signup doesn't use up the limit
+        throw e;
+      }
     }
     if (path === "/auth/login" && request.method === "POST") return json(await login(kv, body));
     if (path === "/auth/reset" && request.method === "POST") return json(await resetPassword(kv, body));
@@ -246,7 +250,8 @@ async function handleAccount(request, env, url, deps) {
     if (env.REQUIRE_ACCOUNT_FOR_CHECKS === "1") {
       const claims = await readToken(kv, token);
       const perUser = Number(env.CHECKS_PER_ACCOUNT_PER_DAY || 2);
-      const used = Number((await kv.get(`uq:${claims.sub}:${today()}`)) || 0);
+      const g = deps.guard || guardClient(env);
+      const used = g ? (await g.usage(claims.sub)).mine : 0;
       me.checks = { free_per_day: perUser, free_left: Math.max(0, perUser - used), credits: me.credits };
     }
     return json(me);
@@ -280,7 +285,7 @@ export async function handle(request, env, deps = {}) {
   }
   try {
     if (url.pathname === "/check" && request.method === "POST") return await handleCheck(request, env, deps);
-    if (url.pathname === "/feedback" && request.method === "POST") return await handleFeedback(request, env);
+    if (url.pathname === "/feedback" && request.method === "POST") return await handleFeedback(request, env, deps);
     if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/me") || url.pathname === "/billing/checkout") {
       return await handleAccount(request, env, url, deps);
     }

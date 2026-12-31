@@ -2,7 +2,7 @@
 
     python design/fixtures/build_fixture_site.py OUT_DIR
 
-Adds to a copy of docs/:
+Adds to a copy of public/:
 - 2026-12-20: a 3-paper digest; paper 1 has a very long title, 30 authors and LaTeX in its title and summary
 - 2026-12-21: a 40-paper digest (papers pooled from earlier days)
 The idea-checker states (strong prior work, nothing similar, rate limit, outage) are mocked in the
@@ -22,7 +22,7 @@ from scidigest.publish import rebuild_site  # noqa: E402
 def main(out: Path) -> None:
     if out.exists():
         shutil.rmtree(out)
-    shutil.copytree(ROOT / "docs", out)
+    shutil.copytree(ROOT / "public", out)
     data = out / "data"
     days = sorted(f for f in data.glob("2026-*.json"))
     base = json.loads(days[-1].read_text(encoding="utf-8"))

@@ -9,3 +9,12 @@ workers_dev = false
 
 # Secrets are set by .github/workflows/deploy-idea-checker.yml:
 #   ANTHROPIC_API_KEY, OPENALEX_API_KEY (optional), APP_TOKEN (optional)
+
+# The gatekeeper for money and abuse limits (src/guard.js): one Durable Object, so limits can't be raced.
+[[durable_objects.bindings]]
+name = "GUARD"
+class_name = "Guard"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Guard"]

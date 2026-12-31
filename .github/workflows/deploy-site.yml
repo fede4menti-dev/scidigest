@@ -1,11 +1,11 @@
 name: Deploy site (Cloudflare Pages)
 
-# Publishes docs/ to https://scidigest.pages.dev, with /api/* passed to the Idea Check worker.
+# Publishes public/ to https://scidigest.pages.dev, with /api/* passed to the Idea Check worker.
 # Runs after every daily digest, on pushes that change the site, and from the "Run workflow" button.
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "site/**", ".github/workflows/deploy-site.yml"]
+    paths: ["public/**", "site/**", ".github/workflows/deploy-site.yml"]
   workflow_run:
     workflows: ["Daily digest"]
     types: [completed]

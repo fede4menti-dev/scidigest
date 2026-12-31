@@ -1,6 +1,7 @@
 // Accounts, idea-check cache and daily cap, with an in-memory stand-in for Cloudflare KV.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { fakeGuardNS, memKV } from "./helpers.js";
 import { handle } from "../src/index.js";
 import { readToken } from "../src/accounts.js";
 
@@ -22,7 +23,7 @@ const call = (env, method, path, body, token, deps = {}) => handle(new Request("
 }), env, { authLimited: () => false, rateLimited: () => false, ...deps });
 
 test("sign up, sync data, sign in elsewhere, recover password, delete", async () => {
-  const kv = memoryKV(), env = { DATA: kv };
+  const kv = memoryKV(), env = { GUARD: fakeGuardNS(), DATA: kv };
   let r = await call(env, "POST", "/auth/signup", { email: " Student@Uni.edu ", password: "correct horse", data: { topics: ["physics"] }, consent: OK });
   assert.equal(r.status, 201);
   const s = await r.json();
@@ -68,7 +69,7 @@ test("sign up, sync data, sign in elsewhere, recover password, delete", async ()
 
 test("tokens expire", async () => {
   const kv = memoryKV();
-  const s = await (await call({ DATA: kv }, "POST", "/auth/signup", { email: "e@x.io", password: "12345678", consent: OK })).json();
+  const s = await (await call({ GUARD: fakeGuardNS(), DATA: kv }, "POST", "/auth/signup", { email: "e@x.io", password: "12345678", consent: OK })).json();
   await assert.rejects(readToken(kv, s.token, Date.now() + 91 * 86_400_000), /expired/);
 });
 
@@ -90,7 +91,7 @@ test("idea checks: cached repeats cost nothing; daily cap", async () => {
              ethics: "none", gaps: [], suggestions: [], improved_question: "q" };
   };
   const fetch = async () => ({ ok: true, status: 200, json: async () => ({ results: [{ display_name: "Paper", id: "W1", cited_by_count: 1 }] }) });
-  const env = { DATA: kv, ANTHROPIC_API_KEY: "k", DAILY_CHECK_LIMIT: "2" };
+  const env = { GUARD: fakeGuardNS(), DATA: kv, ANTHROPIC_API_KEY: "k", DAILY_CHECK_LIMIT: "2" };
   const ask = (q) => call(env, "POST", "/check", { question: q }, undefined, { claude, fetch });
 
   let r = await ask("Does sleep improve memory in students?");
@@ -110,7 +111,7 @@ test("idea checks: cached repeats cost nothing; daily cap", async () => {
 
 
 test("sign-up requires accepting the terms and confirming age 16+", async () => {
-  const env = { DATA: memoryKV() };
+  const env = { GUARD: fakeGuardNS(), DATA: memoryKV() };
   for (const consent of [undefined, { terms: true }, { age16: true }, { terms: "yes", age16: true }]) {
     const r = await call(env, "POST", "/auth/signup", { email: "kid@x.io", password: "12345678", consent });
     assert.equal(r.status, 400);
@@ -127,7 +128,7 @@ test("optional: full reports only for signed-in readers, with a daily allowance 
         quality: Object.fromEntries(["clarity", "specificity", "feasibility", "significance", "testability"].map(k => [k, { score: 5, comment: "c" }])),
         ethics: "none", gaps: [], suggestions: [], improved_question: "q" };
   const fetch = async () => ({ ok: true, status: 200, json: async () => ({ results: [{ display_name: "P", id: "W", cited_by_count: 1 }] }) });
-  const env = { DATA: kv, ANTHROPIC_API_KEY: "k", REQUIRE_ACCOUNT_FOR_CHECKS: "1", CHECKS_PER_ACCOUNT_PER_DAY: "2" };
+  const env = { GUARD: fakeGuardNS(), DATA: kv, ANTHROPIC_API_KEY: "k", REQUIRE_ACCOUNT_FOR_CHECKS: "1", CHECKS_PER_ACCOUNT_PER_DAY: "2" };
   const ask = (q, token) => call(env, "POST", "/check", { question: q }, token, { claude, fetch });
 
   const anon = await ask("Does sleep help memory in students?");

@@ -63,11 +63,11 @@ class BudgetExceeded(RuntimeError):
 
 
 def budget_usd() -> float:
-    """Hard cap for one run (SCIDIGEST_MAX_RUN_USD, default $4). 0 or less = no cap."""
+    """Hard cap for one run (SCIDIGEST_MAX_RUN_USD, default $1.50; a normal run costs about $0.30). 0 or less = no cap."""
     try:
-        return float(os.environ.get("SCIDIGEST_MAX_RUN_USD", "4"))
+        return float(os.environ.get("SCIDIGEST_MAX_RUN_USD", "1.5"))
     except ValueError:
-        return 4.0
+        return 1.5
 
 
 def _prices() -> tuple[float, float]:

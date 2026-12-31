@@ -1,6 +1,7 @@
 // Paid idea-check packs: Stripe Checkout + signed webhook, then using the bought checks.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { fakeGuardNS, memKV } from "./helpers.js";
 import { handle } from "../src/index.js";
 import { verifyStripeSignature } from "../src/billing.js";
 
@@ -44,7 +45,7 @@ test("2 free checks, then buy a pack, then paid checks are used; webhook is idem
     }
     return { ok: true, status: 200, json: async () => ({ results: [{ display_name: "P", id: "W", cited_by_count: 1 }] }) };
   };
-  const env = { DATA: kv, ANTHROPIC_API_KEY: "k", REQUIRE_ACCOUNT_FOR_CHECKS: "1", CHECKS_PER_ACCOUNT_PER_DAY: "2",
+  const env = { GUARD: fakeGuardNS(), DATA: kv, ANTHROPIC_API_KEY: "k", REQUIRE_ACCOUNT_FOR_CHECKS: "1", CHECKS_PER_ACCOUNT_PER_DAY: "2",
                 STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: WHSEC, CHECK_PACK_SIZE: "10",
                 CHECK_PACK_PRICE_CENTS: "199", SITE_URL: "https://site.example/scidigest/", DAILY_CHECK_LIMIT: "2" };
   const deps = { claude, fetch, rateLimited: () => false, authLimited: () => false, nowSeconds: 1_800_000_000 };
@@ -96,7 +97,7 @@ test("2 free checks, then buy a pack, then paid checks are used; webhook is idem
 
 test("without Stripe keys the limit message has no purchase option", async () => {
   const kv = memoryKV();
-  const env = { DATA: kv, ANTHROPIC_API_KEY: "k", REQUIRE_ACCOUNT_FOR_CHECKS: "1", CHECKS_PER_ACCOUNT_PER_DAY: "0" };
+  const env = { GUARD: fakeGuardNS(), DATA: kv, ANTHROPIC_API_KEY: "k", REQUIRE_ACCOUNT_FOR_CHECKS: "1", CHECKS_PER_ACCOUNT_PER_DAY: "0" };
   const call = (method, path, body, token) => handle(new Request("https://w.dev" + path, { method, body: JSON.stringify(body),
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) } }), env,
     { claude, rateLimited: () => false, authLimited: () => false });

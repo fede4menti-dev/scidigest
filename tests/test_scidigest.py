@@ -471,7 +471,7 @@ def test_accuracy_audit_flags_and_fixes():
 
 def test_published_site_passes_grammar_and_metadata_checks():
     from scidigest.audit import audit_site
-    r = audit_site(Path(__file__).parents[1] / "docs")
+    r = audit_site(Path(__file__).parents[1] / "public")
     bad = [x for rows in r["files"].values() for _, _, ps in rows for x in ps
            if x.startswith(("grammar", "malformed DOI", "missing", "citation", "image without", "doubled"))]
     assert bad == [], bad[:5]

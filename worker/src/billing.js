@@ -36,7 +36,7 @@ export function publicBillingInfo(env) {
 export async function createCheckout(env, user, fetchFn = fetch) {
   const cfg = billingConfig(env);
   if (!cfg.enabled) throw Object.assign(new Error("Buying checks isn't available yet."), { status: 503 });
-  const back = cfg.siteUrl || "https://fede4menti-dev.github.io/scidigest";
+  const back = cfg.siteUrl || "https://scidigest.pages.dev";
   const form = new URLSearchParams({
     mode: "payment",
     "line_items[0][quantity]": "1",

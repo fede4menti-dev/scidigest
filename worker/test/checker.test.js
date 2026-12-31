@@ -197,3 +197,54 @@ test("HTTP handler: sample questions work without an account; other questions ne
   const tweaked = await handle(post({ question: sample, level: "phd" }), env, deps);
   assert.equal(tweaked.status, 401, "a sample with a different level is a real check");
 });
+
+test("cost controls: monthly budget, cheaper max_tokens, usage counted even on failure", async () => {
+  const { costMicros, makeClaude } = await import("../src/index.js");
+  assert.equal(costMicros("claude-sonnet-5-5", { input_tokens: 1_000_000, output_tokens: 100_000 }), 3_000_000);   // $2 + $1
+  assert.equal(costMicros("some-new-model", { input_tokens: 1000, output_tokens: 0 }), 10_000, "unknown models priced high");
+
+  const calls = [], spent = [];
+  const fakeClient = { beta: { messages: { create: async (req) => {
+    calls.push(req.max_tokens);
+    return { model: "claude-sonnet-5-5", stop_reason: calls.length === 2 ? "max_tokens" : "end_turn",
+             usage: { input_tokens: 1000, output_tokens: 500 }, content: [{ type: "text", text: "{}" }] };
+  } } } };
+  const claude = makeClaude(fakeClient, "claude-sonnet-5-5", (m) => spent.push(m));
+  await claude("s", "p", { type: "object" }, "low");
+  await assert.rejects(claude("s", "p", { type: "object" }, "medium"), /cut off/);
+  assert.deepEqual(calls, [4000, 10000]);
+  assert.deepEqual(spent, [7000, 7000], "a cut-off call is still counted");
+
+  const store = new Map();
+  const kv = { get: async (k) => (store.has(k) ? store.get(k) : null), put: async (k, v) => { store.set(k, v); } };
+  store.set(`spend:${new Date().toISOString().slice(0, 7)}`, String(5_000_001));
+  let claudeCalled = false;
+  const env = { ANTHROPIC_API_KEY: "k", DATA: kv };
+  const deps = { claude: async () => { claudeCalled = true; return {}; }, fetch: fakeFetch([]), rateLimited: () => false };
+  const res = await handle(new Request("https://w.dev/check", { method: "POST", body: JSON.stringify({ question: "Does exercise improve memory in older adults?" }), headers: { "Content-Type": "application/json" } }), env, deps);
+  assert.equal(res.status, 429);
+  assert.match((await res.json()).error, /this month's budget/);
+  assert.equal(claudeCalled, false, "no AI call once the budget is used");
+});
+
+test("signups per network are limited and feedback is stored without an email", async () => {
+  const store = new Map();
+  const kv = { get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
+               put: async (k, v) => { store.set(k, v); }, delete: async (k) => { store.delete(k); } };
+  const env = { DATA: kv };
+  const deps = { authLimited: () => false };
+  const post = (path, body) => new Request("https://w.dev" + path, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" } });
+  const codes = [];
+  for (let i = 0; i < 4; i++) codes.push((await handle(post("/auth/signup", { email: `u${i}@example.com`, password: "a-long-password-1", consent: { terms: true, age16: true } }), env, deps)).status);
+  assert.deepEqual(codes.slice(0, 3).every((c) => c === 201), true, JSON.stringify(codes));
+  assert.equal(codes[3], 429);
+
+  assert.equal((await handle(post("/feedback", { message: "hi" }), env, deps)).status, 400);
+  const ok = await handle(post("/feedback", { message: "The search page is great", page: "/search.html" }), env, deps);
+  assert.equal(ok.status, 200);
+  const saved = [...store.keys()].filter((k) => k.startsWith("fb:"));
+  assert.equal(saved.length, 1);
+  assert.equal(JSON.parse(store.get(saved[0])).message, "The search page is great");
+  for (let i = 0; i < 5; i++) await handle(post("/feedback", { message: "more feedback " + i }), env, deps);
+  assert.equal((await handle(post("/feedback", { message: "one too many" }), env, deps)).status, 429);
+});

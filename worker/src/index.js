@@ -8,11 +8,14 @@
 //   GET    /me                    (Authorization: Bearer)  -> {email, created, updated, data}
 //   PUT    /me/data               {"data"}                 -> {updated}
 //   POST   /me/delete             {"password"}             -> {deleted}
+//   POST   /feedback              {"message","page"?}     -> {ok}   (stored in KV for 180 days, no email needed)
 //
 // Secrets (set by the deploy workflow): ANTHROPIC_API_KEY, OPENALEX_API_KEY (optional),
 // APP_TOKEN (optional: idea checks must send it in X-App-Token).
 // Bindings: DATA (KV) for accounts, the idea-check cache and the daily counter.
-// Vars: DAILY_CHECK_LIMIT (default 150 idea checks per day for the whole site).
+// Vars: DAILY_CHECK_LIMIT (default 30 idea checks per day for the whole site),
+//       MONTHLY_BUDGET_USD (default 5: a hard stop on what Idea Check may spend on the AI in one month,
+//       counted from the token usage the API reports, at list prices).
 import Anthropic from "@anthropic-ai/sdk";
 import { checkIdea, cleanContext, isSample, IdeaError } from "./checker.js";
 import { AccountError, deleteAccount, getMe, login, putData, readToken, resetPassword, saveAccount, signup,
@@ -24,6 +27,21 @@ const MODELS = ["claude-opus-5-5", "claude-sonnet-5-5"];
 const PER_IP_PER_HOUR = 10;          // idea checks per person per hour
 const AUTH_PER_IP_PER_10MIN = 20;    // sign-in attempts, to slow password guessing
 const CACHE_DAYS = 30;               // same question again -> cached report, no AI cost
+const SIGNUPS_PER_IP_PER_DAY = 3;    // slows down making many accounts to collect free checks
+const FEEDBACK_PER_IP_PER_DAY = 5;
+
+// List prices in USD per million tokens (input, output). Unknown models are priced like the most
+// expensive one, so the budget errs on the safe side. A fallback after a refusal can change the model.
+const PRICES = {
+  "claude-haiku-5-5": [0.1, 0.5], "claude-sonnet-5-5": [2, 10], "claude-sonnet-5": [2, 10],
+  "claude-opus-5-5": [4, 20], "claude-opus-5": [5, 25], "claude-opus-4-8": [5, 25],
+};
+export function costMicros(model, usage = {}) {
+  const [pin, pout] = PRICES[model] || [10, 50];
+  const input = (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0) + (usage.cache_read_input_tokens || 0);
+  return Math.ceil(input * pin + (usage.output_tokens || 0) * pout);   // micro-dollars (1e-6 USD)
+}
+const month = () => new Date().toISOString().slice(0, 7);
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -49,18 +67,22 @@ function limiter(max, windowMs) {
 const ideaLimited = limiter(PER_IP_PER_HOUR, 3_600_000);
 const authLimited = limiter(AUTH_PER_IP_PER_10MIN, 600_000);
 
-export function makeClaude(client, model = "claude-sonnet-5-5") {
+// onUsage(micros) is called after every API call, whether or not the answer is usable, so failed and
+// cut-off calls count towards the monthly budget too.
+export function makeClaude(client, model = "claude-sonnet-5-5", onUsage = () => {}) {
   if (!MODELS.includes(model)) model = "claude-sonnet-5-5";
   return async function claude(system, prompt, schema, effort) {
     const resp = await client.beta.messages.create({
       model,
-      max_tokens: 16000,
+      // Caps what one call can cost. The query plan is short; the report fits easily in 10,000 tokens.
+      max_tokens: effort === "low" ? 4000 : 10000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default", // if a safety classifier declines, retry on a suitable model
       system,
       output_config: { effort, format: { type: "json_schema", schema } },
       messages: [{ role: "user", content: prompt }],
     });
+    await onUsage(costMicros(resp.model || model, resp.usage));
     if (resp.stop_reason === "refusal") throw new IdeaError("This question couldn't be checked. Try rephrasing it.", 422);
     if (resp.stop_reason === "max_tokens") throw new IdeaError("The report was cut off. Please try again.", 502);
     const text = resp.content.find((b) => b.type === "text")?.text;
@@ -127,8 +149,17 @@ async function handleCheck(request, env, deps) {
   if ((deps.rateLimited || ideaLimited)(ip)) {
     return json({ error: `Limit reached: ${PER_IP_PER_HOUR} checks per hour. Please try again later.` }, 429);
   }
+  // Hard monthly budget for the AI, counted from real usage (micro-dollars in KV). Checked before any call.
+  const budgetMicros = Math.round(Number(env.MONTHLY_BUDGET_USD || 5) * 1_000_000);
+  const spendKey = `spend:${month()}`;
+  if (kv && budgetMicros > 0) {
+    const spent = Number((await kv.get(spendKey)) || 0);
+    if (spent >= budgetMicros) {
+      return json({ error: "Idea Check has used this month's budget. It will be back on the 1st of next month. The sample reports still work." }, 429);
+    }
+  }
   // The site-wide daily cap protects against free use; paid checks are already covered by the buyer.
-  const dailyLimit = Number(env.DAILY_CHECK_LIMIT || 150);
+  const dailyLimit = Number(env.DAILY_CHECK_LIMIT || 30);
   const counterKey = `count:${today()}`;
   if (kv && !usePaid && !sample) {
     const used = Number((await kv.get(counterKey)) || 0);
@@ -137,8 +168,13 @@ async function handleCheck(request, env, deps) {
     }
   }
 
+  const addSpend = async (micros) => {
+    if (!kv || !micros) return;
+    const now = Number((await kv.get(spendKey)) || 0);
+    await kv.put(spendKey, String(now + micros), { expirationTtl: 400 * 86_400 });
+  };
   const report = await checkIdea(body.question, {
-    claude: deps.claude || makeClaude(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), env.IDEA_CHECK_MODEL || "claude-sonnet-5-5"),
+    claude: deps.claude || makeClaude(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }), env.IDEA_CHECK_MODEL || "claude-sonnet-5-5", addSpend),
     fetch: deps.fetch || fetch,
     openAlexKey: env.OPENALEX_API_KEY,
   }, ctx);
@@ -164,6 +200,26 @@ async function handleCheck(request, env, deps) {
   return json(quota ? { ...report, quota, sample } : { ...report, sample });
 }
 
+// Feedback from the site's "Contact" form: kept in KV (keys "fb:…", 180 days) and readable in the
+// Cloudflare dashboard (Workers & Pages → KV → the DATA namespace). No email address is needed.
+async function handleFeedback(request, env) {
+  const kv = env.DATA;
+  if (!kv) return json({ error: "Feedback isn't set up on this server yet." }, 503);
+  const body = await request.json().catch(() => ({}));
+  const message = String(body.message || "").trim().slice(0, 3000);
+  if (message.length < 5) return json({ error: "Please write a few words." }, 400);
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const fbKey = `fbq:${ip}:${today()}`;
+  const sent = Number((await kv.get(fbKey)) || 0);
+  if (sent >= FEEDBACK_PER_IP_PER_DAY) return json({ error: "Thanks! You've sent several messages today. Please try again tomorrow." }, 429);
+  const entry = { message, page: String(body.page || "").slice(0, 300), kind: String(body.kind || "feedback").slice(0, 40),
+                  reply_to: String(body.reply_to || "").trim().slice(0, 200), at: new Date().toISOString() };
+  const id = `fb:${entry.at}:${crypto.randomUUID().slice(0, 8)}`;
+  await kv.put(id, JSON.stringify(entry), { expirationTtl: 180 * 86_400 });
+  await kv.put(fbKey, String(sent + 1), { expirationTtl: 2 * 86_400 });
+  return json({ ok: true });
+}
+
 async function handleAccount(request, env, url, deps) {
   const kv = env.DATA;
   if (!kv) return json({ error: "Accounts aren't set up on this server yet." }, 503);
@@ -174,7 +230,14 @@ async function handleAccount(request, env, url, deps) {
 
   if (path.startsWith("/auth/")) {
     if ((deps.authLimited || authLimited)(ip)) return json({ error: "Too many attempts. Wait a few minutes and try again." }, 429);
-    if (path === "/auth/signup" && request.method === "POST") return json(await signup(kv, body), 201);
+    if (path === "/auth/signup" && request.method === "POST") {
+      const suKey = `su:${ip}:${today()}`;
+      const made = Number((await kv.get(suKey)) || 0);
+      if (made >= SIGNUPS_PER_IP_PER_DAY) return json({ error: "Too many new accounts from this network today. Try again tomorrow." }, 429);
+      const res = await signup(kv, body);
+      await kv.put(suKey, String(made + 1), { expirationTtl: 2 * 86_400 });
+      return json(res, 201);
+    }
     if (path === "/auth/login" && request.method === "POST") return json(await login(kv, body));
     if (path === "/auth/reset" && request.method === "POST") return json(await resetPassword(kv, body));
   }
@@ -217,6 +280,7 @@ export async function handle(request, env, deps = {}) {
   }
   try {
     if (url.pathname === "/check" && request.method === "POST") return await handleCheck(request, env, deps);
+    if (url.pathname === "/feedback" && request.method === "POST") return await handleFeedback(request, env);
     if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/me") || url.pathname === "/billing/checkout") {
       return await handleAccount(request, env, url, deps);
     }

@@ -1,0 +1,11 @@
+# Cloudflare Pages project for the public site: https://scidigest.pages.dev
+# Deployed by .github/workflows/deploy-site.yml from the docs/ folder.
+name = "scidigest"
+pages_build_output_dir = "../docs"
+compatibility_date = "2025-09-01"
+
+# /api/* on the site is passed to the Idea Check worker through a service binding, so the
+# worker's own workers.dev address never appears in the site or in visitors' browsers.
+[[services]]
+binding = "IDEA"
+service = "scidigest-idea-checker"

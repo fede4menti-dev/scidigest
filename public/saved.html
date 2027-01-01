@@ -241,7 +241,9 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .searchbox input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.05rem;padding:6px 2px}
 .searchbox input:focus{outline:none}
 .searchbox select{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:7px 8px;font:inherit;font-size:.85rem;max-width:40%}
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .count{color:var(--muted);font-size:.85rem;margin:14px 2px 10px}
+.followbtn{border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}.followbtn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .empty{overflow-wrap:anywhere}
 .items{display:grid;gap:12px}.items>*{min-width:0}
 .item{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:12px;text-decoration:none;color:inherit}
@@ -261,6 +263,12 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
 .recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}.recent .rl{color:var(--muted);font-size:.8rem;font-weight:600;margin-right:4px}
 .recent .chip{border:1px solid var(--line);background:var(--glass);color:var(--soft);padding:6px 12px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .linkbtn.inline{display:inline;min-height:0;padding:0;font-weight:600;text-decoration:underline}
+.savedtools{display:grid;gap:12px;margin:16px 0;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.toolbox{border-radius:16px;padding:14px 16px}.toolbox h2{font-size:1rem;margin:0 0 6px}.toolbox .small{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+.flashcard .term{font-size:1.25rem;font-weight:700;margin:4px 0 8px}.flashcard .meaning{margin:0 0 8px;font-family:var(--read-font);font-size:1.02rem;line-height:1.55}
+.fcrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fcrow button{flex:1 1 120px;min-height:44px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.fchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;max-width:100%}
+.fchip a{color:var(--ink);text-decoration:none;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fchip button{border:0;background:none;color:var(--muted);font-size:1.1rem;width:36px;height:36px;border-radius:999px;cursor:pointer}
 .citeall{justify-self:start;width:auto;margin-bottom:4px}
 </style>
 </head>
@@ -291,6 +299,11 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
 <main id="main">
 <h1>Saved</h1>
 <p class="lead">Papers you saved, newest first. Open any paper and tap <b>Save</b> to add it here. Sign in under Settings to keep them on all your devices.</p>
+<div class="savedtools">
+  <section class="flat toolbox" id="review" hidden></section>
+  <section class="flat toolbox" id="following" hidden></section>
+  <section class="flat toolbox"><h2>Journal club</h2><p class="small">Turn saved papers into a page for your study group or society: plain summaries, discussion questions and a quiz.</p><button type="button" class="secondary" id="club-make">Make a journal club</button></section>
+</div>
 <div class="items" id="items"></div>
 </main>
 <footer class="sitefoot" role="contentinfo">
@@ -299,6 +312,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <a href="terms.html">Terms</a>
     <a href="cookies.html">Cookies &amp; storage</a>
     <a href="credits.html">Credits &amp; licenses</a>
+    <a href="data.html">Open data</a>
     <a href="#feedback">Contact</a>
   </nav>
   <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
@@ -426,6 +440,13 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Leave the address empty to use this site's server.</p>
       </section>
+      <section aria-labelledby="s-reviewer" id="reviewer-box">
+        <h3 id="s-reviewer">Reviewer access</h3>
+        <p class="help" style="margin-top:0">For scientists invited to check summaries. Enter the code you were given to mark summaries as accurate or flag problems.</p>
+        <label class="field"><span>Reviewer code</span><input id="reviewer-code" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="secondary" id="reviewer-signin">Turn on reviewer mode</button>
+        <p class="help" id="reviewer-msg" role="status"></p>
+      </section>
       </details>
 
       <section aria-labelledby="s-data">
@@ -444,7 +465,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated 31 Dec 2026</p>
+        <p class="help">Version 1.5 · Updated 1 Jan 2027</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="#feedback">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -454,7 +475,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "31 Dec 2026", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "saved", "root": "", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "1 Jan 2027", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "saved", "root": "", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="cite.js" defer></script>
 <script src="app.js" defer></script>
 <script>
@@ -492,6 +513,80 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
   render();
+
+  // Key terms to review: cards from papers you've opened, one at a time.
+  var rv = document.getElementById("review");
+  function renderReview() {
+    var C = window.SciDigestCards, el = app.el; if (!C) return;
+    rv.innerHTML = "";
+    var total = C.count(), due = C.due();
+    if (!total) { rv.hidden = true; return; }
+    rv.hidden = false;
+    rv.appendChild(el("h2", null, "Key terms to review"));
+    if (!due.length) { rv.appendChild(el("p", "small", "All caught up. " + total + " term" + (total === 1 ? "" : "s") + " saved from papers you've read; they come back when it's time to review them.")); return; }
+    var c = due[0], box = el("div", "flashcard");
+    box.appendChild(el("p", "small", due.length + " to review today"));
+    box.appendChild(el("p", "term", c.t));
+    var meaning = el("p", "meaning", c.m); meaning.hidden = true; box.appendChild(meaning);
+    var from = el("a", "small", "From: " + c.h); from.href = root + c.r; from.hidden = true; box.appendChild(from);
+    var row = el("div", "fcrow");
+    var show = el("button", "primary", "Show meaning"); show.type = "button";
+    var yes = el("button", "primary", "I knew it"), no = el("button", "secondary", "Not yet"); yes.type = no.type = "button"; yes.hidden = no.hidden = true;
+    show.onclick = function () { meaning.hidden = from.hidden = false; show.hidden = true; yes.hidden = no.hidden = false; yes.focus(); };
+    yes.onclick = function () { C.answer(c, true); renderReview(); };
+    no.onclick = function () { C.answer(c, false); renderReview(); };
+    [show, no, yes].forEach(function (b) { row.appendChild(b); });
+    box.appendChild(row); rv.appendChild(box);
+  }
+  renderReview();
+
+  // Searches you follow: new matches show on the home page.
+  var fl = document.getElementById("following");
+  function renderFollowing() {
+    var F = window.SciDigestFollow, el = app.el; if (!F) return;
+    var list = F.list(); fl.innerHTML = "";
+    if (!list.length) { fl.hidden = true; return; }
+    fl.hidden = false;
+    fl.appendChild(el("h2", null, "Searches you follow"));
+    fl.appendChild(el("p", "small", "New papers that match show on the home page under \u201cSince your last visit\u201d."));
+    var wrap = el("div", "chips2");
+    list.forEach(function (f) {
+      var chip = el("span", "fchip"); var a = el("a", null, f.q); a.href = root + "search.html?q=" + encodeURIComponent(f.q) + (f.t ? "&t=" + f.t : ""); chip.appendChild(a);
+      var x = el("button", null, "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Stop following " + f.q);
+      x.onclick = function () { F.remove(f.q, f.t); renderFollowing(); app.toast("Stopped following \u201c" + f.q + "\u201d", function () { F.add(f.q, f.t); renderFollowing(); }); };
+      chip.appendChild(x); wrap.appendChild(chip);
+    });
+    fl.appendChild(wrap);
+  }
+  renderFollowing();
+
+  // Journal club: pick saved papers, get a shareable page with discussion questions and a quiz.
+  var jc = document.getElementById("club-make");
+  jc.addEventListener("click", function () {
+    var S = app.state, el = app.el, keys = Object.keys(S.saved).sort(function (a, b) { return (S.saved[b].at || 0) - (S.saved[a].at || 0); });
+    if (!keys.length) { app.toast("Save a few papers first, then make a journal club from them."); return; }
+    var d = el("dialog", "mini feedback"), body = el("div", "mb"), foot = el("div", "mf");
+    body.appendChild(el("h2", null, "Make a journal club"));
+    body.appendChild(el("p", null, "Pick up to 6 papers. You'll get a page to share with your group: summaries, discussion questions and a short quiz."));
+    var boxes = [];
+    keys.forEach(function (k, i) {
+      var p = S.saved[k], m = /reports\/([\w-]+)\.html#p(\d+)/.exec(p.r || ""); if (!m) return;
+      var lab = el("label", "opt"), cb = el("input"); cb.type = "checkbox"; cb.value = m[1] + ":" + m[2]; cb.checked = i < 3;
+      lab.appendChild(cb); lab.appendChild(el("span", null, p.h)); body.appendChild(lab); boxes.push(cb);
+    });
+    var msg = el("p", "help"); msg.setAttribute("role", "status"); body.appendChild(msg);
+    var c = el("button", "secondary", "Cancel"), go = el("button", "primary", "Make the page"); c.type = go.type = "button";
+    foot.appendChild(c); foot.appendChild(go); d.appendChild(body); d.appendChild(foot); document.body.appendChild(d);
+    c.onclick = function () { d.close(); };
+    d.addEventListener("close", function () { if (d.parentNode) d.parentNode.removeChild(d); });
+    go.onclick = function () {
+      var picked = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+      if (!picked.length) { msg.textContent = "Pick at least one paper."; return; }
+      if (picked.length > 6) { msg.textContent = "Pick at most 6 papers."; return; }
+      location.href = root + "club.html#p=" + picked.join(",");
+    };
+    d.showModal();
+  });
 });
 </script>
 </body></html>

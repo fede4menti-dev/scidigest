@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal club · SciDigest</title>
+{% include "_base_css.html.j2" %}
+{% with meta_title='Journal club · SciDigest', meta_desc='A short journal club: plain-language summaries of new papers, discussion questions and a quiz.', meta_path='club.html' %}{% include "_head_app.html.j2" %}{% endwith %}
+<style>
+h1{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}
+.lead{color:var(--soft);margin:0 0 14px;max-width:680px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tools button{flex:none;min-height:44px}
+.cpaper{border-radius:16px;padding:18px;margin-bottom:16px}
+.cpaper .tp{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.cpaper h2{font-size:1.2rem;line-height:1.3;margin:4px 0 4px}
+.cpaper .m{color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.cpaper .aitag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px}
+.cpaper p.sum{font-family:var(--read-font);font-size:1.05rem;line-height:1.62;max-width:70ch;margin:8px 0}
+.cpaper h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+.cpaper dl{margin:0}.cpaper dt{font-weight:650;display:inline}.cpaper dd{display:inline;margin:0;color:var(--soft)}.cpaper dd::after{content:"";display:block;margin-bottom:6px}
+.qs{border-radius:16px;padding:18px;margin-bottom:16px}.qs h2{font-size:1.15rem;margin:0 0 10px}
+.qs ol{margin:0;padding-left:22px}.qs li{margin-bottom:10px;line-height:1.5}
+.quiz .q{margin:0 0 16px}.quiz .q p{font-weight:600;margin:0 0 8px}.quiz label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.quiz label.right{border-color:var(--ok);background:var(--ok-bg)}.quiz label.wrong{border-color:var(--warn);background:var(--warn-bg)}
+.score{font-weight:700;margin-top:8px}
+.src a{color:var(--soft)}
+@media print{.topbar,.tabbar,.tools,.sitefoot,nav,dialog{display:none!important}body::before{display:none}.cpaper,.qs{break-inside:avoid;border:1px solid #ccc;box-shadow:none}}
+</style>
+</head>
+<body><div class="wrap">
+{% include "_topbar.html.j2" %}
+<main id="main">
+<h1>Journal club</h1>
+<p class="lead" id="lead">Plain-language summaries of the chosen papers, questions to discuss, and a short quiz on the key terms.</p>
+<div class="tools">
+  <button type="button" class="primary" id="share">Share this journal club</button>
+  <button type="button" class="secondary" id="print">Print</button>
+</div>
+<div id="club" aria-live="polite"><p class="small">Loading the papers…</p></div>
+</main>
+{% include "_footer.html.j2" %}
+</div>
+{% include "_settings.html.j2" %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var app = window.SciDigestApp, el = app.el, root = (window.SCIDIGEST || {}).root || "", out = document.getElementById("club");
+  // The papers are in the address: club.html#p=2026-12-30:3,2026-12-29:5 (digest id : paper number)
+  var m = /[#&]p=([\w:,-]+)/.exec(location.hash), picks = m ? m[1].split(",").slice(0, 6).map(function (x) { var a = x.split(":"); return { id: a[0], n: +a[1] }; }).filter(function (x) { return /^[\w-]+$/.test(x.id) && x.n > 0; }) : [];
+  if (!picks.length) {
+    out.innerHTML = "";
+    var e = el("div", "flat qs"); e.appendChild(el("h2", null, "No papers chosen yet"));
+    var p = el("p", null, "Save a few papers, then use "); var a = el("a", null, "Saved \u2192 Make a journal club"); a.href = root + "saved.html"; p.appendChild(a); p.appendChild(document.createTextNode("."));
+    e.appendChild(p); out.appendChild(e); return;
+  }
+  var cache = {};
+  function digest(id) { return cache[id] || (cache[id] = fetch(root + "data/" + id + ".json").then(function (r) { if (!r.ok) throw new Error("missing"); return r.json(); })); }
+  function firstSentence(t) { var s = String(t || "").split(/(?<=[.!?])\s+/)[0] || ""; return s.length > 220 ? s.slice(0, 217).replace(/\s+\S*$/, "") + "…" : s; }
+  function shuffle(a, seed) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; var j = Math.floor(seed / 233280 * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  Promise.all(picks.map(function (pk) { return digest(pk.id).then(function (d) { var p = (d.papers || []).filter(function (x) { return x.rank === pk.n; })[0]; return p ? { p: p, id: pk.id, d: d } : null; }, function () { return null; }); }))
+    .then(function (res) {
+      var items = res.filter(Boolean); out.innerHTML = "";
+      if (!items.length) { out.appendChild(el("p", null, "These papers couldn't be found. The link may be incomplete.")); return; }
+      document.getElementById("lead").textContent = items.length + " paper" + (items.length === 1 ? "" : "s") + " to read and discuss: plain-language summaries, questions and a short quiz on the key terms.";
+      items.forEach(function (it, i) {
+        var p = it.p, sec = el("section", "flat cpaper");
+        sec.appendChild(el("div", "tp", (i + 1) + " · " + (p.category_name || p.field || "")));
+        var h = el("h2"), a = el("a", null, p.headline); a.href = root + "reports/" + it.id + ".html#p" + p.rank; a.style.color = "inherit"; h.appendChild(a); sec.appendChild(h);
+        sec.appendChild(el("div", "m", [p.journal, p.published ? new Date(p.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "", p.preprint ? "Preprint (not yet peer reviewed)" : ""].filter(Boolean).join(" · ")));
+        sec.appendChild(el("span", "aitag", "AI summary"));
+        String(p.summary || "").split("\n").filter(function (x) { return x.trim(); }).forEach(function (para) { sec.appendChild(el("p", "sum", para)); });
+        if (p.limitations) { sec.appendChild(el("h3", null, "Caveats")); sec.appendChild(el("p", null, p.limitations)); }
+        if (p.key_terms && p.key_terms.length) { sec.appendChild(el("h3", null, "Key terms")); var dl = el("dl"); p.key_terms.forEach(function (t) { dl.appendChild(el("dt", null, t.term + ": ")); dl.appendChild(el("dd", null, t.meaning)); }); sec.appendChild(dl); }
+        var src = el("p", "small src"); var o = el("a", null, "Read the original paper \u2197"); o.href = p.url; o.target = "_blank"; o.rel = "noopener"; src.appendChild(o); sec.appendChild(src);
+        out.appendChild(sec);
+      });
+      // Discussion questions, built from each paper's own caveats and claims (no AI).
+      var qs = el("section", "flat qs"); qs.appendChild(el("h2", null, "Questions to discuss"));
+      var ol = el("ol");
+      items.forEach(function (it, i) {
+        var p = it.p, n = items.length > 1 ? "Paper " + (i + 1) + ": " : "";
+        ol.appendChild(el("li", null, n + "In one sentence, what did the researchers find, and what evidence supports it?"));
+        if (p.limitations) ol.appendChild(el("li", null, n + "The summary notes: \u201c" + firstSentence(p.limitations) + "\u201d How much does this limit what we can conclude?"));
+        ol.appendChild(el("li", null, n + (p.preprint ? "This is a preprint. What would you want peer reviewers to check first?" : "What experiment or study would you do next to test this further?")));
+      });
+      if (items.length > 1) ol.appendChild(el("li", null, "Do these papers connect? Could one paper's method or finding help answer a question left open by another?"));
+      ol.appendChild(el("li", null, items.length > 1 ? "Which paper would matter most outside the lab, and to whom?" : "Who outside the lab would care about this result, and why?"));
+      qs.appendChild(ol); out.appendChild(qs);
+      // Quiz: pick the term that matches each meaning.
+      var terms = []; items.forEach(function (it) { (it.p.key_terms || []).forEach(function (t) { if (t.term && t.meaning) terms.push(t); }); });
+      if (terms.length >= 3) {
+        var quiz = el("section", "flat qs quiz"); quiz.appendChild(el("h2", null, "Quick quiz: match the meaning"));
+        var asked = shuffle(terms, 7).slice(0, Math.min(6, terms.length)), correct = 0, done = 0;
+        asked.forEach(function (t, qi) {
+          var box = el("div", "q"); box.appendChild(el("p", null, (qi + 1) + ". " + t.meaning));
+          var options = shuffle([t].concat(shuffle(terms.filter(function (x) { return x.term !== t.term; }), qi + 3).slice(0, 3)), qi + 11);
+          options.forEach(function (op) {
+            var lab = el("label"), r = el("input"); r.type = "radio"; r.name = "q" + qi;
+            r.onchange = function () {
+              if (box.dataset.done) return; box.dataset.done = "1"; done++;
+              if (op.term === t.term) { lab.classList.add("right"); correct++; } else { lab.classList.add("wrong"); }
+              $$("label", box).forEach(function (l, li) { if (options[li].term === t.term) l.classList.add("right"); });
+              $$("input", box).forEach(function (x) { x.disabled = true; });
+              if (done === asked.length) score.textContent = "You got " + correct + " of " + asked.length + ".";
+            };
+            lab.appendChild(r); lab.appendChild(el("span", null, op.term)); box.appendChild(lab);
+          });
+          quiz.appendChild(box);
+        });
+        var score = el("p", "score"); score.setAttribute("role", "status"); quiz.appendChild(score);
+        out.appendChild(quiz);
+      }
+      out.appendChild(el("p", "small", "Summaries are written by AI and can contain mistakes: check the original papers. Questions and quiz are generated from the summaries, with no AI."));
+    });
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  document.getElementById("print").onclick = function () { window.print(); };
+  document.getElementById("share").onclick = function () {
+    var link = location.href;
+    if (navigator.share) navigator.share({ title: "Journal club · SciDigest", url: link }).catch(function () {});
+    else app.copy(link).then(function (ok) { if (ok) app.toast("Link copied. Send it to your group."); });
+  };
+});
+</script>
+</body></html>

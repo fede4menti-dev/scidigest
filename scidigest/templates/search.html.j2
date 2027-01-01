@@ -20,7 +20,7 @@
   <select id="topic" aria-label="Topic"><option value="">All topics</option>{% for g in taxonomy %}<optgroup label="{{ g.name }}">{% for t in g.topics %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</optgroup>{% endfor %}</select>
 </div>
 <div class="recent hidden" id="recent"></div>
-<div class="count" id="count" aria-live="polite"></div>
+<div class="countrow"><div class="count" id="count" aria-live="polite"></div><button type="button" class="followbtn" id="follow" hidden></button></div>
 <div class="items" id="items"></div>
 </main>
 {% include "_footer.html.j2" %}
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     count.textContent = (words.length || t) ? hits.length + " paper" + (hits.length === 1 ? "" : "s") : papers.length + " papers so far, newest first";
     list.innerHTML = "";
-    syncUrl(); showRecent();
+    syncUrl(); showRecent(); showFollow();
     if (!hits.length) {
       var e = el("div", "flat empty"); e.appendChild(el("strong", null, "No papers found"));
       var guess = words.length ? suggest(words) : null;
@@ -65,6 +65,23 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (hits.length > 120) list.appendChild(el("p", "small", "Showing the first 120 of " + hits.length + ". Add another word to narrow it down."));
   }
+  // Follow this search: new papers that match it appear on the home page under "Since your last visit".
+  var followBtn = document.getElementById("follow");
+  function showFollow() {
+    var F = window.SciDigestFollow, v = q.value.trim();
+    if (!F || v.length < 2) { followBtn.hidden = true; return; }
+    var on = F.has(v, topic.value);
+    followBtn.hidden = false;
+    followBtn.textContent = on ? "Following \u2713" : "Follow this search";
+    followBtn.setAttribute("aria-pressed", String(on));
+    followBtn.title = on ? "Tap to stop following" : "New papers that match will show on the home page";
+  }
+  followBtn.addEventListener("click", function () {
+    var F = window.SciDigestFollow, v = q.value.trim(); if (!F) return;
+    if (F.has(v, topic.value)) { F.remove(v, topic.value); window.SciDigestApp.toast("Stopped following \u201c" + v + "\u201d"); }
+    else { F.add(v, topic.value); window.SciDigestApp.toast("Following \u201c" + v + "\u201d. New matches will show on the home page."); }
+    showFollow();
+  });
   // The query lives in the address (search.html?q=...), so Back from a paper and shared links keep it.
   var urlTimer;
   function syncUrl() {

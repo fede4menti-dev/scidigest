@@ -276,6 +276,12 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
+.pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
+.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
+.story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
+.story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
+.story .sw{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.story a{font-weight:600;color:var(--ink);text-underline-offset:3px}
 details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
 details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
@@ -423,6 +429,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>DNA Typewriter:</dt> <dd>A molecular recording system that adds edits to a stretch of DNA one after another in order, so cells inherit a readable log of their lineage.</dd><dt>Cell lineage / phylogeny:</dt> <dd>The family tree showing which cells descended from which ancestors.</dd><dt>Parsimony:</dt> <dd>A tree-building principle that prefers the tree needing the fewest changes to explain the data.</dd><dt>Transcriptionally profiled:</dt> <dd>Each cell&#39;s active genes were measured, which identifies its cell type.</dd><dt>Gastrulation:</dt> <dd>An early embryo stage when cells reorganize into the main layers that form the body.</dd><dt>Clonal dominance:</dt> <dd>When descendants of a few ancestor cells make up an outsized share of the tissue.</dd><dt>Heterotypic siblings:</dt> <dd>Closely related sister cells that ended up as different cell types.</dd><dt>Clade:</dt> <dd>A branch of the tree: one ancestor and all its descendants.</dd></dl>
     <h4>Why it was picked</h4><p>A first zygote-rooted, time-calibrated lineage tree of 1.28 million cells from a single mouse embryo, a long-sought map of mammalian development.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 9 Dec 2026</span><a href="../reports/2026-12-09.html#p6">New map shows where cells sit as human embryo organs first form</a></li></ul></div>
     
     <div class="src">Yu, Q., Kim, H., Seidel, S., Acosta-Clark, J. F., Martin, B. K., O’Connor, K., Daza, R. M., Gasperini, M., Nathans, J. F., Lam, M., Gamo, E., VijayKumar, S., Kuo, L., Lalanne, J., Simeonov, K. P., Pepper, M., Trapnell, C., Gray, J. M., Choi, J., ... Shendure, J. (2026). A DNA Typewriter records the cell lineage history of a mouse, from zygote to late organogenesis. <em>Science</em>, 394(6826), eael0508. https://doi.org/10.1126/science.ael0508<br><a href="https://doi.org/10.1126/science.ael0508" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/science.ael0508" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
@@ -470,6 +477,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Direct brain recordings, stimulation and lesion analysis resolve a classic paradox by finding a Wernicke&#39;s-area subregion that is causally needed for generating speech, with potential use in speech-decoding devices for paralysis.</p>
     </div></div>
     
+    
     <div class="src">Silva, A. B., Leonard, M. K., Hullett, P. W., Levy, D. F., Wang, C., Xu, D., Bhaya-Grossman, I., &amp; Chang, E. F. (2026). A neural code for generative speech production in human Wernicke’s area. <em>Science</em>, 394(6826), eaef8963. https://doi.org/10.1126/science.aef8963<br><a href="https://doi.org/10.1126/science.aef8963" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -516,6 +524,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Measurements from 21 research cruises combined with global modeling show organic nitrogen makes up about 27% of atmospheric nitrogen deposition to the oceans, reshaping marine nutrient budgets.</p>
     </div></div>
     
+    
     <div class="src">Yu, X., Li, Y., Shi, G., Yu, L., Wang, Y., Lai, S., Zhou, Y., Zhang, Y., Sun, N., Zhang, B., Hu, Y., Li, Z., Jiang, Y., Li, W., Fu, T., &amp; Yu, J. Z. (2026). Atmospheric organic nitrogen is a major nutrient source to global oceans. <em>Science</em>, 394(6826), 901-906. https://doi.org/10.1126/science.aeg4265<br><a href="https://doi.org/10.1126/science.aeg4265" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -561,6 +570,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Perovskite (metal halide):</dt> <dd>A family of crystalline materials, containing metal and halogen ions, that absorb light well and can be made into cheap, efficient solar cells.</dd><dt>Hole-selective layer:</dt> <dd>A layer that lets positive charge carriers (holes) pass to the electrode while blocking electrons.</dd><dt>Buried interface:</dt> <dd>The boundary under the perovskite layer, hidden beneath it and hard to reach once the device is built.</dd><dt>Dual-site-binding ligand:</dt> <dd>A molecule with two parts that can each attach to a surface, letting it link two materials.</dd><dt>Thermomechanical stress:</dt> <dd>Strain from materials expanding and contracting as temperature changes, which can crack or separate layers.</dd><dt>Aperture area:</dt> <dd>The part of a panel that actually collects light, used when calculating efficiency.</dd><dt>Power conversion efficiency:</dt> <dd>The percentage of incoming sunlight energy turned into electrical energy.</dd></dl>
     <h4>Why it was picked</h4><p>A molecular adhesion layer gives full-size perovskite solar modules over 21% efficiency, with independently verified stability over 105 days outdoors, a key step toward commercialization.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 20 Nov 2026</span><a href="../reports/2026-11-20.html#p5">Tiny diamond particles help perovskite solar cells withstand heat and long use</a></li><li><span class="sw">Later · 24 Nov 2026</span><a href="../reports/2026-11-24.html#p20">Adding a ready-made layered perovskite helps make steadier perovskite solar cells</a></li></ul></div>
     
     <div class="src">Yang, C., Hou, T., Xu, Y., Robinson, C., Stein, J. S., Guo, Y., Chang, Q., Li, H., Yu, L., Qin, Y., Mohammed, O. F., Huang, Y., You, S., &amp; Zheng, X. (2026). Molecular adhesion for durable metal halide perovskite modules. <em>Science</em>, 394(6826), eaej5001. https://doi.org/10.1126/science.aej5001<br><a href="https://doi.org/10.1126/science.aej5001" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -607,6 +617,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Orbital angular momentum (OAM):</dt> <dd>Angular momentum carried by light whose wavefronts spiral around the beam axis, separate from the spin linked to polarization.</dd><dt>Optical vortex:</dt> <dd>A laser beam with a corkscrew-shaped wavefront and a dark center, which carries OAM.</dd><dt>Trapped-ion quantum rotor:</dt> <dd>A single charged atom held by electromagnetic fields and set up so its rotation can only take discrete, quantized values.</dd><dt>Electric quadrupole transition:</dt> <dd>A weaker type of atomic transition than the usual dipole kind, more sensitive to how the light field varies across space.</dd><dt>Rotational sidebands:</dt> <dd>Extra spectral lines next to the main transition that correspond to the ion also gaining or losing rotational quanta.</dd><dt>Selection rules:</dt> <dd>Rules stating which changes in a quantum system&#39;s state are allowed when it absorbs light.</dd></dl>
     <h4>Why it was picked</h4><p>Directly observes coherent transfer of orbital angular momentum from twisted light into the quantized rotation of a trapped ion, settling a debated question about light-matter interaction.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 24 Nov 2026</span><a href="../reports/2026-11-24.html#p10">Twisted terahertz light passes its twist to a superconductor&#39;s Higgs mode</a></li></ul></div>
     
     <div class="src">Tang, Y., Tollefsen, R., Yadav, N., Zuerch, M. W., &amp; Häffner, H. (2026). Angular momentum transfer from an optical vortex to an atomic rotor. <em>Science</em>, 394(6826), 890-894. https://doi.org/10.1126/science.aeh0182<br><a href="https://doi.org/10.1126/science.aeh0182" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -654,6 +665,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>A large multicenter case series reveals a serious, often unresolved and sometimes fatal gut complication of BCMA-directed CAR-T therapy, which matters for patient safety.</p>
     </div></div>
     
+    
     <div class="src">Mikkilineni, L., Hamilton, M. P., Jensen, A., Lim, K. J., Galarza-Fortuna, G. M., Kumar, A. D., Ferreri, C. J., Portuguese, A. J., Hosoya, H., Dong, S., Abdallah, N. H., Song, J., Gonzalez, R., Shestakova, A., Chowla, N., Chen, Z. E., Godara, A., Mohyuddin, G. R., Brondfield, M. N., ... Wolf, J. L. (2026). Multicenter characterization of enterocolitis associated with BCMA-directed CAR T cell therapy. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04783-y<br><a href="https://doi.org/10.1038/s41591-026-04783-y" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -699,6 +711,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Paraventricular thalamus:</dt> <dd>A small brain relay region involved in arousal, stress and signalling threat or salience.</dd><dt>Central amygdala:</dt> <dd>An amygdala region that handles fear responses and the emotional, unpleasant aspect of pain.</dd><dt>Chemogenetics:</dt> <dd>A technique where neurons are genetically engineered to carry a custom receptor, so a specific drug can silence or activate just those cells.</dd><dt>Synaptic gain:</dt> <dd>How strongly a connection between neurons amplifies incoming signals; higher gain means a bigger output for the same input.</dd><dt>Mechanical hypersensitivity:</dt> <dd>Exaggerated pain or withdrawal in response to light touch or pressure.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies a female-specific thalamus-to-amygdala circuit in mice through which early-life stress primes vulnerability to chronic pain, offering a mechanism for a known sex difference.</p>
     </div></div>
+    
     
     <div class="src">Borruto, A. M., Kohlund, T., Rettig, L., Renesse, M. v., Hammer, C. A., Leonhardt, N., Kurpiers, B., Calpe-López, C., Benn, L., Friederich, H., Kuner, T., Spanagel, R., &amp; Wieland, S. (2026). A thalamo-amygdalar circuit drives female vulnerability to chronic pain after early-life stress. <em>Science</em>, 394(6826), 864-869. https://doi.org/10.1126/science.adx5757<br><a href="https://doi.org/10.1126/science.adx5757" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -746,6 +759,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Introduces &#39;turbulence shelters&#39; that use geometry to harness turbulent fluctuations for selective particle capture across three orders of magnitude in size, a new design principle for filtration.</p>
     </div></div>
     
+    
     <div class="src">Sabato, M., Chong, S., Li, Y., Xu, Z., Gao, D., Falk, M. J., Sacanna, S., &amp; Irvine, W. T. M. (2026). Quiet within, chaos without: Turbulence shelters drive selective particle capture and release. <em>Science</em>, 394(6826), 884-889. https://doi.org/10.1126/science.aee9889<br><a href="https://doi.org/10.1126/science.aee9889" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -768,6 +782,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../terms.html">Terms</a>
     <a href="../cookies.html">Cookies &amp; storage</a>
     <a href="../credits.html">Credits &amp; licenses</a>
+    <a href="../data.html">Open data</a>
     <a href="#feedback">Contact</a>
   </nav>
   <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
@@ -895,6 +910,13 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Leave the address empty to use this site's server.</p>
       </section>
+      <section aria-labelledby="s-reviewer" id="reviewer-box">
+        <h3 id="s-reviewer">Reviewer access</h3>
+        <p class="help" style="margin-top:0">For scientists invited to check summaries. Enter the code you were given to mark summaries as accurate or flag problems.</p>
+        <label class="field"><span>Reviewer code</span><input id="reviewer-code" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="secondary" id="reviewer-signin">Turn on reviewer mode</button>
+        <p class="help" id="reviewer-msg" role="status"></p>
+      </section>
       </details>
 
       <section aria-labelledby="s-data">
@@ -913,7 +935,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated 31 Dec 2026</p>
+        <p class="help">Version 1.5 · Updated 1 Jan 2027</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="#feedback">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -923,7 +945,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "31 Dec 2026", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "1 Jan 2027", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

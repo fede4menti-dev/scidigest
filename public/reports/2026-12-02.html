@@ -276,6 +276,12 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
+.pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
+.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
+.story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
+.story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
+.story .sw{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.story a{font-weight:600;color:var(--ink);text-underline-offset:3px}
 details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
 details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
@@ -424,6 +430,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Randomised trial showing AI-guided supplemental MRI reduces early detection failure in breast screening, with direct implications for screening programmes.</p>
     </div></div>
     
+    
     <div class="src">Salim, M., Crippa, A., Azizpour, H., Eklund, M., Smith, K., &amp; Strand, F. (2026). Supplemental MRI screening for breast cancer in women identified as high risk using artificial intelligence in Sweden (ScreenTrustMRI): a randomised controlled trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01728-9<br><a href="https://doi.org/10.1016/S0140-6736(26)01728-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -469,6 +476,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Antibody-drug conjugate:</dt> <dd>A drug that links an antibody, which seeks out a marker on cancer cells, to a toxic chemotherapy agent so the poison is delivered more directly.</dd><dt>B7-H3:</dt> <dd>A protein found on the surface of many tumour cells, used here as the target for the antibody.</dd><dt>Hazard ratio (HR):</dt> <dd>A measure of relative risk of an event, here death, over time; 0.46 means less than half the risk compared with the other group.</dd><dt>Overall survival:</dt> <dd>How long patients live after being randomised, whatever the cause of death.</dd><dt>Open-label:</dt> <dd>Patients and doctors know which treatment is given, which can influence some outcomes.</dd></dl>
     <h4>Why it was picked</h4><p>Phase 3 randomised trial of a B7-H3 antibody-drug conjugate against topotecan in relapsed small-cell lung cancer, a setting with few options.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 6 Dec 2026</span><a href="../reports/2026-12-06.html#p1">New antibody-drug delays lung cancer growth longer than chemotherapy, but causes more serious side effects</a></li><li><span class="sw">Later · 11 Dec 2026</span><a href="../reports/2026-12-11.html#p1">New antibody-drug treatment doubles time before aggressive breast cancer worsens, versus chemotherapy, in Chinese trial</a></li><li><span class="sw">Later · 13 Dec 2026</span><a href="../reports/2026-12-13.html#p6">New myeloma drug etentamig shrinks cancer more often and delays relapse versus standard treatments</a></li></ul></div>
     
     <div class="src">Wang, L., Duan, J., Liu, H., Wang, Q., Wang, H., Sun, L., Huang, S., Huang, Y., Tong, F., Zheng, W., Chu, T., Fan, Y., Huang, D., Zhang, P., Guo, W., Liu, B., Zhou, J., Li, Q., Ren, S., ... Zhu, X. (2026). Risvutatug rezetecan versus topotecan in patients with relapsed small-cell lung cancer in China (ARTEMIS-008): an open-label, multicentre, phase 3 randomised controlled trial. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)02194-X<br><a href="https://doi.org/10.1016/S0140-6736(26)02194-X" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -515,6 +523,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Selective ER degrader:</dt> <dd>A drug that blocks the estrogen receptor and also causes it to be broken down, so cancer cells get less growth signal from estrogen.</dd><dt>Invasive disease-free survival:</dt> <dd>The length of time a patient lives without the cancer returning or spreading, or without a new invasive cancer, or death.</dd><dt>Hazard ratio:</dt> <dd>A measure of relative risk over time; 0.70 means events happened at about 70% of the rate seen in the comparison group.</dd><dt>Interim analysis:</dt> <dd>A planned early look at results before the trial is finished.</dd><dt>Bradycardia:</dt> <dd>An unusually slow heart rate.</dd></dl>
     <h4>Why it was picked</h4><p>Large phase 3 NEJM trial of giredestrant in early ER-positive breast cancer, which could change adjuvant endocrine therapy.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 12 Dec 2026</span><a href="../reports/2026-12-12.html#p13">Abemaciclib helped most early breast cancer patients, but tumours with MYC, CCNE2 or RB1 changes may resist it</a></li><li><span class="sw">Later · 11 Dec 2026</span><a href="../reports/2026-12-11.html#p1">New antibody-drug treatment doubles time before aggressive breast cancer worsens, versus chemotherapy, in Chinese trial</a></li></ul></div>
     
     <div class="src">Geyer, C. E., Bardia, A., Hurvitz, S. A., Martín, M., Jung, K. H., Rimawi, M. F., Saji, S., Werutsky, G., Harbeck, N., Loi, S., Ogiya, A., Ruiz-Borrego, M., Alacacıoğlu, A., Wu, J., Díaz, R. I. R., Zagouri, F., Sarti, S., Fasching, P. A., George, M. A., ... Schmid, P. (2026). Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer. <em>The New England Journal of Medicine</em>, NEJMoa2608669. https://doi.org/10.1056/NEJMoa2608669<br><a href="https://doi.org/10.1056/NEJMoa2608669" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -562,6 +571,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Sequencing of 722,803 people links rare damaging variants in 41 genes to educational attainment and shows overlap with psychiatric risk genes.</p>
     </div></div>
     
+    
     <div class="src">Gunn, S., Lazcano, P., Jakubiak, K., Merolli, G., Shiau, F., Wang, D., Pizzano, C. M., Maddhesiya, P., Kim, M., Rovsing, A. B., &amp; Singh, T. (2026). Ultra-rare coding variants implicate 41 genes in educational attainment and broaden insight into psychiatric risk and genic constraint. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.022<br><a href="https://doi.org/10.1016/j.cell.2026.11.022" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -607,6 +617,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Glycoprotein (GP):</dt> <dd>The protein on the virus surface that lets it enter cells and is the main target of neutralizing antibodies.</dd><dt>VSV pseudotype:</dt> <dd>A harmless lab virus (vesicular stomatitis virus) engineered to display another virus&#39;s surface protein, so entry and neutralization can be studied safely.</dd><dt>Neutralization (NT50/IC50):</dt> <dd>Neutralization is antibodies blocking infection. NT50 is the serum dilution, and IC50 the antibody concentration, that blocks half the infection.</dd><dt>F(ab′)2 product:</dt> <dd>Purified antibody fragments from hyperimmunized horse plasma, used as a drug.</dd><dt>Inmazeb:</dt> <dd>A licensed Ebola treatment that combines three monoclonal antibodies (atoltivimab, maftivimab, odesivimab).</dd></dl>
     <h4>Why it was picked</h4><p>Shows existing Ebola antibody products cross-neutralize the 2026 Bundibugyo outbreak glycoprotein, which is directly relevant to the current response.</p>
     </div></div>
+    
     
     <div class="src">Diego, J. G., Morgado, H., Denet, E., Gorand, G., Lasala, F., Belledant, A., Juillard, V., Renaudineau, S., Barbier, L., Roth, M., Jacobin-Valat, M., Mora-Rillo, M., Arribas, J. R., Juliant, S., &amp; Delgado, R. (2026). Ebola virus-based antibody products cross-neutralize 2026 Bundibugyo virus glycoprotein. <em>Nature Microbiology</em>. https://doi.org/10.1038/s41564-026-02563-5<br><a href="https://doi.org/10.1038/s41564-026-02563-5" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41564-026-02563-5" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
@@ -654,6 +665,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Demonstrates sustained operation of a solid-state thorium-229 nuclear clock, a major step toward practical nuclear timekeeping.</p>
     </div></div>
     
+    
     <div class="src">Wang, P., Yin, X., Wang, H., Liu, J., Qin, Q., Tan, Z., Leng, C., Zhang, M., Li, Z., Bu, W., Fan, X., Liu, Y., Beeks, K., Col, L. T. D., Gerstenecker, B., Lahs, S., Wang, M., Chung, T., Huo, Y., ... Chen, Y. (2026). Solid-State Nuclear Clock Based on VUV Absorption Spectroscopy of ²²⁹Th. <em>Physical Review Letters</em>, 137(23), 233401. https://doi.org/10.1103/kpbs-7d6l<br><a href="https://doi.org/10.1103/kpbs-7d6l" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2610.10056" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -699,6 +711,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Charged-current neutrino absorption:</dt> <dd>A neutrino is absorbed by a nucleus and converted into a charged lepton (here an electron), changing the nucleus into a different element.</dd><dt>8B solar neutrinos:</dt> <dd>High-energy neutrinos made in the Sun when boron-8 nuclei decay.</dd><dt>Region of interest (ROI):</dt> <dd>The energy range, here 10.5–13.0 MeV, chosen for the search because backgrounds are low.</dd><dt>Significance (sigma):</dt> <dd>A measure of how unlikely the result would be from background alone; higher means stronger evidence.</dd><dt>Cross section:</dt> <dd>A measure of how likely a particular interaction is to occur.</dd><dt>Metastable state:</dt> <dd>An excited nuclear state that lasts relatively long (480 ns here), producing a delayed second signal.</dd></dl>
     <h4>Why it was picked</h4><p>First experimental evidence of solar 8B neutrino absorption on argon in DEAP-3600, a new neutrino detection channel.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 31 Dec 2026</span><a href="../reports/2026-12-31.html#p9">MicroBooNE measures a rare neutrino collision with a whole argon nucleus for the first time</a></li><li><span class="sw">Later · 23 Dec 2026</span><a href="../reports/2026-12-23.html#p3">Dark matter detector sees a first hint of the Sun&#39;s lowest-energy neutrinos</a></li></ul></div>
     
     <div class="src">Adhikari, P., Amaudruz, P., Auty, D. J., Batygov, M., Beltran, B., Bigentini, M. A., Bina, C. E., Bonivento, W., Boulay, M. G., Brachman, J., Broerman, B., Bueno, J. F., Cadeddu, M., Cai, B., Cárdenas-Montes, M., Cargioli, N., Cavuoti, S., Choudhary, S., Cleveland, B. T., ... Collaboration, D. (2026). First Evidence of Neutrino Absorption on Argon Using ⁸B Solar Neutrinos in DEAP-3600. <em>Physical Review Letters</em>, 137(23), 231001. https://doi.org/10.1103/ss4t-vqxr<br><a href="https://doi.org/10.1103/ss4t-vqxr" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2605.12769" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
@@ -745,6 +758,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Ptychography:</dt> <dd>A computational imaging technique that reconstructs a sample&#39;s structure from many overlapping diffraction patterns.</dd><dt>Interferometry:</dt> <dd>Using the way waves combine and interfere to measure very small differences, such as tiny shifts in position.</dd><dt>Picometre:</dt> <dd>One trillionth of a metre, about a hundredth of an ångström, smaller than a typical atom&#39;s width.</dd><dt>Lateral resolution:</dt> <dd>How finely details can be told apart sideways, in the plane of the image rather than in depth.</dd></dl>
     <h4>Why it was picked</h4><p>Single-scan 3D atomic imaging with picometre axial precision is a methodological leap for materials characterization.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 16 Dec 2026</span><a href="../reports/2026-12-16.html#p11">Oxygen atoms in titanium sit in an ordered pattern, not randomly, imaging shows</a></li></ul></div>
     
     <div class="src">Li, A., Huang, S., Ma, Y., Liu, T., Ge, X., Wang, Z., Pang, J., Xu, M., Yuan, Q., Pennycook, S. J., Gao, H., &amp; Zhou, W. (2026). Single-scan three-dimensional atomic imaging via electron ptychographic interferometry. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02817-x<br><a href="https://doi.org/10.1038/s41563-026-02817-x" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -794,6 +808,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>New result on multicomponent superconductivity in UTe2, a long-sought coexistence of superconducting orders, published today.</p>
     </div></div>
     
+    
     <div class="src">Hidden phase boundary reveals multicomponent superconductivity in UTe 2. (2026). <em>Nature Physics</em>. https://doi.org/10.1038/s41567-026-03517-8<br><a href="https://doi.org/10.1038/s41567-026-03517-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -839,6 +854,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Ubiquitin chain:</dt> <dd>Several copies of the small protein ubiquitin joined together, with the C-terminal end of one attached to a lysine side chain on the next.</dd><dt>K48/K63 linkage:</dt> <dd>Chain links made at lysine 48 or lysine 63 of ubiquitin; a unit can have both, which gives branching.</dd><dt>Protecting group:</dt> <dd>A removable chemical cap on a lysine that prevents it from reacting until the cap is taken off.</dd><dt>Chemoenzymatic synthesis:</dt> <dd>Making a molecule using both chemical steps and enzymes.</dd><dt>Graph encoding:</dt> <dd>Describing each chain as nodes (ubiquitin units) and edges (links) so a computer can list and plan the syntheses.</dd></dl>
     <h4>Why it was picked</h4><p>Automated, graph-guided synthesis gives comprehensive access to K48/K63 ubiquitin chains that were previously hard to study.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Earlier · 25 Nov 2026</span><a href="../reports/2026-11-25.html#p3">A new way to build peptides runs in the same direction as cells, with less waste</a></li></ul></div>
     
     <div class="src">Majima, S., Kummelstedt, E., Mikami, T., Seidl, L. L., Han, J., &amp; Bode, J. W. (2026). Comprehensive synthesis of K48/K63 ubiquitin pentamers by graph-empowered automation. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02312-5<br><a href="https://doi.org/10.1038/s41557-026-02312-5" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/s41557-026-02312-5" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
@@ -886,6 +902,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>A preprint that resolves an open question on graphs with the fewest connected induced subgraphs for several cut-vertex counts.</p>
     </div></div>
     
+    
     <div class="src">Alghafri, A., &amp; Dossou-Olory, A. A. V. (2026). Graphs with a given number of cut vertices and the fewest connected induced subgraphs. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.00029<br><a href="https://doi.org/10.48550/arXiv.2612.00029" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -931,6 +948,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Large language model (LLM):</dt> <dd>An AI system trained on huge amounts of text that can generate human-like writing.</dd><dt>Semantic collapse:</dt> <dd>A shrinking of the range of meanings expressed, so ideas become more alike even if the wording stays varied.</dd><dt>Closed loop:</dt> <dd>A setup where the models only respond to each other&#39;s outputs, with no fresh outside input.</dd><dt>Decoding:</dt> <dd>The method used to pick each next word when a model generates text; changing it is one type of intervention.</dd><dt>Reinforcement learning:</dt> <dd>A training approach where a model is adjusted using rewards for desired behavior.</dd></dl>
     <h4>Why it was picked</h4><p>Shows multi-LLM systems in closed loops lose semantic diversity, and that none of 13 interventions reliably reverses it.</p>
     </div></div>
+    
     
     <div class="src">Kong, W., Lai, S., Piao, J., &amp; Evans, J. (2026). Multi-large language model systems exhibit robust semantic collapse. <em>Nature Machine Intelligence</em>. https://doi.org/10.1038/s42256-026-01345-2<br><a href="https://doi.org/10.1038/s42256-026-01345-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -978,6 +996,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Proposes microquasars as the main Galactic PeVatrons, building on recent LHAASO detections to address the origin of cosmic rays near the knee.</p>
     </div></div>
     
+    
     <div class="src">Kaci, S., Giacinti, G., Aharonian, F., &amp; Wang, J. (2026). Microquasars as the Major Contributors to Galactic Cosmic Rays Around the Knee. <em>Physical Review Letters</em>, 137(23), 231002. https://doi.org/10.1103/5lvd-k4qb<br><a href="https://doi.org/10.1103/5lvd-k4qb" target="_blank" rel="noopener">Read the original</a> · <a href="http://arxiv.org/abs/2510.01369" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -1023,6 +1042,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Hole doping:</dt> <dd>Increasing the number of positive charge carriers (missing electrons) in a semiconductor so it conducts better.</dd><dt>Bandgap:</dt> <dd>The range of energies where a semiconductor has no available electron states.</dd><dt>Gap states:</dt> <dd>Extra allowed electron energy levels that appear inside the bandgap.</dd><dt>Orbital hybridization:</dt> <dd>Mixing of electron orbitals from two materials, which changes their electronic properties.</dd><dt>Heterostructure:</dt> <dd>A stack of two or more different materials joined together.</dd></dl>
     <h4>Why it was picked</h4><p>Hole doping above 10^14 cm^-2 in WSe2 via gap states addresses a key obstacle for p-type 2D electronics.</p>
     </div></div>
+    
     
     <div class="src">Tong, B., Zhang, Y., Liu, P., Du, J., Li, M., Wei, Y., Li, Y., Shi, P., Wang, Q., Liu, Z., Wang, Z., Chen, X., &amp; Ren, W. (2026). Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors. <em>Nature Electronics</em>. https://doi.org/10.1038/s41928-026-01739-5<br><a href="https://doi.org/10.1038/s41928-026-01739-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1070,6 +1090,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Decouples polarization from breakdown strength to improve capacitive energy storage in layered dielectrics.</p>
     </div></div>
     
+    
     <div class="src">Gong, C., Peng, D., Liu, Y., Yang, B., Sheng, Z., Zhu, X., Wei, R., Zhang, S., Yu, R., Sun, Y., Zhu, X., Nan, C., &amp; Lin, Y. (2026). Texture engineering of layered dielectrics via mixed stackings for high-efficiency capacitive energy storage. <em>Nature Energy</em>. https://doi.org/10.1038/s41560-026-02165-9<br><a href="https://doi.org/10.1038/s41560-026-02165-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1115,6 +1136,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Interfacial dipole:</dt> <dd>A slight separation of positive and negative charge at a boundary between two materials, which can shift energy levels and help charges move across.</dd><dt>Cathode interlayer:</dt> <dd>A very thin layer placed between the light-absorbing material and the negative electrode to help electrons get out of the cell.</dd><dt>Soft interface:</dt> <dd>A boundary with a flexible, disordered organic material, where molecules are harder to line up than on a rigid crystal surface.</dd><dt>Certified efficiency:</dt> <dd>The fraction of sunlight energy converted to electricity, as measured by an independent testing lab.</dd></dl>
     <h4>Why it was picked</h4><p>Controlling interlayer molecular orientation gives a certified 20.65% organic solar cell efficiency.</p>
     </div></div>
+    
     
     <div class="src">Zhang, D., &amp; Facchetti, A. (2026). Orienting molecular dipoles at soft interfaces. <em>Nature Energy</em>. https://doi.org/10.1038/s41560-026-02170-y<br><a href="https://doi.org/10.1038/s41560-026-02170-y" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1162,6 +1184,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>More than 7,000 clonal genomes show how mutation, drift and selection shape heteroplasmy across life, and test its use as a lineage marker.</p>
     </div></div>
     
+    
     <div class="src">Chapman, M. S., Przybilla, M. J., Lawson, A. R. J., Mitchell, E., Dawson, K., Williams, N., Harvey, L. M. R., Calderbank-May, E. F., Ranzoni, A. M., Garcia-Salinas, O. I., Cvejic, A., Mahbubani, K., Saeb-Parsy, K., Green, A. R., Nangalia, J., Laurenti, E., Martincorena, I., &amp; Campbell, P. J. (2026). Mitochondrial mutation, drift and selection during human development and aging. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02858-7<br><a href="https://doi.org/10.1038/s41588-026-02858-7" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1207,6 +1230,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>TIR domain:</dt> <dd>A protein region that helps produce immune signaling molecules in bacteria, plants and animals.</dd><dt>Thoeris:</dt> <dd>A family of bacterial defense systems that use TIR proteins to make an alarm signal during phage infection.</dd><dt>Effector protein:</dt> <dd>A protein that senses the signal and carries out the defensive response.</dd><dt>Phage:</dt> <dd>A virus that infects bacteria.</dd><dt>cADPR / 2&#39;cADPR:</dt> <dd>Related small signaling molecules made by TIR domains; 2&#39;cADPR is important in plant immunity and cADPR in human innate immunity.</dd></dl>
     <h4>Why it was picked</h4><p>Systematic discovery of Thoeris immune signaling systems with 11 experimentally verified effectors, plus conservation of the signaling molecules across bacteria, plants and humans.</p>
     </div></div>
+    
     
     <div class="src">Yirmiya, E., Leavitt, A., Hurieva, B., Falkovich, A. H., Béchon, N., Lila, N., Rousset, F., Amitai, G., Osterman, I., &amp; Sorek, R. (2026). Systematic discovery of TIR-based immune signaling systems in bacteria. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.001<br><a href="https://doi.org/10.1016/j.cell.2026.11.001" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2025.12.03.692087" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
@@ -1254,6 +1278,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Spatially explicit assessment of the risk construction aggregate mining poses to terrestrial vertebrates under different scenarios.</p>
     </div></div>
     
+    
     <div class="src">Wu, T., Cao, Z., Torres, A., Wiedenhofer, D., Werner, T., Zhang, H., Yu, D., Song, J., Siqueira-Gay, J., Mo, L., Shen, X., Kadoya, T., Nansai, K., Ng, S. T., Liu, J., &amp; Zhang, T. (2026). Future biodiversity risks of land-sourced aggregate mining. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03245-5<br><a href="https://doi.org/10.1038/s41559-026-03245-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1299,6 +1324,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>PCSK9 inhibitor:</dt> <dd>A drug that blocks a protein that limits the liver&#39;s ability to clear LDL cholesterol from the blood, so LDL-C falls sharply.</dd><dt>Percutaneous coronary intervention (PCI):</dt> <dd>A catheter-based procedure that reopens a blocked heart artery, often with a stent.</dd><dt>STEMI / NSTEMI:</dt> <dd>Two types of heart attack, distinguished by their ECG pattern; STEMI typically involves a complete artery blockage.</dd><dt>Pleiotropic effects:</dt> <dd>Benefits of a drug that go beyond its main action, such as reducing inflammation or stabilizing plaques.</dd><dt>Adjusted odds ratio:</dt> <dd>A measure comparing the odds of an outcome between groups after accounting for other factors; 1 means no difference.</dd></dl>
     <h4>Why it was picked</h4><p>Randomised trial of evolocumab started before PCI in acute MI tests earlier, first-line lipid lowering.</p>
     </div></div>
+    
     
     <div class="src">Montalescot, G., Ferrari, E., Souteyrand, G., Bouleti, C., Range, G., Batias-Moreau, L., Chioccioli, M., Picchi, A., Dillinger, J., Esposito, G., Patti, G., Vincent, F., Braik, N., Ederhy, S., Coste, P., Hannachi, S., Redjimi, N., Zeitouni, M., Duband, B., ... Gierlotka, M. (2026). Evolocumab Before Percutaneous Coronary Intervention for Acute Myocardial Infarction. <em>JAMA</em>, 336(21), 1913. https://doi.org/10.1001/jama.2026.17302<br><a href="https://doi.org/10.1001/jama.2026.17302" target="_blank" rel="noopener">Read the original</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13526255/" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
@@ -1346,6 +1372,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Two phase 3 trials of the anti-OX40L antibody amlitelimab in atopic dermatitis show efficacy and good tolerability with every-4-week or every-12-week dosing.</p>
     </div></div>
     
+    
     <div class="src">Gold, L. S., Hong, H. C., Simpson, E., Mendes-Bastos, P., Magnolo, N., Reguiai, Z., Igawa, K., Kabashima, K., Xu, J., Ameen, A., Gherardi, G., Espinasse, M., Nian, G., Li, P., Rynkiewicz, N., Yen, K., Planquette, B., Bernigaud, C., COAST-1, &amp; investigators, C. (2026). Efficacy and safety of amlitelimab, a non-depleting anti-OX40 ligand antibody, as monotherapy in moderate-to-severe atopic dermatitis: results from the COAST-1 and COAST-2 randomised phase 3 trials. <em>The Lancet</em>. https://doi.org/10.1016/S0140-6736(26)01499-6<br><a href="https://doi.org/10.1016/S0140-6736(26)01499-6" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1391,6 +1418,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Immobility:</dt> <dd>A state in which the animal stays still, here combined with slow breathing rather than fearful freezing.</dd><dt>Hippocampus:</dt> <dd>A brain region important for forming and retrieving memories of places and events.</dd><dt>Reactivation:</dt> <dd>Replay of the same neural activity patterns that occurred during an earlier experience.</dd><dt>Avoidance learning:</dt> <dd>Quickly learning to stay away from a place or cue linked to danger.</dd></dl>
     <h4>Why it was picked</h4><p>Identifies a slow-breathing immobility state in mice that promotes recovery from stress and is supported by hippocampal reactivation.</p>
     </div></div>
+    
     
     <div class="src">A slow-breathing state of immobility facilitates recovery from stress. (2026). <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02513-8<br><a href="https://doi.org/10.1038/s41593-026-02513-8" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1438,6 +1466,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Observations and modelling show recirculating meltwater in a Greenland fjord blocks warm ocean inflow and slows glacial melt.</p>
     </div></div>
     
+    
     <div class="src">Huang, J., Pickart, R. S., Spall, M. A., Myers, P. G., Bahr, F., Kopec, B., Jeansson, E., &amp; Welker, J. M. (2026). Exchange between ocean and Greenland fjords regulated by recirculating meltwater in glacial troughs. <em>Nature Geoscience</em>. https://doi.org/10.1038/s41561-026-02147-2<br><a href="https://doi.org/10.1038/s41561-026-02147-2" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.21203/rs.3.rs-7321564/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -1483,6 +1512,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Emission inventory:</dt> <dd>A systematic record of how much of a pollutant or greenhouse gas is released, by place, time and source.</dd><dt>IPCC activity-based approach:</dt> <dd>A standard method from the Intergovernmental Panel on Climate Change that estimates emissions by multiplying activity data, such as fuel burned, by factors for how much CO2 each activity produces.</dd><dt>Machine learning:</dt> <dd>Computer methods that learn patterns from existing data so they can make predictions, here to estimate emissions where direct data are missing.</dd><dt>Hybrid approach:</dt> <dd>Combining two different methods, here the activity-based accounting and machine learning, to get better coverage than either alone.</dd></dl>
     <h4>Why it was picked</h4><p>Provides CO2 inventories for 325 Chinese cities from 1997 to 2023 where such data were poorly documented.</p>
     </div></div>
+    
     
     <div class="src">Xu, J., Cai, S., Shan, Y., Guan, Y., Li, R., Zhang, H., Liu, M., Bi, J., Oldfield, J., Li, Y., Zhou, Y., &amp; Guan, D. (2026). City-level CO 2 emission inventories in China over 1997–2023. <em>Nature Sustainability</em>. https://doi.org/10.1038/s41893-026-02000-9<br><a href="https://doi.org/10.1038/s41893-026-02000-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1530,6 +1560,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Across 55 experiments with 19,558 participants, behavioural interventions raised carbon-pricing support only slightly, and researchers overestimated the effects.</p>
     </div></div>
     
+    
     <div class="src">Behavioural interventions shift carbon-pricing support only slightly. (2026). <em>Nature Human Behaviour</em>. https://doi.org/10.1038/s41562-026-02628-9<br><a href="https://doi.org/10.1038/s41562-026-02628-9" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1576,6 +1607,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Shows a rice gene shapes root microbiota and a bacterial metabolite to improve salt tolerance, a practical route for crops on saline soils.</p>
     </div></div>
     
+    
     <div class="src">Yan, H., Chi, W., Xun, W., Ma, A., Shi, C., Qian, D., Xu, Z., Ren, Y., Xuan, W., Wan, J., Shen, Q., Wang, C., &amp; Zhang, R. (2026). Root microbiota enhance rice salt tolerance via a specific bacterial metabolite. <em>Nature Genetics</em>. https://doi.org/10.1038/s41588-026-02847-w<br><a href="https://doi.org/10.1038/s41588-026-02847-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1597,6 +1629,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../terms.html">Terms</a>
     <a href="../cookies.html">Cookies &amp; storage</a>
     <a href="../credits.html">Credits &amp; licenses</a>
+    <a href="../data.html">Open data</a>
     <a href="#feedback">Contact</a>
   </nav>
   <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
@@ -1724,6 +1757,13 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Leave the address empty to use this site's server.</p>
       </section>
+      <section aria-labelledby="s-reviewer" id="reviewer-box">
+        <h3 id="s-reviewer">Reviewer access</h3>
+        <p class="help" style="margin-top:0">For scientists invited to check summaries. Enter the code you were given to mark summaries as accurate or flag problems.</p>
+        <label class="field"><span>Reviewer code</span><input id="reviewer-code" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="secondary" id="reviewer-signin">Turn on reviewer mode</button>
+        <p class="help" id="reviewer-msg" role="status"></p>
+      </section>
       </details>
 
       <section aria-labelledby="s-data">
@@ -1742,7 +1782,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated 31 Dec 2026</p>
+        <p class="help">Version 1.5 · Updated 1 Jan 2027</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="#feedback">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1752,7 +1792,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "31 Dec 2026", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "1 Jan 2027", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

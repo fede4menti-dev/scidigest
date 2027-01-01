@@ -292,3 +292,24 @@ test("no storage or guard means no AI call at all", async () => {
   assert.equal((await handle(req(), { ANTHROPIC_API_KEY: "k", DATA: memKV() }, deps)).status, 503);
   assert.equal(called, false);
 });
+
+test("expert reviews: only invited reviewers can mark summaries, everyone can read them", async () => {
+  const kv = memKV();
+  await kv.put("reviewer:abc-123-xyz", JSON.stringify({ name: "PhD student in Neuroscience" }));
+  const env = { GUARD: fakeGuardNS(), DATA: kv };
+  const post = (path, body) => handle(new Request("https://w.dev" + path, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } }), env, {});
+  assert.equal((await post("/review/verify", { code: "wrong-code-1" })).status, 403);
+  assert.deepEqual(await (await post("/review/verify", { code: "abc-123-xyz" })).json(), { ok: true, name: "PhD student in Neuroscience" });
+  assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "flagged" })).status, 400, "a flag needs a note");
+  assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "checked" })).status, 200);
+  assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/b", status: "flagged", note: "It was in mice, not people." })).status, 200);
+  const r = await handle(new Request("https://w.dev/reviews"), env, {});
+  assert.equal(r.headers.get("Cache-Control"), "public, max-age=300");
+  const all = (await r.json()).reviews;
+  assert.equal(all["https://doi.org/10.1/a"].status, "checked");
+  assert.equal(all["https://doi.org/10.1/b"].note, "It was in mice, not people.");
+  assert.equal(all["https://doi.org/10.1/a"].by, "PhD student in Neuroscience");
+  assert.ok(!JSON.stringify(all).includes("abc-123-xyz"), "codes are never published");
+  await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "clear" });
+  assert.equal((await (await handle(new Request("https://w.dev/reviews"), env, {})).json()).reviews["https://doi.org/10.1/a"], undefined);
+});

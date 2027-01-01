@@ -76,6 +76,13 @@
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">{% if idea_url %}Leave the address empty to use this site's server.{% else %}Needed for the full Idea Check report and for accounts. See IDEA-CHECKER-SETUP.md.{% endif %}</p>
       </section>
+      <section aria-labelledby="s-reviewer" id="reviewer-box">
+        <h3 id="s-reviewer">Reviewer access</h3>
+        <p class="help" style="margin-top:0">For scientists invited to check summaries. Enter the code you were given to mark summaries as accurate or flag problems.</p>
+        <label class="field"><span>Reviewer code</span><input id="reviewer-code" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="secondary" id="reviewer-signin">Turn on reviewer mode</button>
+        <p class="help" id="reviewer-msg" role="status"></p>
+      </section>
       </details>
 
       <section aria-labelledby="s-data">

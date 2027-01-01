@@ -276,6 +276,12 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .dotwrap{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dotwrap .dl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
+.pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
+.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
+.story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
+.story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
+.story .sw{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.story a{font-weight:600;color:var(--ink);text-underline-offset:3px}
 details.abstract{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}details.abstract>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--soft);min-height:36px;display:flex;align-items:center}
 details.abstract p{font-family:var(--read-font);font-size:1rem;line-height:1.65;color:var(--ink);max-width:70ch}
 .dots{display:inline-flex;gap:2px}.dots i{width:5px;height:10px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--accent)}
@@ -423,6 +429,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Logical qubit:</dt> <dd>A qubit whose information is spread over many physical qubits so that errors can be detected and corrected.</dd><dt>Surface code:</dt> <dd>An error-correcting scheme that arranges qubits in a flat grid and repeatedly checks neighbouring qubits for errors.</dd><dt>Lattice surgery:</dt> <dd>Joining and separating neighbouring code patches to measure shared properties and so carry out logic operations.</dd><dt>Clifford gates:</dt> <dd>A family of quantum operations (including CNOT, Hadamard and phase) that is useful but not enough alone for any quantum computation.</dd><dt>Post-selection:</dt> <dd>Throwing away runs where errors were detected; avoiding it makes a test more demanding and realistic.</dd><dt>Fidelity:</dt> <dd>A score from 0 to 1 for how closely the result matches the ideal one.</dd></dl>
     <h4>Why it was picked</h4><p>Demonstrates surface-code logical operations such as lattice surgery and code deformation on a 107-qubit superconducting processor, a key step toward fault-tolerant quantum computing.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Earlier · 23 Nov 2026</span><a href="../reports/2026-11-23.html#p9">A quantum memory fixes its own errors and outlasts the best unprotected qubit</a></li></ul></div>
     
     <div class="src">Lin, W., Guo, S., Ma, Y., Yi, Z., Zhang, K., Bei, J., Cai, J., Cao, S., Chen, D., Chen, G., Chen, J., Chen, K., Chen, X., Chen, Z., Chen, Z., Chen, Z., Chu, W., Deng, H., Ding, X., ... Pan, J. (2026). Surface-code logical operations on a superconducting quantum processor. <em>Science</em>, 394(6828), 1115-1120. https://doi.org/10.1126/science.aek2102<br><a href="https://doi.org/10.1126/science.aek2102" target="_blank" rel="noopener">Read the original</a> · <a href="https://arxiv.org/abs/2607.01473" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
@@ -470,6 +477,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Finds that cephalopod brains grow through neurogenic organs outside the CNS, a surprising mechanism that answers how their brains expand more than a thousandfold.</p>
     </div></div>
     
+    
     <div class="src">Stock, J., Hally, A. M., Sriworarat, C., Palaganas, R., Lucey, J., Dolen, G., Stein-O’Brien, G., Albertin, C. B., &amp; Goff, L. A. (2026). Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system. <em>Science</em>, 394(6828), eaee8374. https://doi.org/10.1126/science.aee8374<br><a href="https://doi.org/10.1126/science.aee8374" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -515,6 +523,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>TRIM E3 ubiquitin ligase:</dt> <dd>A protein that attaches a small tag called ubiquitin to other proteins, which can mark them for destruction or change what they do.</dd><dt>Orthoflavivirus:</dt> <dd>A group of viruses that includes dengue, Zika and yellow fever viruses.</dd><dt>Capsid:</dt> <dd>The protein shell that packages a virus&#39;s genetic material.</dd><dt>Transposon:</dt> <dd>A stretch of DNA that can copy or move itself within a genome; many are now inactive leftovers.</dd><dt>Squamates:</dt> <dd>The scaled reptile group that includes lizards and snakes.</dd></dl>
     <h4>Why it was picked</h4><p>A reptile TRIM ligase cuts dengue replication about 10,000-fold in human cells and reveals capsid targeting as an antiviral strategy.</p>
     </div></div>
+    
     
     <div class="src">Boys, I. N., Quinlan, M. R., &amp; Elde, N. C. (2026). A trove of antiviral TRIM family E3 ligases in reptiles. <em>Science</em>, 394(6828), 1090-1095. https://doi.org/10.1126/science.adz8341<br><a href="https://doi.org/10.1126/science.adz8341" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1126/science.adz8341" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
@@ -562,6 +571,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Identifies the endonuclease Hotaru that eliminates paternal mtDNA, answering a long-standing question about maternal inheritance.</p>
     </div></div>
     
+    
     <div class="src">Shimomura, M., Yun, H. Y., Zuzarte, P. C., Simpson, J. T., Wyatt, H. D. M., &amp; Hurd, T. R. (2026). A structure-selective endonuclease drives uniparental mitochondrial DNA inheritance. <em>Science</em>, 394(6828), 1140-1145. https://doi.org/10.1126/science.aei0263<br><a href="https://doi.org/10.1126/science.aei0263" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.64898/2026.03.19.713005" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -608,6 +618,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Shows wallabies were deliberately translocated to Wallacea 42,000 years ago, which is striking evidence of early human seafaring and animal management.</p>
     </div></div>
     
+    
     <div class="src">Kaharudin, H. A. F., Kealy, S., Helgen, K. M., Shipton, C., Ririmasse, M. N. R., &amp; O’Connor, S. (2026). Deliberate translocation of two wallaby species to Wallacea 42,000 years ago. <em>Science</em>, 394(6828), 1110-1114. https://doi.org/10.1126/science.aeh5214<br><a href="https://doi.org/10.1126/science.aeh5214" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -653,6 +664,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Solid electrolyte:</dt> <dd>A solid material that carries ions between a battery&#39;s two electrodes in place of a liquid.</dd><dt>Metal–organic framework:</dt> <dd>A crystal made of metal atoms joined by carbon-based molecules into a repeating, often porous, structure.</dd><dt>Lithium plating and stripping:</dt> <dd>Depositing lithium metal onto an electrode when charging and removing it when discharging.</dd><dt>Electrochemical window:</dt> <dd>The range of voltages over which a material stays stable without breaking down.</dd><dt>Melt infiltration:</dt> <dd>Melting a material so it flows into the gaps of an electrode and makes close contact.</dd></dl>
     <h4>Why it was picked</h4><p>A crystalline lithium–organic-framework solid electrolyte that addresses several barriers to all-solid-state batteries at once.</p>
     </div></div>
+    
     
     <div class="src">Wang, X., Kang, B., Park, C., Chen, D., Fang, Z., Huang, Z., Liu, S., Xu, S., Wang, H., Chen, X., Wei, M., Tang, Y., Yu, H., Sun, Y., Zhou, H., Kang, K., &amp; Bai, S. (2026). A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries. <em>Science</em>, 394(6828), 1146-1151. https://doi.org/10.1126/science.aei8355<br><a href="https://doi.org/10.1126/science.aei8355" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -702,6 +714,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>A gram-scale, 11-step synthesis of chetomin, a class of complex alkaloids that long resisted synthesis.</p>
     </div></div>
     
+    
     <div class="src">Liu, J., Ekberg, R., Talbot, H., Belting, M., &amp; Strand, D. (2026). Practical synthesis of chetomin-type alkaloids. <em>Science</em>, 394(6828), 1121-1125. https://doi.org/10.1126/science.aei2385<br><a href="https://doi.org/10.1126/science.aei2385" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.15005235/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -747,6 +760,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>finite abelian group:</dt> <dd>A finite set with an addition operation where the order of adding does not matter, such as the integers modulo 12.</dd><dt>permutation:</dt> <dd>A rearrangement of a list of items into a different order.</dd><dt>least prime divisor:</dt> <dd>The smallest prime number that divides the size of the group evenly.</dd><dt>conjecture:</dt> <dd>A mathematical statement believed to be true but not yet proven.</dd></dl>
     <h4>Why it was picked</h4><p>Preprint proving the Dasgupta–Károlyi–Serra–Szegedy conjecture from 2001, which strengthens Alon&#39;s theorem and Snevily&#39;s conjecture.</p>
     </div></div>
+    
     
     <div class="src">Hao, Y., &amp; Ning, B. (2026). A proof of the Dasgupta--K\&#39;arolyi--Serra--Szegedy conjecture. <em>arXiv (Mathematics)</em>. https://doi.org/10.48550/arXiv.2612.04436<br><a href="https://doi.org/10.48550/arXiv.2612.04436" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -794,6 +808,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>A BEOL-compatible memristor analog system that solves NP-hard optimization problems entirely in hardware.</p>
     </div></div>
     
+    
     <div class="src">Jiang, M., Shan, K., Du, Z., Yang, B., Qiu, R., Tong, Y., He, C., Li, Z., Xiao, Y., Mao, R., He, P., Lin, P., &amp; Li, C. (2026). Compute-in-physics with a memristor dynamic system for combinatorial optimization. <em>Science</em>, 394(6828), 1101-1109. https://doi.org/10.1126/science.aec3435<br><a href="https://doi.org/10.1126/science.aec3435" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -839,6 +854,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Double neutron star:</dt> <dd>Two neutron stars, the ultra-dense remnants of massive stars, orbiting each other.</dd><dt>Eccentricity:</dt> <dd>How stretched an orbit is: 0 is a perfect circle, and values near 1 are very elongated.</dd><dt>Supernova kick:</dt> <dd>A sudden push a newborn neutron star receives from the asymmetric explosion that creates it.</dd></dl>
     <h4>Why it was picked</h4><p>Explains an extremely eccentric double neutron star with standard supernova physics, avoiding exotic formation scenarios.</p>
     </div></div>
+    
     
     <div class="src">Tauris, T. M. (2026). Extreme eccentricity in double neutron stars without exotic physics. <em>Nature Astronomy</em>. https://doi.org/10.1038/s41550-026-02978-4<br><a href="https://doi.org/10.1038/s41550-026-02978-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -886,6 +902,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Shows topologically selective ester hydrolysis in loops, a general principle for designing degradable polymers.</p>
     </div></div>
     
+    
     <div class="src">Davis, A. G., Cintron-Cruz, J. A., Fitz, S., Kim, M., Ko, K., Bobylev, E. O., Worthington, S., Cruz, M. O. d. l., Craig, S. L., &amp; Johnson, J. A. (2026). Topologically selective deconstruction of polymers. <em>Nature</em>. https://doi.org/10.1038/s41586-026-11343-4<br><a href="https://doi.org/10.1038/s41586-026-11343-4" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.26434/chemrxiv.10001693/v1" target="_blank" rel="noopener">Free to read: Preprint (before peer review)</a></div>
   </div>
 </details>
@@ -931,6 +948,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Photopolymerization:</dt> <dd>A reaction in which light makes small molecules join into a larger solid network, as in some 3D printing and dental fillings.</dd><dt>Bioelectronics:</dt> <dd>Electronic devices that interact with living tissue, for example to sense signals such as electrical activity.</dd><dt>Biodegradable:</dt> <dd>Able to break down safely in the body over time, so the device does not have to be surgically removed.</dd><dt>Near-infrared light:</dt> <dd>Light just beyond visible red, which penetrates body tissue better than visible light.</dd></dl>
     <h4>Why it was picked</h4><p>Near-infrared in vivo printing of biodegradable bioelectronics enables sensing without surgical implantation.</p>
     </div></div>
+    
     
     <div class="src">Ge, Z., Tsang, C. Y., Lv, S., Liang, Q., Jin, Y., Wu, Z., Fan, S., Wang, Z., Li, Z., Pan, S., Wu, J., Zhang, C., Liu, Y., Zhao, J., Gao, B., Zhang, Y., Yu, H., Liu, L., Wang, Z., &amp; Lim, C. T. (2026). Photopolymerization-based in vivo printing of organic bioelectronics. <em>Nature Materials</em>. https://doi.org/10.1038/s41563-026-02809-x<br><a href="https://doi.org/10.1038/s41563-026-02809-x" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -978,6 +996,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Shows PSTK coordinates two redox-sensitive cell-death pathways and exposes an anticancer vulnerability beyond ferroptosis.</p>
     </div></div>
     
+    
     <div class="src">Mishima, E., Chen, D., Zheng, J., Wu, Z., Zhang, W., Poschmann, G., Ito, J., Nakamura, T., Henkelmann, B., Aldrovandi, M., Trümbach, D., Özşahan, Z., Sixt, C., Becker, J., Chatterjee, S., Taguchi, H., Toyama, T., Ono, K., Yamada, G., ... Conrad, M. (2026). PSTK governs redox-sensitive forms of cell death. <em>Cell</em>. https://doi.org/10.1016/j.cell.2026.11.013<br><a href="https://doi.org/10.1016/j.cell.2026.11.013" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1023,6 +1042,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Apomixis:</dt> <dd>A form of reproduction in which a plant makes seeds that are genetic clones of the mother plant.</dd><dt>MiMe (Mitosis instead of Meiosis):</dt> <dd>A set of gene mutations that makes the cell division producing eggs and pollen act like ordinary cell division, so the cells keep the full set of chromosomes.</dd><dt>Parthenogenesis:</dt> <dd>Development of an embryo from an egg cell without it being fertilized by sperm.</dd><dt>Haploid:</dt> <dd>Having only one set of chromosomes, instead of the usual two.</dd><dt>F1 hybrid:</dt> <dd>The first-generation offspring from crossing two different parent lines.</dd></dl>
     <h4>Why it was picked</h4><p>Engineers key components of synthetic apomixis in barley, a crop where it was missing and which could transform hybrid breeding.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 6 Dec 2026</span><a href="../reports/2026-12-06.html#p17">Researchers take both key steps toward clonal seed production in barley</a></li></ul></div>
     
     <div class="src">Mahlandt, A., Singh, D. K., Kalde, A., Khanday, I., Acosta, I. F., López, H., &amp; Mercier, R. (2026). Engineering unreduced clonal gametes and parthenogenesis towards apomixis in barley. <em>Nature Plants</em>. https://doi.org/10.1038/s41477-026-02468-5<br><a href="https://doi.org/10.1038/s41477-026-02468-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1070,6 +1090,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Disrupting the TDP-43–translation machinery interaction causes progressive ALS/FTD-like proteinopathy in mice and is supported by patient tissue data.</p>
     </div></div>
     
+    
     <div class="src">Gao, J., Qin, S., Tang, F., Ding, M., Xu, J., Wang, E. J., Li, H., Shukla, D., Vicuna, L., Guerrero, E., Deng, L., Miyagi, M., Liang, J., Li, P. P., &amp; Wang, X. (2026). Disrupted interaction between TDP-43 and the translational machinery causes progressive TDP-43 proteinopathy resembling ALS and FTD. <em>Nature Neuroscience</em>. https://doi.org/10.1038/s41593-026-02516-5<br><a href="https://doi.org/10.1038/s41593-026-02516-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1115,6 +1136,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>VEGF receptor 2 (VEGFR-2):</dt> <dd>A docking site on blood vessel cells that, when activated, drives new vessel growth and repair.</dd><dt>sFlt-1:</dt> <dd>A free-floating protein that soaks up VEGF; it is elevated in preeclampsia and weakens VEGF signaling.</dd><dt>Chimeric protein:</dt> <dd>A protein built by combining parts of different natural proteins, here VEGF-E and placental growth factor.</dd><dt>Trophoblast:</dt> <dd>A placental cell type that helps the placenta form and attach to the uterus.</dd></dl>
     <h4>Why it was picked</h4><p>A selective VEGFR-2 agonist chimeric protein ameliorates preeclampsia in rat models, a novel therapeutic strategy.</p>
     </div></div>
+    
     
     <div class="src">Yoshida, Y., Iriyama, T., Shibuya, M., Ariyoshi, Y., Ida, Y., Yano, E., Suzuki, K., Ichinose, M., Sayama, S., Sone, K., Hiraike, O., Kumasawa, K., Sasagawa, T., Seike, N., Kojima, R., Suzuki, T., Ueta, T., Gonçalves, I. M., Hori, T., ... Hirota, Y. (2026). Selective activation of vascular endothelial growth factor receptor 2 ameliorates preeclampsia in rat models. <em>Science Translational Medicine</em>, 18(878), eaeg0420. https://doi.org/10.1126/scitranslmed.aeg0420<br><a href="https://doi.org/10.1126/scitranslmed.aeg0420" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1162,6 +1184,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Oxytocin has opposing effects on emotional and physical pain in the insular cortex, which separates the neural pathways of the two dimensions.</p>
     </div></div>
     
+    
     <div class="src">Xing, K., Gu, J., Tang, X., Zhao, K., Li, X., Gong, H., Tan, C., Zheng, L., Li, F., Zhang, M., Li, Y., &amp; Chen, T. (2026). Opposing regulation of emotional versus physical pain by oxytocin in the mouse insular cortex. <em>Science</em>, 394(6828), eaee5904. https://doi.org/10.1126/science.aee5904<br><a href="https://doi.org/10.1126/science.aee5904" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1207,6 +1230,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Zooplankton:</dt> <dd>Small animals that drift in water and cannot swim against currents.</dd><dt>Polar night:</dt> <dd>The winter period when the sun stays below the horizon and there is no sunlight.</dd><dt>Trophic transfer efficiency:</dt> <dd>The share of energy or carbon that moves from one level of a food chain to the next.</dd><dt>Biomass size spectrum:</dt> <dd>A way of showing how total living mass is spread across organisms of different sizes.</dd><dt>Transpolar Drift:</dt> <dd>An ocean and ice current that carries sea ice across the Arctic.</dd></dl>
     <h4>Why it was picked</h4><p>Year-round drifting expedition data show how Arctic zooplankton survive the polar night.</p>
     </div></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 6 Dec 2026</span><a href="../reports/2026-12-06.html#p15">Arctic algae held steady through deep winter darkness, probably by cutting losses and eating a little</a></li></ul></div>
     
     <div class="src">Cornils, A., Flores, H., Wermeyer, K. J., Anhaus, P., Ashjian, C. J., Campbell, R. G., Castellani, G., Gelfman, C., Hildebrandt, N., Hoppe, C. J. M., Katlein, C., Knüppel, N., Sakinan, S., Schaafsma, F. L., Schmidt, K., Shoemaker, K. M., Vortkamp, M., &amp; Niehoff, B. (2026). Under-ice habitat enables survival of Arctic zooplankton during the polar night. <em>Nature Ecology &amp; Evolution</em>. https://doi.org/10.1038/s41559-026-03220-0<br><a href="https://doi.org/10.1038/s41559-026-03220-0" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1254,6 +1278,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Shows rapid drought-to-pluvial soil moisture swings increase with warming and cause larger productivity losses.</p>
     </div></div>
     
+    
     <div class="src">Yang, Y., &amp; Zhao, R. (2026). Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity. <em>Nature Climate Change</em>. https://doi.org/10.1038/s41558-026-02819-2<br><a href="https://doi.org/10.1038/s41558-026-02819-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1299,6 +1324,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Genome-wide data:</dt> <dd>DNA information collected from many positions across the whole genome, rather than from one small region.</dd><dt>Ancestry:</dt> <dd>The genetic contribution a group inherited from earlier populations.</dd><dt>Agropastoral:</dt> <dd>Relating to both farming (crops) and pastoralism (herding animals).</dd><dt>Eastern steppe:</dt> <dd>The vast grassland belt of Mongolia and nearby regions, historically home to nomadic herders.</dd></dl>
     <h4>Why it was picked</h4><p>Genome-wide data from 369 ancient individuals reconstruct 3000 years of population history at an agropastoral crossroads.</p>
     </div></div>
+    
     
     <div class="src">Mao, X., Yang, X., Hou, H., Liang, Y., Mao, R., Chen, L., Xie, Y., Wu, H., Pei, J., Xu, Y., Wang, R., Zhu, K., He, H., Ma, H., Tao, L., Wang, Y., Bai, T., Yang, Y., Zheng, J., ... Wang, C. (2026). Genomic insights into population dynamics at the agropastoral crossroads of East Eurasia. <em>Science</em>, 394(6828), eaeb5120. https://doi.org/10.1126/science.aeb5120<br><a href="https://doi.org/10.1126/science.aeb5120" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -1346,6 +1372,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Why it was picked</h4><p>Quantifies agricultural and economic costs of nutrient depletion in the Pampas, a major global breadbasket.</p>
     </div></div>
     
+    
     <div class="src">Monzon, J. P., Andrade, J. F., Rozas, H. S., Wyngaard, N., Tenorio, F. A. M., Andrade, F. H., Bert, F. E., Brihet, J., Calviño, P. A., Cassman, K. G., Dobermann, A., Ferraris, G. N., Ferreyra, J. M., Garcia, F. O., Gayo, S., Juan, M. F. G. S., Mercau, J. L., Regeiro, D., Calvo, N. R., ... Grassini, P. (2026). Soil degradation leads to agricultural and economic costs in a major global breadbasket. <em>Nature Food</em>. https://doi.org/10.1038/s43016-026-01475-1<br><a href="https://doi.org/10.1038/s43016-026-01475-1" target="_blank" rel="noopener">Read the original</a></div>
   </div>
 </details>
@@ -1367,6 +1394,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <a href="../terms.html">Terms</a>
     <a href="../cookies.html">Cookies &amp; storage</a>
     <a href="../credits.html">Credits &amp; licenses</a>
+    <a href="../data.html">Open data</a>
     <a href="#feedback">Contact</a>
   </nav>
   <p>SciDigest is free: no ads, no tracking, no paid features. Summaries are written by AI and can contain mistakes; always check the original paper. Not medical advice.</p>
@@ -1494,6 +1522,13 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
         <label class="field"><span>App token (only if you set one)</span><input type="password" id="idea-token" autocomplete="off"></label>
         <p class="help" style="margin-top:4px">Leave the address empty to use this site's server.</p>
       </section>
+      <section aria-labelledby="s-reviewer" id="reviewer-box">
+        <h3 id="s-reviewer">Reviewer access</h3>
+        <p class="help" style="margin-top:0">For scientists invited to check summaries. Enter the code you were given to mark summaries as accurate or flag problems.</p>
+        <label class="field"><span>Reviewer code</span><input id="reviewer-code" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="secondary" id="reviewer-signin">Turn on reviewer mode</button>
+        <p class="help" id="reviewer-msg" role="status"></p>
+      </section>
       </details>
 
       <section aria-labelledby="s-data">
@@ -1512,7 +1547,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <section aria-labelledby="s-about">
         <h3 id="s-about">About</h3>
         <p class="help" style="margin-top:0"><strong>SciDigest</strong> picks the most important new research each day from about 40 journals (Nature, Science, Cell, NEJM, The Lancet and more) and arXiv preprints, and explains it for science students. Summaries are written by AI from abstracts and open-access papers, and every paper links to its source.</p>
-        <p class="help">Version 1.5 · Updated 31 Dec 2026</p>
+        <p class="help">Version 1.5 · Updated 1 Jan 2027</p>
         <div class="btnlist" style="margin-top:12px">
           <a class="listbtn" href="#feedback">Contact, feedback or report a problem</a>
           <button type="button" class="listbtn" data-install-help>Get the app (add SciDigest to your home screen)</button>
@@ -1522,7 +1557,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <footer><button type="button" class="secondary" data-close>Cancel</button><button type="button" class="primary" id="save-settings">Save and refresh papers</button></footer>
   </div>
 </dialog>
-<script>window.SCIDIGEST={"appstoreUrl": "", "build": "31 Dec 2026", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
+<script>window.SCIDIGEST={"appstoreUrl": "", "build": "1 Jan 2027", "ideaUrl": "/api", "legalVersion": "2026-11-30", "page": "report", "root": "../", "siteUrl": "https://scidigest.pages.dev/", "topics": {"applied_tech": "Applied \u0026 Emerging Tech", "astronomy": "Astronomy \u0026 Planetary Science", "behavioral": "Behavioral \u0026 Mental Health", "cell_molecular": "Cellular \u0026 Molecular", "chemistry": "Chemistry", "climate": "Climate \u0026 Environment", "clinical": "Clinical \u0026 Disease Research", "computing": "Computer Science \u0026 IT", "core_engineering": "Core Engineering", "earth_water": "Earth \u0026 Water", "ecology": "Ecology \u0026 Biodiversity", "materials": "Materials \u0026 Nanoscience", "math_stats": "Mathematics \u0026 Statistics", "organismal": "Organismal \u0026 Systems", "physics": "Physics", "resources": "Resource \u0026 Applied Fields", "social_economic": "Social \u0026 Economic Sciences", "therapeutics": "Therapeutics \u0026 Care"}};</script>
 <script src="../cite.js" defer></script>
 <script src="../app.js" defer></script>
 <script>

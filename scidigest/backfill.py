@@ -63,7 +63,7 @@ def backfill_topics(site: Path, use_ai: bool, log=print) -> int:
         return 0
     files, missing = {}, []
     for f in data.glob("*.json"):
-        if f.stem in ("index", "latest", "topics", "search"):
+        if f.stem in ("index", "latest", "topics", "search", "storylines"):
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         files[f] = d
@@ -274,7 +274,7 @@ def retitle_recent(site: Path, days: int = 10, log=print) -> int:
     cutoff = (date.today() - timedelta(days=days)).isoformat()
     files = {}
     for f in sorted(data.glob("*.json")):
-        if f.stem in ("index", "latest", "topics", "search"):
+        if f.stem in ("index", "latest", "topics", "search", "storylines"):
             continue
         files[f] = json.loads(f.read_text(encoding="utf-8"))
     new_titles, changed_files = {}, set()

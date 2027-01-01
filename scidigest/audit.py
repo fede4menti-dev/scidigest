@@ -141,7 +141,7 @@ def needs_headline_fix(problems: list[str]) -> bool:
 
 def digest_files(site: Path):
     for f in sorted((site / "data").glob("*.json")):
-        if f.stem not in ("index", "latest", "topics", "search"):
+        if f.stem not in ("index", "latest", "topics", "search", "storylines"):
             yield f
 
 

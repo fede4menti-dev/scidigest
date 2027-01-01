@@ -19,7 +19,7 @@
 
   function defaults() {
     return { topics: [], theme: "", size: "m", count: 6, saver: false, motion: false, dimread: true,
-             citeStyle: "apa", ideaLevel: "undergraduate", ideaTime: "term", ideaWatch: true,
+             citeStyle: "apa", ideaLevel: "undergraduate", ideaTime: "term", ideaWatch: true, follows: [], cards: {},
              ideaUrl: "", ideaToken: "", saved: {}, read: {}, ideas: [], updated: 0 };
   }
 
@@ -157,7 +157,7 @@
   // ------------------------------------------------------------- sync
   function syncable() {
     return { topics: S.topics, theme: S.theme, size: S.size, count: S.count, saver: S.saver, motion: S.motion, dimread: S.dimread,
-             citeStyle: S.citeStyle, ideaLevel: S.ideaLevel, ideaTime: S.ideaTime, ideaWatch: S.ideaWatch,
+             citeStyle: S.citeStyle, ideaLevel: S.ideaLevel, ideaTime: S.ideaTime, ideaWatch: S.ideaWatch, follows: S.follows, cards: S.cards,
              saved: S.saved, read: S.read, ideas: S.ideas, updated: S.updated };
   }
 
@@ -180,7 +180,7 @@
   function merge(remote) {
     remote = remote || {};
     var newer = (remote.updated || 0) > (S.updated || 0);
-    if (newer) ["topics", "theme", "size", "count", "saver", "motion", "dimread", "citeStyle", "ideaLevel", "ideaTime", "ideaWatch"].forEach(function (k) { if (k in remote) S[k] = remote[k]; });
+    if (newer) ["topics", "theme", "size", "count", "saver", "motion", "dimread", "citeStyle", "ideaLevel", "ideaTime", "ideaWatch", "follows", "cards"].forEach(function (k) { if (k in remote) S[k] = remote[k]; });
     S.saved = Object.assign({}, remote.saved || {}, S.saved);
     S.read = Object.assign({}, remote.read || {}, S.read);
     var seen = {}, ideas = [];
@@ -612,6 +612,77 @@
   setTimeout(checkForNew, 1500);
   window.SciDigestReleased = released;
 
+  // ------------------------------------------------------------- since your last visit + follows
+  // A visit starts after 30 minutes away. The home page then shows what's new since the previous visit:
+  // papers in your topics, papers matching searches you follow, and new papers in the storylines of
+  // papers you saved. Everything is worked out on this device from data/search.json and storylines.json.
+  var VISIT_GAP = 30 * 60 * 1000;
+  (function trackVisit() {
+    var now = Date.now();
+    if (!S.lastActive || now - S.lastActive > VISIT_GAP) { S.prevVisit = S.lastActive || 0; }
+    S.lastActive = now;
+    save(STATE_KEY, S);
+  })();
+  function followWords(q) { return String(q || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean); }
+  function matchesFollow(p, f) {
+    var hay = [p.h, p.i, p.j, p.tn, p.o].join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return followWords(f.q).every(function (w) { return hay.indexOf(w) >= 0; }) && (!f.t || f.t === p.t);
+  }
+  function paperDate(p) { var m = /(\d{4}-\d{2}-\d{2})/.exec(p.r || ""); return m ? m[1] : ""; }
+  function renderSince() {
+    var box = $("#since"); if (!box || !S.prevVisit) return;
+    var rel = window.SciDigestReleased || function () { return true; };
+    var since = new Date(S.prevVisit), sinceDay = since.toISOString().slice(0, 10);
+    Promise.all([
+      fetch(ROOT + "data/search.json").then(function (r) { return r.json(); }),
+      fetch(ROOT + "data/storylines.json").then(function (r) { return r.ok ? r.json() : { links: {} }; }, function () { return { links: {} }; }),
+    ]).then(function (res) {
+      var papers = (res[0].papers || []).filter(function (p) { var d = paperDate(p); return d && d > sinceDay && rel(d); });
+      if (!papers.length) return;
+      var mine = S.topics.length ? papers.filter(function (p) { return S.topics.indexOf(p.t) >= 0; }) : [];
+      var follows = (S.follows || []).map(function (f) { return { f: f, hits: papers.filter(function (p) { return matchesFollow(p, f); }) }; })
+        .filter(function (x) { return x.hits.length; });
+      var links = res[1].links || {}, fresh = {};
+      papers.forEach(function (p) { fresh[p.k] = p; });
+      var story = [];
+      Object.keys(S.saved || {}).forEach(function (k) {
+        (links[k] || []).forEach(function (l) { if (fresh[l.k] && story.every(function (s) { return s.p.k !== l.k; })) story.push({ p: fresh[l.k], about: S.saved[k].h }); });
+      });
+      box.innerHTML = "";
+      var days = Math.max(1, Math.round((Date.now() - S.prevVisit) / 86400000));
+      var head = el("div", "sechead"); head.appendChild(el("h2", null, "Since your last visit"));
+      head.appendChild(el("span", "small", days === 1 ? "yesterday" : days + " days ago")); box.appendChild(head);
+      var list = el("div", "sincegrid");
+      function group(title, items, note) {
+        if (!items.length) return;
+        var g = el("section", "flat sincebox"); g.appendChild(el("h3", null, title));
+        if (note) g.appendChild(el("p", "small", note));
+        var ul = el("ul");
+        items.slice(0, 4).forEach(function (p) {
+          var li = el("li"), a = el("a", null, p.h); a.href = ROOT + p.r; li.appendChild(a);
+          li.appendChild(el("span", "small", (p.tn || "") + (p.j ? " · " + p.j : ""))); ul.appendChild(li);
+        });
+        g.appendChild(ul);
+        if (items.length > 4) g.appendChild(el("p", "small", "and " + (items.length - 4) + " more"));
+        list.appendChild(g);
+      }
+      group(papers.length + " new paper" + (papers.length === 1 ? "" : "s"), papers, null);
+      if (mine.length) group("In your topics", mine, null);
+      follows.forEach(function (x) { group("Following \u201c" + x.f.q + "\u201d", x.hits, null); });
+      if (story.length) group("New in storylines you saved", story.map(function (s) { return s.p; }), "Follow-ups to papers in your Saved list.");
+      box.appendChild(list);
+      box.hidden = false;
+    }).catch(function () {});
+  }
+  renderSince();
+  // Follow a search (search page): new matching papers show up in "Since your last visit".
+  window.SciDigestFollow = {
+    list: function () { return (S.follows || []).slice(); },
+    has: function (q, t) { return (S.follows || []).some(function (f) { return f.q.toLowerCase() === q.toLowerCase() && (f.t || "") === (t || ""); }); },
+    add: function (q, t) { q = String(q || "").trim(); if (q.length < 2 || this.has(q, t)) return; S.follows = [{ q: q, t: t || "", at: Date.now() }].concat(S.follows || []).slice(0, 20); commit(); },
+    remove: function (q, t) { S.follows = (S.follows || []).filter(function (f) { return !(f.q.toLowerCase() === q.toLowerCase() && (f.t || "") === (t || "")); }); commit(); },
+  };
+
   // Cards: <article class="card" data-...> holding a <details> (the expandable summary) and a
   // quick Save button that works without opening the card.
   function cardInfo(c) {
@@ -832,6 +903,114 @@
     var dlg = a.closest("dialog"); if (dlg && dlg.open && dlg.classList.contains("settings")) dlg.close();
     openFeedback(a.getAttribute("data-feedback-kind") || "feedback", a.getAttribute("data-feedback-about") || "");
   });
+
+  // ------------------------------------------------------------- expert reviews
+  // Invited scientists can mark a summary as checked, or flag a problem. Everyone sees the result on the
+  // paper. Reviewers turn on reviewer mode in Settings with the code the owner gave them.
+  function reviewBadge(card, r) {
+    $$(".rvbadge, .rvflag", card).forEach(function (x) { x.parentNode.removeChild(x); });
+    if (!r) return;
+    var when = new Date(r.at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    var k = $(".kicker", card);
+    if (k) k.appendChild(el("span", "pill " + (r.status === "checked" ? "rvok" : "rvbad") + " rvbadge",
+      r.status === "checked" ? "\u2713 Checked by a scientist" : "Flagged by a scientist"));
+    var lab = $(".ailabel", card);
+    if (lab) {
+      var box = el("p", "rvflag " + (r.status === "checked" ? "ok" : "bad"));
+      box.appendChild(el("strong", null, r.status === "checked" ? "\u2713 Checked by a scientist. " : "A scientist flagged this summary. "));
+      box.appendChild(document.createTextNode((r.status === "checked" ? "Reviewed as accurate by " : "") + (r.status === "checked" ? r.by : "") +
+        (r.status === "checked" ? " on " + when + "." : "\u201c" + r.note + "\u201d (" + r.by + ", " + when + ")")));
+      lab.parentNode.insertBefore(box, lab.nextSibling);
+    }
+  }
+  function reviewerBar(card) {
+    if (!S.reviewer || $(".rvbar", card)) return;
+    var full = $("details > .full", card); if (!full) return;
+    var bar = el("div", "rvbar"); bar.appendChild(el("span", "small", "Reviewer (" + S.reviewer.name + "):"));
+    var ok = el("button", "secondary", "Summary is accurate"), bad = el("button", "secondary", "Flag a problem"), clr = el("button", "linkbtn", "Clear my review");
+    [ok, bad, clr].forEach(function (b) { b.type = "button"; bar.appendChild(b); });
+    var send = function (status, note) {
+      return fetch(server() + "/review", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: S.reviewer.code, key: card.dataset.key, status: status, note: note || "", headline: card.dataset.headline }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Couldn't save the review."); }); })
+        .then(function () {
+          reviewBadge(card, status === "clear" ? null : { status: status, note: note, by: S.reviewer.name, at: new Date().toISOString() });
+          toast(status === "clear" ? "Review removed." : "Thanks! Your review is now shown to readers.");
+        }, function (e) { toast(e.message); });
+    };
+    ok.onclick = function () { send("checked"); };
+    clr.onclick = function () { send("clear"); };
+    bad.onclick = function () {
+      var d = el("dialog", "mini feedback"), body = el("div", "mb"), foot = el("div", "mf");
+      body.appendChild(el("h2", null, "Flag a problem"));
+      var ta = el("textarea"); ta.rows = 4; ta.maxLength = 600; ta.placeholder = "What's wrong? Readers will see this note.";
+      var lab = el("label", "field"); lab.appendChild(el("span", null, "Your note")); lab.appendChild(ta); body.appendChild(lab);
+      var c = el("button", "secondary", "Cancel"), s = el("button", "primary", "Publish flag"); c.type = s.type = "button";
+      foot.appendChild(c); foot.appendChild(s); d.appendChild(body); d.appendChild(foot); document.body.appendChild(d);
+      c.onclick = function () { d.close(); };
+      d.addEventListener("close", function () { if (d.parentNode) d.parentNode.removeChild(d); });
+      s.onclick = function () { if (ta.value.trim().length < 5) { ta.focus(); return; } send("flagged", ta.value.trim()).then(function () { d.close(); }); };
+      d.showModal(); ta.focus();
+    };
+    full.appendChild(bar);
+  }
+  if (main && server()) {
+    fetch(server() + "/reviews").then(function (r) { return r.ok ? r.json() : { reviews: {} }; }).then(function (d) {
+      var all = d.reviews || {};
+      $$("article.card", main).forEach(function (c) { reviewBadge(c, all[c.dataset.key]); });
+    }).catch(function () {});
+    if (S.reviewer) $$("article.card", main).forEach(reviewerBar);
+  }
+  // Settings: turn reviewer mode on with a code.
+  var rvBtn = $("#reviewer-signin");
+  if (rvBtn) {
+    var rvBox = $("#reviewer-box"), rvCode = $("#reviewer-code"), rvMsg = $("#reviewer-msg");
+    var rvShow = function () { rvMsg.textContent = S.reviewer ? "Reviewer mode is on (" + S.reviewer.name + "). Open any paper to review it." : ""; rvBtn.textContent = S.reviewer ? "Turn off reviewer mode" : "Turn on reviewer mode"; rvCode.hidden = !!S.reviewer; };
+    rvShow();
+    rvBtn.addEventListener("click", function () {
+      if (S.reviewer) { delete S.reviewer; save(STATE_KEY, S); rvShow(); toast("Reviewer mode is off."); return; }
+      var code = rvCode.value.trim(); if (!code) { rvCode.focus(); return; }
+      if (!server()) { rvMsg.textContent = "Reviews need the SciDigest server."; return; }
+      rvBtn.disabled = true;
+      fetch(server() + "/review/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "That code didn't work."); return j; }); })
+        .then(function (j) { S.reviewer = { code: code, name: j.name }; save(STATE_KEY, S); rvShow(); toast("Reviewer mode is on. Thank you!"); },
+              function (e) { rvMsg.textContent = e.message; })
+        .then(function () { rvBtn.disabled = false; });
+    });
+  }
+
+  // ------------------------------------------------------------- key terms to review (knowledge trail)
+  // Opening a paper keeps its key terms as review cards (spaced repetition: a card you know comes back
+  // after 1, 3, 7, 16 and then 35 days; one you don't comes back tomorrow). Reviewed on the Saved page.
+  var CARD_GAPS = [1, 3, 7, 16, 35];
+  function collectCards(card) {
+    var dl = $("details .side dl", card); if (!dl) return;
+    S.cards = S.cards || {};
+    var dts = $$("dt", dl), added = 0;
+    dts.forEach(function (dt) {
+      var dd = dt.nextElementSibling; if (!dd) return;
+      var term = dt.textContent.replace(/:\s*$/, "").trim(), meaning = dd.textContent.trim();
+      var id = term.toLowerCase();
+      if (!term || S.cards[id]) return;
+      S.cards[id] = { t: term.slice(0, 80), m: meaning.slice(0, 220), h: (card.dataset.headline || "").slice(0, 140), r: card.dataset.report, box: 0, due: Date.now() + 86400000, at: Date.now() };
+      added++;
+    });
+    var ids = Object.keys(S.cards);
+    if (ids.length > 150) ids.sort(function (a, b) { return S.cards[a].at - S.cards[b].at; }).slice(0, ids.length - 150).forEach(function (k) { delete S.cards[k]; });
+    if (added) commit();
+  }
+  $$("article.card > details").forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) collectCards(d.parentNode); }); });
+  window.SciDigestCards = {
+    due: function () { var now = Date.now(); return Object.keys(S.cards || {}).map(function (k) { return S.cards[k]; }).filter(function (c) { return c.due <= now; }); },
+    count: function () { return Object.keys(S.cards || {}).length; },
+    answer: function (c, knew) {
+      var card = S.cards[c.t.toLowerCase()]; if (!card) return;
+      card.box = knew ? Math.min(card.box + 1, CARD_GAPS.length - 1) : 0;
+      card.due = Date.now() + (knew ? CARD_GAPS[card.box] : 1) * 86400000;
+      commit();
+    },
+  };
 
   // ------------------------------------------------------------- shared API for other pages
   window.SciDigestApp = {

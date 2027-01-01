@@ -166,11 +166,19 @@ def rebuild_site(site: Path) -> None:
     reports.mkdir(parents=True, exist_ok=True)
     digests = {}
     for f in data.glob("*.json"):
-        if f.stem in ("index", "latest", "topics", "search"):
+        if f.stem in ("index", "latest", "topics", "search", "storylines"):
             continue
         digests[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    # Storylines link papers on the same subject across days (no AI). Pages show them; the app uses
+    # data/storylines.json for "since your last visit" and for papers related to what you saved.
+    from . import report as _report
+    from .storylines import build as build_storylines
+    dailies = [d for d in digests.values() if d.get("kind", "daily") == "daily"]
+    _report.STORYLINES = build_storylines(dailies, lambda p: p["url"])
+    _dump(data / "storylines.json", {"format": FORMAT_VERSION, "links": _report.STORYLINES})
+    for stem, d in digests.items():
         # Re-render every page, so missing pages come back and design changes reach old reports.
-        (reports / f"{f.stem}.html").write_text(html_from_json(digests[f.stem]), encoding="utf-8")
+        (reports / f"{stem}.html").write_text(html_from_json(d), encoding="utf-8")
 
     days = sorted((d for k, d in digests.items() if d.get("kind", "daily") == "daily"),
                   key=lambda d: d["date"], reverse=True)
@@ -220,7 +228,7 @@ def rebuild_site(site: Path) -> None:
                   ("Earlier daily digests", [item(d) for d in days])],
     )
     (site / "index.html").write_text(page, encoding="utf-8")
-    for name in ("idea", "search", "saved"):
+    for name in ("idea", "search", "saved", "club", "data"):
         (site / f"{name}.html").write_text(
             _env().get_template(f"{name}.html.j2").render(**site_context(root="", active=name)), encoding="utf-8")
     _dump(data / "search.json", {"format": FORMAT_VERSION, "papers": search_index(days)})

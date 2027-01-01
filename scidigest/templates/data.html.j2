@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open data · SciDigest</title>
+{% include "_base_css.html.j2" %}
+{% with meta_title='Open data · SciDigest', meta_desc='Every SciDigest digest as free JSON: plain-language summaries, significance ratings, citations and storylines.', meta_path='data.html' %}{% include "_head_app.html.j2" %}{% endwith %}
+<style>
+h1{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}
+.lead{color:var(--soft);max-width:680px}
+.doc{max-width:760px}.doc h2{font-size:1.15rem;margin:28px 0 8px}.doc p,.doc li{color:var(--soft);line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}.doc th,.doc td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.doc code{font:.88rem ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--ph);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body><div class="wrap">
+{% include "_topbar.html.j2" %}
+<main id="main" class="doc">
+<h1>Open data</h1>
+<p class="lead">Everything SciDigest publishes is also available as plain JSON files, free to use. Handy for research on science communication, for study tools, or for your own projects.</p>
+
+<h2>Files</h2>
+<table>
+<tr><th style="width:38%">File</th><th>What's in it</th></tr>
+<tr><td><a href="{{ root }}data/index.json"><code>data/index.json</code></a></td><td>Every daily digest and weekly or monthly review, with dates, paper counts and top headlines.</td></tr>
+<tr><td><code>data/YYYY-MM-DD.json</code></td><td>One daily digest: every paper's plain-language headline and summary, why it matters, caveats, key terms, the AI's significance rating and reason, authors, journal, date, DOI, link, APA citation, free full-text link, image credit and topic.</td></tr>
+<tr><td><code>data/weekly-….json</code>, <code>data/monthly-….json</code></td><td>The reviews, in the same format.</td></tr>
+<tr><td><a href="{{ root }}data/search.json"><code>data/search.json</code></a></td><td>A compact list of every paper so far, for searching.</td></tr>
+<tr><td><a href="{{ root }}data/storylines.json"><code>data/storylines.json</code></a></td><td>Links between papers on the same subject across days (no AI: based on shared words and key terms).</td></tr>
+</table>
+
+<h2>Licence</h2>
+<ul>
+<li><strong>SciDigest's own text</strong> (plain-language headlines, summaries, why it matters, caveats, key terms, significance ratings and storylines) is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: credit "SciDigest" and link to this site.</li>
+<li><strong>Facts about papers</strong> (titles, authors, journals, dates, DOIs) come from the publishers, Crossref and Europe PMC.</li>
+<li><strong>Abstracts</strong> belong to the papers' authors or publishers. SciDigest shows them for reference; reusing them depends on the paper's own licence.</li>
+<li><strong>Images</strong> have their own licences, listed next to each one.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>Summaries are written by AI and can contain mistakes. Some are checked by scientists: those checks are shown on the site.</li>
+<li>Files are updated every day. Please fetch at most a few times a day, and cache what you download.</li>
+<li>The format can gain new fields over time; existing fields keep their meaning.</li>
+</ul>
+</main>
+{% include "_footer.html.j2" %}
+</div>
+{% include "_settings.html.j2" %}
+</body></html>

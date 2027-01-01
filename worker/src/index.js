@@ -9,6 +9,11 @@
 //   PUT    /me/data               {"data"}                 -> {updated}
 //   POST   /me/delete             {"password"}             -> {deleted}
 //   POST   /feedback              {"message","page"?}     -> {ok}   (stored in KV for 180 days, no email needed)
+//   GET    /reviews               -> {reviews: {paper url: {status, by, note, at}}}   (public, cached 5 minutes)
+//   POST   /review/verify         {"code"}                -> {ok, name}   (reviewer sign-in)
+//   POST   /review                {"code","key","status","note"?,"headline"?} -> {ok}
+//          Reviewer codes are KV keys "reviewer:<code>" holding {"name": "PhD student in Neuroscience"},
+//          created by the owner in the Cloudflare dashboard. status is "checked" or "flagged".
 //
 // Secrets (set by the deploy workflow): ANTHROPIC_API_KEY, OPENALEX_API_KEY (optional),
 // APP_TOKEN (optional: idea checks must send it in X-App-Token).
@@ -32,6 +37,7 @@ const AUTH_PER_IP_PER_10MIN = 20;    // sign-in attempts, to slow password guess
 const CACHE_DAYS = 30;               // same question again -> cached report, no AI cost
 const SIGNUPS_PER_IP_PER_DAY = 3;    // slows down making many accounts to collect free checks
 const FEEDBACK_PER_IP_PER_DAY = 5;
+const REVIEWS_PER_CODE_PER_DAY = 100;
 
 // List prices in USD per million tokens (input, output). Unknown models are priced like the most
 // expensive one, so the budget errs on the safe side. A fallback after a refusal can change the model.
@@ -219,6 +225,42 @@ async function handleFeedback(request, env, deps = {}) {
   return json({ ok: true });
 }
 
+// Expert review: invited scientists mark summaries as checked, or flag a problem, and every reader sees it.
+async function reviewerFor(kv, code) {
+  code = String(code || "").trim();
+  if (!/^[A-Za-z0-9-]{6,64}$/.test(code)) return null;
+  const r = await kv.get(`reviewer:${code}`, "json").catch(() => null);
+  return r && r.name ? { code, name: String(r.name).slice(0, 80) } : null;
+}
+async function handleReview(request, env, url, deps) {
+  const kv = env.DATA;
+  if (!kv) return json({ error: "Reviews aren't set up on this server yet." }, 503);
+  if (url.pathname === "/reviews" && request.method === "GET") {
+    const all = (await kv.get("reviews", "json")) || {};
+    return new Response(JSON.stringify({ reviews: all }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...CORS } });
+  }
+  const body = await request.json().catch(() => ({}));
+  const who = await reviewerFor(kv, body.code);
+  if (!who) return json({ error: "That reviewer code isn't valid." }, 403);
+  if (url.pathname === "/review/verify") return json({ ok: true, name: who.name });
+  const g = deps.guard || guardClient(env);
+  if (!g) return json({ error: "Reviews aren't fully set up on this server yet." }, 503);
+  if (!(await g.bump(`rv:${who.code}`, REVIEWS_PER_CODE_PER_DAY)).ok) return json({ error: "That's a lot of reviews for one day. Thank you! Please continue tomorrow." }, 429);
+  const key = String(body.key || "").trim();
+  if (!/^https?:\/\/\S{4,500}$/.test(key)) return json({ error: "Which paper? The paper link is missing." }, 400);
+  const status = body.status === "flagged" ? "flagged" : body.status === "checked" ? "checked" : body.status === "clear" ? "clear" : null;
+  if (!status) return json({ error: "Choose checked or flagged." }, 400);
+  const note = String(body.note || "").trim().slice(0, 600);
+  if (status === "flagged" && note.length < 5) return json({ error: "Please say briefly what's wrong, so readers and the AI summary can be corrected." }, 400);
+  const all = (await kv.get("reviews", "json")) || {};
+  if (status === "clear") delete all[key];
+  else all[key] = { status, by: who.name, note, headline: String(body.headline || "").slice(0, 200), at: new Date().toISOString() };
+  await kv.put("reviews", JSON.stringify(all));
+  await kv.put(`reviewlog:${new Date().toISOString()}:${crypto.randomUUID().slice(0, 6)}`,
+    JSON.stringify({ key, status, note, by: who.name, code: who.code }), { expirationTtl: 400 * 86_400 });
+  return json({ ok: true });
+}
+
 async function handleAccount(request, env, url, deps) {
   const kv = env.DATA;
   if (!kv) return json({ error: "Accounts aren't set up on this server yet." }, 503);
@@ -286,6 +328,7 @@ export async function handle(request, env, deps = {}) {
   try {
     if (url.pathname === "/check" && request.method === "POST") return await handleCheck(request, env, deps);
     if (url.pathname === "/feedback" && request.method === "POST") return await handleFeedback(request, env, deps);
+    if (url.pathname === "/reviews" || url.pathname.startsWith("/review/") || url.pathname === "/review") return await handleReview(request, env, url, deps);
     if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/me") || url.pathname === "/billing/checkout") {
       return await handleAccount(request, env, url, deps);
     }

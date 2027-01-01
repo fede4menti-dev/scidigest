@@ -179,10 +179,17 @@ def site_context(root: str, active: str = "home") -> dict:
                 meta_path="")
 
 
+# Storylines for the whole site ({paper url: [related papers]}), set by publish.rebuild_site before the
+# report pages are rendered. Empty when a single report is rendered on its own.
+STORYLINES: dict = {}
+
+
 def _context(digest: dict) -> dict:
     from .taxonomy import TOPIC_IDS
     title, subtitle = headings(digest)
     entries = entries_from_json(digest)
+    for e in entries:
+        e["story"] = [{**l, "date_label": short_date(date.fromisoformat(l["d"]))} for l in STORYLINES.get(e["url"], [])]
     order = {t: i for i, t in enumerate(TOPIC_IDS)}
     others = [e for e in entries if not e["editors_pick"]]
     groups = {}

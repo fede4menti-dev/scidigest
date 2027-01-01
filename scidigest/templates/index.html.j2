@@ -46,6 +46,10 @@ html[data-saver] .pimg img{display:none}
 .ptitle{font-weight:700;font-size:1.02rem;line-height:1.3;letter-spacing:-.01em}
 .pintro{color:var(--soft);font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pmeta{color:var(--muted);font-size:.78rem}
+.since{margin-top:26px}.sincegrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.sincebox{border-radius:16px;padding:14px 16px}.sincebox h3{margin:0 0 6px;font-size:.98rem}.sincebox ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sincebox li{display:grid;gap:1px}.sincebox li a{font-weight:600;color:var(--ink);text-decoration:none;line-height:1.35}.sincebox li a:hover{text-decoration:underline}
+.since .small{color:var(--muted);font-size:.8rem}
 .features{display:grid;gap:12px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .feat{border-radius:20px;padding:16px 18px}
 .feat svg{width:22px;height:22px;color:var(--muted)}
@@ -70,6 +74,8 @@ footer{color:var(--muted);font-size:.8rem;margin-top:34px}
     <button type="button" class="secondary big" data-install hidden>{{ icon("download") }} Get the app</button>
   </div>
 </section>
+
+<section id="since" class="since" hidden aria-live="polite"></section>
 
 {% for ed in editions if ed.top %}
 <section class="edition" data-release="{{ ed.date }}" data-report="reports/{{ ed.id }}.html"{% if not loop.first %} hidden{% endif %} aria-labelledby="today-h{{ loop.index }}">

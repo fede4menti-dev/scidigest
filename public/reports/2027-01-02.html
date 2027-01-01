@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -277,7 +277,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
 .pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
-.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvflag{overflow-wrap:anywhere;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
 .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
 .story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
 .story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
@@ -486,14 +486,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p3" data-topic="astronomy" data-editors="1" data-rank="3" data-score="8"
   data-key="https://doi.org/10.1103/rgxz-pmrb" data-headline="Simulations let dark energy clump without breaking; it adds about 10% to density around massive halos" data-url="https://doi.org/10.1103/rgxz-pmrb" data-cite="Blot, L., Gayoux, T., Schmidt, F., Corasaniti, P. S., &amp; Ligondes, B. d. (2026). Cosmological Hydrodynamical Simulations of Clustering Dark Energy with n efertiti. Physical Review Letters, 137(27), 271004. https://doi.org/10.1103/rgxz-pmrb"
   data-topicname="Astronomy &amp; Planetary Science" data-journal="Physical Review Letters" data-date="30 Dec 2026"
-  data-report="reports/2027-01-02.html#p3" data-image=""
+  data-report="reports/2027-01-02.html#p3" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Webb%27s_First_Deep_Field.jpg/960px-Webb%27s_First_Deep_Field.jpg"
   data-title="Cosmological Hydrodynamical Simulations of Clustering Dark Energy with n efertiti" data-year="2026" data-doi="10.1103/rgxz-pmrb" data-acount="5"
   data-authors="Linda Blot|Théo Gayoux|Fabian Schmidt|Pier Stefano Corasaniti|Bastien de Ligondes" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
   <summary>
-    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Astronomy &amp; Planetary Science</span></div></div>
+    <div class="thumb" data-group="physical"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><span>Astronomy &amp; Planetary Science</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Webb%27s_First_Deep_Field.jpg/960px-Webb%27s_First_Deep_Field.jpg" alt="Webb&#39;s First Deep Field" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
     <div class="body">
       <div class="kicker"><span class="topic">Astronomy &amp; Planetary Science</span>
         
@@ -506,7 +506,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <div class="more">Read more</div>
     </div>
   </summary>
-  
+  <div class="credit">Illustration, not from the paper. Webb&#39;s First Deep Field · NASA, ESA, CSA, and STScI, via Wikimedia Commons · Public domain</div>
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
@@ -817,14 +817,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p17" data-topic="core_engineering" data-editors="0" data-rank="17" data-score="6"
   data-key="https://doi.org/10.48550/arXiv.2612.49210" data-headline="One 9-billion-parameter AI model both reasons in words and controls two robot arms in real time" data-url="https://doi.org/10.48550/arXiv.2612.49210" data-cite="Xue, H., Zhang, T., Chen, D., Xiao, W., Pan, C., Pang, Z., Lin, T., Sontakke, S., Fu, M., Goldberg, K., Abbeel, P., Duan, R., Chen, P., Simchowitz, M., Sastry, S., &amp; Shi, G. (2027). Ora: Real-Time, Long-Context Robot Intelligence. arXiv (Robotics &amp; Control). https://doi.org/10.48550/arXiv.2612.49210"
   data-topicname="Core Engineering" data-journal="arXiv (Robotics &amp; Control)" data-date="1 Jan 2027"
-  data-report="reports/2027-01-02.html#p17" data-image=""
+  data-report="reports/2027-01-02.html#p17" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg/960px-Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg"
   data-title="Ora: Real-Time, Long-Context Robot Intelligence" data-year="2027" data-doi="10.48550/arXiv.2612.49210" data-acount="16"
   data-authors="Haoru Xue|Tonghe Zhang|Douglas Chen|Wenli Xiao|Chaoyi Pan|Ziqi Pang|Toru Lin|Sumedh Sontakke|Max Fu|Ken Goldberg|Pieter Abbeel|Rocky Duan|Peter Chen|Max Simchowitz|Shankar Sastry|Guanya Shi" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
   <summary>
-    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Core Engineering</span></div></div>
+    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Core Engineering</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg/960px-Vector3DHD_autonomous_mobile_robot_and_EnZone_wireless_charging.jpg" alt="Vector 3D HD omnidirectional autonomous mobile robot docking to EnZone wireless charging station" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
     <div class="body">
       <div class="kicker"><span class="topic">Core Engineering</span>
         <span class="pill pre">Preprint</span>
@@ -837,7 +837,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <div class="more">Read more</div>
     </div>
   </summary>
-  
+  <div class="credit">Illustration, not from the paper. Vector 3D HD omnidirectional autonomous mobile robot docking to EnZone wireless charging station · PattyK33, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
@@ -864,14 +864,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p15" data-topic="applied_tech" data-editors="0" data-rank="15" data-score="6"
   data-key="https://doi.org/10.1038/s41563-026-02847-5" data-headline="Magnetic imaging probes light up when they meet nitric oxide, glutathione or granzyme B in mice" data-url="https://doi.org/10.1038/s41563-026-02847-5" data-cite="Xiao, Z., Bryan-Kim, J. T., Zhang, C., Fu, Q., Yen, C., Dai, S., Saayujya, C., Garlepp, J. B., Raj, S., Fultz-Waters, S., Dickovick, J., Wu, M., Conolly, S. M., Wang, S. X., &amp; Rao, J. (2026). Modulating Néel relaxation for in vivo molecular sensing with magnetic particle imaging. Nature Materials. https://doi.org/10.1038/s41563-026-02847-5"
   data-topicname="Applied &amp; Emerging Tech" data-journal="Nature Materials" data-date="29 Dec 2026"
-  data-report="reports/2027-01-02.html#p15" data-image=""
+  data-report="reports/2027-01-02.html#p15" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Iron%28III%29-oxide-sample.jpg/960px-Iron%28III%29-oxide-sample.jpg"
   data-title="Modulating Néel relaxation for in vivo molecular sensing with magnetic particle imaging" data-year="2026" data-doi="10.1038/s41563-026-02847-5" data-acount="15"
   data-authors="Zhen Xiao|Jacob T. Bryan-Kim|Chu Zhang|Qunfeng Fu|Charles Yen|Sheng-Yao Dai|Chinmoy Saayujya|Justin B. Garlepp|Sanoj Raj|Sydney Fultz-Waters|Justin Dickovick|Mingzhong Wu|Steven M. Conolly|Shan X. Wang|Jianghong Rao" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
   <summary>
-    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Applied &amp; Emerging Tech</span></div></div>
+    <div class="thumb" data-group="engineering"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Applied &amp; Emerging Tech</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Iron%28III%29-oxide-sample.jpg/960px-Iron%28III%29-oxide-sample.jpg" alt="Iron(III) oxide sample" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
     <div class="body">
       <div class="kicker"><span class="topic">Applied &amp; Emerging Tech</span>
         
@@ -884,7 +884,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <div class="more">Read more</div>
     </div>
   </summary>
-  
+  <div class="credit">Illustration, not from the paper. Iron(III) oxide sample · Benjah-bmm27, via Wikimedia Commons · Public domain</div>
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
@@ -1005,14 +1005,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p12" data-topic="ecology" data-editors="0" data-rank="12" data-score="7"
   data-key="https://doi.org/10.1038/s41559-026-03276-y" data-headline="18 years of simulated drought changed a desert grassland&#39;s response over time" data-url="https://doi.org/10.1038/s41559-026-03276-y" data-cite="Sala, O. E., &amp; Maurer, G. E. (2026). Indirect effects of long-term experimental drought offset direct climate-change impacts in a dryland ecosystem. Nature Ecology &amp; Evolution. https://doi.org/10.1038/s41559-026-03276-y"
   data-topicname="Ecology &amp; Biodiversity" data-journal="Nature Ecology &amp; Evolution" data-date="29 Dec 2026"
-  data-report="reports/2027-01-02.html#p12" data-image=""
+  data-report="reports/2027-01-02.html#p12" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Timeline_of_case_studies_on_human_impacts_in_the_tropics%2C_drylands%2C_temperate_areas.png/960px-Timeline_of_case_studies_on_human_impacts_in_the_tropics%2C_drylands%2C_temperate_areas.png"
   data-title="Indirect effects of long-term experimental drought offset direct climate-change impacts in a dryland ecosystem" data-year="2026" data-doi="10.1038/s41559-026-03276-y" data-acount="2"
   data-authors="Osvaldo E. Sala|Gregory E. Maurer" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
   <summary>
-    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Ecology &amp; Biodiversity</span></div></div>
+    <div class="thumb" data-group="life"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg><span>Ecology &amp; Biodiversity</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Timeline_of_case_studies_on_human_impacts_in_the_tropics%2C_drylands%2C_temperate_areas.png/960px-Timeline_of_case_studies_on_human_impacts_in_the_tropics%2C_drylands%2C_temperate_areas.png" alt="Timeline of case studies on human impacts in the tropics, drylands, temperate areas" loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
     <div class="body">
       <div class="kicker"><span class="topic">Ecology &amp; Biodiversity</span>
         
@@ -1025,7 +1025,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <div class="more">Read more</div>
     </div>
   </summary>
-  
+  <div class="credit">Illustration, not from the paper. Timeline of case studies on human impacts in the tropics, drylands, temperate areas · Patrick Roberts, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
@@ -1099,14 +1099,14 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
 <article class="card tap" id="p9" data-topic="climate" data-editors="0" data-rank="9" data-score="7"
   data-key="https://doi.org/10.1038/s41558-026-02823-6" data-headline="Countries&#39; climate pledges use only a small slice of what coastal wetlands could offer" data-url="https://doi.org/10.1038/s41558-026-02823-6" data-cite="Gajre, R. B., Kadri, A., Adame, M. F., Baez, S. K., Bhatia, N., Bukoski, J. J., Cifuentes-Jara, M., Macreadie, P. I., Qu, S., Breugel, M. v., Tang, H., &amp; Friess, D. A. (2026). High potential for bold actions for blue carbon under the Paris Agreement. Nature Climate Change. https://doi.org/10.1038/s41558-026-02823-6"
   data-topicname="Climate &amp; Environment" data-journal="Nature Climate Change" data-date="29 Dec 2026"
-  data-report="reports/2027-01-02.html#p9" data-image=""
+  data-report="reports/2027-01-02.html#p9" data-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Bahia_Coastal_Forests%2C_Atlantic_Coast_Restingas%2C_Southern_Atlantic_Brazilian_Mangroves_Ecoregions_-_Relief_Map_Flat.png/960px-Bahia_Coastal_Forests%2C_Atlantic_Coast_Restingas%2C_Southern_Atlantic_Brazilian_Mangroves_Ecoregions_-_Relief_Map_Flat.png"
   data-title="High potential for bold actions for blue carbon under the Paris Agreement" data-year="2026" data-doi="10.1038/s41558-026-02823-6" data-acount="12"
   data-authors="Radhika Bhargava Gajre|Anabel Kadri|Maria Fernanda Adame|Stacy K. Baez|Natasha Bhatia|Jacob J. Bukoski|Miguel Cifuentes-Jara|Peter I. Macreadie|Sai Qu|Michiel van Breugel|Hao Tang|Daniel A. Friess" data-alast="">
  <button type="button" class="qsave act" data-act="save" aria-pressed="false" aria-label="Save this paper" title="Save">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
  <details class="cd">
   <summary>
-    <div class="thumb" data-group="earth"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Climate &amp; Environment</span></div></div>
+    <div class="thumb" data-group="earth"><div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>Climate &amp; Environment</span></div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Bahia_Coastal_Forests%2C_Atlantic_Coast_Restingas%2C_Southern_Atlantic_Brazilian_Mangroves_Ecoregions_-_Relief_Map_Flat.png/960px-Bahia_Coastal_Forests%2C_Atlantic_Coast_Restingas%2C_Southern_Atlantic_Brazilian_Mangroves_Ecoregions_-_Relief_Map_Flat.png" alt="Bahia Coastal Forests, Atlantic Coast Restingas, Southern Atlantic Brazilian Mangroves Ecoregions - " loading="lazy" decoding="async" onerror="sdImgErr(this)" style="position:relative"></div>
     <div class="body">
       <div class="kicker"><span class="topic">Climate &amp; Environment</span>
         
@@ -1119,7 +1119,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
       <div class="more">Read more</div>
     </div>
   </summary>
-  
+  <div class="credit">Illustration, not from the paper. Bahia Coastal Forests, Atlantic Coast Restingas, Southern Atlantic Brazilian Mangroves Ecoregions -  · Z3lvs, via Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></div>
   <div class="full">
     <div class="actions">
       <button type="button" class="act" data-act="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>

@@ -22,7 +22,7 @@ export class GuardCore {
     this.calls = 0;
     // Run every public operation one at a time, whoever calls it.
     let queue = Promise.resolve();
-    for (const op of ["reserve", "settle", "bump", "usage"]) {
+    for (const op of ["reserve", "settle", "bump", "usage", "peek"]) {
       const fn = this[op].bind(this);
       this[op] = (...args) => { const run = queue.then(() => fn(...args)); queue = run.catch(() => {}); return run; };
     }
@@ -112,6 +112,10 @@ export class GuardCore {
     return { ok: true };
   }
 
+  async peek(name) {
+    return { n: await this.num(`bump:${name}:${dayOf(this.now())}`) };
+  }
+
   async usage(user) {
     const t = this.now();
     return { spentMicros: await this.num(`spend:${monthOf(t)}`), today: await this.num(`day:${dayOf(t)}`),
@@ -126,7 +130,7 @@ export class Guard {
   }
   async fetch(request) {
     const { op, args } = await request.json();
-    if (!["reserve", "settle", "bump", "usage"].includes(op)) return new Response("bad op", { status: 400 });
+    if (!["reserve", "settle", "bump", "usage", "peek"].includes(op)) return new Response("bad op", { status: 400 });
     const out = await this.core[op](...(args || []));   // GuardCore runs one operation at a time
     return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
   }
@@ -143,7 +147,7 @@ export function guardClient(env) {
   };
   return {
     reserve: (a) => call("reserve", a), settle: (id, m) => call("settle", id, m),
-    bump: (n, max, d) => call("bump", n, max, d ?? 1), usage: (u) => call("usage", u),
+    bump: (n, max, d) => call("bump", n, max, d ?? 1), usage: (u) => call("usage", u), peek: (n) => call("peek", n),
   };
 }
 

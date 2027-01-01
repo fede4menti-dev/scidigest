@@ -240,11 +240,15 @@ async function handleReview(request, env, url, deps) {
     return new Response(JSON.stringify({ reviews: all }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...CORS } });
   }
   const body = await request.json().catch(() => ({}));
-  const who = await reviewerFor(kv, body.code);
-  if (!who) return json({ error: "That reviewer code isn't valid." }, 403);
-  if (url.pathname === "/review/verify") return json({ ok: true, name: who.name });
   const g = deps.guard || guardClient(env);
   if (!g) return json({ error: "Reviews aren't fully set up on this server yet." }, 503);
+  // Limit code attempts per network, so codes can't be guessed by trying many.
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  // Only wrong codes count; after 20 wrong tries in a day, every try from that network is refused.
+  if ((await g.peek(`rvtry:${ip}`)).n >= 20) return json({ error: "Too many wrong codes today. Please try again tomorrow." }, 429);
+  const who = await reviewerFor(kv, body.code);
+  if (!who) { await g.bump(`rvtry:${ip}`, 20); return json({ error: "That reviewer code isn't valid." }, 403); }
+  if (url.pathname === "/review/verify") return json({ ok: true, name: who.name });
   if (!(await g.bump(`rv:${who.code}`, REVIEWS_PER_CODE_PER_DAY)).ok) return json({ error: "That's a lot of reviews for one day. Thank you! Please continue tomorrow." }, 429);
   const key = String(body.key || "").trim();
   if (!/^https?:\/\/\S{4,500}$/.test(key)) return json({ error: "Which paper? The paper link is missing." }, 400);

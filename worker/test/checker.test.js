@@ -313,3 +313,14 @@ test("expert reviews: only invited reviewers can mark summaries, everyone can re
   await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "clear" });
   assert.equal((await (await handle(new Request("https://w.dev/reviews"), env, {})).json()).reviews["https://doi.org/10.1/a"], undefined);
 });
+
+test("reviewer codes can't be guessed: 20 wrong tries a day per network, then everything is refused", async () => {
+  const kv = memKV();
+  await kv.put("reviewer:real-code-123", JSON.stringify({ name: "Reviewer" }));
+  const env = { GUARD: fakeGuardNS(), DATA: kv };
+  const post = (code) => handle(new Request("https://w.dev/review/verify", { method: "POST", body: JSON.stringify({ code }), headers: { "Content-Type": "application/json", "CF-Connecting-IP": "9.9.9.9" } }), env, {});
+  for (let i = 0; i < 20; i++) assert.equal((await post("wrong-code-" + i)).status, 403);
+  assert.equal((await post("real-code-123")).status, 429, "even the right code is refused after 20 wrong tries");
+  const other = await handle(new Request("https://w.dev/review/verify", { method: "POST", body: JSON.stringify({ code: "real-code-123" }), headers: { "Content-Type": "application/json", "CF-Connecting-IP": "8.8.8.8" } }), env, {});
+  assert.equal(other.status, 200, "other networks are not affected");
+});

@@ -37,7 +37,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var hits = papers.filter(function (p) {
       if (t && p.t !== t) return false;
       var hay = norm([p.h, p.i, p.j, p.tn, p.o].join(" "));
-      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+      var ws = window.SciDigestWordStart;
+      return words.every(function (w) { return ws ? ws(hay, w) : hay.indexOf(w) >= 0; });
     });
     count.textContent = (words.length || t) ? hits.length + " paper" + (hits.length === 1 ? "" : "s") : papers.length + " papers so far, newest first";
     list.innerHTML = "";
@@ -79,7 +80,11 @@ document.addEventListener("DOMContentLoaded", function () {
   followBtn.addEventListener("click", function () {
     var F = window.SciDigestFollow, v = q.value.trim(); if (!F) return;
     if (F.has(v, topic.value)) { F.remove(v, topic.value); window.SciDigestApp.toast("Stopped following \u201c" + v + "\u201d"); }
-    else { F.add(v, topic.value); window.SciDigestApp.toast("Following \u201c" + v + "\u201d. New matches will show on the home page."); }
+    else {
+      var shortQ = v.length > 40 ? v.slice(0, 39) + "\u2026" : v;
+      if (F.add(v, topic.value) === false) window.SciDigestApp.toast("You can follow up to 20 searches. Remove one on the Saved page first.");
+      else window.SciDigestApp.toast("Following \u201c" + shortQ + "\u201d. New matches will show on the home page.");
+    }
     showFollow();
   });
   // The query lives in the address (search.html?q=...), so Back from a paper and shared links keep it.

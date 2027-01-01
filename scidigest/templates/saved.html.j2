@@ -78,8 +78,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var show = el("button", "primary", "Show meaning"); show.type = "button";
     var yes = el("button", "primary", "I knew it"), no = el("button", "secondary", "Not yet"); yes.type = no.type = "button"; yes.hidden = no.hidden = true;
     show.onclick = function () { meaning.hidden = from.hidden = false; show.hidden = true; yes.hidden = no.hidden = false; yes.focus(); };
-    yes.onclick = function () { C.answer(c, true); renderReview(); };
-    no.onclick = function () { C.answer(c, false); renderReview(); };
+    var next = function () { renderReview(); var f = rv.querySelector("button") || rv.querySelector("h2"); if (f) { if (!f.matches("button")) f.tabIndex = -1; f.focus(); } };
+    yes.onclick = function () { C.answer(c, true); next(); };
+    no.onclick = function () { C.answer(c, false); next(); };
     [show, no, yes].forEach(function (b) { row.appendChild(b); });
     box.appendChild(row); rv.appendChild(box);
   }

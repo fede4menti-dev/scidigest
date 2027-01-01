@@ -50,7 +50,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
 .pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
-.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvflag{overflow-wrap:anywhere;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
 .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
 .story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
 .story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
@@ -171,7 +171,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     {% if e.s.key_terms %}<h4>Key terms</h4><dl>{% for t in e.s.key_terms %}<dt>{{ t.term }}:</dt> <dd>{{ t.meaning }}</dd>{% endfor %}</dl>{% endif %}
     {% if e.pick.reason %}<h4>Why it was picked</h4><p>{{ e.pick.reason }}</p>{% endif %}
     </div></div>
-    {% if e.story %}<div class="story"><h4>Part of a storyline</h4><ul>{% for l in e.story %}<li><span class="sw">{{ "Earlier" if l.when == "earlier" else "Later" }} · {{ l.date_label }}</span><a href="../{{ l.r }}">{{ l.h }}</a></li>{% endfor %}</ul></div>{% endif %}
+    {% if e.story %}<div class="story"><h4>Part of a storyline</h4><ul>{% for l in e.story %}<li><span class="sw">{{ {"earlier": "Earlier", "later": "Later"}.get(l.when, "Same day") }} · {{ l.date_label }}</span><a href="../{{ l.r }}">{{ l.h }}</a></li>{% endfor %}</ul></div>{% endif %}
     {% if e.abstract %}<details class="abstract"><summary>From the paper: the authors' abstract</summary><p>{{ e.abstract }}</p></details>{% endif %}
     <div class="src">{{ e.citation|md_italics }}<br><a href="{{ e.url }}" target="_blank" rel="noopener">Read the original</a>{% if e.free %} · <a href="{{ e.free.url }}" target="_blank" rel="noopener">Free to read: {{ e.free.version }}</a>{% endif %}</div>
   </div>

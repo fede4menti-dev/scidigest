@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -251,7 +251,7 @@ h1{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}
 .quiz label.right{border-color:var(--ok);background:var(--ok-bg)}.quiz label.wrong{border-color:var(--warn);background:var(--warn-bg)}
 .score{font-weight:700;margin-top:8px}
 .src a{color:var(--soft)}
-@media print{.topbar,.tabbar,.tools,.sitefoot,nav,dialog{display:none!important}body::before{display:none}.cpaper,.qs{break-inside:avoid;border:1px solid #ccc;box-shadow:none}}
+@media print{:root{--ink:#111;--soft:#222;--muted:#444;--accent:#0b5d57;--line:#bbb;--ok-bg:#e8f5ee;--warn-bg:#fdf0e0}body{background:#fff!important;color:#111!important}.cpaper,.qs{background:#fff!important}.topbar,.tabbar,.tools,.sitefoot,nav,dialog{display:none!important}body::before{display:none}.cpaper,.qs{break-inside:avoid;border:1px solid #ccc;box-shadow:none}}
 </style>
 </head>
 <body><div class="wrap">
@@ -463,7 +463,8 @@ h1{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}
 document.addEventListener("DOMContentLoaded", function () {
   var app = window.SciDigestApp, el = app.el, root = (window.SCIDIGEST || {}).root || "", out = document.getElementById("club");
   // The papers are in the address: club.html#p=2026-12-30:3,2026-12-29:5 (digest id : paper number)
-  var m = /[#&]p=([\w:,-]+)/.exec(location.hash), picks = m ? m[1].split(",").slice(0, 6).map(function (x) { var a = x.split(":"); return { id: a[0], n: +a[1] }; }).filter(function (x) { return /^[\w-]+$/.test(x.id) && x.n > 0; }) : [];
+  var m = /[#&]p=([\w:,-]+)/.exec(location.hash), picks = m ? m[1].split(",").slice(0, 6).map(function (x) { var a = x.split(":"); return { id: a[0], n: +a[1] }; }).filter(function (x, i, all) { return /^[\w-]+$/.test(x.id) && x.n > 0 && all.findIndex(function (y) { return y.id === x.id && y.n === x.n; }) === i; }) : [];
+  window.addEventListener("hashchange", function () { location.reload(); });
   if (!picks.length) {
     out.innerHTML = "";
     var e = el("div", "flat qs"); e.appendChild(el("h2", null, "No papers chosen yet"));
@@ -478,6 +479,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .then(function (res) {
       var items = res.filter(Boolean); out.innerHTML = "";
       if (!items.length) { out.appendChild(el("p", null, "These papers couldn't be found. The link may be incomplete.")); return; }
+      if (items.length < picks.length) out.appendChild(el("p", "small", (picks.length - items.length) + " of " + picks.length + " papers couldn't be found. The link may be incomplete."));
       document.getElementById("lead").textContent = items.length + " paper" + (items.length === 1 ? "" : "s") + " to read and discuss: plain-language summaries, questions and a short quiz on the key terms.";
       items.forEach(function (it, i) {
         var p = it.p, sec = el("section", "flat cpaper");

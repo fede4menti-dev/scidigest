@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -277,7 +277,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
 .pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
-.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvflag{overflow-wrap:anywhere;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
 .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
 .story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
 .story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
@@ -1136,7 +1136,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Warm extreme:</dt> <dd>A short period when temperatures are unusually high for the region.</dd><dt>Snowfall vs. ice loss balance:</dt> <dd>Whether the snow added to an ice sheet is greater or smaller than the ice lost by melting, which decides if it grows or shrinks.</dd></dl>
     <h4>Why it was picked</h4><p>Greenland&#39;s moisture-rich warm events have switched from offsetting ice loss to accelerating it since about 2000.</p>
     </div></div>
-    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 3 Dec 2026</span><a href="../reports/2026-12-03.html#p7">Warm, wet and warm, dry summers drive most of Greenland&#39;s surface ice loss since 1979</a></li></ul></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Earlier · 3 Dec 2026</span><a href="../reports/2026-12-03.html#p7">Warm, wet and warm, dry summers drive most of Greenland&#39;s surface ice loss since 1979</a></li></ul></div>
     
     <div class="src">Topál, D. (2026). A wet turn for Greenland. <em>Nature Geoscience</em>, 19(12), 1389-1390. https://doi.org/10.1038/s41561-026-02131-w<br><a href="https://doi.org/10.1038/s41561-026-02131-w" target="_blank" rel="noopener">Read the original</a></div>
   </div>

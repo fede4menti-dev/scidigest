@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -243,7 +243,7 @@ h1{font-size:2.2rem;line-height:1.08;letter-spacing:-.03em;margin:4px 0 8px}
 .searchbox select{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:12px;padding:7px 8px;font:inherit;font-size:.85rem;max-width:40%}
 .countrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .count{color:var(--muted);font-size:.85rem;margin:14px 2px 10px}
-.followbtn{border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:36px}.followbtn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.followbtn{border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:44px}.followbtn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .empty{overflow-wrap:anywhere}
 .items{display:grid;gap:12px}.items>*{min-width:0}
 .item{display:flex;gap:14px;align-items:flex-start;border-radius:20px;padding:12px;text-decoration:none;color:inherit}
@@ -268,7 +268,7 @@ mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
 .flashcard .term{font-size:1.25rem;font-weight:700;margin:4px 0 8px}.flashcard .meaning{margin:0 0 8px;font-family:var(--read-font);font-size:1.02rem;line-height:1.55}
 .fcrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fcrow button{flex:1 1 120px;min-height:44px}
 .chips2{display:flex;flex-wrap:wrap;gap:8px}.fchip{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;max-width:100%}
-.fchip a{color:var(--ink);text-decoration:none;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fchip button{border:0;background:none;color:var(--muted);font-size:1.1rem;width:36px;height:36px;border-radius:999px;cursor:pointer}
+.fchip a{color:var(--ink);text-decoration:none;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fchip button{border:0;background:none;color:var(--muted);font-size:1.1rem;width:44px;height:44px;border-radius:999px;cursor:pointer}
 .citeall{justify-self:start;width:auto;margin-bottom:4px}
 </style>
 </head>
@@ -492,7 +492,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var hits = papers.filter(function (p) {
       if (t && p.t !== t) return false;
       var hay = norm([p.h, p.i, p.j, p.tn, p.o].join(" "));
-      return words.every(function (w) { return hay.indexOf(w) >= 0; });
+      var ws = window.SciDigestWordStart;
+      return words.every(function (w) { return ws ? ws(hay, w) : hay.indexOf(w) >= 0; });
     });
     count.textContent = (words.length || t) ? hits.length + " paper" + (hits.length === 1 ? "" : "s") : papers.length + " papers so far, newest first";
     list.innerHTML = "";
@@ -534,7 +535,11 @@ document.addEventListener("DOMContentLoaded", function () {
   followBtn.addEventListener("click", function () {
     var F = window.SciDigestFollow, v = q.value.trim(); if (!F) return;
     if (F.has(v, topic.value)) { F.remove(v, topic.value); window.SciDigestApp.toast("Stopped following \u201c" + v + "\u201d"); }
-    else { F.add(v, topic.value); window.SciDigestApp.toast("Following \u201c" + v + "\u201d. New matches will show on the home page."); }
+    else {
+      var shortQ = v.length > 40 ? v.slice(0, 39) + "\u2026" : v;
+      if (F.add(v, topic.value) === false) window.SciDigestApp.toast("You can follow up to 20 searches. Remove one on the Saved page first.");
+      else window.SciDigestApp.toast("Following \u201c" + shortQ + "\u201d. New matches will show on the home page.");
+    }
     showFollow();
   });
   // The query lives in the address (search.html?q=...), so Back from a paper and shared links keep it.

@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -277,7 +277,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
 .pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
-.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvflag{overflow-wrap:anywhere;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
 .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
 .story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
 .story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
@@ -523,7 +523,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Enantioselective:</dt> <dd>Favoring one of two mirror-image versions of a molecule over the other.</dd><dt>Hydride abstraction:</dt> <dd>Removing a hydrogen together with its two bonding electrons from a molecule, which activates it for further reaction.</dd><dt>Oxoammonium catalyst:</dt> <dd>A nitrogen-oxygen based species that can pull off hydride and drive oxidation reactions; here it is made chiral so it picks one mirror-image outcome.</dd><dt>Lactam:</dt> <dd>A cyclic amide, meaning a ring that contains a nitrogen bonded to a carbonyl (C=O) group.</dd><dt>C–H functionalization:</dt> <dd>Turning an ordinary carbon-hydrogen bond into a new bond to build a more useful molecule.</dd></dl>
     <h4>Why it was picked</h4><p>Chiral oxoammonium catalysts achieve direct enantioselective C-H oxidation of cyclic amines, scaled to multi-kilogram production of pharmaceutical intermediates.</p>
     </div></div>
-    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 17 Dec 2026</span><a href="../reports/2026-12-17.html#p14">A new catalyst turns mirror-symmetric ring molecules into single-handed lactams, a useful drug building block</a></li></ul></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Same day · 17 Dec 2026</span><a href="../reports/2026-12-17.html#p14">A new catalyst turns mirror-symmetric ring molecules into single-handed lactams, a useful drug building block</a></li></ul></div>
     
     <div class="src">Le, N., Izquierdo-Ferrer, J., Fan, F., Górski, B., Smith, R., Masuda, J., Rein, J., Cowper, N. G., Widness, J. K., Cardinal-David, B., Doyle, A. G., Voight, E. A., &amp; Lin, S. (2026). Scalable enantioselective oxidation of aliphatic N -heterocycles via catalytic hydride abstraction. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02296-2<br><a href="https://doi.org/10.1038/s41557-026-02296-2" target="_blank" rel="noopener">Read the original</a></div>
   </div>
@@ -760,7 +760,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Desymmetrization:</dt> <dd>Changing one part of a symmetric molecule so that it loses its symmetry and becomes chiral.</dd><dt>Enantioenriched:</dt> <dd>A mixture that contains much more of one mirror-image form of a molecule than the other.</dd><dt>Meso or prochiral compound:</dt> <dd>A molecule that is not chiral itself because of its symmetry, but can be turned into a chiral one by a single change.</dd><dt>Oxoammonium:</dt> <dd>A reactive nitrogen-oxygen species that can act as an oxidizing agent, removing electrons from other molecules.</dd><dt>Lactam:</dt> <dd>A ring-shaped molecule that contains an amide group (a carbon double-bonded to oxygen next to a nitrogen).</dd></dl>
     <h4>Why it was picked</h4><p>Oxoammonium-catalysed desymmetrization of meso N-heterocycles gives enantioenriched lactams at scale for pharmaceutical building blocks.</p>
     </div></div>
-    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 17 Dec 2026</span><a href="../reports/2026-12-17.html#p3">New chiral catalyst turns ring-shaped amines into one-handed lactams, scaled to kilograms</a></li></ul></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Same day · 17 Dec 2026</span><a href="../reports/2026-12-17.html#p3">New chiral catalyst turns ring-shaped amines into one-handed lactams, scaled to kilograms</a></li></ul></div>
     
     <div class="src">-Simonian, N. G., &amp; Masson, G. (2026). Desymmetrization of N -heterocycles enabled by N -oxoammoniums. <em>Nature Chemistry</em>. https://doi.org/10.1038/s41557-026-02305-4<br><a href="https://doi.org/10.1038/s41557-026-02305-4" target="_blank" rel="noopener">Read the original</a></div>
   </div>

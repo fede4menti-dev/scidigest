@@ -1,6 +1,6 @@
 /* Offline support: pages and data are fetched fresh when online and fall back to the last
    copy when offline. Version bumps clear old caches. */
-const CACHE = "scidigest-v27";
+const CACHE = "scidigest-v28";
 const CORE = ["./", "index.html", "search.html", "saved.html", "idea.html", "privacy.html", "terms.html", "cookies.html", "credits.html", "club.html", "data.html", "app.js", "cite.js",
               "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "data/index.json", "data/search.json"];
 
@@ -17,6 +17,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;   // APIs and images: straight to network
+  if (url.pathname.startsWith("/api/")) return;                          // the site's own API: never cached here
   e.respondWith(
     // Always check with the server (cheap if nothing changed), so a new edition shows up right away.
     fetch(req, { cache: "no-cache" }).then((res) => {

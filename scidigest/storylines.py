@@ -18,7 +18,10 @@ less made make many more most much must only other over same should show shows s
 that their them then there these they this those through under until very were what when where which
 while whose will with within without would your study studies paper papers research researchers results
 using used uses based find finds found new novel first high higher low lower large small may might can
-help helps helped make makes made people patients cells cell data model models human humans""".split())
+help helps helped make makes made people patients cells cell data model models human humans
+cancer drug drugs genetic gene genes variant variants quantum trial trials risk disease diseases protein
+proteins brain mice mouse treatment therapy species climate energy light time years early rate rates
+change changes level levels system systems method methods""".split())
 WORD = re.compile(r"[a-z][a-z0-9\-]{3,}")
 
 MIN_SIM = 0.26        # how alike two papers must be to count as the same storyline
@@ -36,6 +39,12 @@ def _tokens(p: dict) -> Counter:
     if p.get("category"):
         c["topic:" + p["category"]] += 1
     return c
+
+
+def _when(a: dict, b: dict) -> str:
+    """Is b earlier or later than a? Publication date, then edition date; 'same' if both match."""
+    ka, kb = (a["pub"], a["d"]), (b["pub"], b["d"])
+    return "earlier" if kb < ka else "later" if kb > ka else "same"
 
 
 def build(days: list[dict], key_fn) -> dict[str, list[dict]]:
@@ -66,21 +75,22 @@ def build(days: list[dict], key_fn) -> dict[str, list[dict]]:
             index[w].append(k)
     links: dict[str, list[tuple[float, str]]] = defaultdict(list)
     for a in keys:
-        scores = defaultdict(float)
+        scores, shared = defaultdict(float), Counter()
         for w, x in vec[a].items():
             if w.startswith("topic:"):
                 continue
             for b in index[w]:
                 if b != a:
                     scores[b] += x * vec[b][w]
+                    shared[b] += 1
         for b, s in scores.items():
             s += 0.05 * (papers[a]["p"].get("category") == papers[b]["p"].get("category"))
-            if s >= MIN_SIM:
+            if s >= MIN_SIM and shared[b] >= 2:          # one shared word alone is not a storyline
                 links[a].append((s, b))
     out = {}
     for a, lst in links.items():
         lst.sort(reverse=True)
         out[a] = [{"k": b, "h": papers[b]["p"]["headline"], "r": papers[b]["r"], "d": papers[b]["d"],
-                   "when": "earlier" if papers[b]["pub"] < papers[a]["pub"] else "later"}
+                   "when": _when(papers[a], papers[b])}
                   for s, b in lst[:MAX_LINKS]]
     return out

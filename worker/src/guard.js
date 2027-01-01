@@ -22,7 +22,7 @@ export class GuardCore {
     this.calls = 0;
     // Run every public operation one at a time, whoever calls it.
     let queue = Promise.resolve();
-    for (const op of ["reserve", "settle", "bump", "usage", "peek"]) {
+    for (const op of ["reserve", "settle", "bump", "usage", "peek", "reviewSet", "reviewsAll"]) {
       const fn = this[op].bind(this);
       this[op] = (...args) => { const run = queue.then(() => fn(...args)); queue = run.catch(() => {}); return run; };
     }
@@ -112,6 +112,24 @@ export class GuardCore {
     return { ok: true };
   }
 
+  /** Reviews: {paper url: {status, by, note, headline, at, rid}}. One review per paper; only the reviewer
+   *  who wrote it can replace or clear it. rid is a short hash of the reviewer's code (the code itself is
+   *  never stored here). At most MAX_REVIEWS papers. */
+  async reviewSet(key, entry, rid, clear) {
+    const all = (await this.s.get("reviews")) || {};
+    const cur = all[key];
+    if (cur && cur.rid !== rid) return { ok: false, status: 409, error: "Another reviewer has already reviewed this paper." };
+    if (clear) { if (cur) delete all[key]; }
+    else {
+      if (!cur && Object.keys(all).length >= 5000) return { ok: false, status: 507, error: "The review list is full." };
+      all[key] = { ...entry, rid };
+    }
+    await this.s.put("reviews", all);
+    return { ok: true };
+  }
+
+  async reviewsAll() { return (await this.s.get("reviews")) || {}; }
+
   async peek(name) {
     return { n: await this.num(`bump:${name}:${dayOf(this.now())}`) };
   }
@@ -130,7 +148,7 @@ export class Guard {
   }
   async fetch(request) {
     const { op, args } = await request.json();
-    if (!["reserve", "settle", "bump", "usage", "peek"].includes(op)) return new Response("bad op", { status: 400 });
+    if (!["reserve", "settle", "bump", "usage", "peek", "reviewSet", "reviewsAll"].includes(op)) return new Response("bad op", { status: 400 });
     const out = await this.core[op](...(args || []));   // GuardCore runs one operation at a time
     return new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json" } });
   }
@@ -148,6 +166,7 @@ export function guardClient(env) {
   return {
     reserve: (a) => call("reserve", a), settle: (id, m) => call("settle", id, m),
     bump: (n, max, d) => call("bump", n, max, d ?? 1), usage: (u) => call("usage", u), peek: (n) => call("peek", n),
+    reviewSet: (k, e, rid, clear) => call("reviewSet", k, e, rid, clear), reviewsAll: () => call("reviewsAll"),
   };
 }
 

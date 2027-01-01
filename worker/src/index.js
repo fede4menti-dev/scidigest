@@ -232,37 +232,65 @@ async function reviewerFor(kv, code) {
   const r = await kv.get(`reviewer:${code}`, "json").catch(() => null);
   return r && r.name ? { code, name: String(r.name).slice(0, 80) } : null;
 }
+export async function reviewerId(code) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("scidigest-reviewer:" + code));
+  return [...new Uint8Array(d)].slice(0, 6).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+// Only papers that SciDigest actually published can be reviewed (checked against the site's search index).
+async function publishedPapers(env, deps) {
+  const site = String(env.SITE_URL || "https://scidigest.pages.dev").replace(/\/+$/, "");
+  const r = await (deps.fetch || fetch)(`${site}/data/search.json`, { cf: { cacheTtl: 900, cacheEverything: true } });
+  if (!r.ok) throw new IdeaError("Couldn't check the paper list. Please try again in a minute.", 503);
+  const d = await r.json();
+  return new Set((d.papers || []).map((p) => p.k));
+}
 async function handleReview(request, env, url, deps) {
   const kv = env.DATA;
-  if (!kv) return json({ error: "Reviews aren't set up on this server yet." }, 503);
-  if (url.pathname === "/reviews" && request.method === "GET") {
-    const all = (await kv.get("reviews", "json")) || {};
-    return new Response(JSON.stringify({ reviews: all }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=300", ...CORS } });
-  }
-  const body = await request.json().catch(() => ({}));
   const g = deps.guard || guardClient(env);
-  if (!g) return json({ error: "Reviews aren't fully set up on this server yet." }, 503);
-  // Limit code attempts per network, so codes can't be guessed by trying many.
+  if (!kv || !g) return json({ error: "Reviews aren't set up on this server yet." }, 503);
+  if (url.pathname === "/reviews") {
+    if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "Use GET." }, 405);
+    // Cached at Cloudflare's edge for 2 minutes, so busy pages don't each reach the Durable Object.
+    const cache = deps.cache || (typeof caches !== "undefined" ? caches.default : null);
+    const cacheKey = new Request(new URL("/reviews", url.origin).toString());
+    if (cache && !url.searchParams.has("fresh")) { const hit = await cache.match(cacheKey); if (hit) return hit; }
+    const all = await g.reviewsAll();
+    const res = new Response(request.method === "HEAD" ? null : JSON.stringify({ reviews: all }),
+      { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=120", ...CORS } });
+    if (cache && request.method === "GET") await cache.put(cacheKey, res.clone()).catch(() => {});
+    return res;
+  }
+  if (request.method !== "POST") return json({ error: "Use POST." }, 405);
+  const body = await request.json().catch(() => ({}));
+  const code = String(body.code || "").trim();
+  if (!/^[A-Za-z0-9-]{6,64}$/.test(code)) return json({ error: "Reviewer codes are 6 to 64 letters, numbers or dashes." }, 400);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  // Only wrong codes count; after 20 wrong tries in a day, every try from that network is refused.
-  if ((await g.peek(`rvtry:${ip}`)).n >= 20) return json({ error: "Too many wrong codes today. Please try again tomorrow." }, 429);
-  const who = await reviewerFor(kv, body.code);
-  if (!who) { await g.bump(`rvtry:${ip}`, 20); return json({ error: "That reviewer code isn't valid." }, 403); }
-  if (url.pathname === "/review/verify") return json({ ok: true, name: who.name });
-  if (!(await g.bump(`rv:${who.code}`, REVIEWS_PER_CODE_PER_DAY)).ok) return json({ error: "That's a lot of reviews for one day. Thank you! Please continue tomorrow." }, 429);
+  // A valid code always works. Wrong codes count (20 a day per network); after that, wrong codes are refused
+  // without even being checked, so codes can't be guessed.
+  const who = await reviewerFor(kv, code);
+  if (!who) {
+    if (!(await g.bump(`rvtry:${ip}`, 20)).ok) return json({ error: "Too many wrong codes today. Please try again tomorrow." }, 429);
+    return json({ error: "That reviewer code isn't valid." }, 403);
+  }
+  const rid = await reviewerId(who.code);
+  if (url.pathname === "/review/verify") return json({ ok: true, name: who.name, rid });
+  if (url.pathname !== "/review") return json({ error: "Not found" }, 404);
   const key = String(body.key || "").trim();
-  if (!/^https?:\/\/\S{4,500}$/.test(key)) return json({ error: "Which paper? The paper link is missing." }, 400);
-  const status = body.status === "flagged" ? "flagged" : body.status === "checked" ? "checked" : body.status === "clear" ? "clear" : null;
+  const status = ["checked", "flagged", "clear"].includes(body.status) ? body.status : null;
   if (!status) return json({ error: "Choose checked or flagged." }, 400);
   const note = String(body.note || "").trim().slice(0, 600);
-  if (status === "flagged" && note.length < 5) return json({ error: "Please say briefly what's wrong, so readers and the AI summary can be corrected." }, 400);
-  const all = (await kv.get("reviews", "json")) || {};
-  if (status === "clear") delete all[key];
-  else all[key] = { status, by: who.name, note, headline: String(body.headline || "").slice(0, 200), at: new Date().toISOString() };
-  await kv.put("reviews", JSON.stringify(all));
-  await kv.put(`reviewlog:${new Date().toISOString()}:${crypto.randomUUID().slice(0, 6)}`,
-    JSON.stringify({ key, status, note, by: who.name, code: who.code }), { expirationTtl: 400 * 86_400 });
-  return json({ ok: true });
+  if (status === "flagged" && note.length < 5) return json({ error: "Please say briefly what's wrong (at least 5 characters)." }, 400);
+  if (!(await publishedPapers(env, deps)).has(key)) return json({ error: "That paper isn't in SciDigest." }, 400);
+  if (!(await g.bump(`rv:${rid}`, REVIEWS_PER_CODE_PER_DAY)).ok) return json({ error: "That's a lot of reviews for one day. Thank you! Please continue tomorrow." }, 429);
+  const entry = { status, by: who.name, note, headline: String(body.headline || "").slice(0, 200), at: new Date().toISOString() };
+  const r = await g.reviewSet(key, entry, rid, status === "clear");
+  if (!r.ok) return json({ error: r.error }, r.status);
+  await kv.put(`reviewlog:${entry.at}:${crypto.randomUUID().slice(0, 6)}`,
+    JSON.stringify({ key, status, note, by: who.name, rid }), { expirationTtl: 400 * 86_400 });
+  if (deps.cache || typeof caches !== "undefined") {
+    await (deps.cache || caches.default).delete(new Request(new URL("/reviews", url.origin).toString())).catch(() => {});
+  }
+  return json({ ok: true, rid });
 }
 
 async function handleAccount(request, env, url, deps) {

@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -277,7 +277,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
 .pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
-.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvflag{overflow-wrap:anywhere;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
 .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
 .story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
 .story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
@@ -664,7 +664,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Hominin:</dt> <dd>A member of the human family line, including modern humans and our extinct close relatives.</dd><dt>Carcass:</dt> <dd>The body of a dead animal, here the preserved remains of an elephant.</dd><dt>Foraging:</dt> <dd>Searching for and gathering food.</dd></dl>
     <h4>Why it was picked</h4><p>A 2.6-million-year-old elephant carcass with stone tools gives a rare view of early hominin butchery and competition with carnivores.</p>
     </div></div>
-    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 10 Dec 2026</span><a href="../reports/2026-12-10.html#p2">Early humans used stone tools to butcher an elephant 2.6 million years ago</a></li></ul></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Earlier · 10 Dec 2026</span><a href="../reports/2026-12-10.html#p2">Early humans used stone tools to butcher an elephant 2.6 million years ago</a></li></ul></div>
     
     <div class="src">Elephant carcass sheds light on early human tool-making and diet. (2026). <em>Nature</em>. https://doi.org/10.1038/d41586-026-03698-5<br><a href="https://doi.org/10.1038/d41586-026-03698-5" target="_blank" rel="noopener">Read the original</a> · <a href="https://doi.org/10.1038/d41586-026-03698-5" target="_blank" rel="noopener">Free to read: Published version</a></div>
   </div>
@@ -1136,7 +1136,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Adjuvant therapy:</dt> <dd>Treatment given after surgery to lower the chance the cancer comes back.</dd><dt>Invasive disease-free survival (IDFS):</dt> <dd>The time a patient lives without the cancer returning or spreading, or a new invasive cancer appearing.</dd><dt>HR+, HER2−:</dt> <dd>Breast cancer fuelled by hormone receptors and lacking high levels of the HER2 protein.</dd><dt>Multiomic analysis:</dt> <dd>Studying several kinds of molecular data, such as DNA and RNA, from the same tumours.</dd><dt>PIK3CA mutation:</dt> <dd>A change in a gene that helps control cell growth, found in some breast tumours.</dd></dl>
     <h4>Why it was picked</h4><p>Multiomic analysis of the phase 3 monarchE trial (&gt;3,000 patients) supports adjuvant abemaciclib across most molecular subgroups and identifies candidate resistance biomarkers.</p>
     </div></div>
-    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Earlier · 10 Dec 2026</span><a href="../reports/2026-12-10.html#p11">Half of high-risk breast cancer patients skipped chemotherapy after drug treatment before surgery, based on tumor tests</a></li><li><span class="sw">Earlier · 2 Dec 2026</span><a href="../reports/2026-12-02.html#p3">A new breast cancer pill cut recurrence risk by 30% compared with standard hormone therapy</a></li></ul></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Earlier · 2 Dec 2026</span><a href="../reports/2026-12-02.html#p3">A new breast cancer pill cut recurrence risk by 30% compared with standard hormone therapy</a></li><li><span class="sw">Earlier · 10 Dec 2026</span><a href="../reports/2026-12-10.html#p11">Half of high-risk breast cancer patients skipped chemotherapy after drug treatment before surgery, based on tumor tests</a></li></ul></div>
     
     <div class="src">Turner, N., Goetz, M. P., Liu, D., Neven, P., Desmedt, C., Loi, S., Graff, S. L., Chandarlapaty, S., Sasano, H., Arteaga, C. L., Harbeck, N., O’Shaughnessy, J., Martin, M., Rastogi, P., Rugo, H. S., Sandoval, C., Won, H., Wei, R., Shahir, A., ... Johnston, S. (2026). Multiomic determinants of adjuvant abemaciclib benefit in HR+, HER2− early breast cancer in the monarchE trial. <em>Nature Medicine</em>. https://doi.org/10.1038/s41591-026-04841-5<br><a href="https://doi.org/10.1038/s41591-026-04841-5" target="_blank" rel="noopener">Read the original</a></div>
   </div>

@@ -293,34 +293,56 @@ test("no storage or guard means no AI call at all", async () => {
   assert.equal(called, false);
 });
 
-test("expert reviews: only invited reviewers can mark summaries, everyone can read them", async () => {
+const searchFetch = (urls) => async (url) => url.endsWith("/data/search.json")
+  ? { ok: true, status: 200, json: async () => ({ papers: urls.map((k) => ({ k })) }) }
+  : { ok: false, status: 404, json: async () => ({}) };
+
+test("expert reviews: invited reviewers only, one review per paper, only the author can change it", async () => {
   const kv = memKV();
   await kv.put("reviewer:abc-123-xyz", JSON.stringify({ name: "PhD student in Neuroscience" }));
+  await kv.put("reviewer:def-456-uvw", JSON.stringify({ name: "Lecturer in Physics" }));
   const env = { GUARD: fakeGuardNS(), DATA: kv };
-  const post = (path, body) => handle(new Request("https://w.dev" + path, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } }), env, {});
+  const deps = { fetch: searchFetch(["https://doi.org/10.1/a", "https://doi.org/10.1/b"]) };
+  const post = (path, body, ip = "1.1.1.1") => handle(new Request("https://w.dev" + path, { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip } }), env, deps);
   assert.equal((await post("/review/verify", { code: "wrong-code-1" })).status, 403);
-  assert.deepEqual(await (await post("/review/verify", { code: "abc-123-xyz" })).json(), { ok: true, name: "PhD student in Neuroscience" });
+  const v = await (await post("/review/verify", { code: "abc-123-xyz" })).json();
+  assert.equal(v.name, "PhD student in Neuroscience");
   assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "flagged" })).status, 400, "a flag needs a note");
+  assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://evil.example/x", status: "checked" })).status, 400, "only published papers");
   assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "checked" })).status, 200);
   assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/b", status: "flagged", note: "It was in mice, not people." })).status, 200);
-  const r = await handle(new Request("https://w.dev/reviews"), env, {});
-  assert.equal(r.headers.get("Cache-Control"), "public, max-age=300");
+  // Someone else can't clear or overwrite it
+  assert.equal((await post("/review", { code: "def-456-uvw", key: "https://doi.org/10.1/a", status: "clear" })).status, 409);
+  const r = await handle(new Request("https://w.dev/reviews"), env, deps);
   const all = (await r.json()).reviews;
   assert.equal(all["https://doi.org/10.1/a"].status, "checked");
+  assert.equal(all["https://doi.org/10.1/a"].rid, v.rid);
   assert.equal(all["https://doi.org/10.1/b"].note, "It was in mice, not people.");
-  assert.equal(all["https://doi.org/10.1/a"].by, "PhD student in Neuroscience");
   assert.ok(!JSON.stringify(all).includes("abc-123-xyz"), "codes are never published");
-  await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "clear" });
-  assert.equal((await (await handle(new Request("https://w.dev/reviews"), env, {})).json()).reviews["https://doi.org/10.1/a"], undefined);
+  assert.equal((await post("/review", { code: "abc-123-xyz", key: "https://doi.org/10.1/a", status: "clear" })).status, 200);
+  assert.equal((await (await handle(new Request("https://w.dev/reviews"), env, deps)).json()).reviews["https://doi.org/10.1/a"], undefined);
+  assert.equal((await handle(new Request("https://w.dev/reviews", { method: "PUT" }), env, deps)).status, 405);
+  assert.equal((await handle(new Request("https://w.dev/reviews", { method: "HEAD" }), env, deps)).status, 200);
 });
 
-test("reviewer codes can't be guessed: 20 wrong tries a day per network, then everything is refused", async () => {
+test("simultaneous reviews are never lost", async () => {
+  const kv = memKV();
+  await kv.put("reviewer:abc-123-xyz", JSON.stringify({ name: "Reviewer" }));
+  const urls = Array.from({ length: 30 }, (_, i) => `https://doi.org/10.1/p${i}`);
+  const env = { GUARD: fakeGuardNS(), DATA: kv };
+  const deps = { fetch: searchFetch(urls) };
+  await Promise.all(urls.map((k) => handle(new Request("https://w.dev/review", { method: "POST", body: JSON.stringify({ code: "abc-123-xyz", key: k, status: "checked" }), headers: { "Content-Type": "application/json" } }), env, deps)));
+  const all = (await (await handle(new Request("https://w.dev/reviews"), env, deps)).json()).reviews;
+  assert.equal(Object.keys(all).length, 30);
+});
+
+test("reviewer codes can't be guessed, and a valid code is never locked out", async () => {
   const kv = memKV();
   await kv.put("reviewer:real-code-123", JSON.stringify({ name: "Reviewer" }));
   const env = { GUARD: fakeGuardNS(), DATA: kv };
   const post = (code) => handle(new Request("https://w.dev/review/verify", { method: "POST", body: JSON.stringify({ code }), headers: { "Content-Type": "application/json", "CF-Connecting-IP": "9.9.9.9" } }), env, {});
+  assert.equal((await post("")).status, 400, "an empty or malformed code doesn't count as a wrong guess");
   for (let i = 0; i < 20; i++) assert.equal((await post("wrong-code-" + i)).status, 403);
-  assert.equal((await post("real-code-123")).status, 429, "even the right code is refused after 20 wrong tries");
-  const other = await handle(new Request("https://w.dev/review/verify", { method: "POST", body: JSON.stringify({ code: "real-code-123" }), headers: { "Content-Type": "application/json", "CF-Connecting-IP": "8.8.8.8" } }), env, {});
-  assert.equal(other.status, 200, "other networks are not affected");
+  assert.equal((await post("wrong-code-x")).status, 429, "the 21st wrong code is refused");
+  assert.equal((await post("real-code-123")).status, 200, "a valid code still works on that network");
 });

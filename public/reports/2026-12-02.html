@@ -175,7 +175,7 @@ html[data-theme=dark] .listbtn.danger{color:#f87171}
 .primary{flex:1;border:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));color:var(--accent-ink);padding:13px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
 .primary:disabled{opacity:.55;cursor:default}
 .secondary{border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:13px 18px;border-radius:14px;font:inherit;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,20,25,.82);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;padding:11px 16px;border-radius:14px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100vw - 32px);z-index:10;overflow-wrap:anywhere}
 @media (min-width:760px){.toast{bottom:28px}}
 .toast.has-undo{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 16px}
 .toast .undo{border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:650;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:36px}
@@ -277,7 +277,7 @@ a.act{text-decoration:none}.act.build{color:var(--accent);font-weight:600}
 .ailabel{margin:14px 0 12px;font-size:.84rem;color:var(--muted);line-height:1.5}.ailabel .aitag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px;padding:1px 6px;margin-right:4px}
 .ailabel a{color:var(--soft)}
 .pill.rvok{background:var(--ok-bg);color:var(--ok)}.pill.rvbad{background:var(--warn-bg);color:var(--warn)}
-.rvflag{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
+.rvflag{overflow-wrap:anywhere;margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:.9rem;line-height:1.5}.rvflag.ok{background:var(--ok-bg)}.rvflag.bad{background:var(--warn-bg)}
 .rvbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding:10px;border:1px dashed var(--line);border-radius:10px}.rvbar .secondary{flex:none;padding:8px 12px;min-height:40px}
 .story{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:12px}.story h4{margin:0 0 8px}
 .story ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.story li{display:grid;gap:2px}
@@ -523,7 +523,7 @@ html[data-dimread] .card.is-read:not(.open):hover{opacity:1}
     <h4>Key terms</h4><dl><dt>Selective ER degrader:</dt> <dd>A drug that blocks the estrogen receptor and also causes it to be broken down, so cancer cells get less growth signal from estrogen.</dd><dt>Invasive disease-free survival:</dt> <dd>The length of time a patient lives without the cancer returning or spreading, or without a new invasive cancer, or death.</dd><dt>Hazard ratio:</dt> <dd>A measure of relative risk over time; 0.70 means events happened at about 70% of the rate seen in the comparison group.</dd><dt>Interim analysis:</dt> <dd>A planned early look at results before the trial is finished.</dd><dt>Bradycardia:</dt> <dd>An unusually slow heart rate.</dd></dl>
     <h4>Why it was picked</h4><p>Large phase 3 NEJM trial of giredestrant in early ER-positive breast cancer, which could change adjuvant endocrine therapy.</p>
     </div></div>
-    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 12 Dec 2026</span><a href="../reports/2026-12-12.html#p13">Abemaciclib helped most early breast cancer patients, but tumours with MYC, CCNE2 or RB1 changes may resist it</a></li><li><span class="sw">Later · 11 Dec 2026</span><a href="../reports/2026-12-11.html#p1">New antibody-drug treatment doubles time before aggressive breast cancer worsens, versus chemotherapy, in Chinese trial</a></li></ul></div>
+    <div class="story"><h4>Part of a storyline</h4><ul><li><span class="sw">Later · 12 Dec 2026</span><a href="../reports/2026-12-12.html#p13">Abemaciclib helped most early breast cancer patients, but tumours with MYC, CCNE2 or RB1 changes may resist it</a></li></ul></div>
     
     <div class="src">Geyer, C. E., Bardia, A., Hurvitz, S. A., Martín, M., Jung, K. H., Rimawi, M. F., Saji, S., Werutsky, G., Harbeck, N., Loi, S., Ogiya, A., Ruiz-Borrego, M., Alacacıoğlu, A., Wu, J., Díaz, R. I. R., Zagouri, F., Sarti, S., Fasching, P. A., George, M. A., ... Schmid, P. (2026). Giredestrant in the Treatment of ER-Positive, HER2-Negative Early Breast Cancer. <em>The New England Journal of Medicine</em>, NEJMoa2608669. https://doi.org/10.1056/NEJMoa2608669<br><a href="https://doi.org/10.1056/NEJMoa2608669" target="_blank" rel="noopener">Read the original</a></div>
   </div>
